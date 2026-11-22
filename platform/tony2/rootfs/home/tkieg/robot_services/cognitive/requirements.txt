@@ -1,0 +1,7 @@
+google-genai
+opencv-python-headless
+python-dotenv
+requests
+SpeechRecognition
+sympy>=1.12,<2.0
+Pillow==12.3.0

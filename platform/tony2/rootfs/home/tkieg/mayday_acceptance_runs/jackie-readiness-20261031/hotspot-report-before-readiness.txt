@@ -1,0 +1,218 @@
+HOTSPOT OPERATIONS / AUDIO STABILITY / JACKIE FIND MARVIN READINESS
+Updated 2026-10-31T01:44:52.353107+00:00
+
+OUTCOME
+Hotspot service communications restored through the existing Tony2 forwarding.
+Reviewed audio session-renewal correction DEPLOYED and live rollover checks PASS.
+Jackie supervised solo Find Marvin recommendation: NO-GO.
+Camera/LiDAR retained-view stability preserved, but uninterrupted LIVE status
+is NOT certified: intermittent upstream1-second request timeouts/503s remain.
+No physical mission was authorized or submitted. No movement, admission-enable,
+STOP/SYNC/ownership request, package/firmware upgrade or robot reboot was issued.
+
+1. ACTUAL NETWORK AND WSL CONNECTIVITY
+Mayday: minipupperv2 / DHCP192.168.137.20 / ROS_DOMAIN_ID42.
+Jackie: jackie / DHCP192.168.137.95 / ROS_DOMAIN_ID43.
+Both robot SSH identity/address and all bringup/Bridge/camera ROS environments
+were read directly. Final boot IDs match this task initial readings:
+Mayday 04ab7e93-2ce1-43e6-a5bc-b865ed8fb89c
+Jackie 057a5203-9963-4fd7-aefc-b08c206e6c7c
+Windows hotspot TONY2 5728 remains on Wi-Fi3,192.168.137.1/24; its existing
+MAC-aware relay identifies the commissioned clients. No static IP configured.
+
+WSL uses mirrored networking. Hotspot mirror eth0 is down; ordinary direct
+connections initially followed the home upstream route and timed out.
+The existing Linux NAT/TCP + Windows MAC-aware relay was preserved. Six
+destination entries were added for these verified hotspot IPs, ports22/8090/8091,
+to its existing Linux localhost28022/28090/28091 and28122/28190/28191 paths.
+Persistent helper: /usr/local/sbin/tony2-robot-endpoints
+Backup: /var/backups/tony2-hotspot-bindings-20261031T012605Z
+Helper SHA256 before: fd009bb640c8c8376048dabe57ec31dc8f1149c16e83850b35ada7804bf5d850
+Helper SHA256 after: ec64c7cb987e68273cc1fbd295f56d462790254333193093abddd37aef1c25f5
+The helper and Windows relay were NOT restarted; rules were added incrementally.
+
+Actual-IP default-source HTTP connections still exposed WSL loopback source
+handling failures; explicit127.0.0.1 source binding demonstrated reliable
+successful requests and strict SSH to both identities. Robot HTTP requests now
+use standard HTTPConnection(source_address=(127.0.0.1,0)) scoped to exactly
+the commissioned camera/Bridge netlocs. Runtime/local/cloud URLs retain default
+handling. Both SSH audio targets use BindAddress127.0.0.1 and existing trusted
+HostKeyAlias minipupperv2.local / jackie.local; strict key checking preserved.
+The source-bound candidate passed both robots status/camera/LiDAR/SSH probes.
+This is a scoped commissioned-endpoint path, NOT a claim of general hotspot
+subnet routing or ping support. Unbound raw client calls can still time out.
+
+Experimental /32 loopback routes did not establish a sufficient fix and were
+removed; no route, interface, .wslconfig or Windows firewall change remains.
+No Windows administrator action is pending. Existing WSL distribution-owner
+root access was sufficient for the scoped NAT helper change. WSL was not shut
+down and Cognitive Runtime was not interrupted.
+
+IMPORTANT compatibility detail: protected Runtime configuration still contains
+its original192.168.68.142/.101 LOCAL compatibility destinations. These go
+through the already-established relay to the commissioned hotspot MACs; they
+are NOT current robot addresses or evidence of NETGEAR94 fallback. They were
+retained to preserve the running Mayday baseline. NEW voice/sensor bindings
+use verified192.168.137.20/.95 explicitly. Neither robot fell back in this task.
+
+2. REVIEWED AUDIO CORRECTION / SOURCE SCOPE
+Original accepted candidate/report:
+/home/tkieg/mayday_acceptance_runs/dual-audio-stability-20261030/REPORT.txt
+Candidate worktree /home/tkieg/robot_services/cognitive-audio-stability-20261030.
+The renewal module exactly matches the reviewed candidate: prepare the finite
+replacement while its predecessor remains active; standby performs startup/
+provenance only; close the old reader BEFORE issuing the first new challenge.
+Failed preparation does not invalidate a healthy reader; both owned children
+are reaped on cancellation. No new daemon/cognitive service is introduced.
+30-second worker lifetime,2-second idle bound, nonce/session validation,
+1.5-second freshness, native source timestamps, playback suppression and
+silence rearming remain intact. Calibrations remain Mayday272 / Jackie273.
+LAST DETECTED and Gemini recognition implementation are unchanged.
+
+Five deployed production files under /home/tkieg/robot_services/cognitive:
+respeaker_direction.py — reviewed replacement-session renewal logic.
+voice_relay/audio_targets.py — actual IPs from commissioned sources, strict
+trusted host aliases, standard loopback source binding for the relay.
+voice_relay/sensor_sources.json — actual hotspot camera/Bridge URLs only.
+voice_relay/robot_sensors.py — narrow shared HTTP source-bound opener; existing
+provenance/frame/scan gates and freshness limits preserved.
+voice_relay/server.py — request_json uses that same opener so native STOP/
+controls use the verified transport; method, body, timeout and routing unchanged.
+Current production server bytes were staged before applying the small patch;
+pre-existing source/user changes were preserved.
+Exact before/after diff: deployed.diff. Rollback bytes: rollback/ in this run.
+Temporary rollback restore was hash verified; no rollback was required.
+
+Focused tests:83 Python cases PASS;102 fake DOM/fetch/clock UI assertions PASS.
+Includes slow renewal, overlap rules, cancellation/reaping, provenance/replay
+rejection, failed preparation, original freshness, playback/silence, independent
+source scope, redirect refusal, and exact preserved control request fields.
+No test used a real motion/control client. No cloud recognition was invoked.
+
+Live browser observation:80-second requested window (~84.869seconds including
+startup), zero JavaScript exceptions, GET-only browser request policy.
+Both sources167/167 responses fresh, with145 distinct original source UTC
+timestamps per robot; no timestamps were overwritten to create freshness.
+Largest gaps BETWEEN OBSERVED DISTINCT source timestamps were1.572/1.551s;
+these are sampled USB timestamp gaps, not proof of a relaxed age threshold.
+All observed actual payload ages remained below0.781s and max_age_ms1500.
+Each robot had5 distinct observed finite session IDs, with up to2 owned SSH
+children during preparation. Session spans show multiple replacements.
+No old-style2.4–2.8second renewal-induced stale event appeared in167responses.
+This establishes the bounded observed window, not an indefinite guarantee.
+Mayday serial100005504262500419 / Jackie100005504262500326 remained independent.
+Mayday had3 qualifying voice samples; Jackie remained legitimately quiet.
+A quiet fresh source is operational telemetry, not a fabricated zero bearing.
+Mayday LAST DETECTED retained its original detection timestamp; Jackie blank
+LAST DETECTED was correct without a qualifying detection in the window.
+
+3. EXISTING DASHBOARD http://localhost:8765
+Mayday LEFT x147.5; Jackie RIGHT x750.5. Distinct camera provenance/domain/
+session/publisher headers verified. All frontend HTML/CSS/JS hashes unchanged.
+Both camera frames and both LiDAR/DoA views are operational in final checks.
+Camera retained images remained visible in all1580 settled DOM samples;
+camera message overlay remained hidden and panel height was stable.
+ScrollY stayed exactly1363 after manual positioning: no automatic page jumping.
+Existing overlays/layout, camera/LiDAR stability logic and display rotations
+were preserved. Jackies display-only LiDAR forward orientation remains
+explicitly uncalibrated; it was not silently marked verified.
+STOP MAYDAY / JACKIE / BOTH present and enabled.
+START LISTENING MAYDAY / JACKIE / BOTH present and enabled.
+FIND MARVIN MAYDAY / JACKIE / BOTH present but DISABLED by existing readiness
+gates. No button/control was pressed. Native STOP was inspected, not exercised.
+Mayday currently also needs fresh stationary ownership after its prior reboot;
+this task did not silently SYNC/prepare ownership to enable a mission.
+
+OPEN SENSOR-TRANSPORT LIMIT: uninterrupted LIVE badges did NOT pass.
+Browser HTTP503 counts(camera/LiDAR/status): Mayday10/18/7, Jackie7/9/5.
+Settled Mayday labels:camera1509LIVE/71OFFLINE;LiDAR1468LIVE/112OFFLINE.
+Settled Jackie labels:camera1541LIVE/39OFFLINE;LiDAR1512LIVE/68OFFLINE.
+Network included25cancelled ERR_ABORTED and3ERR_EMPTY_RESPONSE events.
+Post-observation source classification observed73LIVE status reads and one
+Jackie URLError connection timeout. One102-request dashboard follow-up found
+one Mayday status503. Failure is intermittent, not a sustained outage.
+Images were retained by existing display fixes, but badges can flicker during
+timeouts. No timeout/freshness threshold was increased or stale data relabeled
+LIVE to hide this. Exact remaining transport-tail cause is unresolved.
+
+4. JACKIE FIND MARVIN READINESS — NO-GO
+Actual640x480 Jackie frames independently attested domain43 and camera session.
+Existing deployed AprilTagDetector decoded exactly36h11 ID0 in3 NEW frames.
+Center approximately334.4..334.6,231.2..231.4 pixels; marker approximately
+53.2x54.2 pixels. This is camera-relative IMAGE geometry only. No range or
+base-frame bearing was inferred from it. Metric pose correctly reports
+apriltag_metric_calibration_unverified.
+Current protected Jackie calibration={},solo_commissioned=false,
+commissioning_reference=null. No Mayday calibration was copied or invented.
+Existing Runtime fleet routes Jackie to its own bound Bridge/camera and its
+robot-scoped execution context; it reuses Maydays existing controller methods
+and the SAME provider/MissionManager/WorldModel. No separate Runtime was made.
+Independent Bridge robot_id=jackie and ROS domain43 are verified. Native
+guarded controller is available and stationary; motion admission remains
+DISABLED. Existing STOP, ownership, expiry, watchdog and interlock paths remain.
+Runtime is IDLE, active_mission=null, queue_count0, mission_submitted=false.
+
+Exact current readiness blockers:
+- jackie: native stationary ownership unverified
+- jackie: Jackie guarded motion admission is DISABLED or unverified
+- jackie: Jackie supervised Find Marvin commissioning at baseline speeds not verified
+- jackie: Jackie camera-specific AprilTag ID 0 approach/arrival calibration unverified
+
+Required next evidence, under a separate commissioning authorization:
+A. Jackie-specific camera arrival/approach reference bound to her camera:
+   existing stationary-apparent-size path requires known0.305m CAMERA-to-marker
+   plane distance,80mm outer-black-border tag, matching640x480 dimensions,
+   >=10 valid reference detections and measured width/height/area minima.
+   Do not assume her body clearance from Maydays reference. Optional metric
+   pose needs verified intrinsics/distortion/base transform/uncertainty too.
+B. Fresh guarded stationary ownership verification via the existing native
+   protocol when authorized; no bypass of the current failed gate.
+C. Jackie guarded baseline-speed commissioning and an explicit reference,
+   before setting solo_commissioned/admission. This task cannot invent that
+   physical evidence or grant motion admission.
+D. Resolve/accept the remaining intermittent transport reliability limitation
+   before treating continuous mission observation as verified.
+
+Target settings are already in the shared proven implementation and unchanged:
+SEARCH0.80->0.60rad/s; ALIGNMENT0.40rad/s; FORWARD0.15m/s.
+They are targets for Jackies separate commissioning, not new motion authority.
+No previous brief-turn-duration investigation was reopened.
+
+Approach completion remains the existing camera/identity policy: fresh unique
+ID0 support and the verified robot-specific stationary visual reference,
+including width/height/area and centering/currentness tests; native completion/
+STOP/zero/ownership must also pass. SAFE_APPROACH_COMPLETE remains distinct
+from proven physical arrival. The legacy0.60m LiDAR constant is explicitly
+historical in deployed source, not a substitute for current camera arrival.
+Jackie has no valid reference, so no physical approach-complete claim is made.
+
+5. EXACT REVISIONS / RESTARTS / INTEGRITY
+Voice repository HEAD 636f1b17e9afbed93c768624cb1a812107f59ca2 with preserved dirty source state.
+Protected Runtime HEAD f124151ea67f55d04ee7c011658860be8a7628d6 unchanged.
+Deployed content cohort SHA256 3fe83bd1b58229920cba4d71a002033b6312575f2faefdf888fe03a8ee382100
+File SHA256 revisions:
+respeaker_direction.py ede94e0dad8ce88f9dbf20f5459ed15f18a4b54d7b8731852bcc9da891a9e54e
+voice_relay/audio_targets.py 9bf5a3549f92a43d636a3361d1693f684b65261968a0bcbd0b2a4f1f17433eba
+voice_relay/sensor_sources.json d97757b1558cbe682702d72da6132fa6705480f44fc1464ac6ddd36eac9720eb
+voice_relay/robot_sensors.py 1cf4592e20ce0c87d21a621440732984784aa6389ec83180c7ec4ce5cc6160a1
+voice_relay/server.py e8defb26b58e6c0bc85d63ba663271b51ac90e5b6de1a51f6b7b6d511fb068ab
+
+Exactly ONE service restart:mayday-voice-relay.service at2026-10-31T01:35:23Z,
+PID165218->725113. Voice relay remains enabled/active.
+Runtime PID9750 / vision PID434 unchanged with original start timestamps.
+Tony2 relay PIDs147180/147838 unchanged. Robot services not restarted.
+All protected frontend/Gemini/speech/calibration/Runtime/Find Marvin configuration
+hashes pass. Git status text unchanged; no commit/push. No upgrades/firmware/
+DDS,controller,robot-network,LCD or mission configuration change.
+The network helper has a root-owned0700 backup; voice rollback files are under
+this0700 run directory. No secrets were printed or committed.
+
+EVIDENCE
+deployment-manifest.json / deployed.diff / deployment-journal.json / rollback/
+network-change.json / source routing probes / candidate-live-sources.json
+unit-tests.txt / ui-tests.txt / browser-summary.json / live-renewal/browser.json
+live-renewal/dashboard.png / final-robot-identities.json / final-integrity.json
+jackie-apriltag-readiness.json / jackie-frame-{0,1,2}.jpg / readiness-after.json
+services-final.txt / software-revisions.json / protected-hashes.json
+
+HOTSPOT OPERATIONS RESTORED — JACKIE FIND MARVIN READINESS REPORTED.

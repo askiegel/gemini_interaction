@@ -39,6 +39,7 @@
         const method = String(options.method || (url && url.method) || "GET").toUpperCase();
         if (method !== "GET") {
             // Never cache, coalesce, abort, or retry a command, including STOP.
+            invalidate();
             try { return await nativeFetch(url, options); }
             finally { invalidate(); }
         }
@@ -100,7 +101,43 @@
             && telemetry.age_seconds >= 0 && telemetry.age_seconds <= 0.30);
     }
 
-    window.MaydayTelemetry = {fetch: telemetryFetch, invalidate, bridgeScanVisible};
+    function marvinOutcome(result) {
+        if (result.state === "SAFE_APPROACH_COMPLETE"
+                || result.state === "ARRIVED" && result.target === "marvin") {
+            return "MARVIN FOUND — APPROACH COMPLETE";
+        }
+        if (result.state === "MARVIN_FOUND") {
+            return "MARVIN FOUND — approach stopped before calibrated arrival";
+        }
+        return (result.state || "UNKNOWN") + (result.target === "marvin" && result.target_identified === true
+            ? " — Marvin identified earlier; approach incomplete" : "");
+    }
+
+    function presentation(status) {
+        const runtime = status.runtime || {};
+        const missions = status.missions || {};
+        const tracking = runtime.tracking || {};
+        const robot = status.robot || {};
+        const controller = robot.guarded_controller || {};
+        let currentState = runtime.state || "UNKNOWN";
+        if (runtime.connected === false) currentState = "OFFLINE";
+        else if (missions.active && tracking.active !== false) {
+            currentState = tracking.state || currentState;
+        } else if (!missions.active && currentState === "IDLE"
+                && tracking.state === "STOPPED") currentState = "STOPPED";
+        const previous = missions.last_mission_result || {};
+        const lastMission = previous.mission_id
+            ? [previous.mission_id, previous.completed_at || "timestamp unavailable",
+                marvinOutcome(previous), previous.reason || "reason unavailable"].join(" · ")
+            : "No retained terminal mission result";
+        const quarantined = controller.admission_quarantined === true;
+        const admission = quarantined ? "QUARANTINED"
+            : controller.available !== true || typeof controller.admission_quarantined !== "boolean"
+                ? "UNKNOWN" : controller.command_pending ? "COMMAND PENDING" : "NOT QUARANTINED";
+        return {currentState, lastMission, quarantined, admission};
+    }
+
+    window.MaydayTelemetry = {fetch: telemetryFetch, invalidate, bridgeScanVisible, presentation, marvinOutcome};
     document.addEventListener("visibilitychange", () => { if (document.hidden) invalidate(); });
 })();
 
@@ -171,6 +208,17 @@
         state.className = "operator-state-large stopped";
         state.textContent = "STOPPED";
 
+        const admissionWarning = document.createElement("div");
+        admissionWarning.id = "operatorAdmissionWarning";
+        admissionWarning.className = "operator-admission-warning";
+        admissionWarning.setAttribute("role", "alert");
+        admissionWarning.textContent = "ADMISSION QUARANTINED — new motion is refused";
+        admissionWarning.hidden = true;
+
+        const lastMission = document.createElement("p");
+        lastMission.id = "operatorLastMission";
+        lastMission.className = "operator-last-mission";
+
         const trackingGrid =
             document.createElement("div");
 
@@ -205,6 +253,7 @@
             ["Mission", "operatorMission"],
             ["Queue", "operatorQueue"],
             ["Robot", "operatorRobot"],
+            ["Command admission", "operatorAdmission"],
             ["Camera", "operatorCamera"],
         ].forEach(([name, id]) => {
             runtimeGrid.appendChild(
@@ -215,6 +264,9 @@
         card.append(
             heading,
             state,
+            admissionWarning,
+            createSectionTitle("Last mission result"),
+            lastMission,
             createSectionTitle("Tracking"),
             trackingGrid,
             createSectionTitle("Platform"),
@@ -513,7 +565,12 @@
 
         updateFps(vision.timestamp);
 
-        updateIndicators(tracking);
+        const display = window.MaydayTelemetry.presentation(status);
+        updateIndicators({...tracking, state: display.currentState,
+            steering_direction: missions.active ? tracking.steering_direction : ""});
+        setText("operatorLastMission", display.lastMission);
+        setText("operatorAdmission", display.admission);
+        document.getElementById("operatorAdmissionWarning").hidden = !display.quarantined;
 
         setText(
             "operatorTarget",
@@ -644,7 +701,7 @@
 
         setText(
             "operatorRobot",
-            robot.ready
+            display.quarantined ? `${robot.status || "UNKNOWN"} · QUARANTINED` : robot.ready
                 ? "READY"
                 : (
                     robot.connected

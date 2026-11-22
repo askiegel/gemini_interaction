@@ -1,0 +1,47 @@
+{
+  "valid": true,
+  "marker_id": 0,
+  "family": "36h11",
+  "corners": [
+    [
+      97.92285919189453,
+      52.35177230834961
+    ],
+    [
+      211.7123565673828,
+      40.46015548706055
+    ],
+    [
+      212.72972106933594,
+      175.99856567382812
+    ],
+    [
+      99.7115478515625,
+      176.4743194580078
+    ]
+  ],
+  "bbox": {
+    "x1": 97.92285919189453,
+    "y1": 40.46015548706055,
+    "x2": 212.72972106933594,
+    "y2": 176.4743194580078
+  },
+  "center_x": 153.03965759277344,
+  "center_y": 111.71247863769531,
+  "width_pixels": 113.71417683478137,
+  "height_pixels": 129.8388314650881,
+  "image_width": 492,
+  "image_height": 378,
+  "decode_completed": true,
+  "quality": {
+    "decoded": true,
+    "error_correction_rate": 0.0,
+    "corner_refinement": "SUBPIX"
+  },
+  "reason": "apriltag_id0_decoded",
+  "area_pixels_squared": 14731.950094219865,
+  "sha256": "889451439a2605405c80e2a51c60549a3fcd7103ed3ec7ddf2706587431d1f1c",
+  "normalized_width": 0.23112637568044994,
+  "normalized_height": 0.34348897212986274,
+  "normalized_area": 0.07921425395868212
+}

@@ -1,0 +1,435 @@
+{
+  "ok": true,
+  "available": false,
+  "admission_ready": false,
+  "control_token": "<redacted>",
+  "reasons": [
+    "Cooperative Live Motion authorization required"
+  ],
+  "robots": {
+    "mayday": {
+      "available": true,
+      "reasons": [],
+      "admission_snapshot": {
+        "ok": true,
+        "evaluation_timestamp": "2026-11-07T23:27:08.043596+00:00",
+        "runtime": {
+          "running": true,
+          "state": "IDLE",
+          "last_error": null,
+          "active_mission": null,
+          "queue": [],
+          "queue_count": 0
+        },
+        "lidar": {
+          "running": true,
+          "available": true,
+          "valid": true,
+          "reason": "fresh",
+          "age_seconds": 0.16986058500333456,
+          "acquisition_sequence": 232,
+          "producer_session": "cadf4cc181e9411da8afe05c9ebe6437",
+          "expected_session": "cadf4cc181e9411da8afe05c9ebe6437",
+          "session_matches": true,
+          "worker_error": null,
+          "front_state": "BLOCKED",
+          "local_motion_geometry_valid": true,
+          "required_sectors_valid": true,
+          "bridge_scan_identity": {
+            "producer_session": "ca6a9dff-856d-4c3c-9543-5176c58a04d7",
+            "acquisition_sequence": 179336,
+            "source_stamp_ns": 1793683549621661929
+          },
+          "request_latency_seconds": 0.03136702600750141,
+          "source_stamp_seconds": 1793683549.621662
+        },
+        "forward_interlock": {
+          "configured": true,
+          "monitor_running": true,
+          "age_seconds": 0.16986058500333456,
+          "reason": "fresh_clear",
+          "front_state": "BLOCKED",
+          "forward_permitted": true,
+          "producer_session": "cadf4cc181e9411da8afe05c9ebe6437",
+          "session_matches": true,
+          "active_forward": false,
+          "pending_forward": false,
+          "monitor_reported_reason": "fresh_clear",
+          "monitor_reported_age_seconds": 0.1538993189969915,
+          "monitor_reported_forward_permitted": true,
+          "monitor_inhibited": false,
+          "last_stop_error": null
+        },
+        "bridge": {
+          "connected": true,
+          "status": "READY",
+          "ros_ready": true,
+          "linear_x": 0.0,
+          "angular_z": 0.0,
+          "streaming": false,
+          "error": null
+        },
+        "robot_binding_status": {
+          "robot_id": null,
+          "motion_admission": null
+        },
+        "reasons": [],
+        "admission_ready": true,
+        "native_stationary": {
+          "ok": true,
+          "status_observation": {
+            "version": 1,
+            "request_id": "c5f79a540fed458f87f8eddec4d5ad03",
+            "request_started_monotonic": 191073.762026664,
+            "received_monotonic": 191073.791065795,
+            "request_duration_seconds": 0.02903913101181388,
+            "request_timeout_seconds": 15.0,
+            "advanced": true,
+            "failed_predicate": null,
+            "snapshot_sha256": "c6855074ee6aca8798a95f28bf7a570543b5b764eef16e47112de05e7859743d"
+          },
+          "observed_status": {
+            "controller": "/quadruped_controller_node",
+            "guarded_controller": {
+              "active": false,
+              "admission_quarantined": false,
+              "angular_z": 0.0,
+              "available": true,
+              "bridge_epoch": "c42742d1-a5ab-4ae7-b675-f915cf364981",
+              "command_pending": false,
+              "controller_session": "89bbead1-9422-4a66-becd-3a44d097a5af",
+              "deadline_ns": 26200578522623,
+              "effective_age_seconds": 0.020752352,
+              "evaluated_ns": 28153595715421,
+              "first_failure": null,
+              "gait_zero": true,
+              "generation": 37,
+              "last_operation": 4,
+              "last_request_accepted": true,
+              "last_request_generation": 0,
+              "last_request_issued_ns": 26207033675026,
+              "last_request_sequence": 0,
+              "linear_x": 0.0,
+              "linear_y": 0.0,
+              "protocol_version": 1,
+              "recovery_state": "STOPPING",
+              "sequence": 19
+            },
+            "motion": {
+              "angular_z": 0.0,
+              "last_command_at": "2026-11-03T04:53:15.682429+00:00",
+              "last_stop_at": "2026-11-03T04:53:16.693393+00:00",
+              "linear_x": 0.0,
+              "linear_y": 0.0,
+              "streaming": false,
+              "watchdog_stop_count": 0
+            },
+            "motion_capabilities": {
+              "linear_y": true,
+              "max_linear_y": 0.1
+            },
+            "motion_topic": "/cmd_vel",
+            "ok": true,
+            "robot": "mini_pupper_2",
+            "ros_error": null,
+            "ros_ready": true,
+            "service": "mini_pupper_robot_bridge",
+            "speech": {
+              "alsa_device": "plughw:CARD=Headphones,DEV=0",
+              "available": true,
+              "busy": false,
+              "engine": "/usr/bin/espeak",
+              "last_error": null,
+              "last_spoken_at": null,
+              "last_spoken_text": null,
+              "max_text_length": 300
+            },
+            "status": "READY",
+            "stream_default_timeout_seconds": 0.75,
+            "stream_publish_hz": 20.0,
+            "timestamp": "2026-11-03T05:25:49.712649+00:00",
+            "_find_marvin_status_observation": {
+              "version": 1,
+              "request_id": "c5f79a540fed458f87f8eddec4d5ad03",
+              "request_started_monotonic": 191073.762026664,
+              "received_monotonic": 191073.791065795,
+              "request_duration_seconds": 0.02903913101181388,
+              "request_timeout_seconds": 15.0,
+              "advanced": true,
+              "failed_predicate": null,
+              "snapshot_sha256": "c6855074ee6aca8798a95f28bf7a570543b5b764eef16e47112de05e7859743d"
+            },
+            "controller_status_round_trip_seconds": 0.029149052978027612
+          },
+          "guarded_controller": {
+            "active": false,
+            "admission_quarantined": false,
+            "angular_z": 0.0,
+            "available": true,
+            "bridge_epoch": "c42742d1-a5ab-4ae7-b675-f915cf364981",
+            "command_pending": false,
+            "controller_session": "89bbead1-9422-4a66-becd-3a44d097a5af",
+            "deadline_ns": 26200578522623,
+            "effective_age_seconds": 0.020752352,
+            "evaluated_ns": 28153595715421,
+            "first_failure": null,
+            "gait_zero": true,
+            "generation": 37,
+            "last_operation": 4,
+            "last_request_accepted": true,
+            "last_request_generation": 0,
+            "last_request_issued_ns": 26207033675026,
+            "last_request_sequence": 0,
+            "linear_x": 0.0,
+            "linear_y": 0.0,
+            "protocol_version": 1,
+            "recovery_state": "STOPPING",
+            "sequence": 19
+          },
+          "controller_status_round_trip_seconds": 0.029149052978027612,
+          "diagnostics": {}
+        },
+        "apriltag_admission": {
+          "admission_ready": true,
+          "reasons": []
+        }
+      },
+      "control_token": "<redacted>"
+    },
+    "jackie": {
+      "available": true,
+      "reasons": [],
+      "admission_snapshot": {
+        "ok": true,
+        "evaluation_timestamp": "2026-11-07T23:27:08.084532+00:00",
+        "runtime": {
+          "running": true,
+          "state": "IDLE",
+          "last_error": null,
+          "active_mission": null,
+          "queue": [],
+          "queue_count": 0
+        },
+        "lidar": {
+          "running": true,
+          "available": true,
+          "valid": true,
+          "reason": "fresh",
+          "age_seconds": 0.2935681810085953,
+          "acquisition_sequence": 225,
+          "producer_session": "d5fdfb9b9c6043cba50aeaa83575aa61",
+          "expected_session": "d5fdfb9b9c6043cba50aeaa83575aa61",
+          "session_matches": true,
+          "worker_error": null,
+          "front_state": "CLEAR",
+          "local_motion_geometry_valid": true,
+          "required_sectors_valid": true,
+          "bridge_scan_identity": {
+            "producer_session": "79877c2a-08ed-42c0-8db8-3330d803c687",
+            "acquisition_sequence": 182857,
+            "source_stamp_ns": 1793683530079474980
+          },
+          "request_latency_seconds": 0.07768402301007882,
+          "source_stamp_seconds": 1793683530.079475
+        },
+        "forward_interlock": {
+          "configured": true,
+          "monitor_running": true,
+          "age_seconds": 0.2935681810085953,
+          "reason": "fresh_clear",
+          "front_state": "CLEAR",
+          "forward_permitted": true,
+          "producer_session": "d5fdfb9b9c6043cba50aeaa83575aa61",
+          "session_matches": true,
+          "active_forward": false,
+          "pending_forward": false,
+          "monitor_reported_reason": "fresh_clear",
+          "monitor_reported_age_seconds": 0.2912657949964341,
+          "monitor_reported_forward_permitted": true,
+          "monitor_inhibited": false,
+          "last_stop_error": null
+        },
+        "bridge": {
+          "connected": true,
+          "status": "READY",
+          "ros_ready": true,
+          "linear_x": 0.0,
+          "angular_z": 0.0,
+          "streaming": false,
+          "error": null
+        },
+        "robot_binding_status": {
+          "robot_id": "jackie",
+          "motion_admission": "DISABLED"
+        },
+        "reasons": [],
+        "admission_ready": true,
+        "native_stationary": {
+          "ok": true,
+          "status_observation": {
+            "version": 1,
+            "request_id": "9b59f39394ec4364bbc747e014118820",
+            "request_started_monotonic": 191073.76230792,
+            "received_monotonic": 191073.832104562,
+            "request_duration_seconds": 0.06979664199752733,
+            "request_timeout_seconds": 3.0,
+            "advanced": true,
+            "failed_predicate": null,
+            "snapshot_sha256": "ca12cceab33e6a3a6337bc51c9d506521c355b33fcd56eeb1b48c26ba5378fdc"
+          },
+          "observed_status": {
+            "commissioning_admission": {
+              "active": false,
+              "attempt_id": null,
+              "generation": 29,
+              "remaining_seconds": 0,
+              "resident": true,
+              "state": "IDLE",
+              "token_required": true
+            },
+            "controller": "/quadruped_controller_node",
+            "guarded_controller": {
+              "active": false,
+              "admission_quarantined": false,
+              "angular_z": 0.0,
+              "available": true,
+              "bridge_epoch": "4777c762-aeef-46dd-870a-be738f8bab40",
+              "command_pending": false,
+              "controller_session": "11759694-d40d-44ab-b547-85f52e13ec9e",
+              "deadline_ns": 17898987798479,
+              "effective_age_seconds": 0.015355611,
+              "evaluated_ns": 28161433334177,
+              "first_failure": null,
+              "gait_zero": true,
+              "generation": 38,
+              "last_operation": 4,
+              "last_request_accepted": true,
+              "last_request_generation": 0,
+              "last_request_issued_ns": 26214899730207,
+              "last_request_sequence": 0,
+              "linear_x": 0.0,
+              "linear_y": 0.0,
+              "protocol_version": 1,
+              "recovery_state": "STOPPING",
+              "sequence": 1
+            },
+            "motion": {
+              "angular_z": 0.0,
+              "last_command_at": "2026-11-03T02:34:26.860905+00:00",
+              "last_stop_at": "2026-11-03T02:34:27.886866+00:00",
+              "linear_x": 0.0,
+              "linear_y": 0.0,
+              "streaming": false,
+              "watchdog_stop_count": 0
+            },
+            "motion_admission": "DISABLED",
+            "motion_capabilities": {
+              "linear_y": true,
+              "max_linear_y": 0.1
+            },
+            "motion_topic": "/cmd_vel",
+            "ok": true,
+            "ownership_admission": {
+              "boot_id": "e136da18-a967-4cc9-8309-556a0f44d5c2",
+              "bridge_epoch": "4777c762-aeef-46dd-870a-be738f8bab40",
+              "controller_session": "11759694-d40d-44ab-b547-85f52e13ec9e",
+              "generation": 29,
+              "instance_id": "932c6e565c3d491d96f5cec84890242c",
+              "protocol_version": 1,
+              "robot_id": "jackie",
+              "state": "IDLE"
+            },
+            "robot": "mini_pupper_2",
+            "robot_id": "jackie",
+            "ros_error": null,
+            "ros_ready": true,
+            "service": "mini_pupper_robot_bridge",
+            "speech": {
+              "alsa_device": "plughw:CARD=Headphones,DEV=0",
+              "available": true,
+              "busy": false,
+              "engine": "/usr/bin/espeak",
+              "last_error": null,
+              "last_spoken_at": null,
+              "last_spoken_text": null,
+              "max_text_length": 300
+            },
+            "status": "READY",
+            "stream_default_timeout_seconds": 0.75,
+            "stream_publish_hz": 20.0,
+            "timestamp": "2026-11-03T05:25:30.304626+00:00",
+            "_find_marvin_status_observation": {
+              "version": 1,
+              "request_id": "9b59f39394ec4364bbc747e014118820",
+              "request_started_monotonic": 191073.76230792,
+              "received_monotonic": 191073.832104562,
+              "request_duration_seconds": 0.06979664199752733,
+              "request_timeout_seconds": 3.0,
+              "advanced": true,
+              "failed_predicate": null,
+              "snapshot_sha256": "ca12cceab33e6a3a6337bc51c9d506521c355b33fcd56eeb1b48c26ba5378fdc"
+            },
+            "controller_status_round_trip_seconds": 0.06990236102137715
+          },
+          "guarded_controller": {
+            "active": false,
+            "admission_quarantined": false,
+            "angular_z": 0.0,
+            "available": true,
+            "bridge_epoch": "4777c762-aeef-46dd-870a-be738f8bab40",
+            "command_pending": false,
+            "controller_session": "11759694-d40d-44ab-b547-85f52e13ec9e",
+            "deadline_ns": 17898987798479,
+            "effective_age_seconds": 0.015355611,
+            "evaluated_ns": 28161433334177,
+            "first_failure": null,
+            "gait_zero": true,
+            "generation": 38,
+            "last_operation": 4,
+            "last_request_accepted": true,
+            "last_request_generation": 0,
+            "last_request_issued_ns": 26214899730207,
+            "last_request_sequence": 0,
+            "linear_x": 0.0,
+            "linear_y": 0.0,
+            "protocol_version": 1,
+            "recovery_state": "STOPPING",
+            "sequence": 1
+          },
+          "controller_status_round_trip_seconds": 0.06990236102137715,
+          "diagnostics": {}
+        },
+        "apriltag_admission": {
+          "admission_ready": true,
+          "reasons": []
+        }
+      },
+      "commissioning": {
+        "mode": "ordinary",
+        "state": "NORMAL_GUARDED_MISSION",
+        "eligible": false,
+        "reasons": [
+          "Live Motion and explicit Jackie mission request required"
+        ],
+        "checks": {},
+        "operator_authorization": {
+          "fresh": false,
+          "live_motion": false,
+          "supervised": false,
+          "remaining_seconds": 0
+        },
+        "verification_ready": false
+      },
+      "control_token": "<redacted>"
+    }
+  },
+  "state": {
+    "state": "IDLE",
+    "follower_homing_enabled": false,
+    "follower_translation_supported": true,
+    "metric_distance_required": false,
+    "completion_policy": "visual_proximity_or_stationary_audio_to_visual",
+    "homing_limitation": null
+  },
+  "mission_submitted": false
+}

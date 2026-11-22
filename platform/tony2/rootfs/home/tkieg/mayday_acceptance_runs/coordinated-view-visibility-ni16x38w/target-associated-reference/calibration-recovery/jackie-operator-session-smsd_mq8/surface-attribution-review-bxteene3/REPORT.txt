@@ -1,0 +1,61 @@
+MAYDAY RANGE ATTRIBUTION — EXISTING EVIDENCE RECONCILIATION
+
+A. FINDING
+Association: ESTABLISHED for the current saved, operator-identified stationary arrangement JACKIE -> MAYDAY -> MARVIN. The approximately0.342mforeground cluster measures Mayday's upper housing assembly near its top rim. Exact beam contact point is not resolved. This is target association, not a claim of automated arrival or certified absolute metrology.
+No additional board placement, spacing approval or sensor capture is requested. The existing board-present comparison is sufficient IN COMBINATION with the baseline, full native scene/projection and already-saved closer-board occlusion. It does not prove every arbitrary foreground return belongs to Mayday by itself.
+
+B. WHAT CHANGED FROM THE PRIOR INTERPRETATION
+The board was already behind Mayday and covering Marvin. That operator statement agrees with the original native image. The prior requirement that it visibly extend behind both sides of the housing was an unnecessarily prescriptive test template. Its narrower coverage is recorded in the overlay, not treated automatically as a blocker.
+The earlier front-board sequence remains unsuitable for its originally intended BACKDROP test; that historical conclusion is unchanged. For this review it provides a different, valid supplementary fact: a closer real surface replaced the same raw angular window with0.259..0.263mreturns. When the board was behind Mayday, the0.34mcluster returned. Its use here is explicitly foreground-occlusion corroboration, not a fabricated successful backdrop experiment.
+
+C. COMBINED ASSOCIATION EVIDENCE
+1. Operator-labelled Mayday is visible as one connected housing/chassis/yellow-leg assembly. The existing lower-half yellow detector identifies that robot under the controlled-demo policy; yellow alone does not cryptographically authenticate identity.
+2. Multiple neighboring native rays form a short isolated foreground cluster. Across three baseline scans there are22accepted returns, not a single point selected by distance plausibility. Frozen K/D/R/t project that cluster along the visible housing top, with several rays inside the retained calibration-image hull.
+3. The angular neighbors reach different far/background surfaces, approximately1.728..1.830m in representative baseline samples, while the housing cluster stays near0.34m. The global nearest return, scan origin and fixed dashboard mark are not selection criteria.
+4. The distinct Marvin-facing angular window256.5..267.5deg changes from medians0.648/0.649/0.648m to0.613/0.613/0.613m when the existing board covers him. The housing-facing cluster persists. These are separate target returns.
+5. With the saved nearer board occluding the view, the housing-bearing window changes to medians0.261/0.261/0.2605m; after the board is behind Mayday it returns to0.334/0.3415/0.340m. The first returning scan is sparse with3rays; next two have8and7. No sample is hidden or relabelled.
+6. Taken together, current visual structure, coherent raw ranges, calibrated projection and independent foreground/background substitutions support Mayday attribution. No competing visible object is identified that spans the whole housing cluster. Board coverage of every neighboring background pixel is not required for this conclusion.
+
+D. NUMERICAL REFERENCE — JACKIE LIDAR TO MAYDAY HOUSING
+Baseline scan medians:0.3420000076,0.3414999992,0.3409999907m.
+Representative median of scan medians:0.3414999992m (approximately0.3415m).
+Baseline median envelope:0.3410..0.3420m; individual accepted return envelope:0.337..0.355m.
+22returns in3genuinely advancing baseline scans. Raw angular union274.148299..279.360006deg in lidar_link. This is sensor-to-reflecting-surface range, NOT body-to-body clearance. The1mmspread of scan medians is sample repeatability, not absolute ranging accuracy.
+Individual ranges and indices:
+target-sample-01: indices=[381, 382, 383, 384, 385, 386, 387]; angles_deg=[274.869742, 275.591185, 276.312628, 277.034071, 277.755514, 278.476957, 279.1984]; ranges_m=[0.349, 0.343, 0.342, 0.34, 0.338, 0.337, 0.342]
+target-sample-02: indices=[380, 381, 382, 383, 384, 385, 386, 387]; angles_deg=[274.148299, 274.869742, 275.591185, 276.312628, 277.034071, 277.755514, 278.476957, 279.1984]; ranges_m=[0.353, 0.348, 0.342, 0.34, 0.339, 0.34, 0.341, 0.346]
+target-sample-03: indices=[381, 382, 383, 385, 386, 387, 388]; angles_deg=[274.320006, 275.040006, 275.760006, 277.200006, 277.920006, 278.640006, 279.360006]; ranges_m=[0.355, 0.346, 0.337, 0.338, 0.34, 0.341, 0.348]
+
+E. GEOMETRY, FRAME AND TIMING CHECKS
+Jackie-native640x480 raw/distorted JPEG. No rescale/rectification or image rotation. Saved robot/domain43, camera session/publisher and lidar publisher match per-capture maintenance provenance. Both sensor routes address the same Jackie host. Controller session and Bridge epoch match retained readiness records. Mount/lens continuity is the existing operator confirmation; no new mounting assumption or transform fit was inserted.
+Use the frozen camera_matrix/distortion_coefficients and T_camera_optical_from_lidar from FINAL_CAMERA_LIDAR_CANDIDATE.json. Apply distortion once. Raw point=[range*cos(angle),range*sin(angle),0] in lidar_link; optical frame+xright,+ydown,+zforward. Dashboard180deg rotation is display-only and was not applied to physical coordinates.
+All valid raw returns from all9saved pairs were independently reprojected, including rejection of noncentral distortion-polynomial foldback; results match saved corrected projections. Calibration/transform were NOT recalibrated or tuned to this target.
+Original source stamps, image/scan receipt monotonic and UTC times, raw angular metadata, file hashes and per-capture age bounds are retained in REPROJECTED_EVIDENCE.json/FRAME_TABLE.csv. Both source streams advance within each sequence. Camera/scan source stamps use the same robot clock; no PC UTC minus robot source time or unrelated monotonic clock subtraction was used. Freshness means valid at original receipt, not fresh enough to authorize movement now.
+Intrinsic calibration hash: ffb319fa8432a2dbddeff678d34d8d6aa90d0a9d13ab49aba90224517ffcd935
+Registration artifact hash: 1cefa06019c152a7a10e6b61e3f158c9eb59dfac128e6868e92df39b51886fe4
+Combined inactive candidate hash: 8342a0f9e7d9f6347c4e79adc9396b94a089643d1e646f9aec432e09325ccc7c
+
+F. LIMITATIONS — DISTINCT FROM THE ATTRIBUTION FINDING
+The scan grazes the upper housing; exact rim/face contact cannot be isolated. It is not a robust broad-body interior intersection. Some projected points are outside observed corner coverage, and the0.34mrange is nearer than independent board-validation support. Saved leave-one-real-pose-out calibration/registration sensitivity shifts these near projections vertically by roughly25..28px. This is not a formal uncertainty bound. NEAR_FIELD_PROJECTION_SENSITIVITY.png illustrates the limitation without changing the selected model.
+Grazing visibility can disappear with target orientation, robot pitch/height or other approach directions. The existing comparison supports this specific static association, not a claim that all final approach poses work. No precision claim or deployable error tolerance is extracted from the calibration RMS or three median values.
+No alternative reflecting OBJECT remains positively identified for the complete current foreground cluster. Remaining uncertainty concerns exact beam-contact surface and live-use robustness, rather than a demonstrated uncovered competing target requiring another board placement.
+No historical arrival is rewritten: old0.464mwindow remains UNASSOCIATED, and the current pose is separate from historical stopping-reference captures.
+
+G. INACTIVE STOPPING-RANGE PROPOSAL
+INACTIVE_STOPPING_RANGE_PROPOSAL.json records the measured0.3415mreference and a nominal empirical at-or-inside reference boundary equal to the largest baseline scan median,0.3420000076m(display0.342m). That number is a proposal tied to this accepted position, NOT an active production threshold or a validated safety margin.
+Production boundary=NULL; absolute range uncertainty=NULL; tolerance=NULL. Do not silently assign a margin from1mmmedian repeatability,2.193mmboard-plane RMS, or the0.355mmaximum individual ray. A single pose does not establish these quantities.
+Future completion requires verified stationary leader arrival, fresh visual Mayday identity, a currently associated target-bearing cluster, existing alignment, three fresh advancing stable paired observations and final request-scoped native STOP/zero/gait-zero with ownership/identity/authorization intact. No fixed bearing/index selector, nearest-return shortcut or dummy forward pulse. Current diagnostic sequence does not establish the operational three-frame aligned lock or a new mission-scoped arrival STOP certificate.
+The board is a temporary attribution aid, never a permanent future detection feature. Missing/stale/ambiguous range cannot certify CAMERA_LIDAR, cannot become zero range, and must not restore general LiDAR admission/freshness vetoes or disable the approved visual alternatives.
+
+H. VALIDATION / OPERATING BOUNDARY
+Offline validation passed:105original evidence file hashes;13protected source/reference hashes;9image/scan payload/provenance/advancement/freshness checks; independent reprojection of every valid raw return. Full details in VALIDATION_RESULTS.json and INPUT_INTEGRITY.json. Original captured maintenance shows both robots stationary, native generationsMayday675/Jackie121 unchanged, RuntimeIDLE and LiveMotionOFF. These are retained checks, not new live status claims.
+This review made ZERO sensor/network requests and ZERO robot/audio/control requests. No production edits, calibration loading, service restart, physical mission, software robot positioning or Live Motion activation. Robot and board positions were untouched by Codex; the operator asked that they remain fixed. No fresh on-device state verification was needed for offline analysis.
+No new production candidate code or integration suite was executed; there is no claim of physical or simulated BOTH_ARRIVED. All working visual arrival, motion, recovery, ownership and native protections are unchanged.
+
+I. NEXT ACTION
+No operator adjustment or repeat capture is needed to close this narrow stationary target-attribution question. Review the inactive measured-reference proposal and its unresolved live-use/tolerance limitations before a later separately authorized implementation/activation. This task leaves CAMERA_LIDAR inactive.
+
+ANNOTATIONS
+behind_Mayday_board_NATIVE_OVERLAY.png: actual board visible boundary(yellow), housing outline and selected rays(cyan), white rings for calibration-image coverage, angular neighbors(magenta), Marvin/board angular window(orange). Manual outlines are evidence annotations, not new target classifiers.
+THREE_PHASE_COMPARISON.png: native-sized baseline, nearer occluding board, and board already behind Mayday. No panel was rescaled.
+All raw captures and earlier conclusions remain at their original paths without overwrite; this report is the new reconciled interpretation.

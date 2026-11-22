@@ -1,0 +1,1172 @@
+{
+  "operator_reference_camera_to_marker_plane_m": 0.305,
+  "marker_side_m": 0.08,
+  "reference_basis": "operator-positioned stationary reference; not independently measured by this script",
+  "observations": [
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453209530972196,
+      "received_monotonic_seconds": 196667.373956053,
+      "source_timestamp": "2026-10-19T23:40:09.530972196Z",
+      "receipt_timestamp": "2026-10-19T23:40:09.504333+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 22,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.3482971191406,
+          115.79116821289062
+        ],
+        [
+          421.7994079589844,
+          118.44854736328125
+        ],
+        [
+          418.3722839355469,
+          283.6073913574219
+        ],
+        [
+          252.5896453857422,
+          279.9237060546875
+        ]
+      ],
+      "center_x": 337.02294921875,
+      "center_y": 199.34986877441406,
+      "width_pixels": 165.64800464423942,
+      "height_pixels": 164.68498317106037,
+      "bbox": {
+        "x1": 252.5896453857422,
+        "y1": 115.79116821289062,
+        "x2": 421.7994079589844,
+        "y2": 283.6073913574219
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27279.49612860894,
+      "top_edge_degrees": 0.9201722408332192,
+      "file": "reference-00.jpg",
+      "evaluation_monotonic_seconds": 196667.385421623
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453209691940144,
+      "received_monotonic_seconds": 196667.521238428,
+      "source_timestamp": "2026-10-19T23:40:09.691940144Z",
+      "receipt_timestamp": "2026-10-19T23:40:09.651614+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 22,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.21453857421875,
+          115.72877502441406
+        ],
+        [
+          421.3051452636719,
+          118.31944274902344
+        ],
+        [
+          418.26287841796875,
+          283.6095886230469
+        ],
+        [
+          252.5498504638672,
+          279.93914794921875
+        ]
+      ],
+      "center_x": 336.81842041015625,
+      "center_y": 199.2337646484375,
+      "width_pixels": 165.43230214757696,
+      "height_pixels": 164.7847006074512,
+      "bbox": {
+        "x1": 252.5498504638672,
+        "y1": 115.72877502441406,
+        "x2": 421.3051452636719,
+        "y2": 283.6095886230469
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27260.49055189814,
+      "top_edge_degrees": 0.8990344603102759,
+      "file": "reference-01.jpg",
+      "evaluation_monotonic_seconds": 196667.528827079
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453209793719068,
+      "received_monotonic_seconds": 196667.649108166,
+      "source_timestamp": "2026-10-19T23:40:09.793719068Z",
+      "receipt_timestamp": "2026-10-19T23:40:09.779484+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 17,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.3355712890625,
+          115.77740478515625
+        ],
+        [
+          421.4930419921875,
+          118.39122009277344
+        ],
+        [
+          418.3580627441406,
+          283.6243896484375
+        ],
+        [
+          252.64334106445312,
+          279.9192199707031
+        ]
+      ],
+      "center_x": 336.939208984375,
+      "center_y": 199.27862548828125,
+      "width_pixels": 165.4671453639948,
+      "height_pixels": 164.7231218390186,
+      "bbox": {
+        "x1": 252.64334106445312,
+        "y1": 115.77740478515625,
+        "x2": 421.4930419921875,
+        "y2": 283.6243896484375
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27256.04108788236,
+      "top_edge_degrees": 0.9066988211385241,
+      "file": "reference-02.jpg",
+      "evaluation_monotonic_seconds": 196667.656527251
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453209945137778,
+      "received_monotonic_seconds": 196667.772856804,
+      "source_timestamp": "2026-10-19T23:40:09.945137778Z",
+      "receipt_timestamp": "2026-10-19T23:40:09.903234+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 18,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.08856201171875,
+          115.94864654541016
+        ],
+        [
+          421.4919738769531,
+          118.29854583740234
+        ],
+        [
+          418.33062744140625,
+          283.5288391113281
+        ],
+        [
+          252.5856170654297,
+          279.9153137207031
+        ]
+      ],
+      "center_x": 336.8099365234375,
+      "center_y": 199.325927734375,
+      "width_pixels": 165.60224992293507,
+      "height_pixels": 164.63230721529015,
+      "bbox": {
+        "x1": 252.5856170654297,
+        "y1": 115.94864654541016,
+        "x2": 421.4919738769531,
+        "y2": 283.5288391113281
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27263.199014769925,
+      "top_edge_degrees": 0.8139508895795341,
+      "file": "reference-03.jpg",
+      "evaluation_monotonic_seconds": 196667.784075338
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453209990646394,
+      "received_monotonic_seconds": 196667.912575004,
+      "source_timestamp": "2026-10-19T23:40:09.990646394Z",
+      "receipt_timestamp": "2026-10-19T23:40:10.042950+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 21,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.298583984375,
+          115.84288024902344
+        ],
+        [
+          421.4869384765625,
+          118.34587860107422
+        ],
+        [
+          418.37042236328125,
+          283.6143493652344
+        ],
+        [
+          252.62356567382812,
+          280.04241943359375
+        ]
+      ],
+      "center_x": 336.9320983886719,
+      "center_y": 199.31207275390625,
+      "width_pixels": 165.49632864589586,
+      "height_pixels": 164.76925638803448,
+      "bbox": {
+        "x1": 252.62356567382812,
+        "y1": 115.84288024902344,
+        "x2": 421.4869384765625,
+        "y2": 283.6143493652344
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27268.455883634742,
+      "top_edge_degrees": 0.8681015568909702,
+      "file": "reference-04.jpg",
+      "evaluation_monotonic_seconds": 196667.920389343
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453210241013459,
+      "received_monotonic_seconds": 196668.054791699,
+      "source_timestamp": "2026-10-19T23:40:10.241013459Z",
+      "receipt_timestamp": "2026-10-19T23:40:10.185169+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 19,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.291259765625,
+          115.76526641845703
+        ],
+        [
+          421.56494140625,
+          118.26542663574219
+        ],
+        [
+          418.4153747558594,
+          283.58074951171875
+        ],
+        [
+          252.5693817138672,
+          279.96282958984375
+        ]
+      ],
+      "center_x": 336.935302734375,
+      "center_y": 199.2403106689453,
+      "width_pixels": 165.5890208551025,
+      "height_pixels": 164.79253126054698,
+      "bbox": {
+        "x1": 252.5693817138672,
+        "y1": 115.76526641845703,
+        "x2": 421.56494140625,
+        "y2": 283.58074951171875
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27287.559920273197,
+      "top_edge_degrees": 0.8666697669093963,
+      "file": "reference-05.jpg",
+      "evaluation_monotonic_seconds": 196668.067121538
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453210370832769,
+      "received_monotonic_seconds": 196668.200642854,
+      "source_timestamp": "2026-10-19T23:40:10.370832769Z",
+      "receipt_timestamp": "2026-10-19T23:40:10.331019+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 22,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.2785949707031,
+          115.81722259521484
+        ],
+        [
+          421.5616760253906,
+          118.3481674194336
+        ],
+        [
+          418.4203186035156,
+          283.60748291015625
+        ],
+        [
+          252.59666442871094,
+          280.0467529296875
+        ]
+      ],
+      "center_x": 336.9610900878906,
+      "center_y": 199.31045532226562,
+      "width_pixels": 165.58216868097895,
+      "height_pixels": 164.77998390248166,
+      "bbox": {
+        "x1": 252.59666442871094,
+        "y1": 115.81722259521484,
+        "x2": 421.5616760253906,
+        "y2": 283.60748291015625
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27284.385321772133,
+      "top_edge_degrees": 0.8772895751453703,
+      "file": "reference-06.jpg",
+      "evaluation_monotonic_seconds": 196668.210740257
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453210486794598,
+      "received_monotonic_seconds": 196668.360141361,
+      "source_timestamp": "2026-10-19T23:40:10.486794598Z",
+      "receipt_timestamp": "2026-10-19T23:40:10.490518+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 19,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.15869140625,
+          115.74290466308594
+        ],
+        [
+          421.4656982421875,
+          118.41461181640625
+        ],
+        [
+          418.33636474609375,
+          283.603759765625
+        ],
+        [
+          252.51644897460938,
+          279.9508056640625
+        ]
+      ],
+      "center_x": 336.87799072265625,
+      "center_y": 199.29083251953125,
+      "width_pixels": 165.59437157491013,
+      "height_pixels": 164.73353799038392,
+      "bbox": {
+        "x1": 252.51644897460938,
+        "y1": 115.74290466308594,
+        "x2": 421.4656982421875,
+        "y2": 283.603759765625
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27278.76476468728,
+      "top_edge_degrees": 0.9259390776684142,
+      "file": "reference-07.jpg",
+      "evaluation_monotonic_seconds": 196668.379793666
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453210629289510,
+      "received_monotonic_seconds": 196668.50577785,
+      "source_timestamp": "2026-10-19T23:40:10.629289510Z",
+      "receipt_timestamp": "2026-10-19T23:40:10.636154+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 20,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.1838684082031,
+          115.77742004394531
+        ],
+        [
+          421.5032653808594,
+          118.33712005615234
+        ],
+        [
+          418.3443603515625,
+          283.5535888671875
+        ],
+        [
+          252.59963989257812,
+          280.0524597167969
+        ]
+      ],
+      "center_x": 336.92559814453125,
+      "center_y": 199.31527709960938,
+      "width_pixels": 165.5604533841887,
+      "height_pixels": 164.78040052761986,
+      "bbox": {
+        "x1": 252.59963989257812,
+        "y1": 115.77742004394531,
+        "x2": 421.5032653808594,
+        "y2": 283.5535888671875
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27280.92110946856,
+      "top_edge_degrees": 0.8870603938156666,
+      "file": "reference-08.jpg",
+      "evaluation_monotonic_seconds": 196668.513435127
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453210786385768,
+      "received_monotonic_seconds": 196668.646399649,
+      "source_timestamp": "2026-10-19T23:40:10.786385768Z",
+      "receipt_timestamp": "2026-10-19T23:40:10.776776+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 24,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.2885437011719,
+          115.80538940429688
+        ],
+        [
+          421.6317443847656,
+          118.33771514892578
+        ],
+        [
+          418.3686828613281,
+          283.6168212890625
+        ],
+        [
+          252.59445190429688,
+          279.9407043457031
+        ]
+      ],
+      "center_x": 336.9379577636719,
+      "center_y": 199.306640625,
+      "width_pixels": 165.5887886315286,
+      "height_pixels": 164.74409693823154,
+      "bbox": {
+        "x1": 252.59445190429688,
+        "y1": 115.80538940429688,
+        "x2": 421.6317443847656,
+        "y2": 283.6168212890625
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27279.512535391143,
+      "top_edge_degrees": 0.87744905120141,
+      "file": "reference-09.jpg",
+      "evaluation_monotonic_seconds": 196668.655835933
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453210918442690,
+      "received_monotonic_seconds": 196668.779698299,
+      "source_timestamp": "2026-10-19T23:40:10.918442690Z",
+      "receipt_timestamp": "2026-10-19T23:40:10.910075+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 17,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.1570129394531,
+          115.79104614257812
+        ],
+        [
+          421.60400390625,
+          118.40249633789062
+        ],
+        [
+          418.3512878417969,
+          283.63165283203125
+        ],
+        [
+          252.62948608398438,
+          280.0812072753906
+        ]
+      ],
+      "center_x": 336.952392578125,
+      "center_y": 199.3990936279297,
+      "width_pixels": 165.61371476159633,
+      "height_pixels": 164.79459856206654,
+      "bbox": {
+        "x1": 252.62948608398438,
+        "y1": 115.79104614257812,
+        "x2": 421.60400390625,
+        "y2": 283.63165283203125
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27292.07343700016,
+      "top_edge_degrees": 0.9042935725438037,
+      "file": "reference-10.jpg",
+      "evaluation_monotonic_seconds": 196668.786668056
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453211077230286,
+      "received_monotonic_seconds": 196668.917185534,
+      "source_timestamp": "2026-10-19T23:40:11.077230286Z",
+      "receipt_timestamp": "2026-10-19T23:40:11.047562+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 17,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.2533874511719,
+          115.89802551269531
+        ],
+        [
+          421.5714111328125,
+          118.30729675292969
+        ],
+        [
+          418.41259765625,
+          283.62664794921875
+        ],
+        [
+          252.6583709716797,
+          279.94561767578125
+        ]
+      ],
+      "center_x": 336.9088439941406,
+      "center_y": 199.32362365722656,
+      "width_pixels": 165.56533696964516,
+      "height_pixels": 164.71825279401622,
+      "bbox": {
+        "x1": 252.6583709716797,
+        "y1": 115.89802551269531,
+        "x2": 421.5714111328125,
+        "y2": 283.62664794921875
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27271.346998758265,
+      "top_edge_degrees": 0.8349440621195544,
+      "file": "reference-11.jpg",
+      "evaluation_monotonic_seconds": 196668.924502284
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453211129416071,
+      "received_monotonic_seconds": 196669.050177666,
+      "source_timestamp": "2026-10-19T23:40:11.129416071Z",
+      "receipt_timestamp": "2026-10-19T23:40:11.180554+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 21,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.0667419433594,
+          115.86944580078125
+        ],
+        [
+          421.6143493652344,
+          118.44380950927734
+        ],
+        [
+          418.2938537597656,
+          283.6588134765625
+        ],
+        [
+          252.52474975585938,
+          279.9404602050781
+        ]
+      ],
+      "center_x": 336.839599609375,
+      "center_y": 199.41175842285156,
+      "width_pixels": 165.68921222709733,
+      "height_pixels": 164.67880540539733,
+      "bbox": {
+        "x1": 252.52474975585938,
+        "y1": 115.86944580078125,
+        "x2": 421.6143493652344,
+        "y2": 283.6588134765625
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27285.286104705418,
+      "top_edge_degrees": 0.8909116229710162,
+      "file": "reference-12.jpg",
+      "evaluation_monotonic_seconds": 196669.059351635
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453211379357807,
+      "received_monotonic_seconds": 196669.190204863,
+      "source_timestamp": "2026-10-19T23:40:11.379357807Z",
+      "receipt_timestamp": "2026-10-19T23:40:11.320580+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 16,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.2970275878906,
+          115.85863494873047
+        ],
+        [
+          421.57965087890625,
+          118.4156265258789
+        ],
+        [
+          418.3363342285156,
+          283.54632568359375
+        ],
+        [
+          252.55792236328125,
+          279.90313720703125
+        ]
+      ],
+      "center_x": 336.9248046875,
+      "center_y": 199.2969512939453,
+      "width_pixels": 165.56041991245309,
+      "height_pixels": 164.62482840362406,
+      "bbox": {
+        "x1": 252.55792236328125,
+        "y1": 115.85863494873047,
+        "x2": 421.57965087890625,
+        "y2": 283.54632568359375
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27255.0938003473,
+      "top_edge_degrees": 0.886319060804321,
+      "file": "reference-13.jpg",
+      "evaluation_monotonic_seconds": 196669.197705441
+    },
+    {
+      "family": "36h11",
+      "marker_id": null,
+      "valid": false,
+      "source_frame_stamp_ns": 1792453211496103982,
+      "received_monotonic_seconds": 196669.323828629,
+      "source_timestamp": "2026-10-19T23:40:11.496103982Z",
+      "receipt_timestamp": "2026-10-19T23:40:11.454207+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [],
+      "rejected_quads": 22,
+      "decode_completed": true,
+      "reason": "apriltag_id0_absent",
+      "file": "reference-14.jpg",
+      "evaluation_monotonic_seconds": 196669.331149073
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453211630789012,
+      "received_monotonic_seconds": 196669.459708706,
+      "source_timestamp": "2026-10-19T23:40:11.630789012Z",
+      "receipt_timestamp": "2026-10-19T23:40:11.590087+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 19,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.1595764160156,
+          115.8036880493164
+        ],
+        [
+          421.3688049316406,
+          118.40514373779297
+        ],
+        [
+          418.30499267578125,
+          283.603759765625
+        ],
+        [
+          252.53941345214844,
+          280.036865234375
+        ]
+      ],
+      "center_x": 336.8563232421875,
+      "center_y": 199.31463623046875,
+      "width_pixels": 165.51682976932506,
+      "height_pixels": 164.75004816090873,
+      "bbox": {
+        "x1": 252.53941345214844,
+        "y1": 115.8036880493164,
+        "x2": 421.3688049316406,
+        "y2": 283.603759765625
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27268.713380462665,
+      "top_edge_degrees": 0.9021294725717218,
+      "file": "reference-15.jpg",
+      "evaluation_monotonic_seconds": 196669.467312398
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453211787889697,
+      "received_monotonic_seconds": 196669.602242862,
+      "source_timestamp": "2026-10-19T23:40:11.787889697Z",
+      "receipt_timestamp": "2026-10-19T23:40:11.732620+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 16,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.2842102050781,
+          115.76455688476562
+        ],
+        [
+          421.455810546875,
+          118.37281036376953
+        ],
+        [
+          418.45977783203125,
+          283.59588623046875
+        ],
+        [
+          252.54232788085938,
+          279.93231201171875
+        ]
+      ],
+      "center_x": 336.9278869628906,
+      "center_y": 199.22064208984375,
+      "width_pixels": 165.57504246146877,
+      "height_pixels": 164.73031578971114,
+      "bbox": {
+        "x1": 252.54232788085938,
+        "y1": 115.76455688476562,
+        "x2": 421.455810546875,
+        "y2": 283.59588623046875
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27274.98911276681,
+      "top_edge_degrees": 0.9046924297247119,
+      "file": "reference-16.jpg",
+      "evaluation_monotonic_seconds": 196669.609880577
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453211933706971,
+      "received_monotonic_seconds": 196669.736463998,
+      "source_timestamp": "2026-10-19T23:40:11.933706971Z",
+      "receipt_timestamp": "2026-10-19T23:40:11.866841+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 15,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.2703857421875,
+          115.86459350585938
+        ],
+        [
+          421.6370544433594,
+          118.41402435302734
+        ],
+        [
+          418.45550537109375,
+          283.6222839355469
+        ],
+        [
+          252.56822204589844,
+          279.978515625
+        ]
+      ],
+      "center_x": 336.9629821777344,
+      "center_y": 199.32972717285156,
+      "width_pixels": 165.65680819594263,
+      "height_pixels": 164.69728300500384,
+      "bbox": {
+        "x1": 252.56822204589844,
+        "y1": 115.86459350585938,
+        "x2": 421.6370544433594,
+        "y2": 283.6222839355469
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27282.97659568512,
+      "top_edge_degrees": 0.8832496765450003,
+      "file": "reference-17.jpg",
+      "evaluation_monotonic_seconds": 196669.74307552
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453212044458731,
+      "received_monotonic_seconds": 196669.872128143,
+      "source_timestamp": "2026-10-19T23:40:12.044458731Z",
+      "receipt_timestamp": "2026-10-19T23:40:12.002502+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 19,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.1761169433594,
+          115.72828674316406
+        ],
+        [
+          421.3960266113281,
+          118.3946304321289
+        ],
+        [
+          418.2766418457031,
+          283.5638427734375
+        ],
+        [
+          252.5301971435547,
+          280.03607177734375
+        ]
+      ],
+      "center_x": 336.8837585449219,
+      "center_y": 199.29132080078125,
+      "width_pixels": 165.512703218303,
+      "height_pixels": 164.7734484082505,
+      "bbox": {
+        "x1": 252.5301971435547,
+        "y1": 115.72828674316406,
+        "x2": 421.3960266113281,
+        "y2": 283.5638427734375
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27271.92643563391,
+      "top_edge_degrees": 0.9245676262630571,
+      "file": "reference-18.jpg",
+      "evaluation_monotonic_seconds": 196669.880106996
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792453212189378884,
+      "received_monotonic_seconds": 196670.02878384,
+      "source_timestamp": "2026-10-19T23:40:12.189378884Z",
+      "receipt_timestamp": "2026-10-19T23:40:12.159156+00:00",
+      "marker_length_m": 0.08,
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 23,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          256.32843017578125,
+          115.76260375976562
+        ],
+        [
+          421.5176696777344,
+          118.38988494873047
+        ],
+        [
+          418.5112609863281,
+          283.64947509765625
+        ],
+        [
+          252.60345458984375,
+          280.0123291015625
+        ]
+      ],
+      "center_x": 336.9937744140625,
+      "center_y": 199.26499938964844,
+      "width_pixels": 165.57890041685653,
+      "height_pixels": 164.7894465056803,
+      "bbox": {
+        "x1": 252.60345458984375,
+        "y1": 115.76260375976562,
+        "x2": 421.5176696777344,
+        "y2": 283.64947509765625
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      },
+      "apparent_area_pixels_squared": 27285.432305413648,
+      "top_edge_degrees": 0.9111939330838608,
+      "file": "reference-19.jpg",
+      "evaluation_monotonic_seconds": 196670.039343382
+    }
+  ],
+  "initialization_before_samples": true,
+  "movement": false
+}

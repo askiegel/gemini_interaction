@@ -1,0 +1,14 @@
+[Unit]
+Description=Tony2 compatibility routes for commissioned robot endpoints
+After=network.target tony2-robot-endpoint-relay.service
+Wants=tony2-robot-endpoint-relay.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/tony2-robot-endpoints start
+ExecStop=/usr/local/sbin/tony2-robot-endpoints stop
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

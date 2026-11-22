@@ -34,6 +34,28 @@ class MarvinLocalTracker:
         self.last_image_width = self.width
         self.last_image_height = self.height
         self.last_reason = "awaiting_match"
+        self._target_seed_bbox = None
+        self._matched_scale = 1.0
+        self.last_target_bbox = None
+
+    def enable_target_size_tracking(self, bbox):
+        """Measure a detector's actual extent, never the padded tracking patch.
+
+        The original image template remains immutable. Each proposed scale
+        must match new pixels with the ordinary quality/continuity gates.
+        Coverage tiles cannot call this: they do not delimit the target.
+        """
+        target = self._validate_bbox(bbox, self.width, self.height)
+        x1, y1, x2, y2 = self.bbox
+        if not (x1 <= target[0] < target[2] <= x2 and y1 <= target[1] < target[3] <= y2):
+            raise ValueError("marvin_target_extent_outside_seed")
+        self._target_seed_bbox = tuple((target[i] - (x1 if i % 2 == 0 else y1)) for i in range(4))
+
+    def target_size_diagnostics(self):
+        return {"target_bbox": dict(self.last_target_bbox) if self.last_target_bbox is not None else None,
+                "target_extent_verified": self.last_target_bbox is not None,
+                "target_size_source": "opencv_scaled_original_template",
+                "matched_scale": self._matched_scale}
 
     @staticmethod
     def horizontal_error(center_x, image_width):
@@ -109,6 +131,8 @@ class MarvinLocalTracker:
     def _search_roi(self):
         x1, y1, _x2, _y2 = self.bbox
         template_height, template_width = self.template.shape
+        if self._target_seed_bbox is not None:
+            template_width, template_height = _x2 - x1, _y2 - y1
         radius = max(
             self.MIN_SEARCH_RADIUS_PIXELS,
             int(max(template_width, template_height) * self.SEARCH_RADIUS_RATIO),
@@ -126,6 +150,7 @@ class MarvinLocalTracker:
         self.last_bbox = None
         self.last_candidate_bbox = None
         self.last_search_roi = None
+        self.last_target_bbox = None
         self.last_source_frame_stamp_ns = self._valid_source_stamp(
             getattr(frame, "source_frame_stamp_ns", None)
         )
@@ -135,17 +160,32 @@ class MarvinLocalTracker:
             image = self._decode(frame)
             left, top, right, bottom = self._search_roi()
             roi = image[top:bottom, left:right]
-            result = self._cv2.matchTemplate(
-                roi, self.template, self._cv2.TM_CCOEFF_NORMED,
-            )
-            _minimum, quality, _min_location, location = self._cv2.minMaxLoc(result)
+            # Fixed-scale behavior remains the default for legacy/coverage
+            # seeds. Target-size tracking tries a bounded set of actual image
+            # scales; it never enlarges a box without matching the new pixels.
+            scales = ([self._matched_scale * step for step in (1., .975, 1.025, .95, 1.05, 1.075, 1.10)]
+                      if self._target_seed_bbox is not None else [1.])
+            best = None
+            original_h, original_w = self.template.shape
+            for scale in scales:
+                tw, th = round(original_w * scale), round(original_h * scale)
+                if min(tw, th) < (8 if self._target_seed_bbox is not None else 1) or tw > roi.shape[1] or th > roi.shape[0]:
+                    continue
+                template = (self.template if (tw, th) == (original_w, original_h) else
+                    self._cv2.resize(self.template, (tw, th), interpolation=self._cv2.INTER_LINEAR))
+                result = self._cv2.matchTemplate(roi, template, self._cv2.TM_CCOEFF_NORMED)
+                _, score, _, point = self._cv2.minMaxLoc(result)
+                if math.isfinite(score) and (best is None or score > best[0]):
+                    best = (score, point, tw, th)
+            if best is None:
+                raise ValueError("marvin_local_tracker_search_invalid")
+            quality, location, template_width, template_height = best
         except (ValueError, self._cv2.error):
             self.last_quality = None
             self.last_reason = "frame_unavailable"
             return None
         self.last_quality = float(quality)
         self.last_search_roi = (left, top, right, bottom)
-        template_height, template_width = self.template.shape
         x1 = left + int(location[0])
         y1 = top + int(location[1])
         bbox = (x1, y1, x1 + template_width, y1 + template_height)
@@ -167,6 +207,13 @@ class MarvinLocalTracker:
             x1=x1, y1=y1, x2=x1 + template_width, y2=y1 + template_height
         )
         self.last_reason = "matched"
+        if self._target_seed_bbox is not None:
+            sx = template_width / self.template.shape[1]
+            sy = template_height / self.template.shape[0]
+            self._matched_scale = (sx + sy) / 2
+            target = {key: (x1 if i % 2 == 0 else y1) + offset * (sx if i % 2 == 0 else sy)
+                      for i, (key, offset) in enumerate(zip(("x1", "y1", "x2", "y2"), self._target_seed_bbox))}
+            self.last_target_bbox = target
         return dict(x1=x1, y1=y1, x2=x1 + template_width, y2=y1 + template_height)
 
     @staticmethod

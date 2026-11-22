@@ -1,0 +1,947 @@
+{
+  "mission_id": "mission-631e6127",
+  "completed_forward_actions": 6,
+  "terminal_reason": "find_marvin_blocked_wait_exhausted",
+  "last_verified_observation": {
+    "ok": true,
+    "read_only": true,
+    "authoritative": false,
+    "executed": false,
+    "fresh_gemini_required": false,
+    "session_continuity_used": false,
+    "identity_confirmed": true,
+    "identity_source": "apriltag_36h11_id0",
+    "proposal_label": null,
+    "proposal_confidence": null,
+    "opencv_tracker": {
+      "active": true,
+      "matched": true,
+      "quality": 1.0,
+      "threshold": 1.0,
+      "quality_kind": "dictionary_decode_acceptance_not_probability",
+      "bbox": {
+        "x1": 421.0,
+        "y1": 92.0,
+        "x2": 551.2245483398438,
+        "y2": 225.11117553710938
+      },
+      "target_bbox": {
+        "x1": 421.0,
+        "y1": 92.0,
+        "x2": 551.2245483398438,
+        "y2": 225.11117553710938
+      },
+      "target_extent_verified": true,
+      "image_width": 640,
+      "image_height": 480,
+      "center_x": 485.0821838378906,
+      "center_y": 158.88784790039062,
+      "source_frame_stamp_ns": 1792545048068064800,
+      "received_monotonic_seconds": 231491.818431567,
+      "apriltag": {
+        "family": "36h11",
+        "marker_id": 0,
+        "valid": true,
+        "source_frame_stamp_ns": 1792545048068064800,
+        "received_monotonic_seconds": 231491.818431567,
+        "source_timestamp": "2026-10-21T01:10:48.068064800Z",
+        "receipt_timestamp": "2026-10-21T01:10:47.962999+00:00",
+        "marker_length_m": 0.08,
+        "arrival_reference": {
+          "verified": true,
+          "arrival_method": "stationary_apparent_size",
+          "reference": "/home/tkieg/mayday_acceptance_runs/apriltag-305mm-calibration-20261019T233835Z/live-decoded/reference-observations.json",
+          "reference_camera_distance_m": 0.305,
+          "reference_distance_basis": "operator_positioned_camera_to_marker_plane; measurement uncertainty not independently established",
+          "marker_length_m": 0.08,
+          "marker_size_definition": "outer_black_border",
+          "image_width": 640,
+          "image_height": 480,
+          "valid_reference_detections": 19,
+          "captured_reference_frames": 20,
+          "minimum_width_pixels": 135.0,
+          "minimum_height_pixels": 130.0,
+          "minimum_area_pixels_squared": 17500.0,
+          "threshold_basis": "Native ID 0 corner measurements at four pre-START collision-refusal positions: lower bounds 136.794 px width, 131.788 px height, 17919.103 px2 area; rounded downward to 5 px / 500 px2. Camera-size goal, not independently measured physical distance or stopping certification.",
+          "original_reference_thresholds": {
+            "minimum_width_pixels": 165.4,
+            "minimum_height_pixels": 164.6,
+            "minimum_area_pixels_squared": 27255.0
+          },
+          "reference_width_median_pixels": 165.57890041685653,
+          "reference_height_median_pixels": 164.74409693823154,
+          "reference_area_median_pixels_squared": 27278.76476468728,
+          "reference_top_edge_median_degrees": 0.8909116229710162,
+          "calibration_scope": "Same camera/lens/focus, 640x480 source and 80mm marker. 0.305 m is the historical calibration reference; active arrival uses observed stopped-approach apparent size, not a certified metric distance.",
+          "previous_arrival_policy": {
+            "minimum_width_pixels": 150.4,
+            "minimum_height_pixels": 149.7,
+            "minimum_area_pixels_squared": 22525.0,
+            "arrival_distance_tolerance_fraction": 0.1,
+            "nominal_earliest_camera_distance_m": 0.3355,
+            "threshold_basis": "Operator-approved perspective scaling of 305mm reference: linear /1.10, area /1.10^2, rounded upward; not independently measured metric distance"
+          },
+          "threshold_evidence_missions": [
+            "mission-b6b20657",
+            "mission-e5e24cc8",
+            "mission-9b479475",
+            "mission-8b633496"
+          ]
+        },
+        "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+        "image_width": 640,
+        "image_height": 480,
+        "pose": {
+          "valid": false,
+          "reason": "apriltag_metric_calibration_unverified"
+        },
+        "detected_ids": [
+          0
+        ],
+        "rejected_quads": 21,
+        "decode_completed": true,
+        "reason": "apriltag_id0_decoded",
+        "corners": [
+          [
+            422.0,
+            92.0
+          ],
+          [
+            551.2245483398438,
+            92.71454620361328
+          ],
+          [
+            547.5376586914062,
+            225.11117553710938
+          ],
+          [
+            421.0,
+            223.0
+          ]
+        ],
+        "center_x": 485.0821838378906,
+        "center_y": 158.88784790039062,
+        "width_pixels": 127.89089646663096,
+        "height_pixels": 131.7258855491503,
+        "apparent_area_pixels_squared": 16845.03677222575,
+        "bbox": {
+          "x1": 421.0,
+          "y1": 92.0,
+          "x2": 551.2245483398438,
+          "y2": 225.11117553710938
+        },
+        "quality": {
+          "decoded": true,
+          "error_correction_rate": 0.0,
+          "corner_refinement": "SUBPIX"
+        }
+      }
+    },
+    "strict_tracker_episode": null,
+    "controller": {
+      "state": "VISUAL_READY_TO_APPROACH",
+      "decision": "FORWARD",
+      "reason": "marvin_visible_forward_preferred",
+      "distance_state": "APPROACH",
+      "center_tolerance_pixels": 192.0,
+      "normalized_horizontal_error": 0.2579409122467041
+    },
+    "received_monotonic_seconds": 231491.818431567,
+    "received_monotonic_clock": "local_process_relative",
+    "target_mode": "apriltag",
+    "apriltag": {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1792545048068064800,
+      "received_monotonic_seconds": 231491.818431567,
+      "source_timestamp": "2026-10-21T01:10:48.068064800Z",
+      "receipt_timestamp": "2026-10-21T01:10:47.962999+00:00",
+      "marker_length_m": 0.08,
+      "arrival_reference": {
+        "verified": true,
+        "arrival_method": "stationary_apparent_size",
+        "reference": "/home/tkieg/mayday_acceptance_runs/apriltag-305mm-calibration-20261019T233835Z/live-decoded/reference-observations.json",
+        "reference_camera_distance_m": 0.305,
+        "reference_distance_basis": "operator_positioned_camera_to_marker_plane; measurement uncertainty not independently established",
+        "marker_length_m": 0.08,
+        "marker_size_definition": "outer_black_border",
+        "image_width": 640,
+        "image_height": 480,
+        "valid_reference_detections": 19,
+        "captured_reference_frames": 20,
+        "minimum_width_pixels": 135.0,
+        "minimum_height_pixels": 130.0,
+        "minimum_area_pixels_squared": 17500.0,
+        "threshold_basis": "Native ID 0 corner measurements at four pre-START collision-refusal positions: lower bounds 136.794 px width, 131.788 px height, 17919.103 px2 area; rounded downward to 5 px / 500 px2. Camera-size goal, not independently measured physical distance or stopping certification.",
+        "original_reference_thresholds": {
+          "minimum_width_pixels": 165.4,
+          "minimum_height_pixels": 164.6,
+          "minimum_area_pixels_squared": 27255.0
+        },
+        "reference_width_median_pixels": 165.57890041685653,
+        "reference_height_median_pixels": 164.74409693823154,
+        "reference_area_median_pixels_squared": 27278.76476468728,
+        "reference_top_edge_median_degrees": 0.8909116229710162,
+        "calibration_scope": "Same camera/lens/focus, 640x480 source and 80mm marker. 0.305 m is the historical calibration reference; active arrival uses observed stopped-approach apparent size, not a certified metric distance.",
+        "previous_arrival_policy": {
+          "minimum_width_pixels": 150.4,
+          "minimum_height_pixels": 149.7,
+          "minimum_area_pixels_squared": 22525.0,
+          "arrival_distance_tolerance_fraction": 0.1,
+          "nominal_earliest_camera_distance_m": 0.3355,
+          "threshold_basis": "Operator-approved perspective scaling of 305mm reference: linear /1.10, area /1.10^2, rounded upward; not independently measured metric distance"
+        },
+        "threshold_evidence_missions": [
+          "mission-b6b20657",
+          "mission-e5e24cc8",
+          "mission-9b479475",
+          "mission-8b633496"
+        ]
+      },
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 21,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          422.0,
+          92.0
+        ],
+        [
+          551.2245483398438,
+          92.71454620361328
+        ],
+        [
+          547.5376586914062,
+          225.11117553710938
+        ],
+        [
+          421.0,
+          223.0
+        ]
+      ],
+      "center_x": 485.0821838378906,
+      "center_y": 158.88784790039062,
+      "width_pixels": 127.89089646663096,
+      "height_pixels": 131.7258855491503,
+      "apparent_area_pixels_squared": 16845.03677222575,
+      "bbox": {
+        "x1": 421.0,
+        "y1": 92.0,
+        "x2": 551.2245483398438,
+        "y2": 225.11117553710938
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      }
+    },
+    "apriltag_support": [
+      {
+        "family": "36h11",
+        "marker_id": 0,
+        "valid": true,
+        "source_frame_stamp_ns": 1792545048034075794,
+        "received_monotonic_seconds": 231491.766471261,
+        "source_timestamp": "2026-10-21T01:10:48.034075794Z",
+        "receipt_timestamp": "2026-10-21T01:10:47.911036+00:00",
+        "marker_length_m": 0.08,
+        "arrival_reference": {
+          "verified": true,
+          "arrival_method": "stationary_apparent_size",
+          "reference": "/home/tkieg/mayday_acceptance_runs/apriltag-305mm-calibration-20261019T233835Z/live-decoded/reference-observations.json",
+          "reference_camera_distance_m": 0.305,
+          "reference_distance_basis": "operator_positioned_camera_to_marker_plane; measurement uncertainty not independently established",
+          "marker_length_m": 0.08,
+          "marker_size_definition": "outer_black_border",
+          "image_width": 640,
+          "image_height": 480,
+          "valid_reference_detections": 19,
+          "captured_reference_frames": 20,
+          "minimum_width_pixels": 135.0,
+          "minimum_height_pixels": 130.0,
+          "minimum_area_pixels_squared": 17500.0,
+          "threshold_basis": "Native ID 0 corner measurements at four pre-START collision-refusal positions: lower bounds 136.794 px width, 131.788 px height, 17919.103 px2 area; rounded downward to 5 px / 500 px2. Camera-size goal, not independently measured physical distance or stopping certification.",
+          "original_reference_thresholds": {
+            "minimum_width_pixels": 165.4,
+            "minimum_height_pixels": 164.6,
+            "minimum_area_pixels_squared": 27255.0
+          },
+          "reference_width_median_pixels": 165.57890041685653,
+          "reference_height_median_pixels": 164.74409693823154,
+          "reference_area_median_pixels_squared": 27278.76476468728,
+          "reference_top_edge_median_degrees": 0.8909116229710162,
+          "calibration_scope": "Same camera/lens/focus, 640x480 source and 80mm marker. 0.305 m is the historical calibration reference; active arrival uses observed stopped-approach apparent size, not a certified metric distance.",
+          "previous_arrival_policy": {
+            "minimum_width_pixels": 150.4,
+            "minimum_height_pixels": 149.7,
+            "minimum_area_pixels_squared": 22525.0,
+            "arrival_distance_tolerance_fraction": 0.1,
+            "nominal_earliest_camera_distance_m": 0.3355,
+            "threshold_basis": "Operator-approved perspective scaling of 305mm reference: linear /1.10, area /1.10^2, rounded upward; not independently measured metric distance"
+          },
+          "threshold_evidence_missions": [
+            "mission-b6b20657",
+            "mission-e5e24cc8",
+            "mission-9b479475",
+            "mission-8b633496"
+          ]
+        },
+        "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+        "image_width": 640,
+        "image_height": 480,
+        "pose": {
+          "valid": false,
+          "reason": "apriltag_metric_calibration_unverified"
+        },
+        "detected_ids": [
+          0
+        ],
+        "rejected_quads": 29,
+        "decode_completed": true,
+        "reason": "apriltag_id0_decoded",
+        "corners": [
+          [
+            415.0152893066406,
+            91.90457916259766
+          ],
+          [
+            546.1571044921875,
+            92.99787139892578
+          ],
+          [
+            546.819580078125,
+            221.8579864501953
+          ],
+          [
+            420.0,
+            221.0
+          ]
+        ],
+        "center_x": 482.0722961425781,
+        "center_y": 158.01991271972656,
+        "width_pixels": 128.98442735022874,
+        "height_pixels": 129.02671963914213,
+        "apparent_area_pixels_squared": 16632.88767990109,
+        "bbox": {
+          "x1": 415.0152893066406,
+          "y1": 91.90457916259766,
+          "x2": 546.819580078125,
+          "y2": 221.8579864501953
+        },
+        "quality": {
+          "decoded": true,
+          "error_correction_rate": 0.0,
+          "corner_refinement": "SUBPIX"
+        }
+      },
+      {
+        "family": "36h11",
+        "marker_id": 0,
+        "valid": true,
+        "source_frame_stamp_ns": 1792545048068064800,
+        "received_monotonic_seconds": 231491.818431567,
+        "source_timestamp": "2026-10-21T01:10:48.068064800Z",
+        "receipt_timestamp": "2026-10-21T01:10:47.962999+00:00",
+        "marker_length_m": 0.08,
+        "arrival_reference": {
+          "verified": true,
+          "arrival_method": "stationary_apparent_size",
+          "reference": "/home/tkieg/mayday_acceptance_runs/apriltag-305mm-calibration-20261019T233835Z/live-decoded/reference-observations.json",
+          "reference_camera_distance_m": 0.305,
+          "reference_distance_basis": "operator_positioned_camera_to_marker_plane; measurement uncertainty not independently established",
+          "marker_length_m": 0.08,
+          "marker_size_definition": "outer_black_border",
+          "image_width": 640,
+          "image_height": 480,
+          "valid_reference_detections": 19,
+          "captured_reference_frames": 20,
+          "minimum_width_pixels": 135.0,
+          "minimum_height_pixels": 130.0,
+          "minimum_area_pixels_squared": 17500.0,
+          "threshold_basis": "Native ID 0 corner measurements at four pre-START collision-refusal positions: lower bounds 136.794 px width, 131.788 px height, 17919.103 px2 area; rounded downward to 5 px / 500 px2. Camera-size goal, not independently measured physical distance or stopping certification.",
+          "original_reference_thresholds": {
+            "minimum_width_pixels": 165.4,
+            "minimum_height_pixels": 164.6,
+            "minimum_area_pixels_squared": 27255.0
+          },
+          "reference_width_median_pixels": 165.57890041685653,
+          "reference_height_median_pixels": 164.74409693823154,
+          "reference_area_median_pixels_squared": 27278.76476468728,
+          "reference_top_edge_median_degrees": 0.8909116229710162,
+          "calibration_scope": "Same camera/lens/focus, 640x480 source and 80mm marker. 0.305 m is the historical calibration reference; active arrival uses observed stopped-approach apparent size, not a certified metric distance.",
+          "previous_arrival_policy": {
+            "minimum_width_pixels": 150.4,
+            "minimum_height_pixels": 149.7,
+            "minimum_area_pixels_squared": 22525.0,
+            "arrival_distance_tolerance_fraction": 0.1,
+            "nominal_earliest_camera_distance_m": 0.3355,
+            "threshold_basis": "Operator-approved perspective scaling of 305mm reference: linear /1.10, area /1.10^2, rounded upward; not independently measured metric distance"
+          },
+          "threshold_evidence_missions": [
+            "mission-b6b20657",
+            "mission-e5e24cc8",
+            "mission-9b479475",
+            "mission-8b633496"
+          ]
+        },
+        "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+        "image_width": 640,
+        "image_height": 480,
+        "pose": {
+          "valid": false,
+          "reason": "apriltag_metric_calibration_unverified"
+        },
+        "detected_ids": [
+          0
+        ],
+        "rejected_quads": 21,
+        "decode_completed": true,
+        "reason": "apriltag_id0_decoded",
+        "corners": [
+          [
+            422.0,
+            92.0
+          ],
+          [
+            551.2245483398438,
+            92.71454620361328
+          ],
+          [
+            547.5376586914062,
+            225.11117553710938
+          ],
+          [
+            421.0,
+            223.0
+          ]
+        ],
+        "center_x": 485.0821838378906,
+        "center_y": 158.88784790039062,
+        "width_pixels": 127.89089646663096,
+        "height_pixels": 131.7258855491503,
+        "apparent_area_pixels_squared": 16845.03677222575,
+        "bbox": {
+          "x1": 421.0,
+          "y1": 92.0,
+          "x2": 551.2245483398438,
+          "y2": 225.11117553710938
+        },
+        "quality": {
+          "decoded": true,
+          "error_correction_rate": 0.0,
+          "corner_refinement": "SUBPIX"
+        }
+      }
+    ],
+    "apriltag_pair_reacquired": true,
+    "source_frame_stamp_ns": 1792545048068064800,
+    "target_found": true,
+    "target_absence_confirmed": false,
+    "perception_reason": "apriltag_id0_decoded",
+    "identity_source_frame_stamp_ns": 1792545048034075794,
+    "marvin_tracking_episode": null,
+    "post_action_tracker_diagnostics": null,
+    "semantic_gap_tracker_continuity": null,
+    "identity_selection": null,
+    "reason": "marvin_visible_forward_preferred",
+    "arrival": {
+      "ok": true,
+      "authority": "visual_tracking",
+      "arrived_at_marvin": false,
+      "motion_safety_authority": "robot_bridge",
+      "motion_authorized": false
+    },
+    "visual_arrival": {
+      "ok": true,
+      "candidate": false,
+      "arrived_at_marvin": false,
+      "calibration_verified": true,
+      "arrival_basis": "apriltag_stationary_camera_reference",
+      "reason": "apriltag_arrival_goal_not_reached",
+      "reference_camera_distance_m": 0.305,
+      "distance_reference": "camera_to_marker_plane",
+      "metric_pose_required": false
+    },
+    "nearest_forward_obstacle_distance_m": null,
+    "candidate_target_return_distance_m": null,
+    "verified_marvin_distance_m": null,
+    "target_range_association_trusted": null,
+    "target_range_association_reason": null,
+    "direct_path_blocked": null,
+    "route_to_marvin_obstructed": null,
+    "blocking_obstacle_distance_m": null,
+    "blocking_obstacle_bearing_deg": null,
+    "blocking_obstacle_x_m": null,
+    "blocking_obstacle_y_m": null,
+    "geometry_continuity": {
+      "accepted": true,
+      "reason": "apriltag_current_decoded_identity",
+      "source_frame_stamp_ns": 1792545048068064800
+    }
+  },
+  "lost_observation": {
+    "ok": false,
+    "read_only": true,
+    "authoritative": false,
+    "executed": false,
+    "fresh_gemini_required": false,
+    "session_continuity_used": false,
+    "identity_confirmed": false,
+    "identity_source": "apriltag_36h11_id0",
+    "proposal_label": null,
+    "proposal_confidence": null,
+    "opencv_tracker": {
+      "active": false,
+      "matched": false,
+      "quality": 0.0,
+      "threshold": 1.0,
+      "quality_kind": "dictionary_decode_acceptance_not_probability",
+      "bbox": null,
+      "target_bbox": null,
+      "target_extent_verified": false,
+      "image_width": 640,
+      "image_height": 480,
+      "center_x": null,
+      "center_y": null,
+      "source_frame_stamp_ns": 1792545052406114947,
+      "received_monotonic_seconds": 231496.160156618,
+      "apriltag": {
+        "family": "36h11",
+        "marker_id": null,
+        "valid": false,
+        "source_frame_stamp_ns": 1792545052406114947,
+        "received_monotonic_seconds": 231496.160156618,
+        "source_timestamp": "2026-10-21T01:10:52.406114947Z",
+        "receipt_timestamp": "2026-10-21T01:10:52.304722+00:00",
+        "marker_length_m": 0.08,
+        "arrival_reference": {
+          "verified": true,
+          "arrival_method": "stationary_apparent_size",
+          "reference": "/home/tkieg/mayday_acceptance_runs/apriltag-305mm-calibration-20261019T233835Z/live-decoded/reference-observations.json",
+          "reference_camera_distance_m": 0.305,
+          "reference_distance_basis": "operator_positioned_camera_to_marker_plane; measurement uncertainty not independently established",
+          "marker_length_m": 0.08,
+          "marker_size_definition": "outer_black_border",
+          "image_width": 640,
+          "image_height": 480,
+          "valid_reference_detections": 19,
+          "captured_reference_frames": 20,
+          "minimum_width_pixels": 135.0,
+          "minimum_height_pixels": 130.0,
+          "minimum_area_pixels_squared": 17500.0,
+          "threshold_basis": "Native ID 0 corner measurements at four pre-START collision-refusal positions: lower bounds 136.794 px width, 131.788 px height, 17919.103 px2 area; rounded downward to 5 px / 500 px2. Camera-size goal, not independently measured physical distance or stopping certification.",
+          "original_reference_thresholds": {
+            "minimum_width_pixels": 165.4,
+            "minimum_height_pixels": 164.6,
+            "minimum_area_pixels_squared": 27255.0
+          },
+          "reference_width_median_pixels": 165.57890041685653,
+          "reference_height_median_pixels": 164.74409693823154,
+          "reference_area_median_pixels_squared": 27278.76476468728,
+          "reference_top_edge_median_degrees": 0.8909116229710162,
+          "calibration_scope": "Same camera/lens/focus, 640x480 source and 80mm marker. 0.305 m is the historical calibration reference; active arrival uses observed stopped-approach apparent size, not a certified metric distance.",
+          "previous_arrival_policy": {
+            "minimum_width_pixels": 150.4,
+            "minimum_height_pixels": 149.7,
+            "minimum_area_pixels_squared": 22525.0,
+            "arrival_distance_tolerance_fraction": 0.1,
+            "nominal_earliest_camera_distance_m": 0.3355,
+            "threshold_basis": "Operator-approved perspective scaling of 305mm reference: linear /1.10, area /1.10^2, rounded upward; not independently measured metric distance"
+          },
+          "threshold_evidence_missions": [
+            "mission-b6b20657",
+            "mission-e5e24cc8",
+            "mission-9b479475",
+            "mission-8b633496"
+          ]
+        },
+        "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+        "image_width": 640,
+        "image_height": 480,
+        "pose": {
+          "valid": false,
+          "reason": "apriltag_metric_calibration_unverified"
+        },
+        "detected_ids": [],
+        "rejected_quads": 33,
+        "decode_completed": true,
+        "reason": "apriltag_id0_absent"
+      }
+    },
+    "strict_tracker_episode": null,
+    "controller": {
+      "state": "SEARCHING",
+      "decision": "REVERIFY_REQUIRED",
+      "reason": "find_marvin_v2_fresh_identity_required",
+      "center_tolerance_pixels": 50.0
+    },
+    "received_monotonic_seconds": 231496.160156618,
+    "received_monotonic_clock": "local_process_relative",
+    "target_mode": "apriltag",
+    "apriltag": {
+      "family": "36h11",
+      "marker_id": null,
+      "valid": false,
+      "source_frame_stamp_ns": 1792545052406114947,
+      "received_monotonic_seconds": 231496.160156618,
+      "source_timestamp": "2026-10-21T01:10:52.406114947Z",
+      "receipt_timestamp": "2026-10-21T01:10:52.304722+00:00",
+      "marker_length_m": 0.08,
+      "arrival_reference": {
+        "verified": true,
+        "arrival_method": "stationary_apparent_size",
+        "reference": "/home/tkieg/mayday_acceptance_runs/apriltag-305mm-calibration-20261019T233835Z/live-decoded/reference-observations.json",
+        "reference_camera_distance_m": 0.305,
+        "reference_distance_basis": "operator_positioned_camera_to_marker_plane; measurement uncertainty not independently established",
+        "marker_length_m": 0.08,
+        "marker_size_definition": "outer_black_border",
+        "image_width": 640,
+        "image_height": 480,
+        "valid_reference_detections": 19,
+        "captured_reference_frames": 20,
+        "minimum_width_pixels": 135.0,
+        "minimum_height_pixels": 130.0,
+        "minimum_area_pixels_squared": 17500.0,
+        "threshold_basis": "Native ID 0 corner measurements at four pre-START collision-refusal positions: lower bounds 136.794 px width, 131.788 px height, 17919.103 px2 area; rounded downward to 5 px / 500 px2. Camera-size goal, not independently measured physical distance or stopping certification.",
+        "original_reference_thresholds": {
+          "minimum_width_pixels": 165.4,
+          "minimum_height_pixels": 164.6,
+          "minimum_area_pixels_squared": 27255.0
+        },
+        "reference_width_median_pixels": 165.57890041685653,
+        "reference_height_median_pixels": 164.74409693823154,
+        "reference_area_median_pixels_squared": 27278.76476468728,
+        "reference_top_edge_median_degrees": 0.8909116229710162,
+        "calibration_scope": "Same camera/lens/focus, 640x480 source and 80mm marker. 0.305 m is the historical calibration reference; active arrival uses observed stopped-approach apparent size, not a certified metric distance.",
+        "previous_arrival_policy": {
+          "minimum_width_pixels": 150.4,
+          "minimum_height_pixels": 149.7,
+          "minimum_area_pixels_squared": 22525.0,
+          "arrival_distance_tolerance_fraction": 0.1,
+          "nominal_earliest_camera_distance_m": 0.3355,
+          "threshold_basis": "Operator-approved perspective scaling of 305mm reference: linear /1.10, area /1.10^2, rounded upward; not independently measured metric distance"
+        },
+        "threshold_evidence_missions": [
+          "mission-b6b20657",
+          "mission-e5e24cc8",
+          "mission-9b479475",
+          "mission-8b633496"
+        ]
+      },
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [],
+      "rejected_quads": 33,
+      "decode_completed": true,
+      "reason": "apriltag_id0_absent"
+    },
+    "apriltag_support": [
+      {
+        "family": "36h11",
+        "marker_id": null,
+        "valid": false,
+        "source_frame_stamp_ns": 1792545052314123331,
+        "received_monotonic_seconds": 231496.07296588,
+        "source_timestamp": "2026-10-21T01:10:52.314123331Z",
+        "receipt_timestamp": "2026-10-21T01:10:52.217530+00:00",
+        "marker_length_m": 0.08,
+        "arrival_reference": {
+          "verified": true,
+          "arrival_method": "stationary_apparent_size",
+          "reference": "/home/tkieg/mayday_acceptance_runs/apriltag-305mm-calibration-20261019T233835Z/live-decoded/reference-observations.json",
+          "reference_camera_distance_m": 0.305,
+          "reference_distance_basis": "operator_positioned_camera_to_marker_plane; measurement uncertainty not independently established",
+          "marker_length_m": 0.08,
+          "marker_size_definition": "outer_black_border",
+          "image_width": 640,
+          "image_height": 480,
+          "valid_reference_detections": 19,
+          "captured_reference_frames": 20,
+          "minimum_width_pixels": 135.0,
+          "minimum_height_pixels": 130.0,
+          "minimum_area_pixels_squared": 17500.0,
+          "threshold_basis": "Native ID 0 corner measurements at four pre-START collision-refusal positions: lower bounds 136.794 px width, 131.788 px height, 17919.103 px2 area; rounded downward to 5 px / 500 px2. Camera-size goal, not independently measured physical distance or stopping certification.",
+          "original_reference_thresholds": {
+            "minimum_width_pixels": 165.4,
+            "minimum_height_pixels": 164.6,
+            "minimum_area_pixels_squared": 27255.0
+          },
+          "reference_width_median_pixels": 165.57890041685653,
+          "reference_height_median_pixels": 164.74409693823154,
+          "reference_area_median_pixels_squared": 27278.76476468728,
+          "reference_top_edge_median_degrees": 0.8909116229710162,
+          "calibration_scope": "Same camera/lens/focus, 640x480 source and 80mm marker. 0.305 m is the historical calibration reference; active arrival uses observed stopped-approach apparent size, not a certified metric distance.",
+          "previous_arrival_policy": {
+            "minimum_width_pixels": 150.4,
+            "minimum_height_pixels": 149.7,
+            "minimum_area_pixels_squared": 22525.0,
+            "arrival_distance_tolerance_fraction": 0.1,
+            "nominal_earliest_camera_distance_m": 0.3355,
+            "threshold_basis": "Operator-approved perspective scaling of 305mm reference: linear /1.10, area /1.10^2, rounded upward; not independently measured metric distance"
+          },
+          "threshold_evidence_missions": [
+            "mission-b6b20657",
+            "mission-e5e24cc8",
+            "mission-9b479475",
+            "mission-8b633496"
+          ]
+        },
+        "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+        "image_width": 640,
+        "image_height": 480,
+        "pose": {
+          "valid": false,
+          "reason": "apriltag_metric_calibration_unverified"
+        },
+        "detected_ids": [],
+        "rejected_quads": 34,
+        "decode_completed": true,
+        "reason": "apriltag_id0_absent"
+      },
+      {
+        "family": "36h11",
+        "marker_id": null,
+        "valid": false,
+        "source_frame_stamp_ns": 1792545052406114947,
+        "received_monotonic_seconds": 231496.160156618,
+        "source_timestamp": "2026-10-21T01:10:52.406114947Z",
+        "receipt_timestamp": "2026-10-21T01:10:52.304722+00:00",
+        "marker_length_m": 0.08,
+        "arrival_reference": {
+          "verified": true,
+          "arrival_method": "stationary_apparent_size",
+          "reference": "/home/tkieg/mayday_acceptance_runs/apriltag-305mm-calibration-20261019T233835Z/live-decoded/reference-observations.json",
+          "reference_camera_distance_m": 0.305,
+          "reference_distance_basis": "operator_positioned_camera_to_marker_plane; measurement uncertainty not independently established",
+          "marker_length_m": 0.08,
+          "marker_size_definition": "outer_black_border",
+          "image_width": 640,
+          "image_height": 480,
+          "valid_reference_detections": 19,
+          "captured_reference_frames": 20,
+          "minimum_width_pixels": 135.0,
+          "minimum_height_pixels": 130.0,
+          "minimum_area_pixels_squared": 17500.0,
+          "threshold_basis": "Native ID 0 corner measurements at four pre-START collision-refusal positions: lower bounds 136.794 px width, 131.788 px height, 17919.103 px2 area; rounded downward to 5 px / 500 px2. Camera-size goal, not independently measured physical distance or stopping certification.",
+          "original_reference_thresholds": {
+            "minimum_width_pixels": 165.4,
+            "minimum_height_pixels": 164.6,
+            "minimum_area_pixels_squared": 27255.0
+          },
+          "reference_width_median_pixels": 165.57890041685653,
+          "reference_height_median_pixels": 164.74409693823154,
+          "reference_area_median_pixels_squared": 27278.76476468728,
+          "reference_top_edge_median_degrees": 0.8909116229710162,
+          "calibration_scope": "Same camera/lens/focus, 640x480 source and 80mm marker. 0.305 m is the historical calibration reference; active arrival uses observed stopped-approach apparent size, not a certified metric distance.",
+          "previous_arrival_policy": {
+            "minimum_width_pixels": 150.4,
+            "minimum_height_pixels": 149.7,
+            "minimum_area_pixels_squared": 22525.0,
+            "arrival_distance_tolerance_fraction": 0.1,
+            "nominal_earliest_camera_distance_m": 0.3355,
+            "threshold_basis": "Operator-approved perspective scaling of 305mm reference: linear /1.10, area /1.10^2, rounded upward; not independently measured metric distance"
+          },
+          "threshold_evidence_missions": [
+            "mission-b6b20657",
+            "mission-e5e24cc8",
+            "mission-9b479475",
+            "mission-8b633496"
+          ]
+        },
+        "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+        "image_width": 640,
+        "image_height": 480,
+        "pose": {
+          "valid": false,
+          "reason": "apriltag_metric_calibration_unverified"
+        },
+        "detected_ids": [],
+        "rejected_quads": 33,
+        "decode_completed": true,
+        "reason": "apriltag_id0_absent"
+      }
+    ],
+    "apriltag_pair_reacquired": true,
+    "source_frame_stamp_ns": 1792545052406114947,
+    "target_found": false,
+    "target_absence_confirmed": true,
+    "perception_reason": "marvin_identity_not_confirmed",
+    "identity_source_frame_stamp_ns": 1792545052314123331,
+    "marvin_tracking_episode": null,
+    "post_action_tracker_diagnostics": null,
+    "semantic_gap_tracker_continuity": null,
+    "identity_selection": null,
+    "reason": "find_marvin_v2_fresh_identity_required",
+    "last_verified_bearing": {
+      "direction": "RIGHT",
+      "horizontal_error_pixels": 165.08218383789062,
+      "source_frame_stamp_ns": 1792545048068064800,
+      "camera_bearing_degrees": null,
+      "identity_source_frame_stamp_ns": 1792545048034075794,
+      "episode_id": null
+    }
+  },
+  "native_interruption": {
+    "ok": false,
+    "error": "HTTP 503",
+    "http_status": 503,
+    "response_origin": "server_error",
+    "http_response_received": true,
+    "transport_attempted": true,
+    "delivery_uncertain": false,
+    "completed_progress_credit": false,
+    "retry_permitted": false,
+    "evidence_valid": true,
+    "controller_gait_zero": true,
+    "automatic_stop": true,
+    "physical_stop_verified": false,
+    "controller_session": "a17279ec-7754-47d2-915d-5aafffb7fc9b",
+    "bridge_epoch": "6b0c6d71-5114-47c4-a1a4-59d03922bcd8",
+    "generation": 341,
+    "start_ns": 1222063817214789,
+    "deadline_ns": 1222064817214789,
+    "linear_x": 0.0,
+    "linear_y": 0.0,
+    "angular_z": -0.25,
+    "duration": 1.0,
+    "reason": "active_lidar_stale",
+    "stop_reason": "scoped_gait_zero",
+    "lidar_safety": {
+      "permitted": false,
+      "reason": "active_lidar_stale",
+      "producer_session": "80fce7ea-e5c3-4720-90a3-6d2835016bf7",
+      "acquisition_sequence": 1614194,
+      "source_stamp_ns": 1792545053001465135,
+      "effective_age_seconds": 0.31465105302056634,
+      "received_monotonic_seconds": 1222064.146664402
+    },
+    "last_verified_lidar": {
+      "producer_session": "80fce7ea-e5c3-4720-90a3-6d2835016bf7",
+      "acquisition_sequence": 1614194,
+      "source_stamp_ns": 1792545053001465135
+    },
+    "controller_acceptance": {
+      "controller_session": "a17279ec-7754-47d2-915d-5aafffb7fc9b",
+      "bridge_epoch": "6b0c6d71-5114-47c4-a1a4-59d03922bcd8",
+      "evaluated_ns": 1222064422008629,
+      "last_operation": 2,
+      "last_request_generation": 341,
+      "last_request_sequence": 10,
+      "last_request_issued_ns": 1222064407297677,
+      "last_request_accepted": true
+    },
+    "stop_certificate": {
+      "controller_session": "a17279ec-7754-47d2-915d-5aafffb7fc9b",
+      "bridge_epoch": "6b0c6d71-5114-47c4-a1a4-59d03922bcd8",
+      "evaluated_ns": 1222064483831350,
+      "last_operation": 3,
+      "last_request_generation": 341,
+      "last_request_sequence": 11,
+      "last_request_issued_ns": 1222064461309659,
+      "generation": 341,
+      "sequence": 11,
+      "last_request_accepted": true,
+      "active": false,
+      "gait_zero": true,
+      "linear_x": 0.0,
+      "linear_y": 0.0,
+      "angular_z": 0.0
+    },
+    "state": "interrupted"
+  },
+  "blocked_wait_last_proximity_reason": "apriltag_arrival_support_unverified",
+  "blocked_wait_rechecks": 12,
+  "blocked_wait_seconds": 26.911894866003422,
+  "stop_result": {
+    "action": "stop",
+    "cancel_result": {
+      "active": false,
+      "cancel_requested": false,
+      "cancel_signal_sent": false
+    },
+    "message": "Streaming motion cancelled and zero velocity published to ROS2.",
+    "ok": true,
+    "stop_result": {
+      "controller_gait_zero": true,
+      "ok": true,
+      "reason": "emergency_gait_zero"
+    },
+    "timestamp": "2026-10-21T01:11:20.474486+00:00"
+  },
+  "bridge_after_stop": {
+    "controller": "/quadruped_controller_node",
+    "guarded_controller": {
+      "active": false,
+      "admission_quarantined": false,
+      "angular_z": 0.0,
+      "available": true,
+      "bridge_epoch": "6b0c6d71-5114-47c4-a1a4-59d03922bcd8",
+      "command_pending": false,
+      "controller_session": "a17279ec-7754-47d2-915d-5aafffb7fc9b",
+      "effective_age_seconds": 0.013909999,
+      "evaluated_ns": 1222091612666825,
+      "gait_zero": true,
+      "generation": 341,
+      "last_operation": 4,
+      "last_request_accepted": true,
+      "last_request_generation": 0,
+      "last_request_issued_ns": 1222091587430767,
+      "last_request_sequence": 0,
+      "linear_x": 0.0,
+      "linear_y": 0.0,
+      "protocol_version": 1,
+      "sequence": 11
+    },
+    "motion": {
+      "angular_z": 0.0,
+      "last_command_at": "2026-10-21T01:10:52.760008+00:00",
+      "last_stop_at": "2026-10-21T01:10:53.360573+00:00",
+      "linear_x": 0.0,
+      "linear_y": 0.0,
+      "streaming": false,
+      "watchdog_stop_count": 0
+    },
+    "motion_capabilities": {
+      "linear_y": true,
+      "max_linear_y": 0.1
+    },
+    "motion_topic": "/cmd_vel",
+    "ok": true,
+    "robot": "mini_pupper_2",
+    "ros_error": null,
+    "ros_ready": true,
+    "service": "mini_pupper_robot_bridge",
+    "speech": {
+      "alsa_device": "plughw:CARD=Headphones,DEV=0",
+      "available": true,
+      "busy": false,
+      "engine": "/usr/bin/espeak",
+      "last_error": null,
+      "last_spoken_at": null,
+      "last_spoken_text": null,
+      "max_text_length": 300
+    },
+    "status": "READY",
+    "stream_default_timeout_seconds": 0.75,
+    "stream_publish_hz": 20.0,
+    "timestamp": "2026-10-21T01:11:20.496533+00:00",
+    "controller_status_round_trip_seconds": 0.05580299801658839
+  }
+}

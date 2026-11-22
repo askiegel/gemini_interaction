@@ -36,7 +36,9 @@ class Robot:
         self.events.append("stop")
         return {"ok": True}
 
-    def move_forward(self, *, speed, seconds):
+    def move_forward(self, *, speed, seconds, dispatch_guard=None):
+        if dispatch_guard is not None and not dispatch_guard():
+            return {"ok": False, "reason": "motion_dispatch_preempted"}
         self.events.append(("forward", speed, seconds))
         self.clock[0] += int(seconds * 1_000_000_000)
         if self.on_motion:
@@ -85,7 +87,9 @@ class Perception(BehaviorManager):
         if not self.freeze_lidar:
             self.sequence += 1
         x = self.distance + CALIBRATION["range_uncertainty_m"]
-        points = [{"x_m": x, "y_m": y / 1000} for y in range(-6, 7)]
+        # A bounded target surface spans the image box at this calibrated depth.
+        half_width = (x - CALIBRATION["x_m"]) * 58 / CALIBRATION["fx_pixels"]
+        points = [{"x_m": x, "y_m": y * half_width / 6} for y in range(-6, 7)]
         if self.unsafe_forward:
             points.append({"x_m": 0.35, "y_m": 0.20})
         geometry = build_local_motion_lidar_geometry({
@@ -112,6 +116,7 @@ class Perception(BehaviorManager):
             stamp = self.stamps[-1]
         self.stamps.append(stamp)
         spec = next(self.specs)
+        self.last_visual_spec = spec
         self.events.append("observe")
         now = datetime.now(timezone.utc).isoformat()
         if self.on_observe:
@@ -123,7 +128,8 @@ class Perception(BehaviorManager):
             self._clear_marvin_v2_tracker_episode()
             return {"preview_result": {"ok": False, "target_found": False,
                 "source_frame_stamp_ns": stamp, "received_monotonic_seconds": receipt,
-                "reason": reason}}
+                "reason": reason, "target_absence_confirmed": spec == "absent",
+                "identity_source_frame_stamp_ns": stamp - 1 if spec == "absent" else None}}
         # Receipt belongs to this frame, independent of the remote stamp.
         error, self.distance = spec
         box = {"x1": 260.0 + error, "y1": 100.0,
@@ -147,6 +153,9 @@ class Perception(BehaviorManager):
                    "received_monotonic_seconds": receipt,
                    "bbox": box, "image_width": 640, "image_height": 480,
                    "opencv_tracker": opencv}
+        # Synthetic camera-scene arrival label, used only by the offline
+        # calibrated-policy oracle below. It is never a live calibration.
+        preview["simulated_visual_arrival"] = self.distance <= .50
         if pending:
             preview.update(post_action_tracker_continuity=True,
                            post_action_source_frame_stamp_ns=episode["post_action_source_frame_stamp_ns"],
@@ -179,7 +188,15 @@ class Perception(BehaviorManager):
                                           "acquisition_sequence": lidar["acquisition_sequence"]}}
 
 
-def make_runtime(tmp_path, monkeypatch, specs):
+def make_runtime(tmp_path, monkeypatch, specs, *, calibrated_arrival=True):
+    if calibrated_arrival:
+        # Keep lifecycle/ownership/STOP regressions independent of the missing
+        # physical arrival calibration. Only fake visual observations are used;
+        # changing LiDAR returns cannot change this camera-only oracle.
+        monkeypatch.setattr("runtime.evaluate_marvin_pursuit_arrival", lambda preview, **_kwargs: {
+            "ok":True, "calibration_verified":True,
+            "arrived_at_marvin":preview.get("simulated_visual_arrival") is True,
+            "reason":"synthetic_calibrated_visual_arrival"})
     events, clock = [], [time.time_ns()]
     monkeypatch.setattr("runtime.time.time_ns", lambda: clock[0])
     origin = clock[0]
@@ -209,11 +226,11 @@ def motions(events):
 
 
 @pytest.mark.parametrize("specs,states", [
-    ([(0, .8), (0, .75), (0, .5)], ["ADVANCING", "ADVANCING"]),
-    ([(120, .8), (0, .8), (0, .5)], ["ALIGNING", "ADVANCING"]),
-    ([(-120, .8), (0, .5)], ["ALIGNING"]),
-    (["absent", "absent", (120, .8), (0, .8), (0, .5)],
-     ["SEARCHING", "SEARCHING", "ALIGNING", "ADVANCING"]),
+    ([(0, .60), (0, .59), (0, .5)], ["ADVANCING", "ADVANCING"]),
+    ([(120, .60), (0, .60), (0, .5)], ["ADVANCING", "ADVANCING"]),
+    ([(-120, .60), (0, .5)], ["ADVANCING"]),
+    (["absent", "absent", (120, .60), (0, .60), (0, .5)],
+     ["SEARCHING", "SEARCHING", "ADVANCING", "ADVANCING"]),
 ])
 def test_one_mission_runs_full_observe_guarded_action_stop_loop(tmp_path, monkeypatch, specs, states):
     runtime, behavior, robot, events, clock = make_runtime(tmp_path, monkeypatch, specs)
@@ -246,15 +263,17 @@ def test_search_is_exactly_one_bounded_full_sweep_with_observation_after_every_t
 
 
 @pytest.mark.parametrize("distance", [.5, .49, .45, .4])
-def test_standoff_or_hard_envelope_never_advances(tmp_path, monkeypatch, distance):
+def test_calibrated_camera_arrival_stops_without_using_lidar_range(tmp_path, monkeypatch, distance):
     runtime, _, _, events, _ = make_runtime(tmp_path, monkeypatch, [(0, distance)])
     result = run(runtime)
     assert result["state"] == "ARRIVED"
     assert motions(events) == []
+    assert events[-1] == "stop"
+    assert result["final_observation"]["arrival"]["authority"] == "visual_tracking"
 
 
 @pytest.mark.parametrize("specs,flag", [
-    (["absent"], "unsafe_turn"), ([(120, .8)], "unsafe_turn"),
+    (["absent"], "unsafe_turn"), ([(120, .8)], "unsafe_forward"),
     ([(0, .8)], "unsafe_forward"), ([(0, .8)], "invalid_lidar"),
     ([(0, .8)], "stale_camera"),
 ])
@@ -303,7 +322,12 @@ def test_new_camera_and_lidar_are_required_after_each_action(tmp_path, monkeypat
 
 def test_expiration_during_jit_checks_prevents_transport_and_consumes_once(tmp_path, monkeypatch):
     runtime, behavior, _, events, clock = make_runtime(tmp_path, monkeypatch, [(120, .8)])
-    behavior.after_guard_check = lambda: clock.__setitem__(0, clock[0] + 1_000_000_001)
+    forward = behavior.execute_single_marvin_approach_step
+    def expired_forward(**kwargs):
+        # Expire the refreshed lease at the selected forward primitive.
+        clock[0] += 1_000_000_001
+        return forward(**kwargs)
+    behavior.execute_single_marvin_approach_step = expired_forward
     result = run(runtime)
     assert result["state"] == "BLOCKED" and motions(events) == []
     assert len(runtime._marvin_alignment_consumed_source_frame_stamps) == 1
@@ -356,14 +380,11 @@ def test_missing_calibration_blocks_approach_without_any_forward(tmp_path, monke
 
 
 @pytest.mark.parametrize("distance,max_duration", [(.53, .30), (.51, .10)])
-def test_near_standoff_shortens_single_forward_and_reobserves(
+def test_forward_bound_does_not_infer_distance_from_lidar_target_returns(
         tmp_path, monkeypatch, distance, max_duration):
     runtime, _, _, events, _ = make_runtime(tmp_path, monkeypatch, [(0, distance), (0, .5)])
     assert run(runtime)["state"] == "ARRIVED"
-    assert motions(events) == [("forward", .10, pytest.approx(max_duration))]
-    duration = motions(events)[0][2]
-    assert duration <= max_duration + 1e-12
-    assert distance - .10 * duration >= .50
+    assert motions(events) == [("forward", .10, .50)]
 
 
 def test_another_behavior_owning_motion_blocks_find_marvin(tmp_path, monkeypatch):
@@ -451,7 +472,13 @@ class DelayedSemanticPerception(Perception):
         self.MARVIN_POST_TURN_FRAME_TIMEOUT_SECONDS = .10
         self.MARVIN_POST_TURN_FRAME_POLL_SECONDS = .001
         self.semantic_vision = SimpleNamespace(
-            fetch_frame=self.frame, select_marvin_candidate=self.select)
+            fetch_frame=self.frame, select_marvin_candidate=self.select,
+            # Explicit synthetic absence includes the production full-coverage
+            # negative contract; failed identity alone remains uncertainty.
+            select_marvin_coverage_candidate=lambda *_: ({
+                "target": "marvin", "confirmed": False, "candidate_index": -1,
+                "source": "gemini_marvin_candidate_selection"}
+                if self.current_spec == "absent" else {}))
         self.marvin_local_tracker_factory = self.tracker
 
     def current_box(self):
@@ -522,6 +549,7 @@ class DelayedSemanticPerception(Perception):
             self.distance = self.current_spec[1]
         self.events.append("observe")
         observation = BehaviorManager.observe_find_marvin_v2(self)
+        observation["preview_result"]["simulated_visual_arrival"] = self.distance <= .50
         self.observations.append(observation["preview_result"])
         return observation
 
@@ -536,11 +564,11 @@ def delayed_runtime(tmp_path, monkeypatch, specs):
     # source stamps deliberately have an independent offset in skew tests.
     import runtime as runtime_module
     pursuit = runtime_module.evaluate_marvin_pursuit_state
-    visual_arrival = runtime_module.evaluate_marvin_visual_arrival
+    visual_arrival = runtime_module.evaluate_marvin_pursuit_arrival
     monkeypatch.setattr(runtime_module, "evaluate_marvin_pursuit_state",
         lambda *args, **kwargs: pursuit(*args, **kwargs,
             now=datetime.fromtimestamp(clock[0] / 1e9, timezone.utc)))
-    monkeypatch.setattr(runtime_module, "evaluate_marvin_visual_arrival",
+    monkeypatch.setattr(runtime_module, "evaluate_marvin_pursuit_arrival",
         lambda *args, **kwargs: visual_arrival(*args, **kwargs,
             now=datetime.fromtimestamp(clock[0] / 1e9, timezone.utc)))
     return runtime, behavior, robot, events, clock
@@ -551,7 +579,7 @@ def test_slow_gemini_identity_refreshes_action_frame_then_continues_without_gemi
     tmp_path, monkeypatch, error,
 ):
     runtime, behavior, _, events, clock = delayed_runtime(
-        tmp_path, monkeypatch, [(error, .8), (error, .7), (0, .5)])
+        tmp_path, monkeypatch, [(error, .60), (error, .58), (0, .5)])
     result = run(runtime)
     assert result["state"] == "ARRIVED"
     assert len(motions(events)) == 2
@@ -698,7 +726,7 @@ def test_stop_during_slow_semantics_or_action_frame_refresh_prevents_motion(
 def test_refreshed_frame_still_expires_at_final_physical_dispatch(tmp_path, monkeypatch, spec, offset_ns):
     runtime, behavior, _, events, clock = delayed_runtime(tmp_path, monkeypatch, [spec])
     behavior.source_offset_ns = offset_ns
-    if spec == (0, .8):
+    if spec != "absent":
         original = behavior.execute_single_marvin_approach_step
 
         def delayed_guarded_forward(**kwargs):
@@ -713,7 +741,7 @@ def test_refreshed_frame_still_expires_at_final_physical_dispatch(tmp_path, monk
 
 
 @pytest.mark.parametrize("spec,flag", [
-    ((120, .8), "unsafe_turn"), ((0, .8), "unsafe_forward"),
+    ((120, .8), "unsafe_forward"), ((0, .8), "unsafe_forward"),
     ((0, .8), "invalid_lidar"), ("absent", "unsafe_turn"),
 ])
 def test_post_semantic_refresh_does_not_bypass_lidar(tmp_path, monkeypatch, spec, flag):
@@ -724,7 +752,7 @@ def test_post_semantic_refresh_does_not_bypass_lidar(tmp_path, monkeypatch, spec
 
 
 @pytest.mark.parametrize("offset_ns", [75_000_000, 5_000_000_000, -5_000_000_000])
-@pytest.mark.parametrize("spec", [(120, .8), (0, .8), "absent"])
+@pytest.mark.parametrize("spec", [(120, .60), (0, .60), "absent"])
 def test_full_mission_uses_local_receipts_with_independent_camera_clock(
     tmp_path, monkeypatch, offset_ns, spec,
 ):

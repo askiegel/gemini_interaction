@@ -463,6 +463,20 @@ def _v2_runtime(preview):
                                   "points": [{"x_m": 1.0, "y_m": y / 1000.0}
                                              for y in range(-200, 201)]},
     }))
+    from test_marvin_lidar_standoff import lidar_at
+    runtime.world_model.get_lidar_obstacles.return_value = lidar_at(1.0)
+    original_points = runtime.world_model.get_lidar_obstacles.return_value["local_motion_geometry"]["points"]
+    target_points = original_points[-7:]
+    def read(**kwargs):
+        import math
+        scan = runtime.world_model.get_lidar_obstacles.return_value
+        if scan["local_motion_geometry"]["points"] is original_points:
+            center = behavior.preview["opencv_tracker"]["center_x"]
+            bearing = math.atan((320.0 - center) / 320.0)
+            for n, point in enumerate(target_points):
+                point.update(x_m=math.cos(bearing), y_m=math.sin(bearing) + (n-3)/1000.0)
+        return scan
+    runtime.world_model.get_lidar_obstacles.side_effect = read
     return runtime, behavior
 
 
@@ -708,6 +722,8 @@ def test_behavior_manager_locked_post_action_tracker_flows_to_runtime_authorizat
     bbox = {"x1": 380, "y1": 150, "x2": 500, "y2": 250}
     stamp = 9001
     manager = object.__new__(BehaviorManager)
+    manager._marvin_v2_tracker_episode_lock = threading.RLock()
+    manager._marvin_v2_tracker_episode = None
     manager._continue_strict_v2_tracker_after_action = lambda: {
         "found": True, "stale": False, "target": "marvin", "label": "marvin",
         "source": "marvin_local_tracker",
@@ -818,9 +834,11 @@ def test_two_turns_use_new_post_action_tracker_frames_without_runtime_restart(mo
     runtime._marvin_alignment_geometry_history = []
     runtime._marvin_alignment_consumed_source_frame_stamps = set()
     runtime.behavior_manager = manager
+    from test_marvin_lidar_standoff import lidar_at
     runtime.world_model = SimpleNamespace(get_lidar_obstacles=lambda **_kwargs: {
+        **lidar_at(2.),
         "available": True, "valid": True, "reason": "fresh",
-        "producer_session": "test-session", "local_motion_geometry": {"valid": True},
+        "producer_session": "test-session",
     })
     runtime.lidar_worker = SimpleNamespace(session="test-session", running=True)
 
@@ -868,8 +886,10 @@ def test_v2_arrival_never_authorizes_another_pursuit_action(monkeypatch):
         {"x_m": 0.5, "y_m": y / 1000.0} for y in range(-3, 4)
     ]
     monkeypatch.setattr(
-        runtime_module, "evaluate_marvin_visual_arrival",
-        lambda *_args, **_kwargs: {"ok": True, "arrived_at_marvin": True},
+        runtime_module, "evaluate_marvin_pursuit_arrival",
+        # Hypothetical independent visual certificate, never live calibration.
+        lambda *_args, **_kwargs: {"ok": True, "calibration_verified": True,
+                                  "arrived_at_marvin": True},
     )
     result = runtime.observe_find_marvin_v2()
     assert result["controller"]["decision"] == "ARRIVED"

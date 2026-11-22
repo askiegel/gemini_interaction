@@ -1,0 +1,41 @@
+{
+  "status": "INACTIVE_PROPOSAL_ONLY; NOT_READY_FOR_ACTIVATION",
+  "arrival_enabled": false,
+  "production_files": [],
+  "reference_scope": "Current operator-approved stationary arrangement; does not retroactively establish arrival in a historical mission",
+  "mode": "CAMERA_LIDAR",
+  "robot_id": "jackie",
+  "leader_id": "mayday",
+  "fixed_calibration_sha256": "8342a0f9e7d9f6347c4e79adc9396b94a089643d1e646f9aec432e09325ccc7c",
+  "reference_range_m": 0.341499999165535,
+  "observed_scan_median_envelope_m": [
+    0.3409999907016754,
+    0.34200000762939453
+  ],
+  "proposed_nominal_boundary_m": 0.34200000762939453,
+  "rounded_display_boundary_m": 0.342,
+  "boundary_basis": "Farthest observed baseline scan median at accepted pose; empirical candidate for review, not a validated error margin.",
+  "production_boundary_m": null,
+  "absolute_range_uncertainty_m": null,
+  "range_tolerance_m": null,
+  "tolerance_status": "UNDETERMINED; no tolerance inferred from1mmmedian span, camera reprojection RMS or board plane RMS.",
+  "candidate_condition": "A genuinely associated Mayday housing cluster median at or inside the accepted reference envelope upper edge is a candidate for stopped reassessment. Do not authorize extra forward motion merely to improve image size.",
+  "required_proofs": [
+    "Verified stationary Mayday leader arrival at Marvin.",
+    "Fresh Mayday visual identity and existing alignment requirements.",
+    "Current target-bearing camera-selected associated scan cluster; no hardcoded raw scan index/bearing or nearest-return selector.",
+    "Three fresh advancing temporally consistent paired observations, unique frame/scan evidence and stable target/cluster.",
+    "Matching robot/controller/session/ownership and valid Live Motion when required by mission contract.",
+    "Request-scoped final native STOP proof, zeros/gait-zero; no dummy motion to obtain arrival."
+  ],
+  "unavailable_or_ambiguous_range": "Cannot certify CAMERA_LIDAR arrival; never zero distance; preserve existing valid visual alternatives and observation recovery, no general LiDAR freshness/admission veto.",
+  "board_required_for_future_arrival": false,
+  "fixed_reference_bearing_policy": false,
+  "visual_side_rear_reference_changes": false,
+  "activation_blockers": [
+    "Range tolerance/uncertainty not established by single pose.",
+    "Live-use target association, grazing loss and target-bearing continuation not yet validated.",
+    "Three-paired-observation qualification and scopedSTOP/control-flow integration not implemented or tested by this read-only review.",
+    "Production activation not authorized in this task."
+  ]
+}

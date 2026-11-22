@@ -1,0 +1,18 @@
+{
+  "routes": "[{\"dst\":\"default\",\"gateway\":\"192.168.68.1\",\"dev\":\"eth3\",\"metric\":10,\"flags\":[]},{\"dst\":\"default\",\"gateway\":\"192.168.50.1\",\"dev\":\"eth1\",\"protocol\":\"kernel\",\"metric\":25,\"flags\":[]},{\"dst\":\"default\",\"gateway\":\"192.168.68.1\",\"dev\":\"eth3\",\"protocol\":\"kernel\",\"metric\":35,\"flags\":[]},{\"dst\":\"192.168.50.0/24\",\"dev\":\"eth1\",\"protocol\":\"kernel\",\"scope\":\"link\",\"metric\":281,\"flags\":[]},{\"dst\":\"192.168.50.1\",\"dev\":\"eth1\",\"protocol\":\"kernel\",\"scope\":\"link\",\"metric\":25,\"flags\":[]},{\"dst\":\"192.168.68.0/24\",\"dev\":\"eth3\",\"protocol\":\"kernel\",\"scope\":\"link\",\"metric\":291,\"flags\":[]},{\"dst\":\"192.168.68.1\",\"dev\":\"eth3\",\"protocol\":\"kernel\",\"scope\":\"link\",\"metric\":35,\"flags\":[]}]\n",
+  "addresses": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet\",\"local\":\"10.255.255.254\",\"prefixlen\":32,\"broadcast\":\"10.255.255.254\",\"scope\":\"global\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":3,\"ifname\":\"eth1\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.50.117\",\"prefixlen\":24,\"broadcast\":\"192.168.50.255\",\"scope\":\"global\",\"noprefixroute\":true,\"label\":\"eth1\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":6,\"ifname\":\"eth3\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.68.152\",\"prefixlen\":24,\"broadcast\":\"192.168.68.255\",\"scope\":\"global\",\"noprefixroute\":true,\"label\":\"eth3\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+  "services": "MainPID=134441\nId=mayday-cognitive-runtime.service\nActiveState=active\n\nMainPID=15799\nId=mayday-voice-relay.service\nActiveState=active\n\nMainPID=255\nId=mayday-vision-server.service\nActiveState=active\n",
+  "/etc/wsl.conf": {
+    "target": null,
+    "sha256": "5d601e9906c9b79dbdbf8771e327712338ce943ca5d7e3eb55330a6f90dcae48"
+  },
+  "/mnt/c/Users/tkieg/.wslconfig": {
+    "target": null,
+    "sha256": "a628f07893fe110885f7a0ce03b0e9f57303822f72833b72d1a30b32ba618d78"
+  },
+  "/etc/resolv.conf": {
+    "target": "/mnt/wsl/resolv.conf",
+    "sha256": "480ec998945eff4601da3bff0e220cfc009ff83eeecf128cd880fe50c7a2c9d3"
+  },
+  "boot_id": "ebc726ff-0a05-453b-b79a-7152e9c41fd3"
+}

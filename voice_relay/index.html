@@ -10,6 +10,7 @@
 
     <title>Mini Pupper 2 Operator Console</title>
     <script src="/operator_console.js"></script>
+    <script src="/marvin_tracking.js"></script>
 
     <style>
         :root {
@@ -640,6 +641,13 @@
                 STOP ROBOT
             </button>
 
+            <label>Find Marvin target
+                <select id="marvinTargetMode">
+                    <option value="apriltag" selected>AprilTag 36h11 · ID 0 · LiDAR display only</option>
+                    <option value="gemini">Semantic identification (legacy)</option>
+                </select>
+            </label>
+            <div id="apriltagStatus" aria-live="polite">AprilTag not detected</div>
             <div class="command-grid">
                 <button
                     id="findMarvinButton"
@@ -706,6 +714,7 @@
                 <strong>Motion-capable control · Marvin (teddy bear)</strong>
                 <span id="findMarvinPreflight">Waiting for safety telemetry.</span>
                 <span id="findMarvinMission">No Find Marvin mission submitted.</span>
+                <span id="findMarvinConfirmation">Accepted mission open-space mode: —</span>
                 <span id="findMarvinProgress">Centering —/— · Approach —/—</span>
             </div>
         </div>
@@ -2055,6 +2064,8 @@
             document.getElementById("queueList"),
         findMarvinButton:
             document.getElementById("findMarvinButton"),
+        findMarvinConfirmation:
+            document.getElementById("findMarvinConfirmation"),
         findMarvinPreflight:
             document.getElementById("findMarvinPreflight"),
         findMarvinMission:
@@ -2105,12 +2116,21 @@
 
     let findObjectPreviewTracking = null;
     let findMarvinMissionId = null;
+    function showMarvinConfirmation(mission) {
+        if (!mission || mission.mission_type !== "FIND_OBJECT"
+                || String(mission.target || "").trim().toLowerCase() !== "marvin") return;
+        const value = mission.marvin_open_space_confirmed;
+        const mode = mission.marvin_target_mode || "gemini";
+        elements.findMarvinConfirmation.textContent = "Accepted target: " + mode + " · open-space mode: "
+            + (value === true ? "enabled" : value === false ? "disabled" : "unavailable")
+            + " · " + (mission.mission_id || "unknown mission");
+    }
     let findMarvinSubmitting = false;
     let marvinOneStepSubmitting = false;
     let marvinCenteringSubmitting = false;
     let marvinGuardedApproachSubmitting = false;
 
-    function findMarvinReadiness(status, {requireClearFront = true} = {}) {
+    function findMarvinReadiness(status, {requireClearFront = true, cameraOnly = false} = {}) {
         const runtime = status.runtime || {};
         const missions = status.missions || {};
         const lidar = runtime.lidar || {};
@@ -2124,7 +2144,7 @@
             && !missions.active
             && missions.queue_count === 0
             && runtime.last_error === null
-            && lidar.running === true
+            && (cameraOnly ? interlock.bounded_active_lidar_owner === "robot_bridge" : (lidar.running === true
             && lidar.available === true
             && lidar.valid === true
             && lidar.reason === "fresh"
@@ -2133,11 +2153,13 @@
             && lidar.local_motion_geometry_valid === true
             && lidar.required_sectors_valid === true
             && (!requireClearFront || lidar.front_state === "CLEAR")
-            && interlock.configured === true
-            && interlock.monitor_running === true
             && interlock.forward_permitted === true
             && interlock.reason === "fresh_clear"
-            && interlock.producer_session === lidar.producer_session
+            && interlock.producer_session === lidar.producer_session))
+            && interlock.configured === true
+            && interlock.monitor_running === true
+            && !interlock.stop_pending
+            && !interlock.last_stop_error
             && interlock.active_forward === false
             && interlock.pending_forward === false
             && robot.connected === true
@@ -2151,7 +2173,8 @@
             safe,
             reason: safe
                 ? "Safety preflight passed. Ready to find Marvin."
-                : "Disabled: runtime, mission, LiDAR, interlock, or stopped-state preflight is not satisfied."
+                : cameraOnly ? "Disabled: runtime, mission, native command readiness or stopped-state preflight is not satisfied."
+                    : "Disabled: runtime, mission, LiDAR, interlock, or stopped-state preflight is not satisfied."
         };
     }
 
@@ -2169,7 +2192,8 @@
     }
 
     function findMarvinMissionPreflight(status) {
-        return findMarvinReadiness(status, {requireClearFront: false});
+        return findMarvinReadiness(status, {requireClearFront: false,
+            cameraOnly: document.getElementById("marvinTargetMode").value === "apriltag"});
     }
 
     function marvinRotationalPreflight(status) {
@@ -2328,6 +2352,7 @@
 
             const isTarget =
                 activeTarget &&
+                activeTarget.toLowerCase() !== "marvin" &&
                 label === activeTarget.toLowerCase();
 
             const x1 = Number(detection.x1 || 0);
@@ -2428,6 +2453,7 @@
             tracking &&
             String(tracking.behavior || "").toUpperCase() ===
                 "FIND_OBJECT"
+                && String(tracking.target_label || "").toLowerCase() !== "marvin"
                 ? tracking.bbox
                 : null;
 
@@ -2530,21 +2556,7 @@
 
     elements.liveMode.addEventListener(
         "change",
-        () => {
-            if (elements.liveMode.checked) {
-                const confirmed = window.confirm(
-                    "Enable live robot execution?\n\n" +
-                    "Confirm that the Mini Pupper is on the floor " +
-                    "with a clear area around it."
-                );
-
-                if (!confirmed) {
-                    elements.liveMode.checked = false;
-                }
-            }
-
-            updateModeDisplay();
-        }
+        updateModeDisplay
     );
 
     function speakReply(reply, speechOutput) {
@@ -2609,7 +2621,7 @@
             (execute ? "LIVE" : "DRY RUN");
 
         try {
-            const response = await fetch(
+            const response = await window.MaydayTelemetry.fetch(
                 "/conversation",
                 {
                     method: "POST",
@@ -2621,7 +2633,8 @@
 
                     body: JSON.stringify({
                         command: command,
-                        execute: execute
+                        execute: execute,
+                        marvin_target_mode: document.getElementById("marvinTargetMode").value
                     })
                 }
             );
@@ -2642,6 +2655,8 @@
                 result.reply,
                 result.speech_output
             );
+
+            showMarvinConfirmation(result.mission_submission?.mission);
 
             await refreshStatus();
         }
@@ -2672,7 +2687,7 @@
             "Sending stop request...";
 
         try {
-            const response = await fetch(
+            const response = await window.MaydayTelemetry.fetch(
                 "/stop",
                 {
                     method: "POST",
@@ -2729,6 +2744,7 @@
             const status = await response.json();
 
             const runtime = status.runtime || {};
+            const presentation = window.MaydayTelemetry.presentation(status);
             const tracking = runtime.tracking || {};
             const vision = status.vision || {};
             const robot = status.robot || {};
@@ -2804,9 +2820,10 @@
                 );
 
             const lastResult =
-                missions.last_result || {};
+                missions.last_mission_result || missions.last_result || {};
 
             const preflight = findMarvinMissionPreflight(status);
+            showMarvinConfirmation(active);
             elements.findMarvinButton.disabled = (
                 findMarvinSubmitting || !preflight.safe
             );
@@ -2836,7 +2853,8 @@
                     ? " · " + marvinTelemetry.reason
                     : "";
                 elements.findMarvinMission.textContent =
-                    "Marvin (teddy bear) · " + state + reason
+                    (marvinActive ? "Marvin · " : "Last Marvin mission · ")
+                    + (marvinActive ? state : window.MaydayTelemetry.marvinOutcome(marvinTelemetry)) + reason
                     + (findMarvinMissionId ? " · " + findMarvinMissionId : "");
                 elements.findMarvinProgress.textContent =
                     marvinTelemetry.mode === "marvin_guarded_approach_test"
@@ -2875,10 +2893,7 @@
             }
 
             elements.behaviorState.textContent =
-                tracking.state ||
-                lastResult.state ||
-                lastResult.behavior ||
-                "None";
+                presentation.currentState;
 
             elements.queueCount.textContent =
                 String(
@@ -2922,16 +2937,7 @@
                 vision.camera_running &&
                 cameraUrl
             ) {
-                const separator =
-                    cameraUrl.includes("?")
-                        ? "&"
-                        : "?";
-
-                elements.cameraImage.src =
-                    cameraUrl +
-                    separator +
-                    "dashboard_t=" +
-                    Date.now();
+                window.MaydayMarvinCamera.setAvailable(true);
 
                 elements.cameraImage.style.display =
                     "block";
@@ -2943,6 +2949,7 @@
                     "Live Mini Pupper camera";
             }
             else {
+                window.MaydayMarvinCamera.setAvailable(false);
                 elements.cameraImage.removeAttribute("src");
 
                 elements.cameraImage.style.display =
@@ -3004,7 +3011,7 @@
                 activeTarget || "None";
 
             elements.trackingState.textContent =
-                displayTracking.state || "None";
+                active || findObjectPreviewTracking ? displayTracking.state || "None" : presentation.currentState;
 
             const horizontalError =
                 displayTracking.horizontal_error;
@@ -3164,7 +3171,8 @@
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({
-                    execute: isLiveModeEnabled()
+                    execute: isLiveModeEnabled(),
+                    marvin_target_mode: document.getElementById("marvinTargetMode").value
                 }),
             });
             const payload = await response.json();
@@ -3193,6 +3201,7 @@
             }
 
             findMarvinMissionId = payload.mission.mission_id || null;
+            showMarvinConfirmation(payload.mission);
             elements.findMarvinMission.textContent =
                 "Accepted Marvin (teddy bear)"
                 + (findMarvinMissionId ? " · " + findMarvinMissionId : "");

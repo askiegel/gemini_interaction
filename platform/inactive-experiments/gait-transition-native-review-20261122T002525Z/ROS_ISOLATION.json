@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "private_network": true,
+  "private_IPC": true,
+  "only_loopback": true,
+  "servo_driver_started": false,
+  "joint_control_publisher": false,
+  "physical_motion": false,
+  "production_services_restarted": false
+}

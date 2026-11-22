@@ -1,0 +1,11 @@
+[Unit]
+Description=Recheck WSL internet route after startup and interface changes
+
+[Timer]
+OnBootSec=2s
+OnUnitInactiveSec=5s
+AccuracySec=1s
+Unit=tony2-wsl-internet-route.service
+
+[Install]
+WantedBy=timers.target

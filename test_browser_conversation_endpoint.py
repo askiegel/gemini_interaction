@@ -45,6 +45,8 @@ class FakeConversationService:
         self,
         user_text,
         submit_missions=True,
+        *,
+        marvin_operator_workflow=False,
     ):
         self.received_text.append(user_text)
         self.last_submit_missions = submit_missions

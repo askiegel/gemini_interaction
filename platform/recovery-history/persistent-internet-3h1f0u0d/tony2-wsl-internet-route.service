@@ -1,0 +1,18 @@
+[Unit]
+Description=Prefer the connected WSL internet gateway without altering robot routes
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/tony2-wsl-internet-route
+TimeoutStartSec=10s
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_NET_ADMIN
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

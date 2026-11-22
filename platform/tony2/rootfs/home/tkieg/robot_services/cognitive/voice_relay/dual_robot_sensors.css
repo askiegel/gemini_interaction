@@ -1,0 +1,90 @@
+.robot-sensor-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:8px;align-items:stretch;padding:14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px}
+.robot-sensor-card {display:contents}
+.robot-sensor-card > header {display:flex;gap:12px;justify-content:space-between;align-items:center;background:transparent;padding:0;color:inherit}
+.robot-sensor-card h3 {margin:0 0 8px}
+.robot-sensor-card .camera-stage {height:auto;aspect-ratio:4/3;min-height:0}
+.robot-sensor-card .camera-stage img {display:block;width:100%;height:100%;object-fit:contain}
+.robot-sensor-card .audio-direction-panel {height:480px;margin:12px 0}
+.robot-lidar-stage {position:relative;aspect-ratio:4/3;background:#020617;border-radius:8px;overflow:hidden}
+.robot-lidar-stage canvas {width:100%;height:100%;display:block}
+.robot-sensor-card [data-sensor-state] {font-size:12px;font-weight:750}
+.robot-sensor-card [data-state="LIVE"] {color:#15803d}
+.robot-sensor-card [data-state="STALE"] {color:#a16207}
+.robot-sensor-card [data-state="OFFLINE"] {color:#b91c1c}
+.robot-sensor-meta {font-size:12px;overflow-wrap:anywhere;line-height:1.6;height:3.2em;min-height:3.2em;overflow:auto;scrollbar-gutter:stable}
+/* Readiness changes must not resize the sticky controls above the live plots.
+   Longer messages remain readable by scrolling inside their own text area. */
+.dual-shared-controls .dual-both-readiness {height:4.5em;overflow:auto;scrollbar-gutter:stable}
+.robot-camera-message {position:absolute;inset:0;display:grid;place-items:center;background:rgba(2,6,23,.7);color:#fff;font-weight:700;z-index:5}
+.robot-camera-message[hidden] {display:none}
+@media(max-width:900px){.robot-sensor-grid{grid-template-columns:1fr}}
+
+/* A decoded tag status can wrap; reserve two readable lines, then scroll
+   inside this status region instead of moving audio/LiDAR and scroll anchors. */
+.robot-tag-result {height:3em;line-height:1.5;overflow:auto;overflow-wrap:anywhere;scrollbar-gutter:stable}
+
+/* Replaced images never contribute intrinsic height to the fixed 4:3 slot. */
+.robot-sensor-card .camera-stage {position:relative}
+.robot-sensor-card .camera-stage img {position:absolute;inset:0}
+
+/* Both semantic robot owners participate in the SAME grid row tracks.
+   They no longer create independently flowing layout columns. */
+.robot-sensor-card > * {min-width:0;box-sizing:border-box;margin:0}
+.robot-sensor-card[data-sensor-robot="mayday"] > * {grid-column:1}
+.robot-sensor-card[data-sensor-robot="jackie"] > * {grid-column:2}
+.robot-sensor-card > header {height:56px;align-items:start}
+.robot-sensor-card > header h2 {margin:0}
+.robot-sensor-card > header [data-sensor-state] {max-width:50%;height:3em;overflow:auto;overflow-wrap:anywhere}
+.robot-sensor-card .camera-live-panel > h3,.robot-lidar-heading {height:3em;line-height:1.5;overflow:auto}
+.robot-sensor-card > .camera-caption {height:3em;line-height:1.5;overflow:auto;overflow-wrap:anywhere}
+.robot-tag-result::before {font-weight:700}
+#apriltagStatus::before {content:"MAYDAY · "}
+#jackieApriltagStatus::before {content:"JACKIE · "}
+.robot-sensor-card > header {grid-row:1}
+.robot-sensor-card > [data-sensor="identity"] {grid-row:2}
+.robot-sensor-card > [data-sensor="mission"] {grid-row:3}
+.robot-sensor-card > [data-sensor="motion"] {grid-row:4}
+.robot-sensor-card > .dual-robot-control-block {grid-row:5}
+.robot-sensor-card > .camera-live-panel {grid-row:6}
+.robot-sensor-card > .camera-caption {grid-row:7}
+.robot-sensor-card > .robot-tag-result {grid-row:8}
+.robot-sensor-card > [data-sensor="camera-meta"] {grid-row:9}
+.robot-sensor-card > .audio-direction-panel {grid-row:10}
+.robot-sensor-card > .robot-lidar-heading {grid-row:11}
+.robot-sensor-card > .robot-lidar-stage {grid-row:12}
+.robot-sensor-card > [data-sensor="lidar-meta"] {grid-row:13}
+@media(max-width:900px){
+ .robot-sensor-grid{grid-template-columns:minmax(0,1fr)}
+ .robot-sensor-grid .robot-sensor-card > *{grid-column:1}
+ .robot-sensor-card[data-sensor-robot="mayday"] > header {grid-row:1}
+ .robot-sensor-card[data-sensor-robot="jackie"] > header {grid-row:2}
+ .robot-sensor-card[data-sensor-robot="mayday"] > [data-sensor="identity"] {grid-row:3}
+ .robot-sensor-card[data-sensor-robot="jackie"] > [data-sensor="identity"] {grid-row:4}
+ .robot-sensor-card[data-sensor-robot="mayday"] > [data-sensor="mission"] {grid-row:5}
+ .robot-sensor-card[data-sensor-robot="jackie"] > [data-sensor="mission"] {grid-row:6}
+ .robot-sensor-card[data-sensor-robot="mayday"] > [data-sensor="motion"] {grid-row:7}
+ .robot-sensor-card[data-sensor-robot="jackie"] > [data-sensor="motion"] {grid-row:8}
+ .robot-sensor-card[data-sensor-robot="mayday"] > .dual-robot-control-block {grid-row:9}
+ .robot-sensor-card[data-sensor-robot="jackie"] > .dual-robot-control-block {grid-row:10}
+ .robot-sensor-card[data-sensor-robot="mayday"] > .camera-live-panel {grid-row:11}
+ .robot-sensor-card[data-sensor-robot="jackie"] > .camera-live-panel {grid-row:12}
+ .robot-sensor-card[data-sensor-robot="mayday"] > .camera-caption {grid-row:13}
+ .robot-sensor-card[data-sensor-robot="jackie"] > .camera-caption {grid-row:14}
+ .robot-sensor-card[data-sensor-robot="mayday"] > .robot-tag-result {grid-row:15}
+ .robot-sensor-card[data-sensor-robot="jackie"] > .robot-tag-result {grid-row:16}
+ .robot-sensor-card[data-sensor-robot="mayday"] > [data-sensor="camera-meta"] {grid-row:17}
+ .robot-sensor-card[data-sensor-robot="jackie"] > [data-sensor="camera-meta"] {grid-row:18}
+ .robot-sensor-card[data-sensor-robot="mayday"] > .audio-direction-panel {grid-row:19}
+ .robot-sensor-card[data-sensor-robot="jackie"] > .audio-direction-panel {grid-row:20}
+ .robot-sensor-card[data-sensor-robot="mayday"] > .robot-lidar-heading {grid-row:21}
+ .robot-sensor-card[data-sensor-robot="jackie"] > .robot-lidar-heading {grid-row:22}
+ .robot-sensor-card[data-sensor-robot="mayday"] > .robot-lidar-stage {grid-row:23}
+ .robot-sensor-card[data-sensor-robot="jackie"] > .robot-lidar-stage {grid-row:24}
+ .robot-sensor-card[data-sensor-robot="mayday"] > [data-sensor="lidar-meta"] {grid-row:25}
+ .robot-sensor-card[data-sensor-robot="jackie"] > [data-sensor="lidar-meta"] {grid-row:26}
+}
+
+.robot-sensor-card .audio-direction-panel {overflow:auto;scrollbar-gutter:stable}
+.robot-sensor-card .audio-direction-note {height:3em;min-height:3em;overflow:auto;overflow-wrap:anywhere;flex-shrink:0}
+.robot-sensor-card .audio-direction-utterance {height:3em;min-height:3em;overflow:auto;flex-shrink:0}
+.robot-sensor-card .audio-direction-utterance > div {white-space:normal;overflow:visible;text-overflow:clip}

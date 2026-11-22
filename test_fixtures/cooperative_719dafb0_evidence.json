@@ -1,0 +1,232 @@
+{
+  "parent_mission_id": "mission-719dafb0",
+  "mayday_mission_id": "mission-8c148863",
+  "last_bounded_response": {
+    "physical_stop_verified": false,
+    "transport_attempted": true,
+    "automatic_stop": true,
+    "completed_progress_credit": true,
+    "controller_gait_zero": true,
+    "controller_session": "1e3aa454-7fc5-4053-af79-a7887bcd0c40",
+    "bridge_epoch": "21cb0df4-eefc-41fa-8e54-4400b60a62db",
+    "generation": 18,
+    "start_ns": 508903213498430,
+    "deadline_ns": 508904213498430,
+    "linear_x": 0.0,
+    "linear_y": 0.0,
+    "angular_z": 0.6,
+    "duration": 1.0,
+    "reason": "bounded_deadline_completed",
+    "stop_reason": "scoped_gait_zero",
+    "lidar_safety": {
+      "permitted": true,
+      "reason": "supervised_apriltag_display_only",
+      "mode": "display_only"
+    },
+    "controller_acceptance": {
+      "controller_session": "1e3aa454-7fc5-4053-af79-a7887bcd0c40",
+      "bridge_epoch": "21cb0df4-eefc-41fa-8e54-4400b60a62db",
+      "evaluated_ns": 508904122683116,
+      "last_operation": 2,
+      "last_request_generation": 18,
+      "last_request_sequence": 17,
+      "last_request_issued_ns": 508904118068602,
+      "last_request_accepted": true
+    },
+    "stop_certificate": {
+      "controller_session": "1e3aa454-7fc5-4053-af79-a7887bcd0c40",
+      "bridge_epoch": "21cb0df4-eefc-41fa-8e54-4400b60a62db",
+      "evaluated_ns": 508904227681236,
+      "last_operation": 3,
+      "last_request_generation": 18,
+      "last_request_sequence": 18,
+      "last_request_issued_ns": 508904217372656,
+      "generation": 18,
+      "sequence": 18,
+      "last_request_accepted": true,
+      "active": false,
+      "gait_zero": true,
+      "linear_x": 0.0,
+      "linear_y": 0.0,
+      "angular_z": 0.0
+    },
+    "action": "motion",
+    "mode": "bounded",
+    "returned_immediately": false,
+    "delivery_uncertain": false,
+    "ok": true,
+    "state": "completed",
+    "http_status": 200,
+    "response_origin": "server_success",
+    "http_response_received": true,
+    "evidence_valid": true,
+    "retry_permitted": false
+  },
+  "later_status": {
+    "controller": "/quadruped_controller_node",
+    "guarded_controller": {
+      "active": false,
+      "admission_quarantined": false,
+      "angular_z": 0.0,
+      "available": true,
+      "bridge_epoch": "21cb0df4-eefc-41fa-8e54-4400b60a62db",
+      "command_pending": false,
+      "controller_session": "1e3aa454-7fc5-4053-af79-a7887bcd0c40",
+      "deadline_ns": 508904213498430,
+      "effective_age_seconds": 0.01134693,
+      "evaluated_ns": 508906448476452,
+      "gait_zero": true,
+      "generation": 18,
+      "last_operation": 3,
+      "last_request_accepted": true,
+      "last_request_generation": 18,
+      "last_request_issued_ns": 508904217372656,
+      "last_request_sequence": 18,
+      "linear_x": 0.0,
+      "linear_y": 0.0,
+      "protocol_version": 1,
+      "sequence": 18
+    },
+    "motion": {
+      "angular_z": 0.0,
+      "last_command_at": "2026-11-05T22:35:42.627959+00:00",
+      "last_stop_at": "2026-11-05T22:35:43.635244+00:00",
+      "linear_x": 0.0,
+      "linear_y": 0.0,
+      "streaming": false,
+      "watchdog_stop_count": 0
+    },
+    "motion_capabilities": {
+      "linear_y": true,
+      "max_linear_y": 0.1
+    },
+    "motion_topic": "/cmd_vel",
+    "ok": true,
+    "robot": "mini_pupper_2",
+    "ros_error": null,
+    "ros_ready": true,
+    "service": "mini_pupper_robot_bridge",
+    "speech": {
+      "alsa_device": "plughw:CARD=Headphones,DEV=0",
+      "available": true,
+      "busy": false,
+      "engine": "/usr/bin/espeak",
+      "last_error": null,
+      "last_spoken_at": null,
+      "last_spoken_text": null,
+      "max_text_length": 300
+    },
+    "status": "READY",
+    "stream_default_timeout_seconds": 0.75,
+    "stream_publish_hz": 20.0,
+    "timestamp": "2026-11-05T22:35:45.860730+00:00",
+    "controller_status_round_trip_seconds": 0.05188394100696314
+  },
+  "positive_tag": {
+    "family": "36h11",
+    "marker_id": 0,
+    "valid": true,
+    "source_frame_stamp_ns": "1793918108462649446",
+    "received_monotonic_seconds": 104145.263547857,
+    "source_timestamp": "2026-11-05T22:35:08.462649446Z",
+    "receipt_timestamp": "2026-11-05T22:33:19.418525+00:00",
+    "marker_length_m": 0.08,
+    "arrival_reference": {
+      "verified": true,
+      "arrival_method": "stationary_apparent_size",
+      "reference": "/home/tkieg/mayday_acceptance_runs/apriltag-305mm-calibration-20261019T233835Z/live-decoded/reference-observations.json",
+      "reference_camera_distance_m": 0.305,
+      "reference_distance_basis": "operator_positioned_camera_to_marker_plane; measurement uncertainty not independently established",
+      "marker_length_m": 0.08,
+      "marker_size_definition": "outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "valid_reference_detections": 19,
+      "captured_reference_frames": 20,
+      "minimum_width_pixels": 135.0,
+      "minimum_height_pixels": 130.0,
+      "minimum_area_pixels_squared": 17500.0,
+      "threshold_basis": "Native ID 0 corner measurements at four pre-START collision-refusal positions: lower bounds 136.794 px width, 131.788 px height, 17919.103 px2 area; rounded downward to 5 px / 500 px2. Camera-size goal, not independently measured physical distance or stopping certification.",
+      "original_reference_thresholds": {
+        "minimum_width_pixels": 165.4,
+        "minimum_height_pixels": 164.6,
+        "minimum_area_pixels_squared": 27255.0
+      },
+      "reference_width_median_pixels": 165.57890041685653,
+      "reference_height_median_pixels": 164.74409693823154,
+      "reference_area_median_pixels_squared": 27278.76476468728,
+      "reference_top_edge_median_degrees": 0.8909116229710162,
+      "calibration_scope": "Same camera/lens/focus, 640x480 source and 80mm marker. 0.305 m is the historical calibration reference; active arrival uses observed stopped-approach apparent size, not a certified metric distance.",
+      "previous_arrival_policy": {
+        "minimum_width_pixels": 150.4,
+        "minimum_height_pixels": 149.7,
+        "minimum_area_pixels_squared": 22525.0,
+        "arrival_distance_tolerance_fraction": 0.1,
+        "nominal_earliest_camera_distance_m": 0.3355,
+        "threshold_basis": "Operator-approved perspective scaling of 305mm reference: linear /1.10, area /1.10^2, rounded upward; not independently measured metric distance"
+      },
+      "threshold_evidence_missions": [
+        "mission-b6b20657",
+        "mission-e5e24cc8",
+        "mission-9b479475",
+        "mission-8b633496"
+      ]
+    },
+    "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+    "image_width": 640,
+    "image_height": 480,
+    "pose": {
+      "valid": false,
+      "reason": "apriltag_metric_calibration_unverified"
+    },
+    "detected_ids": [
+      0
+    ],
+    "rejected_quads": 10,
+    "decode_completed": true,
+    "reason": "apriltag_id0_decoded",
+    "corners": [
+      [
+        283.6872253417969,
+        132.52037048339844
+      ],
+      [
+        372.5870056152344,
+        135.13766479492188
+      ],
+      [
+        370.46795654296875,
+        223.76214599609375
+      ],
+      [
+        281.8748779296875,
+        222.07199096679688
+      ]
+    ],
+    "center_x": 327.3813781738281,
+    "center_y": 178.46066284179688,
+    "width_pixels": 88.77374952887548,
+    "height_pixels": 89.10988451540902,
+    "apparent_area_pixels_squared": 7910.4799911200535,
+    "bbox": {
+      "x1": 281.8748779296875,
+      "y1": 132.52037048339844,
+      "x2": 372.5870056152344,
+      "y2": 223.76214599609375
+    },
+    "quality": {
+      "decoded": true,
+      "error_correction_rate": 0.0,
+      "corner_refinement": "SUBPIX"
+    }
+  },
+  "baseline_stop_method": "def _bounded_stop_proof(self, *, retire=False):\n        def failed(reason):\n            return dict(ok=False, robot_id=self.context.robot_id,\n                native_operation=None, reason=reason)\n        with self.condition:\n            if retire:\n                self.retired = True\n            # Existing request timeout is the drain bound; no command deadline,\n            # heartbeat or native watchdog is extended by waiting here.\n            if not self.condition.wait_for(lambda: not self.inflight,\n                    timeout=self.context.robot_client.timeout):\n                return failed('cooperative_bounded_request_not_drained')\n            response = copy.deepcopy(self.response)\n        if (not isinstance(response, dict) or response.get('ok') is not True\n                or response.get('evidence_valid') is not True\n                or response.get('delivery_uncertain') is not False\n                or response.get('controller_gait_zero') is not True\n                or response.get('state') != 'completed'):\n            return failed('cooperative_owned_bounded_stop_certificate_missing')\n        try:\n            certificate = _controller_fields(response.get('stop_certificate'), stopped=True)\n        except (ValueError, TypeError):\n            return failed('cooperative_native_stop_certificate_invalid')\n        if (certificate['last_operation'] != 3\n                or type(response.get('deadline_ns')) is not int\n                or certificate['last_request_issued_ns'] < response['deadline_ns']\n                or certificate['generation'] != certificate['last_request_generation']\n                or certificate['sequence'] != certificate['last_request_sequence']\n                or any(certificate[key] != response.get(key)\n                    for key in ('controller_session', 'bridge_epoch', 'generation'))):\n            return failed('cooperative_native_stop_identity_mismatch')\n        bridge = self.context._marvin_bridge_ready_and_stopped()\n        native = bridge.get('guarded_controller') or {}\n        fleet=getattr(getattr(self.context,'parent',None),'_find_marvin_fleet',None)\n        identity=(fleet.bridge_identity_current(self.context.robot_id,bridge,\n            dict(ok=True,robot_id=self.context.robot_id,guarded_controller=native),certificate)\n            if fleet is not None else bridge.get('robot_id')==self.context.robot_id)\n        if (not identity\n                or not self.context._marvin_interruption_stationary(bridge, certificate)\n                or type(native.get('evaluated_ns')) is not int\n                or native['evaluated_ns'] < certificate['evaluated_ns']\n                or any(native.get(key) != certificate[key] for key in\n                    ('generation','sequence','last_operation','last_request_generation',\n                     'last_request_sequence','last_request_issued_ns'))):\n            return failed('cooperative_stop_zero_or_generation_not_current')\n        # Retain the actual acknowledged bounded response. No fabricated native\n        # STOP result, new packet or claim of physical stopping is introduced.\n        return dict(ok=True, robot_id=self.context.robot_id, native_operation='STOP',\n            action='verified_bounded_completion_stop', stop_result=response,\n            stop_certificate=certificate, bridge_after_stop=bridge,\n            child_mission_id=self.mission.mission_id,\n            parent_mission_id=self.mission.parent_mission_id)",
+  "baseline_camera_fetch": "def fetch_frame(self):\n        if not isinstance(self.camera_url, str) or not self.camera_url.strip():\n            raise ValueError(\"camera_url_not_configured\")\n        deadline = time.monotonic() + self.timeout_seconds\n        # Streaming enforces the size bound before buffering an entire response.\n        # Redirects are disabled so retrieval is one HTTP request.\n        with requests.get(self.camera_url, timeout=self.timeout_seconds,\n                          stream=True, allow_redirects=False) as response:\n            response.raise_for_status()\n            if not 200 <= response.status_code < 300:\n                raise ValueError(\"camera_http_not_success\")\n            content_type = response.headers.get(\"Content-Type\", \"\").split(\";\", 1)[0].lower()\n            if content_type and content_type != \"image/jpeg\":\n                raise ValueError(\"camera_frame_not_jpeg\")\n            length = response.headers.get(\"Content-Length\")\n            if length is not None and int(length) > self.max_image_bytes:\n                raise ValueError(\"camera_frame_too_large\")\n            data = bytearray()\n            for chunk in response.iter_content(chunk_size=64 * 1024):\n                if time.monotonic() >= deadline:\n                    raise TimeoutError(\"camera_frame_timeout\")\n                if len(data) + len(chunk) > self.max_image_bytes:\n                    raise ValueError(\"camera_frame_too_large\")\n                data.extend(chunk)\n            if time.monotonic() >= deadline:\n                raise TimeoutError(\"camera_frame_timeout\")\n            if not data:\n                raise ValueError(\"camera_frame_empty\")\n            received_at = datetime.now(timezone.utc).isoformat()\n            received_monotonic_seconds = time.monotonic()\n            source_frame_stamp_ns = self._source_frame_stamp_ns(\n                response.headers\n            )\n        data = bytes(data)\n        width, height = _jpeg_dimensions(data)\n        return JpegFrame(\n            data, width, height, received_at, source_frame_stamp_ns,\n            received_monotonic_seconds,\n        )",
+  "baseline_unchanged_initial_methods": {
+    "_initial_current": "FunctionDef(name='_initial_current', args=arguments(posonlyargs=[], args=[arg(arg='self')], kwonlyargs=[], kw_defaults=[], defaults=[]), body=[Assign(targets=[Name(id='fleet', ctx=Store())], value=Call(func=Name(id='getattr', ctx=Load()), args=[Call(func=Name(id='getattr', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='context', ctx=Load()), Constant(value='parent'), Constant(value=None)], keywords=[]), Constant(value='_find_marvin_fleet'), Constant(value=None)], keywords=[])), Assign(targets=[Name(id='run', ctx=Store())], value=Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='fleet', ctx=Load()), Constant(value='job'), Constant(value=None)], keywords=[])), If(test=BoolOp(op=Or(), values=[Compare(left=Name(id='run', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), Compare(left=Attribute(value=Attribute(value=Name(id='run', ctx=Load()), attr='parent', ctx=Load()), attr='robot_id', ctx=Load()), ops=[NotEq()], comparators=[Constant(value='both')])]), body=[Return(value=Constant(value=False))], orelse=[]), Assign(targets=[Name(id='remote', ctx=Store())], value=Call(func=Name(id='getattr', ctx=Load()), args=[Attribute(value=Name(id='fleet', ctx=Load()), attr='commissioning', ctx=Load()), Constant(value='remote'), Constant(value=None)], keywords=[])), If(test=BoolOp(op=Or(), values=[Compare(left=Name(id='remote', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), UnaryOp(op=Not(), operand=Call(func=Attribute(value=Attribute(value=Name(id='remote', ctx=Load()), attr='ready', ctx=Load()), attr='is_set', ctx=Load()), args=[], keywords=[])), Call(func=Attribute(value=Attribute(value=Name(id='remote', ctx=Load()), attr='closing', ctx=Load()), attr='is_set', ctx=Load()), args=[], keywords=[]), Call(func=Attribute(value=Attribute(value=Name(id='remote', ctx=Load()), attr='closed', ctx=Load()), attr='is_set', ctx=Load()), args=[], keywords=[]), Call(func=Name(id='getattr', ctx=Load()), args=[Name(id='remote', ctx=Load()), Constant(value='error'), Constant(value=None)], keywords=[])]), body=[Return(value=Constant(value=False))], orelse=[]), Assign(targets=[Name(id='robot', ctx=Store())], value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='context', ctx=Load()), attr='robot_id', ctx=Load())), Assign(targets=[Name(id='stage', ctx=Store())], value=IfExp(test=Compare(left=Call(func=Name(id='getattr', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='mission', ctx=Load()), Constant(value='cooperative_target_kind'), Constant(value=None)], keywords=[]), ops=[Eq()], comparators=[Constant(value='yellow_leader')]), body=Constant(value='join'), orelse=Constant(value='search'))), If(test=BoolOp(op=Or(), values=[Compare(left=Call(func=Attribute(value=Attribute(value=Name(id='run', ctx=Load()), attr='children', ctx=Load()), attr='get', ctx=Load()), args=[Tuple(elts=[Name(id='robot', ctx=Load()), Name(id='stage', ctx=Load())], ctx=Load())], keywords=[]), ops=[IsNot()], comparators=[Attribute(value=Name(id='self', ctx=Load()), attr='mission', ctx=Load())]), Compare(left=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='mission', ctx=Load()), attr='robot_id', ctx=Load()), ops=[NotEq()], comparators=[Name(id='robot', ctx=Load())]), Compare(left=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='mission', ctx=Load()), attr='parent_mission_id', ctx=Load()), ops=[NotEq()], comparators=[Attribute(value=Attribute(value=Name(id='run', ctx=Load()), attr='parent', ctx=Load()), attr='mission_id', ctx=Load())]), Compare(left=Call(func=Name(id='getattr', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='context', ctx=Load()), Constant(value='_cooperative_completion'), Constant(value=None)], keywords=[]), ops=[IsNot()], comparators=[Name(id='self', ctx=Load())]), Compare(left=Call(func=Attribute(value=Attribute(value=Name(id='run', ctx=Load()), attr='native_bindings', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='robot', ctx=Load())], keywords=[]), ops=[NotEq()], comparators=[Attribute(value=Name(id='self', ctx=Load()), attr='binding', ctx=Load())])]), body=[Return(value=Constant(value=False))], orelse=[]), Assign(targets=[Name(id='search_retired', ctx=Store())], value=BoolOp(op=And(), values=[Compare(left=Name(id='stage', ctx=Load()), ops=[Eq()], comparators=[Constant(value='search')]), Compare(left=Name(id='robot', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='run', ctx=Load()), attr='follower', ctx=Load())]), Call(func=Attribute(value=Subscript(value=Attribute(value=Name(id='run', ctx=Load()), attr='search_stopped', ctx=Load()), slice=Name(id='robot', ctx=Load()), ctx=Load()), attr='is_set', ctx=Load()), args=[], keywords=[])])), If(test=BoolOp(op=Or(), values=[Attribute(value=Name(id='self', ctx=Load()), attr='retired', ctx=Load()), Name(id='search_retired', ctx=Load())]), body=[Return(value=Call(func=Name(id='bool', ctx=Load()), args=[BoolOp(op=And(), values=[Name(id='search_retired', ctx=Load()), Compare(left=Attribute(value=Name(id='run', ctx=Load()), attr='phase', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value='TARGET_ACQUIRED'), Constant(value='LEADER_APPROACHING'), Constant(value='MARVIN_FOUND'), Constant(value='FOLLOWER_WAITING')], ctx=Load())]), Call(func=Attribute(value=Name(id='run', ctx=Load()), attr='current', ctx=Load()), args=[Name(id='robot', ctx=Load()), Constant(value='join')], keywords=[])])], keywords=[]))], orelse=[]), Return(value=Call(func=Name(id='bool', ctx=Load()), args=[BoolOp(op=And(), values=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='lease', ctx=Load()), args=[], keywords=[]), Call(func=Attribute(value=Name(id='run', ctx=Load()), attr='current', ctx=Load()), args=[Name(id='robot', ctx=Load()), Name(id='stage', ctx=Load())], keywords=[])])], keywords=[]))], decorator_list=[])",
+    "_initial_stop_proof": "FunctionDef(name='_initial_stop_proof', args=arguments(posonlyargs=[], args=[arg(arg='self')], kwonlyargs=[], kw_defaults=[], defaults=[]), body=[ImportFrom(module='robot_bridge.http_response', names=[alias(name='initial_child_stop_response')], level=0), FunctionDef(name='failed', args=arguments(posonlyargs=[], args=[arg(arg='reason')], kwonlyargs=[], kw_defaults=[], defaults=[]), body=[Return(value=Call(func=Name(id='dict', ctx=Load()), args=[], keywords=[keyword(arg='ok', value=Constant(value=False)), keyword(arg='robot_id', value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='context', ctx=Load()), attr='robot_id', ctx=Load())), keyword(arg='native_operation', value=Constant(value=None)), keyword(arg='reason', value=Name(id='reason', ctx=Load()))]))], decorator_list=[]), If(test=UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_initial_current', ctx=Load()), args=[], keywords=[])), body=[Return(value=Call(func=Name(id='failed', ctx=Load()), args=[Constant(value='cooperative_initial_stop_child_scope_not_current')], keywords=[]))], orelse=[]), Assign(targets=[Name(id='context', ctx=Store())], value=Attribute(value=Name(id='self', ctx=Load()), attr='context', ctx=Load())), Assign(targets=[Name(id='fleet', ctx=Store())], value=Attribute(value=Attribute(value=Name(id='context', ctx=Load()), attr='parent', ctx=Load()), attr='_find_marvin_fleet', ctx=Load())), If(test=Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='initial_response', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), body=[If(test=Attribute(value=Name(id='self', ctx=Load()), attr='initial_attempted', ctx=Load()), body=[Return(value=Call(func=Name(id='failed', ctx=Load()), args=[Constant(value='cooperative_initial_stop_attempt_failed_no_retry')], keywords=[]))], orelse=[]), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='initial_attempted', ctx=Store())], value=Constant(value=True)), Assign(targets=[Name(id='bridge', ctx=Store())], value=Call(func=Attribute(value=Name(id='context', ctx=Load()), attr='_marvin_bridge_ready_and_stopped', ctx=Load()), args=[], keywords=[])), Assign(targets=[Name(id='native', ctx=Store())], value=BoolOp(op=Or(), values=[Call(func=Attribute(value=Name(id='bridge', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='guarded_controller')], keywords=[]), Dict(keys=[], values=[])])), Assign(targets=[Name(id='received', ctx=Store())], value=Call(func=Attribute(value=Name(id='time', ctx=Load()), attr='monotonic', ctx=Load()), args=[], keywords=[])), If(test=BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_initial_current', ctx=Load()), args=[], keywords=[])), UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='context', ctx=Load()), attr='_marvin_interruption_stationary', ctx=Load()), args=[Name(id='bridge', ctx=Load()), Name(id='native', ctx=Load())], keywords=[])), UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='fleet', ctx=Load()), attr='bridge_identity_current', ctx=Load()), args=[Attribute(value=Name(id='context', ctx=Load()), attr='robot_id', ctx=Load()), Name(id='bridge', ctx=Load()), Call(func=Name(id='dict', ctx=Load()), args=[], keywords=[keyword(arg='ok', value=Constant(value=True)), keyword(arg='robot_id', value=Attribute(value=Name(id='context', ctx=Load()), attr='robot_id', ctx=Load())), keyword(arg='guarded_controller', value=Name(id='native', ctx=Load()))]), Attribute(value=Name(id='self', ctx=Load()), attr='binding', ctx=Load())], keywords=[]))]), body=[Return(value=Call(func=Name(id='failed', ctx=Load()), args=[Constant(value='cooperative_initial_stop_native_stationary_unverified')], keywords=[]))], orelse=[]), Import(names=[alias(name='uuid')]), Assign(targets=[Name(id='scope', ctx=Store())], value=Call(func=Name(id='dict', ctx=Load()), args=[], keywords=[keyword(arg='robot_id', value=Attribute(value=Name(id='context', ctx=Load()), attr='robot_id', ctx=Load())), keyword(arg='parent_mission_id', value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='mission', ctx=Load()), attr='parent_mission_id', ctx=Load())), keyword(arg='child_mission_id', value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='mission', ctx=Load()), attr='mission_id', ctx=Load())), keyword(arg='request_id', value=Attribute(value=Call(func=Attribute(value=Name(id='uuid', ctx=Load()), attr='uuid4', ctx=Load()), args=[], keywords=[]), attr='hex', ctx=Load())), keyword(arg='controller_session', value=Subscript(value=Name(id='native', ctx=Load()), slice=Constant(value='controller_session'), ctx=Load())), keyword(arg='bridge_epoch', value=Subscript(value=Name(id='native', ctx=Load()), slice=Constant(value='bridge_epoch'), ctx=Load()))])), Expr(value=Call(func=Attribute(value=Name(id='scope', ctx=Load()), attr='update', ctx=Load()), args=[DictComp(key=Name(id='target', ctx=Load()), value=Subscript(value=Name(id='native', ctx=Load()), slice=Name(id='source', ctx=Load()), ctx=Load()), generators=[comprehension(target=Tuple(elts=[Name(id='source', ctx=Store()), Name(id='target', ctx=Store())], ctx=Store()), iter=List(elts=[Tuple(elts=[Constant(value='generation'), Constant(value='expected_generation')], ctx=Load()), Tuple(elts=[Constant(value='sequence'), Constant(value='expected_sequence')], ctx=Load()), Tuple(elts=[Constant(value='deadline_ns'), Constant(value='expected_deadline_ns')], ctx=Load()), Tuple(elts=[Constant(value='last_operation'), Constant(value='expected_last_operation')], ctx=Load()), Tuple(elts=[Constant(value='last_request_issued_ns'), Constant(value='expected_last_request_issued_ns')], ctx=Load())], ctx=Load()), ifs=[], is_async=0)])], keywords=[])), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='initial_scope', ctx=Store())], value=Name(id='scope', ctx=Load())), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='initial_deadline', ctx=Store())], value=BinOp(left=Call(func=Attribute(value=Name(id='time', ctx=Load()), attr='monotonic', ctx=Load()), args=[], keywords=[]), op=Add(), right=Attribute(value=Attribute(value=Name(id='context', ctx=Load()), attr='robot_client', ctx=Load()), attr='timeout', ctx=Load()))), FunctionDef(name='current', args=arguments(posonlyargs=[], args=[], kwonlyargs=[], kw_defaults=[], defaults=[]), body=[Assign(targets=[Name(id='age', ctx=Store())], value=BinOp(left=BinOp(left=BinOp(left=Subscript(value=Name(id='native', ctx=Load()), slice=Constant(value='effective_age_seconds'), ctx=Load()), op=Add(), right=Subscript(value=Name(id='bridge', ctx=Load()), slice=Constant(value='controller_status_round_trip_seconds'), ctx=Load())), op=Add(), right=Call(func=Attribute(value=Name(id='time', ctx=Load()), attr='monotonic', ctx=Load()), args=[], keywords=[])), op=Sub(), right=Name(id='received', ctx=Load()))), Assign(targets=[Name(id='interlock', ctx=Store())], value=Call(func=Attribute(value=Attribute(value=Name(id='context', ctx=Load()), attr='forward_interlock', ctx=Load()), attr='status', ctx=Load()), args=[], keywords=[])), Return(value=Call(func=Name(id='bool', ctx=Load()), args=[BoolOp(op=And(), values=[Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_initial_current', ctx=Load()), args=[], keywords=[]), Compare(left=Constant(value=0), ops=[LtE(), Lt()], comparators=[Name(id='age', ctx=Load()), Constant(value=0.25)]), Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Call(func=Attribute(value=Name(id='interlock', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='k', ctx=Load())], keywords=[]), ops=[Is()], comparators=[Constant(value=False)]), generators=[comprehension(target=Name(id='k', ctx=Store()), iter=Tuple(elts=[Constant(value='active_forward'), Constant(value='pending_forward'), Constant(value='stop_pending')], ctx=Load()), ifs=[], is_async=0)])], keywords=[]), Compare(left=Call(func=Attribute(value=Name(id='interlock', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='last_stop_error')], keywords=[]), ops=[Is()], comparators=[Constant(value=None)])])], keywords=[]))], decorator_list=[]), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='initial_response', ctx=Store())], value=Call(func=Attribute(value=Attribute(value=Name(id='context', ctx=Load()), attr='robot_client', ctx=Load()), attr='initial_child_stop', ctx=Load()), args=[Name(id='scope', ctx=Load())], keywords=[keyword(arg='dispatch_guard', value=Name(id='current', ctx=Load()))]))], orelse=[]), Assign(targets=[Name(id='checked', ctx=Store())], value=Call(func=Name(id='initial_child_stop_response', ctx=Load()), args=[Constant(value=200), Attribute(value=Name(id='self', ctx=Load()), attr='initial_response', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='initial_scope', ctx=Load())], keywords=[])), If(test=Compare(left=Call(func=Attribute(value=Name(id='checked', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='ok')], keywords=[]), ops=[IsNot()], comparators=[Constant(value=True)]), body=[Return(value=Call(func=Name(id='failed', ctx=Load()), args=[Call(func=Attribute(value=Name(id='checked', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='reason'), Constant(value='cooperative_initial_stop_receipt_invalid')], keywords=[])], keywords=[]))], orelse=[]), If(test=UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_initial_current', ctx=Load()), args=[], keywords=[])), body=[Return(value=Call(func=Name(id='failed', ctx=Load()), args=[Constant(value='cooperative_initial_stop_child_expired_after_ack')], keywords=[]))], orelse=[]), Assign(targets=[Name(id='certificate', ctx=Store())], value=Subscript(value=Name(id='checked', ctx=Load()), slice=Constant(value='stop_certificate'), ctx=Load())), Assign(targets=[Name(id='bridge', ctx=Store())], value=Call(func=Attribute(value=Name(id='context', ctx=Load()), attr='_marvin_bridge_ready_and_stopped', ctx=Load()), args=[], keywords=[])), Assign(targets=[Name(id='native', ctx=Store())], value=BoolOp(op=Or(), values=[Call(func=Attribute(value=Name(id='bridge', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='guarded_controller')], keywords=[]), Dict(keys=[], values=[])])), Assign(targets=[Name(id='boot', ctx=Store())], value=Call(func=Attribute(value=BoolOp(op=Or(), values=[Call(func=Attribute(value=Name(id='bridge', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='ownership_admission')], keywords=[]), Dict(keys=[], values=[])]), attr='get', ctx=Load()), args=[Constant(value='boot_id')], keywords=[])), If(test=BoolOp(op=Or(), values=[BoolOp(op=And(), values=[Compare(left=Name(id='boot', ctx=Load()), ops=[IsNot()], comparators=[Constant(value=None)]), Compare(left=Name(id='boot', ctx=Load()), ops=[NotEq()], comparators=[Subscript(value=Name(id='checked', ctx=Load()), slice=Constant(value='host_boot_id'), ctx=Load())])]), UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='fleet', ctx=Load()), attr='bridge_identity_current', ctx=Load()), args=[Attribute(value=Name(id='context', ctx=Load()), attr='robot_id', ctx=Load()), Name(id='bridge', ctx=Load()), Call(func=Name(id='dict', ctx=Load()), args=[], keywords=[keyword(arg='ok', value=Constant(value=True)), keyword(arg='robot_id', value=Attribute(value=Name(id='context', ctx=Load()), attr='robot_id', ctx=Load())), keyword(arg='guarded_controller', value=Name(id='native', ctx=Load()))]), Attribute(value=Name(id='self', ctx=Load()), attr='binding', ctx=Load())], keywords=[])), UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='context', ctx=Load()), attr='_marvin_interruption_stationary', ctx=Load()), args=[Name(id='bridge', ctx=Load()), Name(id='certificate', ctx=Load())], keywords=[])), Compare(left=Call(func=Attribute(value=Name(id='native', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='evaluated_ns'), UnaryOp(op=USub(), operand=Constant(value=1))], keywords=[]), ops=[Lt()], comparators=[Subscript(value=Name(id='certificate', ctx=Load()), slice=Constant(value='evaluated_ns'), ctx=Load())]), Call(func=Name(id='any', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Call(func=Attribute(value=Name(id='native', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='k', ctx=Load())], keywords=[]), ops=[NotEq()], comparators=[Call(func=Attribute(value=Name(id='certificate', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='k', ctx=Load())], keywords=[])]), generators=[comprehension(target=Name(id='k', ctx=Store()), iter=Tuple(elts=[Constant(value='generation'), Constant(value='sequence'), Constant(value='last_operation'), Constant(value='last_request_generation'), Constant(value='last_request_sequence'), Constant(value='last_request_issued_ns')], ctx=Load()), ifs=[], is_async=0)])], keywords=[])]), body=[Return(value=Call(func=Name(id='failed', ctx=Load()), args=[Constant(value='cooperative_initial_stop_zero_or_request_no_longer_current')], keywords=[]))], orelse=[]), Return(value=Call(func=Name(id='dict', ctx=Load()), args=[], keywords=[keyword(arg='ok', value=Constant(value=True)), keyword(arg='robot_id', value=Attribute(value=Name(id='context', ctx=Load()), attr='robot_id', ctx=Load())), keyword(arg='native_operation', value=Constant(value='STOP')), keyword(arg='action', value=Constant(value='verified_initial_child_stop')), keyword(arg='certificate_kind', value=Constant(value='initial_child_stop_v1')), keyword(arg='stop_result', value=Name(id='checked', ctx=Load())), keyword(arg='stop_certificate', value=Name(id='certificate', ctx=Load())), keyword(arg='bridge_after_stop', value=Name(id='bridge', ctx=Load())), keyword(arg='child_mission_id', value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='mission', ctx=Load()), attr='mission_id', ctx=Load())), keyword(arg='parent_mission_id', value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='mission', ctx=Load()), attr='parent_mission_id', ctx=Load()))]))], decorator_list=[])",
+    "stop_proof": "FunctionDef(name='stop_proof', args=arguments(posonlyargs=[], args=[arg(arg='self')], kwonlyargs=[arg(arg='retire')], kw_defaults=[Constant(value=False)], defaults=[]), body=[With(items=[withitem(context_expr=Attribute(value=Name(id='self', ctx=Load()), attr='condition', ctx=Load()))], body=[If(test=Name(id='retire', ctx=Load()), body=[Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='retired', ctx=Store())], value=Constant(value=True))], orelse=[]), If(test=UnaryOp(op=Not(), operand=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='condition', ctx=Load()), attr='wait_for', ctx=Load()), args=[Lambda(args=arguments(posonlyargs=[], args=[], kwonlyargs=[], kw_defaults=[], defaults=[]), body=BoolOp(op=And(), values=[UnaryOp(op=Not(), operand=Attribute(value=Name(id='self', ctx=Load()), attr='inflight', ctx=Load())), UnaryOp(op=Not(), operand=Attribute(value=Name(id='self', ctx=Load()), attr='stop_inflight', ctx=Load()))]))], keywords=[keyword(arg='timeout', value=Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='context', ctx=Load()), attr='robot_client', ctx=Load()), attr='timeout', ctx=Load()))])), body=[Return(value=Call(func=Name(id='dict', ctx=Load()), args=[], keywords=[keyword(arg='ok', value=Constant(value=False)), keyword(arg='reason', value=Constant(value='cooperative_bounded_request_not_drained'))]))], orelse=[]), If(test=BoolOp(op=Or(), values=[Attribute(value=Name(id='self', ctx=Load()), attr='transported', ctx=Load()), Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='response', ctx=Load()), ops=[IsNot()], comparators=[Constant(value=None)])]), body=[Return(value=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_bounded_stop_proof', ctx=Load()), args=[], keywords=[keyword(arg='retire', value=Name(id='retire', ctx=Load()))]))], orelse=[]), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='stop_inflight', ctx=Store())], value=Constant(value=True))]), Try(body=[Return(value=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_initial_stop_proof', ctx=Load()), args=[], keywords=[]))], handlers=[], orelse=[], finalbody=[With(items=[withitem(context_expr=Attribute(value=Name(id='self', ctx=Load()), attr='condition', ctx=Load()))], body=[Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='stop_inflight', ctx=Store())], value=Constant(value=False)), Expr(value=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='condition', ctx=Load()), attr='notify_all', ctx=Load()), args=[], keywords=[]))])])], decorator_list=[])",
+    "step_stop": "FunctionDef(name='step_stop', args=arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='native'), arg(arg='expected')], kwonlyargs=[], kw_defaults=[], defaults=[]), body=[If(test=UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='native', ctx=Load()), Name(id='dict', ctx=Load())], keywords=[])), body=[Return(value=Constant(value=None))], orelse=[]), If(test=BoolOp(op=And(), values=[Compare(left=Call(func=Attribute(value=Name(id='native', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='ok')], keywords=[]), ops=[Is()], comparators=[Constant(value=False)]), Compare(left=Call(func=Attribute(value=Name(id='native', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='forwarded')], keywords=[]), ops=[Is()], comparators=[Constant(value=False)]), Compare(left=Call(func=Attribute(value=Name(id='native', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='transport_attempted')], keywords=[]), ops=[Is()], comparators=[Constant(value=False)]), Compare(left=Call(func=Attribute(value=Name(id='native', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='delivery_uncertain')], keywords=[]), ops=[Is()], comparators=[Constant(value=False)]), Compare(left=Call(func=Attribute(value=Name(id='native', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='error')], keywords=[]), ops=[In()], comparators=[Set(elts=[Constant(value='cooperative_child_dispatch_retired'), Constant(value='motion_dispatch_preempted')])])]), body=[Assign(targets=[Name(id='proof', ctx=Store())], value=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='stop_proof', ctx=Load()), args=[], keywords=[])), Return(value=IfExp(test=Compare(left=Call(func=Attribute(value=Name(id='proof', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='ok')], keywords=[]), ops=[Is()], comparators=[Constant(value=True)]), body=Name(id='proof', ctx=Load()), orelse=Constant(value=None)))], orelse=[]), Assign(targets=[Name(id='checked', ctx=Store())], value=Call(func=Name(id='completed_response', ctx=Load()), args=[Call(func=Attribute(value=Name(id='native', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='http_status')], keywords=[]), Name(id='native', ctx=Load()), Name(id='expected', ctx=Load())], keywords=[])), Assign(targets=[Name(id='certificate', ctx=Store())], value=BoolOp(op=Or(), values=[Call(func=Attribute(value=Name(id='checked', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='stop_certificate')], keywords=[]), Dict(keys=[], values=[])])), With(items=[withitem(context_expr=Attribute(value=Name(id='self', ctx=Load()), attr='condition', ctx=Load()))], body=[Assign(targets=[Name(id='response', ctx=Store())], value=Attribute(value=Name(id='self', ctx=Load()), attr='response', ctx=Load())), Assign(targets=[Name(id='owned', ctx=Store())], value=BoolOp(op=And(), values=[UnaryOp(op=Not(), operand=Attribute(value=Name(id='self', ctx=Load()), attr='inflight', ctx=Load())), Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='response', ctx=Load()), Name(id='dict', ctx=Load())], keywords=[]), Compare(left=Call(func=Attribute(value=Name(id='response', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='stop_certificate')], keywords=[]), ops=[Eq()], comparators=[Name(id='certificate', ctx=Load())])]))]), If(test=BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Name(id='owned', ctx=Load())), Compare(left=Call(func=Attribute(value=Name(id='checked', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='ok')], keywords=[]), ops=[IsNot()], comparators=[Constant(value=True)]), Compare(left=Call(func=Attribute(value=Name(id='certificate', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='last_operation')], keywords=[]), ops=[NotEq()], comparators=[Constant(value=3)]), Compare(left=Call(func=Attribute(value=Name(id='certificate', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='last_request_issued_ns'), Constant(value=0)], keywords=[]), ops=[Lt()], comparators=[Call(func=Attribute(value=Name(id='checked', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='deadline_ns'), Constant(value=1)], keywords=[])])]), body=[Return(value=Constant(value=None))], orelse=[]), Assign(targets=[Name(id='binding', ctx=Store())], value=BoolOp(op=Or(), values=[Call(func=Name(id='getattr', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='context', ctx=Load()), Constant(value='_cooperative_binding'), Constant(value=None)], keywords=[]), Dict(keys=[], values=[])])), If(test=BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Name(id='binding', ctx=Load())), Call(func=Name(id='any', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Call(func=Attribute(value=Name(id='certificate', ctx=Load()), attr='get', ctx=Load()), args=[Name(id='k', ctx=Load())], keywords=[]), ops=[NotEq()], comparators=[Name(id='v', ctx=Load())]), generators=[comprehension(target=Tuple(elts=[Name(id='k', ctx=Store()), Name(id='v', ctx=Store())], ctx=Store()), iter=Call(func=Attribute(value=Name(id='binding', ctx=Load()), attr='items', ctx=Load()), args=[], keywords=[]), ifs=[], is_async=0)])], keywords=[])]), body=[Return(value=Constant(value=None))], orelse=[]), Return(value=Name(id='native', ctx=Load()))], decorator_list=[])",
+    "motion": "FunctionDef(name='motion', args=arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='original')], vararg=arg(arg='args'), kwonlyargs=[], kw_defaults=[], kwarg=arg(arg='kwargs'), defaults=[]), body=[With(items=[withitem(context_expr=Attribute(value=Name(id='self', ctx=Load()), attr='condition', ctx=Load()))], body=[If(test=BoolOp(op=Or(), values=[Attribute(value=Name(id='self', ctx=Load()), attr='retired', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='inflight', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='stop_inflight', ctx=Load()), UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='lease', ctx=Load()), args=[], keywords=[]))]), body=[Return(value=Call(func=Name(id='dict', ctx=Load()), args=[], keywords=[keyword(arg='ok', value=Constant(value=False)), keyword(arg='forwarded', value=Constant(value=False)), keyword(arg='transport_attempted', value=Constant(value=False)), keyword(arg='delivery_uncertain', value=Constant(value=False)), keyword(arg='error', value=Constant(value='cooperative_child_dispatch_retired'))]))], orelse=[]), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='inflight', ctx=Store())], value=Constant(value=True))]), Assign(targets=[Name(id='response', ctx=Store())], value=Constant(value=None)), Try(body=[Assign(targets=[Name(id='response', ctx=Store())], value=Call(func=Name(id='original', ctx=Load()), args=[Starred(value=Name(id='args', ctx=Load()), ctx=Load())], keywords=[keyword(value=Name(id='kwargs', ctx=Load()))])), Return(value=Name(id='response', ctx=Load()))], handlers=[], orelse=[], finalbody=[With(items=[withitem(context_expr=Attribute(value=Name(id='self', ctx=Load()), attr='condition', ctx=Load()))], body=[Assign(targets=[Name(id='no_transport', ctx=Store())], value=BoolOp(op=And(), values=[Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='response', ctx=Load()), Name(id='dict', ctx=Load())], keywords=[]), Compare(left=Call(func=Attribute(value=Name(id='response', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='transport_attempted')], keywords=[]), ops=[Is()], comparators=[Constant(value=False)]), Compare(left=Call(func=Attribute(value=Name(id='response', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='delivery_uncertain')], keywords=[]), ops=[Is()], comparators=[Constant(value=False)]), Compare(left=Call(func=Attribute(value=Name(id='response', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='forwarded')], keywords=[]), ops=[Is()], comparators=[Constant(value=False)])])), If(test=UnaryOp(op=Not(), operand=Name(id='no_transport', ctx=Load())), body=[Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='transported', ctx=Store())], value=Constant(value=True)), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='response', ctx=Store())], value=Call(func=Attribute(value=Name(id='copy', ctx=Load()), attr='deepcopy', ctx=Load()), args=[Name(id='response', ctx=Load())], keywords=[]))], orelse=[]), Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='inflight', ctx=Store())], value=Constant(value=False)), Expr(value=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='condition', ctx=Load()), attr='notify_all', ctx=Load()), args=[], keywords=[]))])])], decorator_list=[])"
+  }
+}

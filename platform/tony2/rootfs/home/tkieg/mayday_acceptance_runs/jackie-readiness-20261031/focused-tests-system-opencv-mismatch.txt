@@ -1,0 +1,2600 @@
+........FF.................FFFFFFF...FFF...FFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 54%]
+F.FFFFFFFFFFFFF..FFFFFFF..FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.F              [100%]
+=================================== FAILURES ===================================
+___ test_bound_context_uses_actual_apriltag_observer_with_own_camera[mayday] ___
+
+setup = (<runtime.CognitiveRuntime object at 0x71adcbd72380>, <cooperative_find_marvin.FindMarvinFleet object at 0x71adcb6ba710>, [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adcb6b9ea0>
+robot = 'mayday'
+
+    @pytest.mark.parametrize('robot', ['mayday', 'jackie'])
+    def test_bound_context_uses_actual_apriltag_observer_with_own_camera(setup, monkeypatch, robot):
+        rt, fleet, requests = setup
+        context = FindMarvinExecutionContext(rt, robot, fleet.config[robot])
+        urls = []
+        from test_marvin_apriltag import frame, image
+        count = [0]
+        def fetch(camera):
+            urls.append(camera.camera_url)
+            count[0] += 1
+            return frame(image(size=60), stamp=count[0])
+        monkeypatch.setattr('semantic_vision.SemanticVisionClient.fetch_frame', fetch)
+        context.lease = lambda: True
+        context._behavior_execution_generation = context._control_generation
+        context.behavior_manager.set_marvin_target_mode('apriltag')
+>       result = context.behavior_manager._observe_marvin_apriltag()['preview_result']
+
+test_find_marvin_fleet_integration.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+behavior_manager.py:2682: in _observe_marvin_apriltag
+    observer = AprilTagObserver(camera.fetch_frame,
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adcb6bb130>
+calibration = {'arrival_method': 'stationary_apparent_size', 'calibration_scope': 'Same camera/lens/focus, 640x480 source and 80mm m...d-approach apparent size, not a certified metric distance.', 'captured_reference_frames': 20, 'image_height': 480, ...}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+___ test_bound_context_uses_actual_apriltag_observer_with_own_camera[jackie] ___
+
+setup = (<runtime.CognitiveRuntime object at 0x71adcba8d120>, <cooperative_find_marvin.FindMarvinFleet object at 0x71adcba8e860>, [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adcba8f0a0>
+robot = 'jackie'
+
+    @pytest.mark.parametrize('robot', ['mayday', 'jackie'])
+    def test_bound_context_uses_actual_apriltag_observer_with_own_camera(setup, monkeypatch, robot):
+        rt, fleet, requests = setup
+        context = FindMarvinExecutionContext(rt, robot, fleet.config[robot])
+        urls = []
+        from test_marvin_apriltag import frame, image
+        count = [0]
+        def fetch(camera):
+            urls.append(camera.camera_url)
+            count[0] += 1
+            return frame(image(size=60), stamp=count[0])
+        monkeypatch.setattr('semantic_vision.SemanticVisionClient.fetch_frame', fetch)
+        context.lease = lambda: True
+        context._behavior_execution_generation = context._control_generation
+        context.behavior_manager.set_marvin_target_mode('apriltag')
+>       result = context.behavior_manager._observe_marvin_apriltag()['preview_result']
+
+test_find_marvin_fleet_integration.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+behavior_manager.py:2682: in _observe_marvin_apriltag
+    observer = AprilTagObserver(camera.fetch_frame,
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adcba8ea10>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_ test_first_verified_acquisition_latches_leader_and_requires_drained_zero_peer[mayday] _
+
+setup = (<runtime.CognitiveRuntime object at 0x71adcb83f250>, <cooperative_find_marvin.FindMarvinFleet object at 0x71adcbf5d990>, [])
+leader = 'mayday'
+
+    @pytest.mark.parametrize('leader', ['mayday', 'jackie'])
+    def test_first_verified_acquisition_latches_leader_and_requires_drained_zero_peer(setup, leader):
+        rt, fleet, _ = setup
+        parent = active(rt)
+        run = CooperativeRun(fleet, parent, rt._control_generation)
+        fleet.job = run
+        follower = next(r for r in ('mayday', 'jackie') if r != leader)
+        child = create_mission('FIND_OBJECT', target='marvin')
+        child.robot_id, child.parent_mission_id = leader, parent.mission_id
+        order = []
+        def stop(robot):
+            order.append(('stop', robot)); run.done[robot].set(); return dict(ok=True)
+        fleet.stop_robot = stop
+        fleet.certify_zero = lambda robot: (order.append(('zero', robot)) or dict(ok=True))
+>       assert run.acquire(leader, child, observe(size=60), lambda: True)
+
+test_find_marvin_fleet_integration.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 60
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_ test_first_verified_acquisition_latches_leader_and_requires_drained_zero_peer[jackie] _
+
+setup = (<runtime.CognitiveRuntime object at 0x71adcbca75b0>, <cooperative_find_marvin.FindMarvinFleet object at 0x71adcbca5330>, [])
+leader = 'jackie'
+
+    @pytest.mark.parametrize('leader', ['mayday', 'jackie'])
+    def test_first_verified_acquisition_latches_leader_and_requires_drained_zero_peer(setup, leader):
+        rt, fleet, _ = setup
+        parent = active(rt)
+        run = CooperativeRun(fleet, parent, rt._control_generation)
+        fleet.job = run
+        follower = next(r for r in ('mayday', 'jackie') if r != leader)
+        child = create_mission('FIND_OBJECT', target='marvin')
+        child.robot_id, child.parent_mission_id = leader, parent.mission_id
+        order = []
+        def stop(robot):
+            order.append(('stop', robot)); run.done[robot].set(); return dict(ok=True)
+        fleet.stop_robot = stop
+        fleet.certify_zero = lambda robot: (order.append(('zero', robot)) or dict(ok=True))
+>       assert run.acquire(leader, child, observe(size=60), lambda: True)
+
+test_find_marvin_fleet_integration.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 60
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+______________ test_election_and_approach_fail_closed[stale_tag] _______________
+
+setup = (<runtime.CognitiveRuntime object at 0x71adcb4b53f0>, <cooperative_find_marvin.FindMarvinFleet object at 0x71adcb4b51e0>, [])
+fault = 'stale_tag'
+
+    @pytest.mark.parametrize('fault', ['stale_tag', 'wrong_child', 'cancelled', 'stop_failure', 'zero_failure'])
+    def test_election_and_approach_fail_closed(setup, fault):
+        rt, fleet, _ = setup
+        parent = active(rt)
+        run = CooperativeRun(fleet, parent, rt._control_generation); fleet.job = run
+        child = create_mission('FIND_OBJECT', target='marvin')
+        child.robot_id, child.parent_mission_id = 'mayday', parent.mission_id
+>       pair = observe(size=60)
+
+test_find_marvin_fleet_integration.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 60
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_____________ test_election_and_approach_fail_closed[wrong_child] ______________
+
+setup = (<runtime.CognitiveRuntime object at 0x71adcb5679a0>, <cooperative_find_marvin.FindMarvinFleet object at 0x71adcb565ea0>, [])
+fault = 'wrong_child'
+
+    @pytest.mark.parametrize('fault', ['stale_tag', 'wrong_child', 'cancelled', 'stop_failure', 'zero_failure'])
+    def test_election_and_approach_fail_closed(setup, fault):
+        rt, fleet, _ = setup
+        parent = active(rt)
+        run = CooperativeRun(fleet, parent, rt._control_generation); fleet.job = run
+        child = create_mission('FIND_OBJECT', target='marvin')
+        child.robot_id, child.parent_mission_id = 'mayday', parent.mission_id
+>       pair = observe(size=60)
+
+test_find_marvin_fleet_integration.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 60
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+______________ test_election_and_approach_fail_closed[cancelled] _______________
+
+setup = (<runtime.CognitiveRuntime object at 0x71adcc017af0>, <cooperative_find_marvin.FindMarvinFleet object at 0x71adcc0158a0>, [])
+fault = 'cancelled'
+
+    @pytest.mark.parametrize('fault', ['stale_tag', 'wrong_child', 'cancelled', 'stop_failure', 'zero_failure'])
+    def test_election_and_approach_fail_closed(setup, fault):
+        rt, fleet, _ = setup
+        parent = active(rt)
+        run = CooperativeRun(fleet, parent, rt._control_generation); fleet.job = run
+        child = create_mission('FIND_OBJECT', target='marvin')
+        child.robot_id, child.parent_mission_id = 'mayday', parent.mission_id
+>       pair = observe(size=60)
+
+test_find_marvin_fleet_integration.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 60
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_____________ test_election_and_approach_fail_closed[stop_failure] _____________
+
+setup = (<runtime.CognitiveRuntime object at 0x71adcba9b7f0>, <cooperative_find_marvin.FindMarvinFleet object at 0x71adcba9bfa0>, [])
+fault = 'stop_failure'
+
+    @pytest.mark.parametrize('fault', ['stale_tag', 'wrong_child', 'cancelled', 'stop_failure', 'zero_failure'])
+    def test_election_and_approach_fail_closed(setup, fault):
+        rt, fleet, _ = setup
+        parent = active(rt)
+        run = CooperativeRun(fleet, parent, rt._control_generation); fleet.job = run
+        child = create_mission('FIND_OBJECT', target='marvin')
+        child.robot_id, child.parent_mission_id = 'mayday', parent.mission_id
+>       pair = observe(size=60)
+
+test_find_marvin_fleet_integration.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 60
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_____________ test_election_and_approach_fail_closed[zero_failure] _____________
+
+setup = (<runtime.CognitiveRuntime object at 0x71adcba3e9e0>, <cooperative_find_marvin.FindMarvinFleet object at 0x71adcba3db40>, [])
+fault = 'zero_failure'
+
+    @pytest.mark.parametrize('fault', ['stale_tag', 'wrong_child', 'cancelled', 'stop_failure', 'zero_failure'])
+    def test_election_and_approach_fail_closed(setup, fault):
+        rt, fleet, _ = setup
+        parent = active(rt)
+        run = CooperativeRun(fleet, parent, rt._control_generation); fleet.job = run
+        child = create_mission('FIND_OBJECT', target='marvin')
+        child.robot_id, child.parent_mission_id = 'mayday', parent.mission_id
+>       pair = observe(size=60)
+
+test_find_marvin_fleet_integration.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 60
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_ test_full_parent_runs_independent_workers_then_only_leader_approaches[mayday] _
+
+setup = (<runtime.CognitiveRuntime object at 0x71adcbf359c0>, <cooperative_find_marvin.FindMarvinFleet object at 0x71adcbf35fc0>, [])
+leader = 'mayday'
+
+    @pytest.mark.parametrize('leader', ['mayday', 'jackie'])
+    def test_full_parent_runs_independent_workers_then_only_leader_approaches(setup, leader):
+        rt, fleet, _ = setup
+        parent = active(rt)
+        fleet._execution_readiness = lambda parent: []  # Synthetic admitted unit-test fixture.
+        started = {r: threading.Event() for r in ('mayday', 'jackie')}
+        events = []
+        def context(robot):
+            def execute(child, lease, gate):
+                assert child.robot_id == robot and child.parent_mission_id == parent.mission_id
+                events.append(('search', robot)); started[robot].set()
+                assert all(e.wait(2) for e in started.values())
+                if robot != leader:
+                    # The actual controller loop checks the same irrevocable lease.
+                    while lease():
+                        if not fleet.job.cancelled[robot].wait(.01): continue
+                    return dict(ok=False, state='STOPPED', arrived_at_marvin=False)
+                assert gate(child, observe(size=60), lease)
+                assert fleet.job.done[fleet.job.follower].is_set()
+                assert fleet.job.follower_stop['ok']
+                events.append(('approach', robot))
+                return dict(ok=True, completed=True, state='SAFE_APPROACH_COMPLETE',
+                    safe_approach_complete=True, arrived_at_marvin=False)
+            return SimpleNamespace(execute_child=execute)
+        fleet.context = context
+        fleet.stop_robot = lambda robot: (events.append(('stop', robot)) or dict(ok=True))
+        fleet.certify_zero = lambda robot: dict(ok=True)
+>       result = fleet.execute(parent, rt._control_generation)
+
+test_find_marvin_fleet_integration.py:294: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cooperative_find_marvin.py:364: in execute
+    results = {r: f.result() for r, f in futures.items()}
+cooperative_find_marvin.py:364: in <dictcomp>
+    results = {r: f.result() for r, f in futures.items()}
+/usr/lib/python3.10/concurrent/futures/_base.py:458: in result
+    return self.__get_result()
+/usr/lib/python3.10/concurrent/futures/_base.py:403: in __get_result
+    raise self._exception
+/usr/lib/python3.10/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+cooperative_find_marvin.py:340: in one
+    result = self.context(robot).execute_child(child, lambda: run.current(robot),
+test_find_marvin_fleet_integration.py:284: in execute
+    assert gate(child, observe(size=60), lease)
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 60
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_ test_full_parent_runs_independent_workers_then_only_leader_approaches[jackie] _
+
+setup = (<runtime.CognitiveRuntime object at 0x71adcbbadf00>, <cooperative_find_marvin.FindMarvinFleet object at 0x71adcbbafd60>, [])
+leader = 'jackie'
+
+    @pytest.mark.parametrize('leader', ['mayday', 'jackie'])
+    def test_full_parent_runs_independent_workers_then_only_leader_approaches(setup, leader):
+        rt, fleet, _ = setup
+        parent = active(rt)
+        fleet._execution_readiness = lambda parent: []  # Synthetic admitted unit-test fixture.
+        started = {r: threading.Event() for r in ('mayday', 'jackie')}
+        events = []
+        def context(robot):
+            def execute(child, lease, gate):
+                assert child.robot_id == robot and child.parent_mission_id == parent.mission_id
+                events.append(('search', robot)); started[robot].set()
+                assert all(e.wait(2) for e in started.values())
+                if robot != leader:
+                    # The actual controller loop checks the same irrevocable lease.
+                    while lease():
+                        if not fleet.job.cancelled[robot].wait(.01): continue
+                    return dict(ok=False, state='STOPPED', arrived_at_marvin=False)
+                assert gate(child, observe(size=60), lease)
+                assert fleet.job.done[fleet.job.follower].is_set()
+                assert fleet.job.follower_stop['ok']
+                events.append(('approach', robot))
+                return dict(ok=True, completed=True, state='SAFE_APPROACH_COMPLETE',
+                    safe_approach_complete=True, arrived_at_marvin=False)
+            return SimpleNamespace(execute_child=execute)
+        fleet.context = context
+        fleet.stop_robot = lambda robot: (events.append(('stop', robot)) or dict(ok=True))
+        fleet.certify_zero = lambda robot: dict(ok=True)
+>       result = fleet.execute(parent, rt._control_generation)
+
+test_find_marvin_fleet_integration.py:294: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cooperative_find_marvin.py:364: in execute
+    results = {r: f.result() for r, f in futures.items()}
+cooperative_find_marvin.py:364: in <dictcomp>
+    results = {r: f.result() for r, f in futures.items()}
+/usr/lib/python3.10/concurrent/futures/_base.py:451: in result
+    return self.__get_result()
+/usr/lib/python3.10/concurrent/futures/_base.py:403: in __get_result
+    raise self._exception
+/usr/lib/python3.10/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+cooperative_find_marvin.py:340: in one
+    result = self.context(robot).execute_child(child, lambda: run.current(robot),
+test_find_marvin_fleet_integration.py:284: in execute
+    assert gate(child, observe(size=60), lease)
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 60
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+___________ test_simultaneous_acquisitions_elect_exactly_one_leader ____________
+
+setup = (<runtime.CognitiveRuntime object at 0x71adcb9a7e50>, <cooperative_find_marvin.FindMarvinFleet object at 0x71adcb9a5480>, [])
+
+    def test_simultaneous_acquisitions_elect_exactly_one_leader(setup):
+        rt, fleet, _ = setup
+        parent = active(rt)
+        run = CooperativeRun(fleet, parent, rt._control_generation); fleet.job = run
+        barrier = threading.Barrier(2)
+        fleet.stop_robot = lambda robot: dict(ok=True)
+        fleet.certify_zero = lambda robot: dict(ok=True)
+        results = {}
+>       pairs = {r: observe(size=60) for r in ('mayday', 'jackie')}
+
+test_find_marvin_fleet_integration.py:312: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_find_marvin_fleet_integration.py:312: in <dictcomp>
+    pairs = {r: observe(size=60) for r in ('mayday', 'jackie')}
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 60
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+________ test_real_native_stationary_marker_decodes_and_stool_does_not _________
+
+    def test_real_native_stationary_marker_decodes_and_stool_does_not():
+>       d=AprilTagDetector({});tag=d.detect(frame((F/'marvin-id0.jpg').read_bytes()))
+
+test_marvin_apriltag.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adcbd03550>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_____________ test_other_ids_or_no_tag_do_not_establish_marvin[1] ______________
+
+marker = 1
+
+    @pytest.mark.parametrize('marker',[1,2,100,None])
+    def test_other_ids_or_no_tag_do_not_establish_marvin(marker):
+>       r=AprilTagDetector({}).detect(frame(image(marker)))
+
+test_marvin_apriltag.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adcbbacfa0>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_____________ test_other_ids_or_no_tag_do_not_establish_marvin[2] ______________
+
+marker = 2
+
+    @pytest.mark.parametrize('marker',[1,2,100,None])
+    def test_other_ids_or_no_tag_do_not_establish_marvin(marker):
+>       r=AprilTagDetector({}).detect(frame(image(marker)))
+
+test_marvin_apriltag.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adcbce2b60>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+____________ test_other_ids_or_no_tag_do_not_establish_marvin[100] _____________
+
+marker = 100
+
+    @pytest.mark.parametrize('marker',[1,2,100,None])
+    def test_other_ids_or_no_tag_do_not_establish_marvin(marker):
+>       r=AprilTagDetector({}).detect(frame(image(marker)))
+
+test_marvin_apriltag.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adcc086e60>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+____________ test_other_ids_or_no_tag_do_not_establish_marvin[None] ____________
+
+marker = None
+
+    @pytest.mark.parametrize('marker',[1,2,100,None])
+    def test_other_ids_or_no_tag_do_not_establish_marvin(marker):
+>       r=AprilTagDetector({}).detect(frame(image(marker)))
+
+test_marvin_apriltag.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adcb97ee60>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+__________________ test_tag_rotations_keep_id_and_corners[0] ___________________
+
+rotation = 0
+
+    @pytest.mark.parametrize('rotation',[0,1,2,3])
+    def test_tag_rotations_keep_id_and_corners(rotation):
+>       marker=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),0,100)
+E       AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:88: AttributeError
+__________________ test_tag_rotations_keep_id_and_corners[1] ___________________
+
+rotation = 1
+
+    @pytest.mark.parametrize('rotation',[0,1,2,3])
+    def test_tag_rotations_keep_id_and_corners(rotation):
+>       marker=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),0,100)
+E       AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:88: AttributeError
+__________________ test_tag_rotations_keep_id_and_corners[2] ___________________
+
+rotation = 2
+
+    @pytest.mark.parametrize('rotation',[0,1,2,3])
+    def test_tag_rotations_keep_id_and_corners(rotation):
+>       marker=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),0,100)
+E       AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:88: AttributeError
+__________________ test_tag_rotations_keep_id_and_corners[3] ___________________
+
+rotation = 3
+
+    @pytest.mark.parametrize('rotation',[0,1,2,3])
+    def test_tag_rotations_keep_id_and_corners(rotation):
+>       marker=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),0,100)
+E       AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:88: AttributeError
+______ test_marker_center_drives_existing_band[100-VISUAL_READY_TO_ALIGN] ______
+
+center = 100, decision = 'VISUAL_READY_TO_ALIGN'
+
+    @pytest.mark.parametrize('center,decision',[(100,'VISUAL_READY_TO_ALIGN'),(128,'VISUAL_READY_TO_APPROACH'),
+        (200,'VISUAL_READY_TO_APPROACH'),(320,'VISUAL_READY_TO_APPROACH'),(440,'VISUAL_READY_TO_APPROACH'),(513,'VISUAL_READY_TO_ALIGN'),(550,'VISUAL_READY_TO_ALIGN')])
+    def test_marker_center_drives_existing_band(center,decision):
+        # Pixel detection is subpixel; test exact boundary below on a strict decoded certificate.
+>       p=observe(center=center)
+
+test_marvin_apriltag.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 100, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+____ test_marker_center_drives_existing_band[128-VISUAL_READY_TO_APPROACH] _____
+
+center = 128, decision = 'VISUAL_READY_TO_APPROACH'
+
+    @pytest.mark.parametrize('center,decision',[(100,'VISUAL_READY_TO_ALIGN'),(128,'VISUAL_READY_TO_APPROACH'),
+        (200,'VISUAL_READY_TO_APPROACH'),(320,'VISUAL_READY_TO_APPROACH'),(440,'VISUAL_READY_TO_APPROACH'),(513,'VISUAL_READY_TO_ALIGN'),(550,'VISUAL_READY_TO_ALIGN')])
+    def test_marker_center_drives_existing_band(center,decision):
+        # Pixel detection is subpixel; test exact boundary below on a strict decoded certificate.
+>       p=observe(center=center)
+
+test_marvin_apriltag.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 128, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+____ test_marker_center_drives_existing_band[200-VISUAL_READY_TO_APPROACH] _____
+
+center = 200, decision = 'VISUAL_READY_TO_APPROACH'
+
+    @pytest.mark.parametrize('center,decision',[(100,'VISUAL_READY_TO_ALIGN'),(128,'VISUAL_READY_TO_APPROACH'),
+        (200,'VISUAL_READY_TO_APPROACH'),(320,'VISUAL_READY_TO_APPROACH'),(440,'VISUAL_READY_TO_APPROACH'),(513,'VISUAL_READY_TO_ALIGN'),(550,'VISUAL_READY_TO_ALIGN')])
+    def test_marker_center_drives_existing_band(center,decision):
+        # Pixel detection is subpixel; test exact boundary below on a strict decoded certificate.
+>       p=observe(center=center)
+
+test_marvin_apriltag.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 200, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+____ test_marker_center_drives_existing_band[320-VISUAL_READY_TO_APPROACH] _____
+
+center = 320, decision = 'VISUAL_READY_TO_APPROACH'
+
+    @pytest.mark.parametrize('center,decision',[(100,'VISUAL_READY_TO_ALIGN'),(128,'VISUAL_READY_TO_APPROACH'),
+        (200,'VISUAL_READY_TO_APPROACH'),(320,'VISUAL_READY_TO_APPROACH'),(440,'VISUAL_READY_TO_APPROACH'),(513,'VISUAL_READY_TO_ALIGN'),(550,'VISUAL_READY_TO_ALIGN')])
+    def test_marker_center_drives_existing_band(center,decision):
+        # Pixel detection is subpixel; test exact boundary below on a strict decoded certificate.
+>       p=observe(center=center)
+
+test_marvin_apriltag.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+____ test_marker_center_drives_existing_band[440-VISUAL_READY_TO_APPROACH] _____
+
+center = 440, decision = 'VISUAL_READY_TO_APPROACH'
+
+    @pytest.mark.parametrize('center,decision',[(100,'VISUAL_READY_TO_ALIGN'),(128,'VISUAL_READY_TO_APPROACH'),
+        (200,'VISUAL_READY_TO_APPROACH'),(320,'VISUAL_READY_TO_APPROACH'),(440,'VISUAL_READY_TO_APPROACH'),(513,'VISUAL_READY_TO_ALIGN'),(550,'VISUAL_READY_TO_ALIGN')])
+    def test_marker_center_drives_existing_band(center,decision):
+        # Pixel detection is subpixel; test exact boundary below on a strict decoded certificate.
+>       p=observe(center=center)
+
+test_marvin_apriltag.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 440, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+______ test_marker_center_drives_existing_band[513-VISUAL_READY_TO_ALIGN] ______
+
+center = 513, decision = 'VISUAL_READY_TO_ALIGN'
+
+    @pytest.mark.parametrize('center,decision',[(100,'VISUAL_READY_TO_ALIGN'),(128,'VISUAL_READY_TO_APPROACH'),
+        (200,'VISUAL_READY_TO_APPROACH'),(320,'VISUAL_READY_TO_APPROACH'),(440,'VISUAL_READY_TO_APPROACH'),(513,'VISUAL_READY_TO_ALIGN'),(550,'VISUAL_READY_TO_ALIGN')])
+    def test_marker_center_drives_existing_band(center,decision):
+        # Pixel detection is subpixel; test exact boundary below on a strict decoded certificate.
+>       p=observe(center=center)
+
+test_marvin_apriltag.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 513, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+______ test_marker_center_drives_existing_band[550-VISUAL_READY_TO_ALIGN] ______
+
+center = 550, decision = 'VISUAL_READY_TO_ALIGN'
+
+    @pytest.mark.parametrize('center,decision',[(100,'VISUAL_READY_TO_ALIGN'),(128,'VISUAL_READY_TO_APPROACH'),
+        (200,'VISUAL_READY_TO_APPROACH'),(320,'VISUAL_READY_TO_APPROACH'),(440,'VISUAL_READY_TO_APPROACH'),(513,'VISUAL_READY_TO_ALIGN'),(550,'VISUAL_READY_TO_ALIGN')])
+    def test_marker_center_drives_existing_band(center,decision):
+        # Pixel detection is subpixel; test exact boundary below on a strict decoded certificate.
+>       p=observe(center=center)
+
+test_marvin_apriltag.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 550, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_________ test_no_gemini_yolo_or_old_semantic_episode_in_apriltag_mode _________
+
+    def test_no_gemini_yolo_or_old_semantic_episode_in_apriltag_mode():
+        class NoIO:
+            world_model=None
+            def __getattr__(self,n):raise AssertionError('Unexpected IO: '+n)
+        b=BehaviorManager(robot_client=NoIO(),semantic_vision=NoIO(),vision_adapter=NoIO())
+        b.set_marvin_target_mode('apriltag')
+>       frames=[frame(stamp=i)for i in range(1,7)]
+
+test_marvin_apriltag.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:114: in <listcomp>
+    frames=[frame(stamp=i)for i in range(1,7)]
+test_marvin_apriltag.py:59: in frame
+    if data is None:data=image()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+____________ test_cached_or_expired_camera_never_authorizes_forward ____________
+
+    def test_cached_or_expired_camera_never_authorizes_forward():
+>       observer=AprilTagObserver(lambda:frame(stamp=1),calibration={},timeout_seconds=.03,poll_seconds=.001)
+
+test_marvin_apriltag.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adcb7f2530>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_________ test_cancellation_during_bounded_acquisition_has_no_identity _________
+
+    def test_cancellation_during_bounded_acquisition_has_no_identity():
+        def cancel():raise RuntimeError('cancelled')
+        with pytest.raises(RuntimeError,match='cancelled'):
+>           AprilTagObserver(lambda:pytest.fail('Cancelled observation fetched camera')).observe(guard=cancel)
+
+test_marvin_apriltag.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adcbd00c70>
+calibration = None
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+______________ test_repeated_id0_is_ambiguous_not_nearest_target _______________
+
+    def test_repeated_id0_is_ambiguous_not_nearest_target():
+>       a=image(center=200);tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),0,100)
+
+test_marvin_apriltag.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 200, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_______________ test_loss_and_reacquisition_require_current_id0 ________________
+
+    def test_loss_and_reacquisition_require_current_id0():
+>       frames=[frame(image(marker=m),stamp=i)for i,m in enumerate([0,0,None,None,1,1,0,0],1)]
+
+test_marvin_apriltag.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:146: in <listcomp>
+    frames=[frame(image(marker=m),stamp=i)for i,m in enumerate([0,0,None,None,1,1,0,0],1)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+______ test_incomplete_metric_calibration_never_becomes_arrival[missing] _______
+
+fault = 'missing'
+
+    @pytest.mark.parametrize('fault',['missing','dimensions','distortion','transform','size','provenance','uncertainty'])
+    def test_incomplete_metric_calibration_never_becomes_arrival(fault):
+        c=calibration()
+        if fault=='missing':c={}
+        if fault=='dimensions':c['image_width']=1280
+        if fault=='distortion':c.pop('distortion_coefficients')
+        if fault=='transform':c['base_from_camera'][0][0]=1
+        if fault=='size':c['marker_length_m']=.100
+        if fault=='provenance':c['verified']=False
+        if fault=='uncertainty':c['distance_uncertainty_m']=None
+        assert not calibration_valid(c,640,480)
+>       p=observe(cal=c,size=130)
+
+test_marvin_apriltag.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_____ test_incomplete_metric_calibration_never_becomes_arrival[dimensions] _____
+
+fault = 'dimensions'
+
+    @pytest.mark.parametrize('fault',['missing','dimensions','distortion','transform','size','provenance','uncertainty'])
+    def test_incomplete_metric_calibration_never_becomes_arrival(fault):
+        c=calibration()
+        if fault=='missing':c={}
+        if fault=='dimensions':c['image_width']=1280
+        if fault=='distortion':c.pop('distortion_coefficients')
+        if fault=='transform':c['base_from_camera'][0][0]=1
+        if fault=='size':c['marker_length_m']=.100
+        if fault=='provenance':c['verified']=False
+        if fault=='uncertainty':c['distance_uncertainty_m']=None
+        assert not calibration_valid(c,640,480)
+>       p=observe(cal=c,size=130)
+
+test_marvin_apriltag.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_____ test_incomplete_metric_calibration_never_becomes_arrival[distortion] _____
+
+fault = 'distortion'
+
+    @pytest.mark.parametrize('fault',['missing','dimensions','distortion','transform','size','provenance','uncertainty'])
+    def test_incomplete_metric_calibration_never_becomes_arrival(fault):
+        c=calibration()
+        if fault=='missing':c={}
+        if fault=='dimensions':c['image_width']=1280
+        if fault=='distortion':c.pop('distortion_coefficients')
+        if fault=='transform':c['base_from_camera'][0][0]=1
+        if fault=='size':c['marker_length_m']=.100
+        if fault=='provenance':c['verified']=False
+        if fault=='uncertainty':c['distance_uncertainty_m']=None
+        assert not calibration_valid(c,640,480)
+>       p=observe(cal=c,size=130)
+
+test_marvin_apriltag.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_____ test_incomplete_metric_calibration_never_becomes_arrival[transform] ______
+
+fault = 'transform'
+
+    @pytest.mark.parametrize('fault',['missing','dimensions','distortion','transform','size','provenance','uncertainty'])
+    def test_incomplete_metric_calibration_never_becomes_arrival(fault):
+        c=calibration()
+        if fault=='missing':c={}
+        if fault=='dimensions':c['image_width']=1280
+        if fault=='distortion':c.pop('distortion_coefficients')
+        if fault=='transform':c['base_from_camera'][0][0]=1
+        if fault=='size':c['marker_length_m']=.100
+        if fault=='provenance':c['verified']=False
+        if fault=='uncertainty':c['distance_uncertainty_m']=None
+        assert not calibration_valid(c,640,480)
+>       p=observe(cal=c,size=130)
+
+test_marvin_apriltag.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+________ test_incomplete_metric_calibration_never_becomes_arrival[size] ________
+
+fault = 'size'
+
+    @pytest.mark.parametrize('fault',['missing','dimensions','distortion','transform','size','provenance','uncertainty'])
+    def test_incomplete_metric_calibration_never_becomes_arrival(fault):
+        c=calibration()
+        if fault=='missing':c={}
+        if fault=='dimensions':c['image_width']=1280
+        if fault=='distortion':c.pop('distortion_coefficients')
+        if fault=='transform':c['base_from_camera'][0][0]=1
+        if fault=='size':c['marker_length_m']=.100
+        if fault=='provenance':c['verified']=False
+        if fault=='uncertainty':c['distance_uncertainty_m']=None
+        assert not calibration_valid(c,640,480)
+>       p=observe(cal=c,size=130)
+
+test_marvin_apriltag.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_____ test_incomplete_metric_calibration_never_becomes_arrival[provenance] _____
+
+fault = 'provenance'
+
+    @pytest.mark.parametrize('fault',['missing','dimensions','distortion','transform','size','provenance','uncertainty'])
+    def test_incomplete_metric_calibration_never_becomes_arrival(fault):
+        c=calibration()
+        if fault=='missing':c={}
+        if fault=='dimensions':c['image_width']=1280
+        if fault=='distortion':c.pop('distortion_coefficients')
+        if fault=='transform':c['base_from_camera'][0][0]=1
+        if fault=='size':c['marker_length_m']=.100
+        if fault=='provenance':c['verified']=False
+        if fault=='uncertainty':c['distance_uncertainty_m']=None
+        assert not calibration_valid(c,640,480)
+>       p=observe(cal=c,size=130)
+
+test_marvin_apriltag.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+____ test_incomplete_metric_calibration_never_becomes_arrival[uncertainty] _____
+
+fault = 'uncertainty'
+
+    @pytest.mark.parametrize('fault',['missing','dimensions','distortion','transform','size','provenance','uncertainty'])
+    def test_incomplete_metric_calibration_never_becomes_arrival(fault):
+        c=calibration()
+        if fault=='missing':c={}
+        if fault=='dimensions':c['image_width']=1280
+        if fault=='distortion':c.pop('distortion_coefficients')
+        if fault=='transform':c['base_from_camera'][0][0]=1
+        if fault=='size':c['marker_length_m']=.100
+        if fault=='provenance':c['verified']=False
+        if fault=='uncertainty':c['distance_uncertainty_m']=None
+        assert not calibration_valid(c,640,480)
+>       p=observe(cal=c,size=130)
+
+test_marvin_apriltag.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_______ test_calibrated_pose_includes_base_offset_and_error_before_goal ________
+
+    def test_calibrated_pose_includes_base_offset_and_error_before_goal():
+>       c=calibration();d=AprilTagDetector(c);s=.04
+
+test_marvin_apriltag.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adcb83c6d0>
+calibration = {'base_from_camera': [[0.0, 0.0, 1.0, 0.08], [-1.0, 0.0, 0.0, 0.0], [0.0, -1.0, 0.0, 0.05], [0.0, 0.0, 0.0, 1.0]], 'ca...0, 240.0], [0.0, 0.0, 1.0]], 'distance_uncertainty_m': 0.01, 'distortion_coefficients': [0.0, 0.0, 0.0, 0.0, 0.0], ...}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_________________ test_goal_is_not_old_robot_height_width_rule _________________
+
+    def test_goal_is_not_old_robot_height_width_rule():
+>       p=observe(cal=visual_calibration(),size=130)
+
+test_marvin_apriltag.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+__________ test_display_uses_tag_corners_and_expires_original_receipt __________
+
+    def test_display_uses_tag_corners_and_expires_original_receipt():
+>       p=observe();result=dict(p,behavior='FIND_OBJECT',state='ADVANCING')
+
+test_marvin_apriltag.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_ test_real_runtime_observation_and_action_lease_accept_only_current_decoded_tag[100-TURN_LEFT] _
+
+center = 100, decision = 'TURN_LEFT'
+
+    @pytest.mark.parametrize('center,decision',[(100,'TURN_LEFT'),(320,'FORWARD'),(550,'TURN_RIGHT')])
+    def test_real_runtime_observation_and_action_lease_accept_only_current_decoded_tag(center,decision):
+        from test_find_marvin_runtime import _v2_runtime
+>       p=observe(center=center,size=60,cal=visual_calibration())
+
+test_marvin_apriltag.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 100, size = 60
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_ test_real_runtime_observation_and_action_lease_accept_only_current_decoded_tag[320-FORWARD] _
+
+center = 320, decision = 'FORWARD'
+
+    @pytest.mark.parametrize('center,decision',[(100,'TURN_LEFT'),(320,'FORWARD'),(550,'TURN_RIGHT')])
+    def test_real_runtime_observation_and_action_lease_accept_only_current_decoded_tag(center,decision):
+        from test_find_marvin_runtime import _v2_runtime
+>       p=observe(center=center,size=60,cal=visual_calibration())
+
+test_marvin_apriltag.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 60
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_ test_real_runtime_observation_and_action_lease_accept_only_current_decoded_tag[550-TURN_RIGHT] _
+
+center = 550, decision = 'TURN_RIGHT'
+
+    @pytest.mark.parametrize('center,decision',[(100,'TURN_LEFT'),(320,'FORWARD'),(550,'TURN_RIGHT')])
+    def test_real_runtime_observation_and_action_lease_accept_only_current_decoded_tag(center,decision):
+        from test_find_marvin_runtime import _v2_runtime
+>       p=observe(center=center,size=60,cal=visual_calibration())
+
+test_marvin_apriltag.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 550, size = 60
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+___ test_three_fresh_tag_observations_complete_only_after_acknowledged_zero ____
+
+    def test_three_fresh_tag_observations_complete_only_after_acknowledged_zero():
+>       rt,p=arrival_runtime();first=rt.observe_find_marvin_v2()
+
+test_marvin_apriltag.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:227: in arrival_runtime
+    p=observe(size=130,cal=visual_calibration());rt,_=_v2_runtime(p)
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_________ test_arrival_stop_or_new_visual_fault_never_completes[stop] __________
+
+fault = 'stop'
+
+    @pytest.mark.parametrize('fault',['stop','owner','stale','identity','mixed_mode'])
+    def test_arrival_stop_or_new_visual_fault_never_completes(fault):
+>       rt,p=arrival_runtime();first=rt.observe_find_marvin_v2()
+
+test_marvin_apriltag.py:261: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:227: in arrival_runtime
+    p=observe(size=130,cal=visual_calibration());rt,_=_v2_runtime(p)
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_________ test_arrival_stop_or_new_visual_fault_never_completes[owner] _________
+
+fault = 'owner'
+
+    @pytest.mark.parametrize('fault',['stop','owner','stale','identity','mixed_mode'])
+    def test_arrival_stop_or_new_visual_fault_never_completes(fault):
+>       rt,p=arrival_runtime();first=rt.observe_find_marvin_v2()
+
+test_marvin_apriltag.py:261: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:227: in arrival_runtime
+    p=observe(size=130,cal=visual_calibration());rt,_=_v2_runtime(p)
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_________ test_arrival_stop_or_new_visual_fault_never_completes[stale] _________
+
+fault = 'stale'
+
+    @pytest.mark.parametrize('fault',['stop','owner','stale','identity','mixed_mode'])
+    def test_arrival_stop_or_new_visual_fault_never_completes(fault):
+>       rt,p=arrival_runtime();first=rt.observe_find_marvin_v2()
+
+test_marvin_apriltag.py:261: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:227: in arrival_runtime
+    p=observe(size=130,cal=visual_calibration());rt,_=_v2_runtime(p)
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_______ test_arrival_stop_or_new_visual_fault_never_completes[identity] ________
+
+fault = 'identity'
+
+    @pytest.mark.parametrize('fault',['stop','owner','stale','identity','mixed_mode'])
+    def test_arrival_stop_or_new_visual_fault_never_completes(fault):
+>       rt,p=arrival_runtime();first=rt.observe_find_marvin_v2()
+
+test_marvin_apriltag.py:261: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:227: in arrival_runtime
+    p=observe(size=130,cal=visual_calibration());rt,_=_v2_runtime(p)
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+______ test_arrival_stop_or_new_visual_fault_never_completes[mixed_mode] _______
+
+fault = 'mixed_mode'
+
+    @pytest.mark.parametrize('fault',['stop','owner','stale','identity','mixed_mode'])
+    def test_arrival_stop_or_new_visual_fault_never_completes(fault):
+>       rt,p=arrival_runtime();first=rt.observe_find_marvin_v2()
+
+test_marvin_apriltag.py:261: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:227: in arrival_runtime
+    p=observe(size=130,cal=visual_calibration());rt,_=_v2_runtime(p)
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_ test_existing_full_mission_credits_forward_search_reacquisition_and_stopped_arrival[False] _
+
+tmp_path = PosixPath('/tmp/pytest-of-tkieg/pytest-19/test_existing_full_mission_cre0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adca101360>
+search = False
+
+    @pytest.mark.parametrize('search',[False,True])
+    def test_existing_full_mission_credits_forward_search_reacquisition_and_stopped_arrival(tmp_path,monkeypatch,search):
+        from test_find_marvin_closed_loop import motions
+        rt,b,robot,events,clock=tag_mission_bundle(tmp_path,monkeypatch,search=search)
+        rt.submit_intent(dict(intent='FIND_OBJECT',target='marvin',marvin_target_mode='apriltag',marvin_open_space_confirmed=True))
+        result=rt.run_once()
+>       assert result['state']=='SAFE_APPROACH_COMPLETE',result.get('reason')
+E       KeyError: 'state'
+
+test_marvin_apriltag.py:346: KeyError
+_ test_existing_full_mission_credits_forward_search_reacquisition_and_stopped_arrival[True] _
+
+tmp_path = PosixPath('/tmp/pytest-of-tkieg/pytest-19/test_existing_full_mission_cre1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adca15f940>
+search = True
+
+    @pytest.mark.parametrize('search',[False,True])
+    def test_existing_full_mission_credits_forward_search_reacquisition_and_stopped_arrival(tmp_path,monkeypatch,search):
+        from test_find_marvin_closed_loop import motions
+        rt,b,robot,events,clock=tag_mission_bundle(tmp_path,monkeypatch,search=search)
+        rt.submit_intent(dict(intent='FIND_OBJECT',target='marvin',marvin_target_mode='apriltag',marvin_open_space_confirmed=True))
+        result=rt.run_once()
+>       assert result['state']=='SAFE_APPROACH_COMPLETE',result.get('reason')
+E       KeyError: 'state'
+
+test_marvin_apriltag.py:346: KeyError
+__ test_tag_search_continues_without_unverified_yaw_until_timeout_after_loss ___
+
+tmp_path = PosixPath('/tmp/pytest-of-tkieg/pytest-19/test_tag_search_continues_with0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adcb6bbaf0>
+
+    def test_tag_search_continues_without_unverified_yaw_until_timeout_after_loss(tmp_path,monkeypatch):
+        from test_find_marvin_closed_loop import motions
+        rt,b,robot,events,clock=tag_mission_bundle(tmp_path,monkeypatch,search=True,forever_absent=True)
+        rt.submit_intent(dict(intent='FIND_OBJECT',target='marvin',marvin_target_mode='apriltag'))
+        result=rt.run_once()
+>       assert result['search_turns']>26,result.get('reason')
+E       KeyError: 'search_turns'
+
+test_marvin_apriltag.py:359: KeyError
+____ test_existing_blocked_wait_can_complete_from_tag_without_lidar_arrival ____
+
+    def test_existing_blocked_wait_can_complete_from_tag_without_lidar_arrival():
+        from marvin_blocked_wait import blocked_wait_diagnostics
+>       rt,p=arrival_runtime()
+
+test_marvin_apriltag.py:400: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:227: in arrival_runtime
+    p=observe(size=130,cal=visual_calibration());rt,_=_v2_runtime(p)
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_____ test_identity_source_string_alone_cannot_authorize_target[wrong_id] ______
+
+fault = 'wrong_id'
+
+    @pytest.mark.parametrize('fault',['wrong_id','wrong_family','corners','no_decode','source_mismatch','receipt_mismatch'])
+    def test_identity_source_string_alone_cannot_authorize_target(fault):
+>       p=observe();tag=p['apriltag']
+
+test_marvin_apriltag.py:411: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+___ test_identity_source_string_alone_cannot_authorize_target[wrong_family] ____
+
+fault = 'wrong_family'
+
+    @pytest.mark.parametrize('fault',['wrong_id','wrong_family','corners','no_decode','source_mismatch','receipt_mismatch'])
+    def test_identity_source_string_alone_cannot_authorize_target(fault):
+>       p=observe();tag=p['apriltag']
+
+test_marvin_apriltag.py:411: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+______ test_identity_source_string_alone_cannot_authorize_target[corners] ______
+
+fault = 'corners'
+
+    @pytest.mark.parametrize('fault',['wrong_id','wrong_family','corners','no_decode','source_mismatch','receipt_mismatch'])
+    def test_identity_source_string_alone_cannot_authorize_target(fault):
+>       p=observe();tag=p['apriltag']
+
+test_marvin_apriltag.py:411: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_____ test_identity_source_string_alone_cannot_authorize_target[no_decode] _____
+
+fault = 'no_decode'
+
+    @pytest.mark.parametrize('fault',['wrong_id','wrong_family','corners','no_decode','source_mismatch','receipt_mismatch'])
+    def test_identity_source_string_alone_cannot_authorize_target(fault):
+>       p=observe();tag=p['apriltag']
+
+test_marvin_apriltag.py:411: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+__ test_identity_source_string_alone_cannot_authorize_target[source_mismatch] __
+
+fault = 'source_mismatch'
+
+    @pytest.mark.parametrize('fault',['wrong_id','wrong_family','corners','no_decode','source_mismatch','receipt_mismatch'])
+    def test_identity_source_string_alone_cannot_authorize_target(fault):
+>       p=observe();tag=p['apriltag']
+
+test_marvin_apriltag.py:411: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_ test_identity_source_string_alone_cannot_authorize_target[receipt_mismatch] __
+
+fault = 'receipt_mismatch'
+
+    @pytest.mark.parametrize('fault',['wrong_id','wrong_family','corners','no_decode','source_mismatch','receipt_mismatch'])
+    def test_identity_source_string_alone_cannot_authorize_target(fault):
+>       p=observe();tag=p['apriltag']
+
+test_marvin_apriltag.py:411: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+____ test_retained_mixed_pair_then_two_hypothetical_new_detections_recovers ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adc81212a0>
+
+    def test_retained_mixed_pair_then_two_hypothetical_new_detections_recovers(monkeypatch):
+        record=json.loads((Path(__file__).parent/'test_fixtures/apriltag/reacquisition-mixed-pair.json').read_text())
+        tags=copy.deepcopy(record['pair'])
+        for t in tags:t['source_frame_stamp_ns']=int(t['source_frame_stamp_ns'])
+        clock=Clock(tags[0]['received_monotonic_seconds']-.01)
+        monkeypatch.setattr('time.monotonic',clock.monotonic);monkeypatch.setattr('time.sleep',clock.sleep)
+>       detector=AprilTagDetector({})
+
+test_marvin_apriltag_reacquisition.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc81229b0>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_______ test_real_detector_valid_invalid_valid_valid_uses_only_last_pair _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adc8326110>
+
+    def test_real_detector_valid_invalid_valid_valid_uses_only_last_pair(monkeypatch):
+>       o,clock,calls=stream(monkeypatch,[{},dict(id=None),{},{}]);p=o.observe()
+
+test_marvin_apriltag_reacquisition.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_reacquisition.py:29: in stream
+    observer=AprilTagObserver(fetch,calibration={},timeout_seconds=timeout)
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc83255d0>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+____________ test_mixed_pair_without_further_id0_expires_once[None] ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adc82a4460>
+tail = None
+
+    @pytest.mark.parametrize('tail',[None,1])
+    def test_mixed_pair_without_further_id0_expires_once(monkeypatch,tail):
+>       o,clock,calls=stream(monkeypatch,[{},dict(id=None),dict(id=tail)])
+
+test_marvin_apriltag_reacquisition.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_reacquisition.py:29: in stream
+    observer=AprilTagObserver(fetch,calibration={},timeout_seconds=timeout)
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc82a6110>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_____________ test_mixed_pair_without_further_id0_expires_once[1] ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adca15ee30>
+tail = 1
+
+    @pytest.mark.parametrize('tail',[None,1])
+    def test_mixed_pair_without_further_id0_expires_once(monkeypatch,tail):
+>       o,clock,calls=stream(monkeypatch,[{},dict(id=None),dict(id=tail)])
+
+test_marvin_apriltag_reacquisition.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_reacquisition.py:29: in stream
+    observer=AprilTagObserver(fetch,calibration={},timeout_seconds=timeout)
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adca15c820>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_ test_stale_and_duplicate_frames_cannot_supply_authorizing_pair[specs0-expected0] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adc810dae0>
+specs = [{}, {'id': None}, {'age': 2}, {}, {}], expected = (4, 5)
+
+    @pytest.mark.parametrize('specs,expected',[
+        ([{},dict(id=None),dict(age=2),{},{}],(4,5)),
+        ([{},dict(id=None),dict(stamp=3),dict(stamp=3),dict(stamp=4)],(3,4)),
+        ([dict(at=.05),dict(at=1.2),dict(at=1.3)],(2,3)),
+    ])
+    def test_stale_and_duplicate_frames_cannot_supply_authorizing_pair(monkeypatch,specs,expected):
+>       o,clock,calls=stream(monkeypatch,specs);p=o.observe()
+
+test_marvin_apriltag_reacquisition.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_reacquisition.py:29: in stream
+    observer=AprilTagObserver(fetch,calibration={},timeout_seconds=timeout)
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc810fa30>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_ test_stale_and_duplicate_frames_cannot_supply_authorizing_pair[specs1-expected1] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adc8318550>
+specs = [{}, {'id': None}, {'stamp': 3}, {'stamp': 3}, {'stamp': 4}]
+expected = (3, 4)
+
+    @pytest.mark.parametrize('specs,expected',[
+        ([{},dict(id=None),dict(age=2),{},{}],(4,5)),
+        ([{},dict(id=None),dict(stamp=3),dict(stamp=3),dict(stamp=4)],(3,4)),
+        ([dict(at=.05),dict(at=1.2),dict(at=1.3)],(2,3)),
+    ])
+    def test_stale_and_duplicate_frames_cannot_supply_authorizing_pair(monkeypatch,specs,expected):
+>       o,clock,calls=stream(monkeypatch,specs);p=o.observe()
+
+test_marvin_apriltag_reacquisition.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_reacquisition.py:29: in stream
+    observer=AprilTagObserver(fetch,calibration={},timeout_seconds=timeout)
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc83196f0>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_ test_stale_and_duplicate_frames_cannot_supply_authorizing_pair[specs2-expected2] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adc8325900>
+specs = [{'at': 0.05}, {'at': 1.2}, {'at': 1.3}], expected = (2, 3)
+
+    @pytest.mark.parametrize('specs,expected',[
+        ([{},dict(id=None),dict(age=2),{},{}],(4,5)),
+        ([{},dict(id=None),dict(stamp=3),dict(stamp=3),dict(stamp=4)],(3,4)),
+        ([dict(at=.05),dict(at=1.2),dict(at=1.3)],(2,3)),
+    ])
+    def test_stale_and_duplicate_frames_cannot_supply_authorizing_pair(monkeypatch,specs,expected):
+>       o,clock,calls=stream(monkeypatch,specs);p=o.observe()
+
+test_marvin_apriltag_reacquisition.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_reacquisition.py:29: in stream
+    observer=AprilTagObserver(fetch,calibration={},timeout_seconds=timeout)
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc8327220>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_____________ test_guard_preempts_without_waiting_for_window[stop] _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adca15f190>
+fault = 'stop'
+
+    @pytest.mark.parametrize('fault',['stop','ownership'])
+    def test_guard_preempts_without_waiting_for_window(monkeypatch,fault):
+>       o,clock,calls=stream(monkeypatch,[{},dict(id=None),{},{}])
+
+test_marvin_apriltag_reacquisition.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_reacquisition.py:29: in stream
+    observer=AprilTagObserver(fetch,calibration={},timeout_seconds=timeout)
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc8314a60>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+__________ test_guard_preempts_without_waiting_for_window[ownership] ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adc83187f0>
+fault = 'ownership'
+
+    @pytest.mark.parametrize('fault',['stop','ownership'])
+    def test_guard_preempts_without_waiting_for_window(monkeypatch,fault):
+>       o,clock,calls=stream(monkeypatch,[{},dict(id=None),{},{}])
+
+test_marvin_apriltag_reacquisition.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_reacquisition.py:29: in stream
+    observer=AprilTagObserver(fetch,calibration={},timeout_seconds=timeout)
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc8318850>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+________ test_pair_arriving_at_or_after_deadline_never_authorizes[3.0] _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adc82659f0>
+at = 3.0
+
+    @pytest.mark.parametrize('at',[3.,3.1])
+    def test_pair_arriving_at_or_after_deadline_never_authorizes(monkeypatch,at):
+>       o,clock,calls=stream(monkeypatch,[dict(at=2.9),dict(at=at)])
+
+test_marvin_apriltag_reacquisition.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_reacquisition.py:29: in stream
+    observer=AprilTagObserver(fetch,calibration={},timeout_seconds=timeout)
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc8266710>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+________ test_pair_arriving_at_or_after_deadline_never_authorizes[3.1] _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adc810cee0>
+at = 3.1
+
+    @pytest.mark.parametrize('at',[3.,3.1])
+    def test_pair_arriving_at_or_after_deadline_never_authorizes(monkeypatch,at):
+>       o,clock,calls=stream(monkeypatch,[dict(at=2.9),dict(at=at)])
+
+test_marvin_apriltag_reacquisition.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_reacquisition.py:29: in stream
+    observer=AprilTagObserver(fetch,calibration={},timeout_seconds=timeout)
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc810e2f0>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_________ test_existing_fresh_all_negative_search_result_is_preserved __________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adc8379660>
+
+    def test_existing_fresh_all_negative_search_result_is_preserved(monkeypatch):
+>       o,clock,calls=stream(monkeypatch,[dict(id=None),dict(id=None)])
+
+test_marvin_apriltag_reacquisition.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_reacquisition.py:29: in stream
+    observer=AprilTagObserver(fetch,calibration={},timeout_seconds=timeout)
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc837ba00>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_ test_post_search_window_reevaluates_action_or_reverifies_without_losing_credit[recover] _
+
+tmp_path = PosixPath('/tmp/pytest-of-tkieg/pytest-19/test_post_search_window_reeval0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adca15e8c0>
+outcome = 'recover'
+
+    @pytest.mark.parametrize('outcome',['recover','no_more_detections','no_new_frames'])
+    def test_post_search_window_reevaluates_action_or_reverifies_without_losing_credit(tmp_path,monkeypatch,outcome):
+        from test_marvin_apriltag import tag_mission_bundle,visual_calibration
+        from test_find_marvin_closed_loop import motions
+        rt,b,robot,events,clock=tag_mission_bundle(tmp_path,monkeypatch)
+        native=b.set_marvin_target_mode;seen=[0];cached=[None]
+        def fetch():
+            steps=len(motions(events))
+            if steps==3:
+                seen[0]+=1
+                if outcome=='no_new_frames':
+                    # A new HTTP receipt of the same JPEG still has an unchanged
+                    # source stamp, so the post-STOP baseline cannot advance.
+                    return replace(cached[0],received_monotonic_seconds=time.monotonic())
+                if outcome=='no_more_detections' and seen[0]>2:return cached[0]
+                marker=None if seen[0]==2 else 0
+                center=292 if seen[0]==1 else 100;size=60
+            elif steps in (1,2):marker=None;center=320;size=60
+            else:marker=0;center=480 if steps==0 else 320;size=60 if steps==0 else 130
+            clock[0]+=50_000_000
+            cached[0]=frame(image(marker=marker,center=center,size=size),stamp=clock[0])
+            return cached[0]
+        def select(mode):
+            native(mode)
+            if mode=='apriltag':b._marvin_apriltag_observer=AprilTagObserver(fetch,calibration=visual_calibration())
+        b.set_marvin_target_mode=select
+        rt.submit_intent(dict(intent='FIND_OBJECT',target='marvin',marvin_target_mode='apriltag',marvin_open_space_confirmed=True))
+        result=rt.run_once()
+>       assert result['completed_forward_actions']==1 and result['search_turns']==2
+E       KeyError: 'completed_forward_actions'
+
+test_marvin_apriltag_reacquisition.py:131: KeyError
+_ test_post_search_window_reevaluates_action_or_reverifies_without_losing_credit[no_more_detections] _
+
+tmp_path = PosixPath('/tmp/pytest-of-tkieg/pytest-19/test_post_search_window_reeval1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adc84ef130>
+outcome = 'no_more_detections'
+
+    @pytest.mark.parametrize('outcome',['recover','no_more_detections','no_new_frames'])
+    def test_post_search_window_reevaluates_action_or_reverifies_without_losing_credit(tmp_path,monkeypatch,outcome):
+        from test_marvin_apriltag import tag_mission_bundle,visual_calibration
+        from test_find_marvin_closed_loop import motions
+        rt,b,robot,events,clock=tag_mission_bundle(tmp_path,monkeypatch)
+        native=b.set_marvin_target_mode;seen=[0];cached=[None]
+        def fetch():
+            steps=len(motions(events))
+            if steps==3:
+                seen[0]+=1
+                if outcome=='no_new_frames':
+                    # A new HTTP receipt of the same JPEG still has an unchanged
+                    # source stamp, so the post-STOP baseline cannot advance.
+                    return replace(cached[0],received_monotonic_seconds=time.monotonic())
+                if outcome=='no_more_detections' and seen[0]>2:return cached[0]
+                marker=None if seen[0]==2 else 0
+                center=292 if seen[0]==1 else 100;size=60
+            elif steps in (1,2):marker=None;center=320;size=60
+            else:marker=0;center=480 if steps==0 else 320;size=60 if steps==0 else 130
+            clock[0]+=50_000_000
+            cached[0]=frame(image(marker=marker,center=center,size=size),stamp=clock[0])
+            return cached[0]
+        def select(mode):
+            native(mode)
+            if mode=='apriltag':b._marvin_apriltag_observer=AprilTagObserver(fetch,calibration=visual_calibration())
+        b.set_marvin_target_mode=select
+        rt.submit_intent(dict(intent='FIND_OBJECT',target='marvin',marvin_target_mode='apriltag',marvin_open_space_confirmed=True))
+        result=rt.run_once()
+>       assert result['completed_forward_actions']==1 and result['search_turns']==2
+E       KeyError: 'completed_forward_actions'
+
+test_marvin_apriltag_reacquisition.py:131: KeyError
+_ test_post_search_window_reevaluates_action_or_reverifies_without_losing_credit[no_new_frames] _
+
+tmp_path = PosixPath('/tmp/pytest-of-tkieg/pytest-19/test_post_search_window_reeval2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adc8389d50>
+outcome = 'no_new_frames'
+
+    @pytest.mark.parametrize('outcome',['recover','no_more_detections','no_new_frames'])
+    def test_post_search_window_reevaluates_action_or_reverifies_without_losing_credit(tmp_path,monkeypatch,outcome):
+        from test_marvin_apriltag import tag_mission_bundle,visual_calibration
+        from test_find_marvin_closed_loop import motions
+        rt,b,robot,events,clock=tag_mission_bundle(tmp_path,monkeypatch)
+        native=b.set_marvin_target_mode;seen=[0];cached=[None]
+        def fetch():
+            steps=len(motions(events))
+            if steps==3:
+                seen[0]+=1
+                if outcome=='no_new_frames':
+                    # A new HTTP receipt of the same JPEG still has an unchanged
+                    # source stamp, so the post-STOP baseline cannot advance.
+                    return replace(cached[0],received_monotonic_seconds=time.monotonic())
+                if outcome=='no_more_detections' and seen[0]>2:return cached[0]
+                marker=None if seen[0]==2 else 0
+                center=292 if seen[0]==1 else 100;size=60
+            elif steps in (1,2):marker=None;center=320;size=60
+            else:marker=0;center=480 if steps==0 else 320;size=60 if steps==0 else 130
+            clock[0]+=50_000_000
+            cached[0]=frame(image(marker=marker,center=center,size=size),stamp=clock[0])
+            return cached[0]
+        def select(mode):
+            native(mode)
+            if mode=='apriltag':b._marvin_apriltag_observer=AprilTagObserver(fetch,calibration=visual_calibration())
+        b.set_marvin_target_mode=select
+        rt.submit_intent(dict(intent='FIND_OBJECT',target='marvin',marvin_target_mode='apriltag',marvin_open_space_confirmed=True))
+        result=rt.run_once()
+>       assert result['completed_forward_actions']==1 and result['search_turns']==2
+E       KeyError: 'completed_forward_actions'
+
+test_marvin_apriltag_reacquisition.py:131: KeyError
+__ test_non_timeout_observer_fault_keeps_existing_fail_closed_classification ___
+
+    def test_non_timeout_observer_fault_keeps_existing_fail_closed_classification():
+        from test_find_marvin_runtime import _v2_runtime
+        from test_marvin_apriltag import observe
+>       rt,b=_v2_runtime(observe());b._marvin_target_mode='apriltag'
+
+test_marvin_apriltag_reacquisition.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+____ test_recovered_pair_does_not_hide_invalid_frame_inside_arrival_streak _____
+
+    def test_recovered_pair_does_not_hide_invalid_frame_inside_arrival_streak():
+        from test_marvin_apriltag import arrival_runtime,visual_calibration
+>       rt,p=arrival_runtime();first=rt.observe_find_marvin_v2()
+
+test_marvin_apriltag_reacquisition.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:227: in arrival_runtime
+    p=observe(size=130,cal=visual_calibration());rt,_=_v2_runtime(p)
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+__ test_actual_stationary_reference_decodes_and_qualifies_without_metric_pose __
+
+    def test_actual_stationary_reference_decodes_and_qualifies_without_metric_pose():
+>       o=native_observation();t=o['apriltag']
+
+test_marvin_apriltag_visual_reference.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_visual_reference.py:18: in native_observation
+    return observe(data=(ROOT/'test_fixtures/apriltag/marvin-id0-305mm.jpg').read_bytes(),cal=reference())
+test_marvin_apriltag.py:67: in observe
+    return AprilTagObserver(lambda:f.pop(0),calibration={}if cal is None else cal).observe()
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc82a7220>
+calibration = {'arrival_method': 'stationary_apparent_size', 'calibration_scope': 'Same camera/lens/focus, 640x480 source and 80mm m...d-approach apparent size, not a certified metric distance.', 'captured_reference_frames': 20, 'image_height': 480, ...}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+__________ test_default_threshold_window_reproduces_close_marker_miss __________
+
+    def test_default_threshold_window_reproduces_close_marker_miss():
+>       d=AprilTagDetector({});p=d.detector.getDetectorParameters();p.adaptiveThreshWinSizeMax=23;d.detector.setDetectorParameters(p)
+
+test_marvin_apriltag_visual_reference.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc8389780>
+calibration = {}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_________ test_actual_distant_marker_cannot_arrive_at_close_reference __________
+
+    def test_actual_distant_marker_cannot_arrive_at_close_reference():
+>       o=observe(data=(ROOT/'test_fixtures/apriltag/marvin-id0.jpg').read_bytes(),cal=reference())
+
+test_marvin_apriltag_visual_reference.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:67: in observe
+    return AprilTagObserver(lambda:f.pop(0),calibration={}if cal is None else cal).observe()
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc82a4fd0>
+calibration = {'arrival_method': 'stationary_apparent_size', 'calibration_scope': 'Same camera/lens/focus, 640x480 source and 80mm m...d-approach apparent size, not a certified metric distance.', 'captured_reference_frames': 20, 'image_height': 480, ...}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+________________ test_reference_faults_never_complete[wrong_id] ________________
+
+fault = 'wrong_id'
+
+    @pytest.mark.parametrize('fault',['wrong_id','expired','support_expired','uncentered','padded_box','reference_resolution','reference_distance','unverified'])
+    def test_reference_faults_never_complete(fault):
+>       o=native_observation();t=o['apriltag']
+
+test_marvin_apriltag_visual_reference.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_visual_reference.py:18: in native_observation
+    return observe(data=(ROOT/'test_fixtures/apriltag/marvin-id0-305mm.jpg').read_bytes(),cal=reference())
+test_marvin_apriltag.py:67: in observe
+    return AprilTagObserver(lambda:f.pop(0),calibration={}if cal is None else cal).observe()
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc8317f70>
+calibration = {'arrival_method': 'stationary_apparent_size', 'calibration_scope': 'Same camera/lens/focus, 640x480 source and 80mm m...d-approach apparent size, not a certified metric distance.', 'captured_reference_frames': 20, 'image_height': 480, ...}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+________________ test_reference_faults_never_complete[expired] _________________
+
+fault = 'expired'
+
+    @pytest.mark.parametrize('fault',['wrong_id','expired','support_expired','uncentered','padded_box','reference_resolution','reference_distance','unverified'])
+    def test_reference_faults_never_complete(fault):
+>       o=native_observation();t=o['apriltag']
+
+test_marvin_apriltag_visual_reference.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_visual_reference.py:18: in native_observation
+    return observe(data=(ROOT/'test_fixtures/apriltag/marvin-id0-305mm.jpg').read_bytes(),cal=reference())
+test_marvin_apriltag.py:67: in observe
+    return AprilTagObserver(lambda:f.pop(0),calibration={}if cal is None else cal).observe()
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adca15cfa0>
+calibration = {'arrival_method': 'stationary_apparent_size', 'calibration_scope': 'Same camera/lens/focus, 640x480 source and 80mm m...d-approach apparent size, not a certified metric distance.', 'captured_reference_frames': 20, 'image_height': 480, ...}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+____________ test_reference_faults_never_complete[support_expired] _____________
+
+fault = 'support_expired'
+
+    @pytest.mark.parametrize('fault',['wrong_id','expired','support_expired','uncentered','padded_box','reference_resolution','reference_distance','unverified'])
+    def test_reference_faults_never_complete(fault):
+>       o=native_observation();t=o['apriltag']
+
+test_marvin_apriltag_visual_reference.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_visual_reference.py:18: in native_observation
+    return observe(data=(ROOT/'test_fixtures/apriltag/marvin-id0-305mm.jpg').read_bytes(),cal=reference())
+test_marvin_apriltag.py:67: in observe
+    return AprilTagObserver(lambda:f.pop(0),calibration={}if cal is None else cal).observe()
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc8314af0>
+calibration = {'arrival_method': 'stationary_apparent_size', 'calibration_scope': 'Same camera/lens/focus, 640x480 source and 80mm m...d-approach apparent size, not a certified metric distance.', 'captured_reference_frames': 20, 'image_height': 480, ...}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_______________ test_reference_faults_never_complete[uncentered] _______________
+
+fault = 'uncentered'
+
+    @pytest.mark.parametrize('fault',['wrong_id','expired','support_expired','uncentered','padded_box','reference_resolution','reference_distance','unverified'])
+    def test_reference_faults_never_complete(fault):
+>       o=native_observation();t=o['apriltag']
+
+test_marvin_apriltag_visual_reference.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_visual_reference.py:18: in native_observation
+    return observe(data=(ROOT/'test_fixtures/apriltag/marvin-id0-305mm.jpg').read_bytes(),cal=reference())
+test_marvin_apriltag.py:67: in observe
+    return AprilTagObserver(lambda:f.pop(0),calibration={}if cal is None else cal).observe()
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc82a4250>
+calibration = {'arrival_method': 'stationary_apparent_size', 'calibration_scope': 'Same camera/lens/focus, 640x480 source and 80mm m...d-approach apparent size, not a certified metric distance.', 'captured_reference_frames': 20, 'image_height': 480, ...}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_______________ test_reference_faults_never_complete[padded_box] _______________
+
+fault = 'padded_box'
+
+    @pytest.mark.parametrize('fault',['wrong_id','expired','support_expired','uncentered','padded_box','reference_resolution','reference_distance','unverified'])
+    def test_reference_faults_never_complete(fault):
+>       o=native_observation();t=o['apriltag']
+
+test_marvin_apriltag_visual_reference.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_visual_reference.py:18: in native_observation
+    return observe(data=(ROOT/'test_fixtures/apriltag/marvin-id0-305mm.jpg').read_bytes(),cal=reference())
+test_marvin_apriltag.py:67: in observe
+    return AprilTagObserver(lambda:f.pop(0),calibration={}if cal is None else cal).observe()
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc82fb9a0>
+calibration = {'arrival_method': 'stationary_apparent_size', 'calibration_scope': 'Same camera/lens/focus, 640x480 source and 80mm m...d-approach apparent size, not a certified metric distance.', 'captured_reference_frames': 20, 'image_height': 480, ...}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+__________ test_reference_faults_never_complete[reference_resolution] __________
+
+fault = 'reference_resolution'
+
+    @pytest.mark.parametrize('fault',['wrong_id','expired','support_expired','uncentered','padded_box','reference_resolution','reference_distance','unverified'])
+    def test_reference_faults_never_complete(fault):
+>       o=native_observation();t=o['apriltag']
+
+test_marvin_apriltag_visual_reference.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_visual_reference.py:18: in native_observation
+    return observe(data=(ROOT/'test_fixtures/apriltag/marvin-id0-305mm.jpg').read_bytes(),cal=reference())
+test_marvin_apriltag.py:67: in observe
+    return AprilTagObserver(lambda:f.pop(0),calibration={}if cal is None else cal).observe()
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc82a7f70>
+calibration = {'arrival_method': 'stationary_apparent_size', 'calibration_scope': 'Same camera/lens/focus, 640x480 source and 80mm m...d-approach apparent size, not a certified metric distance.', 'captured_reference_frames': 20, 'image_height': 480, ...}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+___________ test_reference_faults_never_complete[reference_distance] ___________
+
+fault = 'reference_distance'
+
+    @pytest.mark.parametrize('fault',['wrong_id','expired','support_expired','uncentered','padded_box','reference_resolution','reference_distance','unverified'])
+    def test_reference_faults_never_complete(fault):
+>       o=native_observation();t=o['apriltag']
+
+test_marvin_apriltag_visual_reference.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_visual_reference.py:18: in native_observation
+    return observe(data=(ROOT/'test_fixtures/apriltag/marvin-id0-305mm.jpg').read_bytes(),cal=reference())
+test_marvin_apriltag.py:67: in observe
+    return AprilTagObserver(lambda:f.pop(0),calibration={}if cal is None else cal).observe()
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc82fa500>
+calibration = {'arrival_method': 'stationary_apparent_size', 'calibration_scope': 'Same camera/lens/focus, 640x480 source and 80mm m...d-approach apparent size, not a certified metric distance.', 'captured_reference_frames': 20, 'image_height': 480, ...}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_______________ test_reference_faults_never_complete[unverified] _______________
+
+fault = 'unverified'
+
+    @pytest.mark.parametrize('fault',['wrong_id','expired','support_expired','uncentered','padded_box','reference_resolution','reference_distance','unverified'])
+    def test_reference_faults_never_complete(fault):
+>       o=native_observation();t=o['apriltag']
+
+test_marvin_apriltag_visual_reference.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag_visual_reference.py:18: in native_observation
+    return observe(data=(ROOT/'test_fixtures/apriltag/marvin-id0-305mm.jpg').read_bytes(),cal=reference())
+test_marvin_apriltag.py:67: in observe
+    return AprilTagObserver(lambda:f.pop(0),calibration={}if cal is None else cal).observe()
+marvin_apriltag.py:296: in __init__
+    self.detector = AprilTagDetector(calibration)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <marvin_apriltag.AprilTagDetector object at 0x71adc82a7a00>
+calibration = {'arrival_method': 'stationary_apparent_size', 'calibration_scope': 'Same camera/lens/focus, 640x480 source and 80mm m...d-approach apparent size, not a certified metric distance.', 'captured_reference_frames': 20, 'image_height': 480, ...}
+
+    def __init__(self, calibration=None):
+        dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+>       params = cv2.aruco.DetectorParameters()
+E       AttributeError: module 'cv2.aruco' has no attribute 'DetectorParameters'
+
+marvin_apriltag.py:95: AttributeError
+_ test_three_new_observations_on_real_reference_require_existing_stop_and_zero _
+
+    def test_three_new_observations_on_real_reference_require_existing_stop_and_zero():
+>       rt,_=arrival_runtime();o=native_observation();rt.behavior_manager.preview=o
+
+test_marvin_apriltag_visual_reference.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_marvin_apriltag.py:227: in arrival_runtime
+    p=observe(size=130,cal=visual_calibration());rt,_=_v2_runtime(p)
+test_marvin_apriltag.py:66: in observe
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+test_marvin_apriltag.py:66: in <listcomp>
+    f=[frame(image(center=center,size=size)if data is None else data,stamp=i)for i in (1,2)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 130
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+_______________ test_clipped_tag_cannot_become_a_size_candidate ________________
+
+    def test_clipped_tag_cannot_become_a_size_candidate():
+        import cv2
+        import numpy as np
+>       a=image();a=np.roll(a,300,axis=1)  # marker crosses the image edge
+
+test_marvin_apriltag_visual_reference.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+marker = 0, center = 320, size = 100
+
+    def image(marker=0,center=320,size=100):
+        data=np.full((480,640),255,np.uint8)
+        if marker is not None:
+>           tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),marker,size)
+E           AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag.py:53: AttributeError
+__ test_each_frame_must_meet_all_thresholds_independent_medians_cannot_arrive __
+
+    def test_each_frame_must_meet_all_thresholds_independent_medians_cannot_arrive():
+        import cv2
+        import numpy as np
+>       tag=cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11),0,190)
+E       AttributeError: module 'cv2.aruco' has no attribute 'generateImageMarker'
+
+test_marvin_apriltag_visual_reference.py:77: AttributeError
+______ test_real_reference_arrival_completes_before_any_forward_dispatch _______
+
+tmp_path = PosixPath('/tmp/pytest-of-tkieg/pytest-19/test_real_reference_arrival_co0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71adc834dba0>
+
+    def test_real_reference_arrival_completes_before_any_forward_dispatch(tmp_path,monkeypatch):
+        from test_marvin_apriltag import tag_mission_bundle
+        from test_find_marvin_closed_loop import motions
+        rt,b,robot,events,clock=tag_mission_bundle(tmp_path,monkeypatch)
+        calibration_path=tmp_path/'tag-calibration.json';calibration_path.write_text(json.dumps(reference()))
+        native=b.set_marvin_target_mode
+        data=(ROOT/'test_fixtures/apriltag/marvin-id0-305mm.jpg').read_bytes()
+        def fetch():
+            clock[0]+=50_000_000
+            return frame(data,stamp=clock[0])
+        def select(mode):
+            native(mode)
+            if mode=='apriltag':b._marvin_apriltag_observer=AprilTagObserver(fetch,calibration=reference())
+        b.set_marvin_target_mode=select
+        rt.submit_intent(dict(intent='FIND_OBJECT',target='marvin',marvin_target_mode='apriltag',marvin_open_space_confirmed=True))
+        result=rt.run_once()
+>       assert result['state']=='SAFE_APPROACH_COMPLETE',result.get('reason')
+E       KeyError: 'state'
+
+test_marvin_apriltag_visual_reference.py:122: KeyError
+=========================== short test summary info ============================
+FAILED test_find_marvin_fleet_integration.py::test_bound_context_uses_actual_apriltag_observer_with_own_camera[mayday]
+FAILED test_find_marvin_fleet_integration.py::test_bound_context_uses_actual_apriltag_observer_with_own_camera[jackie]
+FAILED test_find_marvin_fleet_integration.py::test_first_verified_acquisition_latches_leader_and_requires_drained_zero_peer[mayday]
+FAILED test_find_marvin_fleet_integration.py::test_first_verified_acquisition_latches_leader_and_requires_drained_zero_peer[jackie]
+FAILED test_find_marvin_fleet_integration.py::test_election_and_approach_fail_closed[stale_tag]
+FAILED test_find_marvin_fleet_integration.py::test_election_and_approach_fail_closed[wrong_child]
+FAILED test_find_marvin_fleet_integration.py::test_election_and_approach_fail_closed[cancelled]
+FAILED test_find_marvin_fleet_integration.py::test_election_and_approach_fail_closed[stop_failure]
+FAILED test_find_marvin_fleet_integration.py::test_election_and_approach_fail_closed[zero_failure]
+FAILED test_find_marvin_fleet_integration.py::test_full_parent_runs_independent_workers_then_only_leader_approaches[mayday]
+FAILED test_find_marvin_fleet_integration.py::test_full_parent_runs_independent_workers_then_only_leader_approaches[jackie]
+FAILED test_find_marvin_fleet_integration.py::test_simultaneous_acquisitions_elect_exactly_one_leader
+FAILED test_marvin_apriltag.py::test_real_native_stationary_marker_decodes_and_stool_does_not
+FAILED test_marvin_apriltag.py::test_other_ids_or_no_tag_do_not_establish_marvin[1]
+FAILED test_marvin_apriltag.py::test_other_ids_or_no_tag_do_not_establish_marvin[2]
+FAILED test_marvin_apriltag.py::test_other_ids_or_no_tag_do_not_establish_marvin[100]
+FAILED test_marvin_apriltag.py::test_other_ids_or_no_tag_do_not_establish_marvin[None]
+FAILED test_marvin_apriltag.py::test_tag_rotations_keep_id_and_corners[0] - A...
+FAILED test_marvin_apriltag.py::test_tag_rotations_keep_id_and_corners[1] - A...
+FAILED test_marvin_apriltag.py::test_tag_rotations_keep_id_and_corners[2] - A...
+FAILED test_marvin_apriltag.py::test_tag_rotations_keep_id_and_corners[3] - A...
+FAILED test_marvin_apriltag.py::test_marker_center_drives_existing_band[100-VISUAL_READY_TO_ALIGN]
+FAILED test_marvin_apriltag.py::test_marker_center_drives_existing_band[128-VISUAL_READY_TO_APPROACH]
+FAILED test_marvin_apriltag.py::test_marker_center_drives_existing_band[200-VISUAL_READY_TO_APPROACH]
+FAILED test_marvin_apriltag.py::test_marker_center_drives_existing_band[320-VISUAL_READY_TO_APPROACH]
+FAILED test_marvin_apriltag.py::test_marker_center_drives_existing_band[440-VISUAL_READY_TO_APPROACH]
+FAILED test_marvin_apriltag.py::test_marker_center_drives_existing_band[513-VISUAL_READY_TO_ALIGN]
+FAILED test_marvin_apriltag.py::test_marker_center_drives_existing_band[550-VISUAL_READY_TO_ALIGN]
+FAILED test_marvin_apriltag.py::test_no_gemini_yolo_or_old_semantic_episode_in_apriltag_mode
+FAILED test_marvin_apriltag.py::test_cached_or_expired_camera_never_authorizes_forward
+FAILED test_marvin_apriltag.py::test_cancellation_during_bounded_acquisition_has_no_identity
+FAILED test_marvin_apriltag.py::test_repeated_id0_is_ambiguous_not_nearest_target
+FAILED test_marvin_apriltag.py::test_loss_and_reacquisition_require_current_id0
+FAILED test_marvin_apriltag.py::test_incomplete_metric_calibration_never_becomes_arrival[missing]
+FAILED test_marvin_apriltag.py::test_incomplete_metric_calibration_never_becomes_arrival[dimensions]
+FAILED test_marvin_apriltag.py::test_incomplete_metric_calibration_never_becomes_arrival[distortion]
+FAILED test_marvin_apriltag.py::test_incomplete_metric_calibration_never_becomes_arrival[transform]
+FAILED test_marvin_apriltag.py::test_incomplete_metric_calibration_never_becomes_arrival[size]
+FAILED test_marvin_apriltag.py::test_incomplete_metric_calibration_never_becomes_arrival[provenance]
+FAILED test_marvin_apriltag.py::test_incomplete_metric_calibration_never_becomes_arrival[uncertainty]
+FAILED test_marvin_apriltag.py::test_calibrated_pose_includes_base_offset_and_error_before_goal
+FAILED test_marvin_apriltag.py::test_goal_is_not_old_robot_height_width_rule
+FAILED test_marvin_apriltag.py::test_display_uses_tag_corners_and_expires_original_receipt
+FAILED test_marvin_apriltag.py::test_real_runtime_observation_and_action_lease_accept_only_current_decoded_tag[100-TURN_LEFT]
+FAILED test_marvin_apriltag.py::test_real_runtime_observation_and_action_lease_accept_only_current_decoded_tag[320-FORWARD]
+FAILED test_marvin_apriltag.py::test_real_runtime_observation_and_action_lease_accept_only_current_decoded_tag[550-TURN_RIGHT]
+FAILED test_marvin_apriltag.py::test_three_fresh_tag_observations_complete_only_after_acknowledged_zero
+FAILED test_marvin_apriltag.py::test_arrival_stop_or_new_visual_fault_never_completes[stop]
+FAILED test_marvin_apriltag.py::test_arrival_stop_or_new_visual_fault_never_completes[owner]
+FAILED test_marvin_apriltag.py::test_arrival_stop_or_new_visual_fault_never_completes[stale]
+FAILED test_marvin_apriltag.py::test_arrival_stop_or_new_visual_fault_never_completes[identity]
+FAILED test_marvin_apriltag.py::test_arrival_stop_or_new_visual_fault_never_completes[mixed_mode]
+FAILED test_marvin_apriltag.py::test_existing_full_mission_credits_forward_search_reacquisition_and_stopped_arrival[False]
+FAILED test_marvin_apriltag.py::test_existing_full_mission_credits_forward_search_reacquisition_and_stopped_arrival[True]
+FAILED test_marvin_apriltag.py::test_tag_search_continues_without_unverified_yaw_until_timeout_after_loss
+FAILED test_marvin_apriltag.py::test_existing_blocked_wait_can_complete_from_tag_without_lidar_arrival
+FAILED test_marvin_apriltag.py::test_identity_source_string_alone_cannot_authorize_target[wrong_id]
+FAILED test_marvin_apriltag.py::test_identity_source_string_alone_cannot_authorize_target[wrong_family]
+FAILED test_marvin_apriltag.py::test_identity_source_string_alone_cannot_authorize_target[corners]
+FAILED test_marvin_apriltag.py::test_identity_source_string_alone_cannot_authorize_target[no_decode]
+FAILED test_marvin_apriltag.py::test_identity_source_string_alone_cannot_authorize_target[source_mismatch]
+FAILED test_marvin_apriltag.py::test_identity_source_string_alone_cannot_authorize_target[receipt_mismatch]
+FAILED test_marvin_apriltag_reacquisition.py::test_retained_mixed_pair_then_two_hypothetical_new_detections_recovers
+FAILED test_marvin_apriltag_reacquisition.py::test_real_detector_valid_invalid_valid_valid_uses_only_last_pair
+FAILED test_marvin_apriltag_reacquisition.py::test_mixed_pair_without_further_id0_expires_once[None]
+FAILED test_marvin_apriltag_reacquisition.py::test_mixed_pair_without_further_id0_expires_once[1]
+FAILED test_marvin_apriltag_reacquisition.py::test_stale_and_duplicate_frames_cannot_supply_authorizing_pair[specs0-expected0]
+FAILED test_marvin_apriltag_reacquisition.py::test_stale_and_duplicate_frames_cannot_supply_authorizing_pair[specs1-expected1]
+FAILED test_marvin_apriltag_reacquisition.py::test_stale_and_duplicate_frames_cannot_supply_authorizing_pair[specs2-expected2]
+FAILED test_marvin_apriltag_reacquisition.py::test_guard_preempts_without_waiting_for_window[stop]
+FAILED test_marvin_apriltag_reacquisition.py::test_guard_preempts_without_waiting_for_window[ownership]
+FAILED test_marvin_apriltag_reacquisition.py::test_pair_arriving_at_or_after_deadline_never_authorizes[3.0]
+FAILED test_marvin_apriltag_reacquisition.py::test_pair_arriving_at_or_after_deadline_never_authorizes[3.1]
+FAILED test_marvin_apriltag_reacquisition.py::test_existing_fresh_all_negative_search_result_is_preserved
+FAILED test_marvin_apriltag_reacquisition.py::test_post_search_window_reevaluates_action_or_reverifies_without_losing_credit[recover]
+FAILED test_marvin_apriltag_reacquisition.py::test_post_search_window_reevaluates_action_or_reverifies_without_losing_credit[no_more_detections]
+FAILED test_marvin_apriltag_reacquisition.py::test_post_search_window_reevaluates_action_or_reverifies_without_losing_credit[no_new_frames]
+FAILED test_marvin_apriltag_reacquisition.py::test_non_timeout_observer_fault_keeps_existing_fail_closed_classification
+FAILED test_marvin_apriltag_reacquisition.py::test_recovered_pair_does_not_hide_invalid_frame_inside_arrival_streak
+FAILED test_marvin_apriltag_visual_reference.py::test_actual_stationary_reference_decodes_and_qualifies_without_metric_pose
+FAILED test_marvin_apriltag_visual_reference.py::test_default_threshold_window_reproduces_close_marker_miss
+FAILED test_marvin_apriltag_visual_reference.py::test_actual_distant_marker_cannot_arrive_at_close_reference
+FAILED test_marvin_apriltag_visual_reference.py::test_reference_faults_never_complete[wrong_id]
+FAILED test_marvin_apriltag_visual_reference.py::test_reference_faults_never_complete[expired]
+FAILED test_marvin_apriltag_visual_reference.py::test_reference_faults_never_complete[support_expired]
+FAILED test_marvin_apriltag_visual_reference.py::test_reference_faults_never_complete[uncentered]
+FAILED test_marvin_apriltag_visual_reference.py::test_reference_faults_never_complete[padded_box]
+FAILED test_marvin_apriltag_visual_reference.py::test_reference_faults_never_complete[reference_resolution]
+FAILED test_marvin_apriltag_visual_reference.py::test_reference_faults_never_complete[reference_distance]
+FAILED test_marvin_apriltag_visual_reference.py::test_reference_faults_never_complete[unverified]
+FAILED test_marvin_apriltag_visual_reference.py::test_three_new_observations_on_real_reference_require_existing_stop_and_zero
+FAILED test_marvin_apriltag_visual_reference.py::test_clipped_tag_cannot_become_a_size_candidate
+FAILED test_marvin_apriltag_visual_reference.py::test_each_frame_must_meet_all_thresholds_independent_medians_cannot_arrive
+FAILED test_marvin_apriltag_visual_reference.py::test_real_reference_arrival_completes_before_any_forward_dispatch
+94 failed, 37 passed in 2.92s

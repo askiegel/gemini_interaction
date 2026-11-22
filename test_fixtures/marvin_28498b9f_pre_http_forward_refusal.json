@@ -1,0 +1,46 @@
+{
+  "mission_id": "mission-28498b9f",
+  "completed_forward_actions": 54,
+  "completed_turns": 0,
+  "refused_action_number": 55,
+  "route_planning_sequence": 71043,
+  "forward_result": {
+    "ok": false,
+    "forwarded": false,
+    "error": "stale",
+    "transport_attempted": false,
+    "delivery_uncertain": false,
+    "response_origin": "local_pre_http_refusal",
+    "pre_dispatch_refusal": {
+      "gate": "ForwardMotionInterlock.begin_positive_dispatch",
+      "reason": "stale",
+      "refusal_monotonic_seconds": 124950.952033823,
+      "expected_producer_session": "5ee0f2ad0ce34609a0f2e5b4e7fa27db",
+      "lidar_evidence": {
+        "available": false,
+        "valid": false,
+        "reason": "stale",
+        "producer_session": "5ee0f2ad0ce34609a0f2e5b4e7fa27db",
+        "acquisition_sequence": 71042,
+        "received_monotonic_seconds": 124950.68049002,
+        "age_at_receipt_seconds": 0.1206423689291114,
+        "effective_age_seconds": 0.3506658499391051
+      },
+      "bridge_scan_identity": {
+        "producer_session": "2bb5fb46-20cd-4018-8e23-5988bef4ce0b",
+        "acquisition_sequence": 11867,
+        "source_stamp_ns": 1792293466140127797
+      },
+      "source": {
+        "stamp_seconds": 1792293466.140128,
+        "received_at": "2026-10-18T03:17:46.148845+00:00"
+      },
+      "version": 1,
+      "transport_boundary": "before_POST_motion",
+      "forwarded": false,
+      "transport_attempted": false,
+      "delivery_uncertain": false
+    }
+  },
+  "original_terminal_reason": "marvin_single_approach_forward_failed"
+}

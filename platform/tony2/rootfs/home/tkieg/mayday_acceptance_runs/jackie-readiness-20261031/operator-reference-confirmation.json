@@ -1,0 +1,7 @@
+{
+  "reply": "All three confirmed",
+  "confirmed_camera_to_marker_distance_m": 0.305,
+  "confirmed_outer_black_square_m": 0.08,
+  "confirmed_safe_body_feet_clearance": true,
+  "basis": "operator ruler-measured placement; no independent metrology"
+}

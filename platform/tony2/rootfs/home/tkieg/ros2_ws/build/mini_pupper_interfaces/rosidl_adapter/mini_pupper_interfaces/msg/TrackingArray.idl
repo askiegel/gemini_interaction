@@ -1,0 +1,13 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from mini_pupper_interfaces/msg/TrackingArray.msg
+// generated code does not contain a copyright notice
+
+#include "mini_pupper_interfaces/msg/Tracking.idl"
+
+module mini_pupper_interfaces {
+  module msg {
+    struct TrackingArray {
+      sequence<mini_pupper_interfaces::msg::Tracking> tracks;
+    };
+  };
+};

@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-11-14T00:54:26.944180+00:00",
+  "source_evidence": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/scan-visibility-current-wkc6_5py",
+  "operator_correction": "Board already behind Mayday and blocking Marvin; no repeat requested",
+  "mode": "offline original evidence review only",
+  "sensor_requests": 0,
+  "production_changes": false,
+  "calibration_refit": false,
+  "original_files_overwritten": false
+}

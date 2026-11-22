@@ -198,6 +198,38 @@ class RuntimeAPIHandler(BaseHTTPRequestHandler):
         parsed_url = urlparse(self.path)
         path = parsed_url.path
 
+        if path == "/find-marvin/robots/jackie/arrival-frame":
+            try:
+                from cooperative_operator_arrival import view
+                query=parse_qs(parsed_url.query)
+                if set(query)!={'parent_mission_id','follower_mission_id'} or any(len(v)!=1 for v in query.values()):
+                    raise ValueError('operator_arrival.current_mission_scope_required')
+                body,info=view(self.server.runtime.find_marvin_fleet(),**{k:v[0]for k,v in query.items()})
+                info['frame']['source_frame_stamp_ns']=str(info['frame']['source_frame_stamp_ns'])
+                self.send_response(200)
+                self.send_header('Content-Type','image/jpeg')
+                self.send_header('Cache-Control','no-store')
+                self.send_header('Content-Length',str(len(body)))
+                self.send_header('X-Operator-Arrival-View',json.dumps(info,separators=(',',':')))
+                self.end_headers();self.wfile.write(body)
+            except (ValueError,TypeError)as exc:
+                self.send_json(409,dict(ok=False,accepted=False,error=str(exc)))
+            except Exception:
+                self.send_json(503,dict(ok=False,accepted=False,error='operator_arrival.camera_unavailable'))
+            return
+
+        if path == '/find-marvin/cooperative/guidance':
+            query=parse_qs(parsed_url.query)
+            if set(query)!={'robot_id','child_mission_id','request_id'} or any(len(v)!=1 for v in query.values()):
+                self.send_json(400,dict(ok=False,reason='guided_query_invalid'));return
+            fleet=getattr(self.server.runtime,'_find_marvin_fleet',None)
+            robot=query['robot_id'][0]
+            context=(fleet.context(robot)if fleet is not None and robot in ('mayday','jackie')else None)
+            completion=getattr(context,'_cooperative_completion',None)
+            result=(completion.guided_permit({k:v[0]for k,v in query.items()})if completion else
+                dict(ok=False,reason='guided_no_active_child'))
+            self.send_json(200 if result.get('ok')else 409,result);return
+
         if path == "/health":
             self.send_json(
                 200,
@@ -209,12 +241,73 @@ class RuntimeAPIHandler(BaseHTTPRequestHandler):
             )
             return
 
+        if path == '/find-marvin/cooperative/initial-stop':
+            query=parse_qs(parsed_url.query)
+            if set(query)!={'robot_id','child_mission_id','request_id'} or any(len(v)!=1 for v in query.values()):
+                self.send_json(400,dict(ok=False,error='initial_stop_permit_query_invalid'));return
+            fleet=getattr(self.server.runtime,'_find_marvin_fleet',None)
+            result=(fleet.initial_child_stop_permit(query['robot_id'][0],query['child_mission_id'][0],query['request_id'][0])
+                if fleet is not None else dict(ok=False,reason='initial_stop_no_active_fleet'))
+            self.send_json(200 if result.get('ok') else 409,result);return
+
+        if path == "/find-marvin/cooperative/acoustic":
+            # Mixed versions fail closed: old relays cannot consume a 500ms
+            # permit without enforcing the new evidence lifetime contract.
+            acoustic_query = parse_qs(parsed_url.query)
+            if acoustic_query not in ({'nonmotion_contract': ['1']}, {'nonmotion_contract': ['1'], 'control_only': ['1']}):
+                self.send_json(409, dict(ok=False, reason='nonmotion_contract_version_required',
+                                         motion_authority_created=False))
+                return
+            try:
+                result = self.server.runtime.find_marvin_fleet().acoustic_status(
+                    control_only=acoustic_query.get('control_only') == ['1'])
+                self.send_json(200 if result.get('ok') else 409, result)
+            except Exception as exc:
+                self.send_json(503, dict(ok=False, error=type(exc).__name__))
+            return
+
+        if path == '/safety/recovery-permit':
+            query=parse_qs(parsed_url.query)
+            if set(query)!={'robot_id','controller_session','bridge_epoch','request_id'} or any(len(v)!=1 for v in query.values()):
+                self.send_json(400,dict(ok=False,reason='recovery_query_invalid'));return
+            result=self.server.runtime.stationary_recovery_permit({k:v[0]for k,v in query.items()})
+            self.send_json(200 if result.get('ok')is True else 409,result);return
+
         if path == "/status":
             details = parse_qs(parsed_url.query).get("details") == ["1"]
             self.send_json(
                 200,
                 self.server.runtime.get_status() if details else self._runtime_status_summary(),
             )
+            return
+
+        if path.startswith("/find-marvin/robots/") and path.endswith("/tracking"):
+            parts = path.split("/")
+            if len(parts) != 5 or parts[3] not in ("mayday", "jackie"):
+                self.send_json(404, {"ok": False, "error": "unknown_robot"})
+                return
+            from marvin_tracking_display import get_marvin_tracking
+            robot_id = parts[3]
+            self.send_json(200, get_marvin_tracking(self.server.runtime, robot_id,
+                                                 diagnostics=robot_id == "jackie"))
+            return
+
+        if path.startswith("/find-marvin/robots/") and path.endswith("/readiness"):
+            parts = path.split("/")
+            if len(parts) != 5 or parts[3] not in ("mayday", "jackie", "both"):
+                self.send_json(404, {"ok": False, "error": "unknown_robot"})
+                return
+            try:
+                self.send_json(200, _precision_safe_source_frame_stamps(self.server.runtime.find_marvin_fleet().readiness(parts[3])))
+            except Exception as exc:
+                self.send_json(503, {"ok": False, "error": type(exc).__name__})
+            return
+
+        if path == "/find-marvin/robots/jackie/commissioning":
+            try:
+                self.send_json(200, _precision_safe_source_frame_stamps(self.server.runtime.find_marvin_fleet().commissioning.eligibility(diagnostic=True)))
+            except Exception as exc:
+                self.send_json(503, dict(ok=False, eligible=False, error=type(exc).__name__))
             return
 
         if path == "/find-marvin/admission-snapshot":
@@ -551,6 +644,88 @@ class RuntimeAPIHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         path = urlparse(self.path).path
 
+        if path.startswith("/find-marvin/robots/"):
+            parts = path.split("/")
+            if (len(parts) != 5 or parts[3] not in ("mayday", "jackie", "both")
+                    or parts[4] not in ("submit", "stop", "prepare", "commissioning", "authorize-turn", "prepare-audio-turn-test", "confirm-arrival")):
+                self.send_json(404, {"ok": False, "error": "unknown_robot_action"})
+                return
+            try:
+                data = self.require_json_request()
+                fleet = self.server.runtime.find_marvin_fleet()
+                target, action = parts[3:]
+                if action == "confirm-arrival":
+                    if target!='jackie':raise ValueError('operator_arrival.Jackie_only')
+                    from cooperative_operator_arrival import confirm
+                    result=confirm(fleet,**data)
+                elif action == "prepare-audio-turn-test":
+                    if target!='both'or self.client_address[0]not in ('127.0.0.1','::1'):
+                        raise ValueError('local_operator_both_test_preparation_required')
+                    if set(data)!={'control_token','operator_approval'}:raise ValueError('test_preparation_identity_only')
+                    result=fleet.prepare_audio_turn_test(**data)
+                elif action == "authorize-turn":
+                    if target=="both":raise ValueError("one follower robot required")
+                    result=fleet.authorize_follower_turn(target,**data)
+                elif action == "submit":
+                    if set(data) - {"execute", "control_token", "commissioning_authorization","motion_authorization"} or type(data.get("execute")) is not bool:
+                        raise ValueError("submit requires boolean execute and a current control_token for execution")
+                    kwargs = dict(execute=data["execute"], control_token=data.get("control_token"))
+                    if "commissioning_authorization" in data:
+                        kwargs['commissioning_authorization'] = data['commissioning_authorization']
+                    if "motion_authorization" in data:
+                        kwargs['motion_authorization'] = data['motion_authorization']
+                    result = fleet.submit(target, **kwargs)
+                elif action == "commissioning":
+                    from marvin_progress_diagnostics import cooperative_auth_evidence
+                    with cooperative_auth_evidence(fleet, data, path) as retained:
+                        data = dict(data)
+                        if data.get('action') in ('attest','renew'):
+                            data.pop('diagnostic_reason', None)
+                        if target != 'jackie':
+                            raise ValueError('Commissioning is Jackie-only')
+                        if data.get('action') == 'attest' and set(data)-{'mission_scope'} == {'action', 'operator_session', 'live_motion', 'supervised'}:
+                            result = fleet.commissioning.attest(data['operator_session'], data['live_motion'], data['supervised'],scope=data.get('mission_scope','jackie'))
+                        elif data.get('action') == 'renew' and set(data)-{'mission_scope'} == {'action', 'operator_session', 'authorization', 'live_motion', 'supervised'}:
+                            result = fleet.commissioning.renew(data['operator_session'], data['authorization'], data['live_motion'], data['supervised'],scope=data.get('mission_scope','jackie'))
+                        elif data.get('action') == 'pause' and set(data) == {'action','operator_session','authorization'}:
+                            result = fleet.commissioning.pause_authorization(data['operator_session'],data['authorization'])
+                        elif data.get('action') == 'verify' and set(data) == {'action', 'mission_id', 'physical_observed', 'correct_robot_and_target', 'physical_stop_confirmed', 'observation'}:
+                            result = fleet.commissioning.verify(**{k: v for k, v in data.items() if k != 'action'})
+                        elif data.get('action') == 'prepare_next' and set(data) == {'action', 'previous_attempt_id', 'operator_confirmed'}:
+                            result = fleet.commissioning.prepare_next(data['previous_attempt_id'], data['operator_confirmed'])
+                        else:
+                            raise ValueError('Invalid commissioning action/fields')
+                        retained['result'] = result
+                else:
+                    if data != {}:
+                        raise ValueError("stop/prepare requires an empty object")
+                    if action == "prepare":
+                        if target != "mayday":
+                            raise ValueError("only Mayday ownership preparation is commissioned")
+                        result = fleet.prepare_mayday()
+                    else:
+                        from marvin_progress_diagnostics import cooperative_control_origin
+                        with cooperative_control_origin('RuntimeAPI.stop', path, 'explicit_stop'):
+                            result = fleet.stop(target)
+                code=202 if result.get("accepted")and action=="submit"else 200 if result.get("ok")else 409
+                if action=='submit':
+                    try:
+                        # Existing journal, bounded response only; no request tokens
+                        # or camera payload. Preserve refusal before a later mission.
+                        import json as _json,time as _time
+                        body=_json.dumps(result,sort_keys=True,allow_nan=False)
+                        if len(body.encode())<=16384:
+                            print('cooperative_submission_response '+_json.dumps(dict(route=path,
+                                observed_monotonic_seconds=_time.monotonic(),http_status=code,response=result),
+                                sort_keys=True,allow_nan=False),flush=True)
+                    except Exception:pass  # Diagnostics cannot change admission/response.
+                self.send_json(code,result)
+            except (ValueError, TypeError) as exc:
+                self.send_json(400, {"ok": False, "accepted": False, "error": str(exc)})
+            except Exception as exc:
+                self.send_json(503, {"ok": False, "accepted": False, "error": type(exc).__name__})
+            return
+
         supported_paths = {
             "/guarded-turn",
             "/active-localization/scan",
@@ -559,6 +734,8 @@ class RuntimeAPIHandler(BaseHTTPRequestHandler):
             "/find-marvin/alignment-step",
             "/find-marvin/approach-step",
             "/find-marvin/autonomous-run",
+            "/find-marvin/live-proof-step",
+            "/find-marvin/live-proof-rearm",
             "/find-marvin/controller",
             "/find-marvin/confirm-identity",
             "/missions",
@@ -715,6 +892,40 @@ class RuntimeAPIHandler(BaseHTTPRequestHandler):
                         request_data["source_frame_stamp_ns"]
                     ),
                 )
+                self.send_json(200 if result.get("ok") is True else 409, result)
+                return
+
+            if path == "/find-marvin/live-proof-rearm":
+                if set(request_data) == {"rearm", "profile", "execute"}:
+                    if (request_data["rearm"] is not True or request_data["execute"] is not True
+                            or request_data["profile"] != "apriltag_left_search"):
+                        raise ValueError("Invalid AprilTag proof rearm authorization.")
+                    result = self.server.runtime.rearm_find_marvin_live_proof(**request_data)
+                    self.send_json(200 if result.get("ok") is True else 409, result)
+                    return
+                if set(request_data) != {"rearm"} or request_data["rearm"] is not True:
+                    raise ValueError("live-proof-rearm requires exactly rearm=true.")
+                result = self.server.runtime.rearm_find_marvin_live_proof(rearm=True)
+                self.send_json(200 if result.get("ok") is True else 409, result)
+                return
+
+            if path == "/find-marvin/live-proof-step":
+                if set(request_data) == {"max_physical_actions", "profile", "duration", "execute"}:
+                    from marvin_apriltag_proof import PROFILE, valid_duration
+                    if (type(request_data["max_physical_actions"]) is not int
+                            or request_data["max_physical_actions"] != 1
+                            or request_data["profile"] != PROFILE or request_data["execute"] is not True
+                            or not valid_duration(request_data["duration"])):
+                        raise ValueError("Invalid bounded AprilTag proof profile or authorization.")
+                    result = self.server.runtime.execute_find_marvin_live_proof_step(**request_data)
+                    self.send_json(200 if result.get("ok") is True else 409, result)
+                    return
+                if (set(request_data) != {"max_physical_actions"}
+                        or type(request_data["max_physical_actions"]) is not int
+                        or request_data["max_physical_actions"] != 1):
+                    raise ValueError("live-proof-step requires exactly max_physical_actions=1.")
+                result = self.server.runtime.execute_find_marvin_live_proof_step(
+                    max_physical_actions=1)
                 self.send_json(200 if result.get("ok") is True else 409, result)
                 return
 

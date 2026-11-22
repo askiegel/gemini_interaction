@@ -1,0 +1,15 @@
+Run from the current WSL shell:
+/mnt/c/Windows/System32/wsl.exe --distribution Ubuntu-22.04 --user root --exec /usr/bin/python3 /home/tkieg/persistent-internet-3h1f0u0d/rollback.py
+
+No WSL restart is involved. It disables/stops only the new routing service/timer,
+verifies installed hashes, removes their three files and systemd enablement links,
+and reloads the unit list without restarting existing services.
+
+It restores the previously present TEMPORARY metric-10 internet preference when
+a current eligible internet interface exists. Otherwise it removes only this
+managed preference, leaving all WSL-native/direct robot routes untouched.
+No DNS, WSL config, Windows metric, robot config or service changes are reverted,
+because none of them were changed. Intervening file edits cause a safe refusal.
+
+Exact archive: /var/backups/tony2-wsl-route-persistent-internet-3h1f0u0d
+Installed file checksums/absence-before-install: INSTALL_MANIFEST.json.

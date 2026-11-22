@@ -51,6 +51,15 @@ def evaluate_marvin_pursuit_state(
     bridge diagnostically, but is checked against the supplied inputs rather
     than trusted as an authority.
     """
+    if isinstance(preview_result, dict) and preview_result.get("target_mode") == "apriltag":
+        from marvin_apriltag import tag_identity_valid
+        if not tag_identity_valid(preview_result):
+            return _result(_base_result(), SEARCHING, "apriltag_identity_unverified")
+        tag = preview_result["apriltag"]
+        error = tag["center_x"] - tag["image_width"] / 2
+        state = VISUAL_READY_TO_ALIGN if abs(error) > .30 * tag["image_width"] else VISUAL_READY_TO_APPROACH
+        return _result(dict(_base_result(), fresh=True, geometry_usable=True,
+            horizontal_error=error, visual_session=True), state, "apriltag_id0_decoded", pursuit_authorized=True)
     base = _base_result()
     if not _finite_positive(max_age_seconds):
         return _result(base, INSUFFICIENT_EVIDENCE, "invalid_max_age_seconds")

@@ -1,0 +1,51 @@
+#!/usr/bin/python3
+"""Compatibility routes for existing commissioned robot endpoints through Windows."""
+import pathlib,re,subprocess,sys,socket,threading,selectors,signal
+CHAIN='TONY2_ROBOT_ENDPOINTS'
+SOURCE='TONY2_ROBOT_SOURCE'
+def ipt(*args,check=True):
+ return subprocess.run(['/usr/sbin/iptables','-w','5','-t','nat',*args],check=check,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+if sys.argv[1:] == ['start']:
+ ipt('-N',CHAIN,check=False)
+ ipt('-F',CHAIN)
+ ipt('-N',SOURCE,check=False);ipt('-F',SOURCE)
+ for port in (28022,28090,28091,28122,28190,28191):
+  ipt('-A',SOURCE,'-d','127.0.0.1/32','-p','tcp','--dport',str(port),'-j','SNAT','--to-source','127.0.0.1')
+ if ipt('-C','POSTROUTING','-j',SOURCE,check=False).returncode:
+  ipt('-I','POSTROUTING','1','-j',SOURCE)
+ for address,base in [('192.168.68.142',18000),('192.168.68.101',18100),('192.168.137.20',18000),('192.168.137.95',18100)]:
+  for port,offset in [(22,22),(8090,90),(8091,91)]:
+   ipt('-A',CHAIN,'-d',address+'/32','-p','tcp','--dport',str(port),'-j','DNAT','--to-destination','127.0.0.1:'+str(base+10000+offset))
+ if ipt('-C','OUTPUT','-j',CHAIN,check=False).returncode:
+  ipt('-I','OUTPUT','1','-j',CHAIN)
+ block='# BEGIN Tony2 commissioned robot endpoint compatibility\n192.168.68.142 minipupperv2.local\n192.168.68.101 jackie.local\n# END Tony2 commissioned robot endpoint compatibility\n'
+else:
+ ipt('-D','POSTROUTING','-j',SOURCE,check=False);ipt('-F',SOURCE,check=False);ipt('-X',SOURCE,check=False)
+ ipt('-D','OUTPUT','-j',CHAIN,check=False);ipt('-F',CHAIN,check=False);ipt('-X',CHAIN,check=False)
+ block=''
+p=pathlib.Path('/etc/hosts');text=p.read_text()
+text=re.sub(r'# BEGIN Tony2 commissioned robot endpoint compatibility\n.*?# END Tony2 commissioned robot endpoint compatibility\n','',text,flags=re.S)
+p.write_text(text.rstrip()+'\n'+block)
+
+if sys.argv[1:] == ['start']:
+ def forward(client, windows_port):
+  with client:
+   try:
+    with socket.create_connection(('127.0.0.1',windows_port),timeout=4) as peer:
+     client.settimeout(None);peer.settimeout(None)
+     with selectors.DefaultSelector() as selector:
+      selector.register(client,selectors.EVENT_READ,peer);selector.register(peer,selectors.EVENT_READ,client)
+      while True:
+       for event,_ in selector.select():
+        data=event.fileobj.recv(65536)
+        if not data:return
+        event.data.sendall(data)
+   except OSError:pass
+ def serve(port):
+  listener=socket.socket();listener.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+  listener.bind(('127.0.0.1',port+10000));listener.listen(64)
+  while True:
+   client,_=listener.accept();threading.Thread(target=forward,args=(client,port),daemon=True).start()
+ for port in (18022,18090,18091,18122,18190,18191):
+  threading.Thread(target=serve,args=(port,),daemon=True).start()
+ signal.pause()

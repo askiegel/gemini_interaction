@@ -1,0 +1,21 @@
+ACTIVATION / ROLLBACK
+Pre/post guarded safety snapshots and atomic single-file replacement, original
+mode/uid preserved, exact automatic restore on failed activation. The first
+activation saw a temporary dashboard robot-status503 after Runtime IDLE appeared;
+it restored the baseline and passed safety. Failed attempt retained. The retry
+waited within the existing20s activation window for dashboard ROS readiness too;
+all unmodified safety predicates then passed. Runtime only restarted for candidate,
+automatic restoration, and retry. Final RuntimePID614751,
+enabled/active. RelayPID628 and visionPID259 unchanged. Robot boots, controller
+PIDs/start ticks, Bridge/native file hashes and libraries unchanged.601 other
+source/config/dashboard files and protected historical references match hashes.
+Successful baseline and rollback archives were not rewritten.
+
+Exact guarded rollback (when IDLE/OFF/zero, no active owner):
+    python3 /home/tkieg/mayday_acceptance_runs/renewal-critical-path-f303d0ec-20261121T200614Z/deployment/activate.py --rollback
+Restores only the prechange resident_admission.py, restarts Runtime only, verifies
+current safety/identities, and automatically restores the correction if rollback
+activation fails. No Bridge/controller restart. Reapplication uses the candidate
+file and hashes in MANIFEST.json through the same guarded activation procedure;
+retain activation records and use a new activation label for any later attempt.
+

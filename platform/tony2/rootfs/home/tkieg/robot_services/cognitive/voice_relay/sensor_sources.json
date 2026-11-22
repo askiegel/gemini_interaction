@@ -1,0 +1,18 @@
+{
+  "mayday": {
+    "hostname": "minipupperv2",
+    "domain_id": 42,
+    "camera_url": "http://192.168.50.173:8091",
+    "bridge_url": "http://192.168.50.173:8090",
+    "lidar_display_rotation_radians": 1.5707963267948966,
+    "lidar_orientation_verified": true
+  },
+  "jackie": {
+    "hostname": "jackie",
+    "domain_id": 43,
+    "camera_url": "http://192.168.50.169:8091",
+    "bridge_url": "http://192.168.50.169:8090",
+    "lidar_display_rotation_radians": null,
+    "lidar_orientation_verified": false
+  }
+}

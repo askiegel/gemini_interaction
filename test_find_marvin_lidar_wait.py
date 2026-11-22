@@ -44,8 +44,9 @@ def controlled_producer(bundle, monkeypatch, *, publish=True, before_stop=False,
         return snapshot
 
     def sleep(seconds):
-        assert robot.status()["motion"] == {
-            "linear_x": 0.0, "angular_z": 0.0, "streaming": False}
+        motion = robot.status()["motion"]
+        assert motion["linear_x"] == motion["angular_z"] == motion.get("linear_y", 0.) == 0.
+        assert motion["streaming"] is False
         clock[0] += max(1, round(seconds * 1e9))
         if state["waiting"]:
             # LiDAR must advance before any next-cycle observation/semantics.
@@ -63,7 +64,7 @@ def controlled_producer(bundle, monkeypatch, *, publish=True, before_stop=False,
     return state
 
 
-@pytest.mark.parametrize("initial", ["absent", (120, .8), (0, .8)])
+@pytest.mark.parametrize("initial", ["absent", (120, .60), (0, .60)])
 def test_same_generation_after_stop_waits_then_first_new_scan_continues(
     tmp_path, monkeypatch, initial,
 ):
@@ -84,7 +85,7 @@ def test_same_generation_after_stop_waits_then_first_new_scan_continues(
     assert events.index("lidar_published") < len(events) - 1 - events[::-1].index("observe")
 
 
-@pytest.mark.parametrize("initial", [(120, .8), (0, .8)])
+@pytest.mark.parametrize("initial", [(120, .60), (0, .60)])
 def test_scan_published_during_completed_action_is_not_rebaselined(
     tmp_path, monkeypatch, initial,
 ):
@@ -117,7 +118,7 @@ def test_frozen_generation_times_out_stopped_before_camera_or_additional_action(
 
 
 def test_previous_scan_aged_out_during_action_still_waits_for_fresh_n_plus_one(tmp_path, monkeypatch):
-    bundle = make_runtime(tmp_path, monkeypatch, [(0, .8), (0, .5)])
+    bundle = make_runtime(tmp_path, monkeypatch, [(0, .60), (0, .5)])
     runtime, _, _, events, _ = bundle
     producer = controlled_producer(bundle, monkeypatch, real_freshness=True)
     result = run(runtime)
@@ -128,17 +129,23 @@ def test_previous_scan_aged_out_during_action_still_waits_for_fresh_n_plus_one(t
 
 
 @pytest.mark.parametrize("fault,reason", [
-    ("stale", "find_marvin_lidar_not_current"),
-    ("invalid", "find_marvin_lidar_not_current"),
-    ("unavailable", "find_marvin_lidar_not_current"),
-    ("geometry", "find_marvin_lidar_not_current"),
+    ("stale", "find_marvin_new_lidar_evidence_timeout"),
+    ("invalid", "find_marvin_new_lidar_evidence_timeout"),
+    ("unavailable", "find_marvin_new_lidar_evidence_timeout"),
+    ("geometry", "find_marvin_new_lidar_evidence_timeout"),
     ("session", "find_marvin_lidar_producer_session_changed"),
     ("bool_sequence", "find_marvin_lidar_acquisition_sequence_invalid"),
     ("regressed_sequence", "find_marvin_lidar_acquisition_sequence_invalid"),
 ])
-def test_new_but_untrusted_scan_blocks_without_waiting_out_timeout(tmp_path, monkeypatch, fault, reason):
+def test_new_but_untrusted_scan_waits_boundedly_without_additional_motion(tmp_path, monkeypatch, fault, reason):
     bundle = make_runtime(tmp_path, monkeypatch, [(0, .8)])
-    runtime, _, _, events, _ = bundle
+    runtime, _, robot, events, _ = bundle
+    # Prove all axes and inactive interlock instead of relying on omitted fields.
+    from types import SimpleNamespace
+    status = robot.status
+    robot.status = lambda: dict(status(), motion=dict(status()["motion"], linear_y=0.))
+    runtime.forward_interlock = SimpleNamespace(status=lambda: {
+        "active_forward": False, "pending_forward": False})
     producer = controlled_producer(bundle, monkeypatch)
 
     def corrupt(snapshot):
@@ -161,6 +168,11 @@ def test_new_but_untrusted_scan_blocks_without_waiting_out_timeout(tmp_path, mon
     assert result["state"] == "BLOCKED" and result["reason"] == reason
     assert len(motions(events)) == events.count("observe") == 1
     assert result["lidar_wait_history"][0]["wait_elapsed_seconds"] == pytest.approx(.10)
+    if fault in {"stale", "invalid", "unavailable", "geometry"}:
+        recovery, = result["stationary_lidar_recovery_history"]
+        assert recovery["entry_point"] == "stopped_post_action_wait"
+        assert recovery["wait_elapsed_seconds"] == pytest.approx(.60)
+        assert recovery["wait_poll_count"] <= 13
     assert events[-1] == "stop"
 
 
@@ -198,16 +210,39 @@ def test_new_valid_scan_with_unsafe_geometry_still_hits_forward_safety_veto(tmp_
     runtime, behavior, _, events, _ = bundle
     producer = controlled_producer(bundle, monkeypatch)
     producer["on_sleep"] = lambda: setattr(behavior, "unsafe_forward", True)
+    original_stop = bundle[2].stop
+    def stop_and_publish_unsafe_scan():
+        stopped = original_stop()
+        if behavior.unsafe_forward:
+            behavior.sequence += 1  # Persistent hazard in a new producer scan after STOP.
+            producer["published"].append(behavior.sequence)
+        return stopped
+    bundle[2].stop = stop_and_publish_unsafe_scan
+    sleep = time.sleep
+    def persistent_hazard_tick(seconds):
+        waiting_for_action_scan = producer["waiting"]
+        sleep(seconds)
+        if behavior.unsafe_forward and not waiting_for_action_scan:
+            # Keep supplying independent scans during the stationary collision
+            # wait, so this tests intrusion rather than a frozen producer.
+            behavior.sequence += 1
+            producer["published"].append(behavior.sequence)
+    monkeypatch.setattr("runtime.time.sleep", persistent_hazard_tick)
     result = run(runtime)
     assert result["lidar_wait_history"][0]["ok"] is True
     assert result["state"] == "BLOCKED"
     assert len(motions(events)) == 1
-    assert result["history"][-1]["result"]["motion_executed"] is False
-    assert result["history"][-1]["result"]["approach_result"]["forward_safety"]["permitted"] is False
+    # Collision-only admission catches the persistent intrusion before another
+    # dispatch attempt. Do not require a rejected second command to exist.
+    assert result["reason"] == "marvin_collision_boundary_association_unverified"
+    probe = result["final_observation"]["arrival"]["association_forward_probe"]
+    assert not probe["permitted"] and probe["protected_radius_m"] == .45
+    assert result["blocked_wait_history"] and not result["avoidance_lidar_refresh_history"]
+    assert result["stop_result"]["ok"] and events[-1] == "stop"
 
 
 def test_each_forward_step_consumes_distinct_generations_and_arrives_at_standoff(tmp_path, monkeypatch):
-    bundle = make_runtime(tmp_path, monkeypatch, [(0, .8), (0, .76), (0, .72), (0, .50)])
+    bundle = make_runtime(tmp_path, monkeypatch, [(0, .60), (0, .59), (0, .58), (0, .50)])
     runtime, _, _, events, _ = bundle
     producer = controlled_producer(bundle, monkeypatch)
     result = run(runtime)
@@ -216,18 +251,21 @@ def test_each_forward_step_consumes_distinct_generations_and_arrives_at_standoff
     assert [row["snapshot"]["acquisition_sequence"] for row in result["lidar_wait_history"]] == [43, 44, 45]
     assert producer["published"] == [43, 44, 45]
     assert len(motions(events)) == 3
-    assert all(row["observation"]["arrival"]["hard_safety_envelope_m"] == .45 for row in result["history"])
-    assert all(row["observation"]["arrival"]["target_standoff_m"] == .50 for row in result["history"])
+    assert all(row["result"]["approach_result"]["forward_safety"]["protected_radius_m"] == .45
+               for row in result["history"])
+    assert all(row["observation"]["arrival"]["authority"] == "visual_tracking"
+               and "target_distance_m" not in row["observation"]["arrival"] for row in result["history"])
+    assert result["final_observation"]["arrival"]["visual_arrival"]["calibration_verified"]
 
 
-def test_tracker_recovery_alignment_wait_and_forward_continue_in_same_mission(tmp_path, monkeypatch):
+def test_tracker_recovery_visible_forward_wait_continue_in_same_mission(tmp_path, monkeypatch):
     bundle = recovery_runtime(tmp_path, monkeypatch,
-        [(0, .8), (0, .76), (120, .72), (0, .70), (0, .50)])
+        [(0, .60), (0, .59), (120, .58), (0, .58), (0, .50)])
     runtime, behavior, _, events, _ = bundle
     producer = controlled_producer(bundle, monkeypatch)
     result = run(runtime)
     assert result["state"] == "ARRIVED"
-    assert [row["state"] for row in result["history"]] == ["ADVANCING", "ALIGNING", "ADVANCING"]
+    assert [row["state"] for row in result["history"]] == ["ADVANCING", "ADVANCING", "ADVANCING"]
     assert result["reacquisition_attempts"] == len(result["tracker_loss_history"]) == 1
     assert behavior.semantic_calls == len(behavior.created_trackers) == 2
     assert producer["published"] == [43, 44, 45]
@@ -257,6 +295,8 @@ def test_actual_turn_jit_generation_is_retained_instead_of_runtime_prefetch(tmp_
         return turn(*args, **kwargs)
 
     behavior._execute_target_directed_turn = jit_turn
+    # Keep this retained alignment-executor regression separate from ordinary pursuit selection.
+    monkeypatch.setattr(runtime, "_prefer_visible_marvin_forward", lambda observation: observation)
     result = run(runtime)
     assert result["state"] == "ARRIVED"
     assert result["history"][0]["action_lidar_evidence"][1] == 43

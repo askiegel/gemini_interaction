@@ -1,0 +1,174 @@
+{
+  "mission-ef3849f7": {
+    "result": "BOTH_ARRIVED",
+    "ok": true,
+    "completed": true,
+    "authorized_at": "2026-11-22T14:25:15.561054+00:00",
+    "finished_at": "2026-11-22T14:27:33.344474+00:00",
+    "children": {
+      "jackie": {
+        "mission_id": "mission-7a31e28f",
+        "state": "LEADER_REACHED",
+        "completed": true,
+        "scoped_native_STOP": {
+          "controller_session": "7b41fce0-99e9-4faf-bfbc-d77bf056b875",
+          "bridge_epoch": "88056717-4fe7-44b7-a783-8532aa5994ce",
+          "evaluated_ns": 68850235819465,
+          "last_operation": 3,
+          "last_request_generation": 230,
+          "last_request_sequence": 15,
+          "last_request_issued_ns": 68850226614537,
+          "generation": 230,
+          "sequence": 15,
+          "last_request_accepted": true,
+          "active": false,
+          "gait_zero": true,
+          "linear_x": 0.0,
+          "linear_y": 0.0,
+          "angular_z": 0.0
+        }
+      },
+      "mayday": {
+        "mission_id": "mission-9866bb17",
+        "state": "SAFE_APPROACH_COMPLETE",
+        "completed": true,
+        "scoped_native_STOP": {
+          "controller_session": "ec7af56e-fe1a-4933-b006-6640eeb7facc",
+          "bridge_epoch": "b2700301-a456-4f6b-8b9a-d1526ab7b83b",
+          "evaluated_ns": 54373338041279,
+          "last_operation": 3,
+          "last_request_generation": 47,
+          "last_request_sequence": 19,
+          "last_request_issued_ns": 54373332953276,
+          "generation": 47,
+          "sequence": 19,
+          "last_request_accepted": true,
+          "active": false,
+          "gait_zero": true,
+          "linear_x": 0.0,
+          "linear_y": 0.0,
+          "angular_z": 0.0
+        }
+      }
+    },
+    "Mayday_arrival": {
+      "basis": "operator_reference_apriltag_area",
+      "required_observations": 2,
+      "normalized_area": 0.13220599190800034,
+      "minimum_normalized_area": 0.07921425395868212
+    },
+    "Jackie_arrival": {
+      "range_m": 0.39100000262260437,
+      "limit_m": 0.3949,
+      "camera_age_s": 0.08414406498195603,
+      "scan_age_s": 0.19888297299621627,
+      "Marvin_ID": 0,
+      "decision": "STOP_CAMERA_LIDAR"
+    },
+    "ownership_summary": {
+      "renewals": 340,
+      "all_validated": true,
+      "maximum_RPC_s": 0.30369794598664157,
+      "remaining_heartbeat_budget_at_release_s": 1.96754811
+    },
+    "audio_capture": {
+      "session_id": "fbb6d1c5dde54f33984339b2bfdefc78",
+      "wav": {
+        "channels": 6,
+        "sample_width": 2,
+        "sample_rate": 16000,
+        "frames": 192000,
+        "duration_s": 12.0
+      },
+      "sha256": "3a49abbf42d8a5c5a775fd1520dd7c9aaf69188abdedd6793c0b8e4892b0f6ce",
+      "caller_elapsed_s": 15.477337847
+    },
+    "private_evidence_archive": "private-recovery.tar.gz.gpg"
+  },
+  "mission-ad6db4f9": {
+    "result": "BOTH_ARRIVED",
+    "ok": true,
+    "completed": true,
+    "authorized_at": "2026-11-22T02:37:31.721073+00:00",
+    "finished_at": "2026-11-22T02:39:07.663054+00:00",
+    "children": {
+      "jackie": {
+        "mission_id": "mission-494ee65e",
+        "state": "LEADER_REACHED",
+        "completed": true,
+        "scoped_native_STOP": {
+          "controller_session": "7b41fce0-99e9-4faf-bfbc-d77bf056b875",
+          "bridge_epoch": "88056717-4fe7-44b7-a783-8532aa5994ce",
+          "evaluated_ns": 26345630985976,
+          "last_operation": 3,
+          "last_request_generation": 137,
+          "last_request_sequence": 17,
+          "last_request_issued_ns": 26345619754738,
+          "generation": 137,
+          "sequence": 17,
+          "last_request_accepted": true,
+          "active": false,
+          "gait_zero": true,
+          "linear_x": 0.0,
+          "linear_y": 0.0,
+          "angular_z": 0.0
+        }
+      },
+      "mayday": {
+        "mission_id": "mission-e75e071b",
+        "state": "SAFE_APPROACH_COMPLETE",
+        "completed": true,
+        "scoped_native_STOP": {
+          "controller_session": "ec7af56e-fe1a-4933-b006-6640eeb7facc",
+          "bridge_epoch": "b2700301-a456-4f6b-8b9a-d1526ab7b83b",
+          "evaluated_ns": 11903068396805,
+          "last_operation": 3,
+          "last_request_generation": 28,
+          "last_request_sequence": 19,
+          "last_request_issued_ns": 11903051045369,
+          "generation": 28,
+          "sequence": 19,
+          "last_request_accepted": true,
+          "active": false,
+          "gait_zero": true,
+          "linear_x": 0.0,
+          "linear_y": 0.0,
+          "angular_z": 0.0
+        }
+      }
+    },
+    "Mayday_arrival": {
+      "basis": "operator_reference_apriltag_area",
+      "required_observations": 2,
+      "normalized_area": 0.1289595129337412,
+      "minimum_normalized_area": 0.07921425395868212
+    },
+    "Jackie_arrival": {
+      "range_m": 0.38600000739097595,
+      "limit_m": 0.3949,
+      "camera_age_s": 0.10472545298398472,
+      "scan_age_s": 0.19132229397655465,
+      "Marvin_ID": 0,
+      "decision": "STOP_CAMERA_LIDAR"
+    },
+    "ownership_summary": {
+      "renewals": 229,
+      "all_validated": true,
+      "maximum_RPC_s": 0.25590093102073297,
+      "remaining_heartbeat_budget_at_release_s": 1.585017988
+    },
+    "audio_capture": {
+      "session_id": "30cb041c515a4e7994191d3f4f0c8feb",
+      "wav": {
+        "channels": 6,
+        "sample_width": 2,
+        "sample_rate": 16000,
+        "frames": 192000,
+        "duration_s": 12.0
+      },
+      "sha256": "346c68d233ef4d5c19667a78479f5cd121cbc4a62a37391c8e6f40894c43f3d4",
+      "caller_elapsed_s": 16.002227733
+    },
+    "private_evidence_archive": "private-recovery.tar.gz.gpg"
+  }
+}

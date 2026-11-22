@@ -1,0 +1,30 @@
+{
+  "completed_utc": "2026-11-22T02:18:26.009414+00:00",
+  "deployment_passed": true,
+  "installed_destination": "/home/tkieg/robot_services/cognitive_deployed/world/model.py",
+  "installed_sha256": "75ff082f61fae89ddb5cc17b119d452e22ba539a8c278fd238b6f15f65c98f0d",
+  "runtime_pid": "805014",
+  "runtime_idle_live_motion_off_and_both_native_zero": true,
+  "protected_hashes_checked": 511,
+  "unexpected_protected_changes": [],
+  "successful_reference_parents": [
+    "mission-57531778",
+    "mission-ee4a0e23",
+    "mission-5ee36234",
+    "mission-08bfff7b",
+    "mission-d9dbf102"
+  ],
+  "motion_settings_changed": false,
+  "gait_candidate_active": false,
+  "physical_motion": false,
+  "audio_playback": false,
+  "tests": {
+    "isolated": 19,
+    "installed": 5
+  },
+  "validation_limits": [
+    "No new physical cadence/displacement or body-disturbance measurement",
+    "Full40-turn visual sequence not retained",
+    "Timing projection is conditional, not camera-availability replay"
+  ]
+}

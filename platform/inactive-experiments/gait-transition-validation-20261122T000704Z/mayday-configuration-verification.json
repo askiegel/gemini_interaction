@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "gait": {
+    "knee_orientation": ">>",
+    "pantograph_leg": false,
+    "odom_scaler": 1.0,
+    "max_linear_velocity_x": 0.5,
+    "max_linear_velocity_y": 0.15,
+    "max_angular_velocity_z": 1.0,
+    "com_x_translation": 0.0,
+    "swing_height": 0.017,
+    "stance_depth": 0.0,
+    "stance_duration": 0.2,
+    "nominal_height": 0.06
+  },
+  "urdf_sha256": "4b69c0d62d4fd1b68e39a5c2d333a668ab9dfb0ceac401a3bf05c7e9493e3b0d",
+  "loop_rate": 200
+}

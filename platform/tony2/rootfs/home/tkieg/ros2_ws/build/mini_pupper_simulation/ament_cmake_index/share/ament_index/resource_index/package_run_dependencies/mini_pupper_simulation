@@ -1,0 +1,1 @@
+rclpy;gazebo_ros;gazebo_ros_pkgs;gazebo_plugins;ros2_controllers;gazebo_ros2_control;ros2_control;mini_pupper_controllers;trajectory_msgs;sensor_msgs;std_msgs;rviz2;python3-pytest;ament_lint_auto;ament_lint_common

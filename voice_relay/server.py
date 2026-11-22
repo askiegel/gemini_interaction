@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import json
+import http.client
 import math
 import os
 import subprocess
@@ -37,6 +38,7 @@ OPERATOR_JS_FILE = (
     Path(__file__).resolve().parent
     / "operator_console.js"
 )
+MARVIN_TRACKING_JS_FILE = Path(__file__).resolve().parent / "marvin_tracking.js"
 
 COGNITIVE_RUNTIME_URL = os.getenv(
     "COGNITIVE_RUNTIME_URL",
@@ -682,6 +684,7 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
             linear_x = float(
                 motion.get("linear_x")
             )
+            linear_y = float(motion.get("linear_y", 0.0))
             angular_z = float(
                 motion.get("angular_z")
             )
@@ -696,6 +699,7 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
 
         if (
             linear_x != 0.0
+            or linear_y != 0.0
             or angular_z != 0.0
             or motion.get("streaming") is not False
         ):
@@ -1532,6 +1536,7 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
             bridge.get("ok")
             and (bridge.get("data") or {}).get("ros_ready") is True
             and motion.get("linear_x") == 0
+            and motion.get("linear_y", 0.0) == 0
             and motion.get("angular_z") == 0
             and motion.get("streaming") is False
         ):
@@ -2176,6 +2181,7 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
                 "queue_count": runtime.get("queue_count", len(queue)) if runtime else 0,
                 "history_count": history_count,
                 "last_result": last_result,
+                "last_mission_result": runtime.get("last_mission_result") if runtime else None,
             },
             "vision": {
                 "connected": vision_response["ok"],
@@ -2208,6 +2214,7 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
                 ),
             },
             "robot": {
+                "guarded_controller": robot.get("guarded_controller", {}) if robot else {},
                 "connected": robot_response["ok"],
                 "ready": bool(
                     robot
@@ -2237,8 +2244,10 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
             },
         }
 
-    def submit_find_marvin(self, *, execute=False):
+    def submit_find_marvin(self, *, execute=False, marvin_open_space_confirmed=False, marvin_target_mode="gemini"):
         """Fail closed, then submit the one fixed FIND_OBJECT shortcut."""
+        if marvin_target_mode not in ("gemini", "apriltag"):
+            return 400, {"ok": False, "accepted": False, "error": "marvin_target_mode_invalid"}
         if execute is not True:
             return 200, {
                 "ok": True,
@@ -2292,12 +2301,15 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
                 "admission_snapshot": snapshot,
             }
 
-        if snapshot.get("admission_ready") is not True:
+        admission = snapshot.get("apriltag_admission") if marvin_target_mode == "apriltag" else snapshot
+        if (not isinstance(admission, dict) or admission.get("admission_ready") is not True
+                or not isinstance(admission.get("reasons"), list)):
             return 409, {
                 "ok": False,
                 "accepted": False,
                 "error": "Find Marvin preflight failed.",
-                "reasons": snapshot["reasons"],
+                "reasons": admission.get("reasons", ["apriltag admission unavailable"]) if isinstance(admission, dict)
+                    else ["apriltag admission unavailable"],
                 "admission_snapshot": snapshot,
             }
 
@@ -2307,6 +2319,8 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
                 "intent": "FIND_OBJECT",
                 "speech": "Find Marvin.",
                 "target": "marvin",
+                "marvin_open_space_confirmed": marvin_open_space_confirmed,
+                **({"marvin_target_mode": "apriltag"} if marvin_target_mode == "apriltag" else {}),
             },
         }
         response = request_json(
@@ -2360,6 +2374,7 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
             (robot.get("ros_ready") is True, "Robot Bridge ROS is not ready"),
             (isinstance(motion_value, dict), "Robot Bridge motion telemetry is unavailable"),
             (stopped_number(motion.get("linear_x")), "Robot Bridge linear motion is not zero"),
+            (stopped_number(motion.get("linear_y", 0.0)), "Robot Bridge lateral motion is not zero"),
             (stopped_number(motion.get("angular_z")), "Robot Bridge angular motion is not zero"),
             (motion.get("streaming") is False, "Robot Bridge streaming motion is active"),
             (lidar.get("running") is True, "LiDAR worker is not running"),
@@ -2425,6 +2440,7 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
             (robot.get("status") == "READY", "Robot Bridge is not READY"),
             (robot.get("ros_ready") is True, "Robot Bridge ROS is not ready"),
             (stopped(motion.get("linear_x")), "Robot Bridge linear motion is not zero"),
+            (stopped(motion.get("linear_y", 0.0)), "Robot Bridge lateral motion is not zero"),
             (stopped(motion.get("angular_z")), "Robot Bridge angular motion is not zero"),
             (motion.get("streaming") is False, "Robot Bridge streaming motion is active"),
             (lidar.get("running") is True, "LiDAR worker is not running"),
@@ -2478,6 +2494,7 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
             (robot.get("status") == "READY", "Robot Bridge is not READY"),
             (robot.get("ros_ready") is True, "Robot Bridge ROS is not ready"),
             (stopped(motion.get("linear_x")), "Robot Bridge linear motion is not zero"),
+            (stopped(motion.get("linear_y", 0.0)), "Robot Bridge lateral motion is not zero"),
             (stopped(motion.get("angular_z")), "Robot Bridge angular motion is not zero"),
             (motion.get("streaming") is False, "Robot Bridge streaming motion is active"),
             (lidar.get("running") is True, "LiDAR worker is not running"),
@@ -2797,10 +2814,61 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
         }
 
 
+    def camera_frame(self):
+        """Proxy the configured JPEG unchanged, retaining its own frame identity.
+
+        Same-origin delivery lets the browser read source headers; the native
+        camera endpoint does not expose CORS headers. No client URL is accepted.
+        """
+        try:
+            request = urllib.request.Request(
+                ConfigurationManager().camera_relay_url,
+                headers={"Cache-Control": "no-cache"}, method="GET")
+            # A redirect must not silently change the camera/source identity.
+            class NoRedirect(urllib.request.HTTPRedirectHandler):
+                def redirect_request(self, *args, **kwargs):
+                    return None
+            with urllib.request.build_opener(NoRedirect).open(request, timeout=1.0) as response:
+                if response.headers.get_content_type() != "image/jpeg":
+                    raise ValueError("camera_frame_not_jpeg")
+                body = response.read(2 * 1024 * 1024 + 1)
+                if not body or len(body) > 2 * 1024 * 1024:
+                    raise ValueError("camera_frame_size_invalid")
+                headers = {k: response.headers.get(k) for k in (
+                    "X-Mayday-Source-Stamp-Sec", "X-Mayday-Source-Stamp-Nanosec")}
+            self.send_response(200)
+            self.send_header("Content-Type", "image/jpeg")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            for key, value in headers.items():
+                if value is not None:
+                    self.send_header(key, value)
+            self.end_headers()
+            self.wfile.write(body)
+        except (OSError, ValueError, http.client.HTTPException):
+            self.send_json(503, {"ok": False, "error": "camera_frame_unavailable"})
+
     def do_GET(self):
         path = urlparse(self.path).path
 
+        if path == "/dashboard/camera-frame":
+            self.camera_frame()
+            return
+
+        if path == "/dashboard/marvin-tracking":
+            response = request_json("GET", f"{COGNITIVE_RUNTIME_URL}/status", timeout=0.5)
+            runtime = response.get("data") if response.get("ok") is True else None
+            mission = (runtime.get("active_mission") or {}) if isinstance(runtime, dict) else {}
+            self.send_json(200, {"tracker": (
+                (runtime.get("tracking") or {}).get("marvin_tracker")
+                if isinstance(runtime, dict) and runtime.get("running") is True
+                and mission.get("mission_type") == "FIND_OBJECT"
+                and mission.get("target") == "marvin" and mission.get("status") == "ACTIVE"
+                else None)})
+            return
+
         static_files = {
+            "/marvin_tracking.js": (MARVIN_TRACKING_JS_FILE, "application/javascript; charset=utf-8"),
             "/operator_console.css": (
                 OPERATOR_CSS_FILE,
                 "text/css; charset=utf-8",
@@ -3425,7 +3493,7 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
             except ValueError as exc:
                 self.send_json(400, {"ok": False, "error": str(exc)})
                 return
-            allowed_fields = {"execute"}
+            allowed_fields = {"execute", "marvin_open_space_confirmed", "marvin_target_mode"}
             unexpected_fields = set(payload) - allowed_fields
 
             if unexpected_fields:
@@ -3433,7 +3501,7 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
                     "ok": False,
                     "accepted": False,
                     "error": (
-                        "Find Marvin accepts only execution authorization."
+                        "Find Marvin accepts only execution, open-space authorization and target mode."
                     ),
                 })
                 return
@@ -3448,8 +3516,14 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
                 })
                 return
 
+            open_space = payload.get("marvin_open_space_confirmed", False)
+            if type(open_space) is not bool:
+                self.send_json(400, {"ok": False, "accepted": False,
+                    "error": "marvin_open_space_confirmed must be true or false."})
+                return
             status_code, response = self.submit_find_marvin(
-                execute=execute
+                execute=execute, marvin_open_space_confirmed=execute,
+                **({"marvin_target_mode": payload["marvin_target_mode"]} if "marvin_target_mode" in payload else {})
             )
             self.send_json(status_code, response)
             return
@@ -4503,11 +4577,21 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
                     )
                     return
 
+                open_space = payload.get("marvin_open_space_confirmed", False)
+                if type(open_space) is not bool:
+                    self.send_json(400, {"ok": False,
+                        "error": "marvin_open_space_confirmed must be true or false."})
+                    return
+                if payload.get("marvin_target_mode", "gemini") not in ("gemini", "apriltag"):
+                    self.send_json(400, {"ok": False, "error": "marvin_target_mode_invalid"})
+                    return
                 try:
                     service = get_conversation_service()
                     result = service.process_text(
                         user_text,
                         submit_missions=execute,
+                        marvin_operator_workflow=True,
+                        **({"marvin_target_mode": payload["marvin_target_mode"]} if "marvin_target_mode" in payload else {}),
                     )
 
                 except ConversationError as exc:

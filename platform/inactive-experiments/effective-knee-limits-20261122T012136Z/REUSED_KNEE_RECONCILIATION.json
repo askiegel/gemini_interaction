@@ -1,0 +1,498 @@
+{
+  "mayday": {
+    "host_calibration_counts_per_radian": 175.0704374010849,
+    "neutral_angles_degrees": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        45.0,
+        45.0,
+        45.0,
+        45.0
+      ],
+      [
+        -45.0,
+        -45.0,
+        -45.0,
+        -45.0
+      ]
+    ],
+    "multipliers": [
+      [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        -1,
+        1,
+        -1,
+        1
+      ]
+    ],
+    "servo_IDs": [
+      [
+        1,
+        4,
+        7,
+        10
+      ],
+      [
+        2,
+        5,
+        8,
+        11
+      ],
+      [
+        3,
+        6,
+        9,
+        12
+      ]
+    ],
+    "pure_callback_and_conversion_executed": true,
+    "driver_initialized": false,
+    "goal_packets_sent": false,
+    "URDF_exceedances": [
+      {
+        "joint": "lf2_lf3",
+        "joint_index": 2,
+        "minimum": -2.37270975113,
+        "maximum": -1.93964111805,
+        "URDF_lower": -2.18,
+        "URDF_upper": -0.22,
+        "maximum_excursion_below": 0.19270975112999977
+      },
+      {
+        "joint": "rf2_rf3",
+        "joint_index": 5,
+        "minimum": -2.37270975113,
+        "maximum": -1.93964123726,
+        "URDF_lower": -2.18,
+        "URDF_upper": -0.22,
+        "maximum_excursion_below": 0.19270975112999977
+      },
+      {
+        "joint": "lb2_lb3",
+        "joint_index": 8,
+        "minimum": -2.37270975113,
+        "maximum": -1.93964111805,
+        "URDF_lower": -2.18,
+        "URDF_upper": -0.22,
+        "maximum_excursion_below": 0.19270975112999977
+      },
+      {
+        "joint": "rb2_rb3",
+        "joint_index": 11,
+        "minimum": -2.37270975113,
+        "maximum": -1.93964123726,
+        "URDF_lower": -2.18,
+        "URDF_upper": -0.22,
+        "maximum_excursion_below": 0.19270975112999977
+      }
+    ],
+    "at_worst_front_left_knee": {
+      "mode": "baseline",
+      "time_ms": 345,
+      "q_hip": 1.25489771366,
+      "q_knee": -2.37270975113,
+      "lower_segment_angle": -1.11781203747,
+      "servo_ID": 6,
+      "calibrated_servo_goal": 570,
+      "foot_xyz": [
+        0.00278624380007,
+        0.0197000019252,
+        -0.042580191046
+      ],
+      "modeled_hip_to_foot_length_m": 0.04014159830117482,
+      "minimum_at_URDF_lower_m": 0.049311240130687786
+    },
+    "servo_goal_ranges": [
+      {
+        "servo_ID": 1,
+        "calibrated_goal_min": 491,
+        "calibrated_goal_max": 497,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -526,
+          491
+        ]
+      },
+      {
+        "servo_ID": 2,
+        "calibrated_goal_min": 507,
+        "calibrated_goal_max": 656,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -367,
+          507
+        ]
+      },
+      {
+        "servo_ID": 3,
+        "calibrated_goal_min": 407,
+        "calibrated_goal_max": 552,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -471,
+          407
+        ]
+      },
+      {
+        "servo_ID": 4,
+        "calibrated_goal_min": 526,
+        "calibrated_goal_max": 532,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -491,
+          526
+        ]
+      },
+      {
+        "servo_ID": 5,
+        "calibrated_goal_min": 367,
+        "calibrated_goal_max": 516,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -507,
+          367
+        ]
+      },
+      {
+        "servo_ID": 6,
+        "calibrated_goal_min": 471,
+        "calibrated_goal_max": 616,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -407,
+          471
+        ]
+      },
+      {
+        "servo_ID": 7,
+        "calibrated_goal_min": 526,
+        "calibrated_goal_max": 532,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -491,
+          526
+        ]
+      },
+      {
+        "servo_ID": 8,
+        "calibrated_goal_min": 507,
+        "calibrated_goal_max": 656,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -367,
+          507
+        ]
+      },
+      {
+        "servo_ID": 9,
+        "calibrated_goal_min": 407,
+        "calibrated_goal_max": 552,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -471,
+          407
+        ]
+      },
+      {
+        "servo_ID": 10,
+        "calibrated_goal_min": 491,
+        "calibrated_goal_max": 497,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -526,
+          491
+        ]
+      },
+      {
+        "servo_ID": 11,
+        "calibrated_goal_min": 367,
+        "calibrated_goal_max": 516,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -507,
+          367
+        ]
+      },
+      {
+        "servo_ID": 12,
+        "calibrated_goal_min": 471,
+        "calibrated_goal_max": 616,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -407,
+          471
+        ]
+      }
+    ],
+    "real_isolated_ROS_knee_ranges": {
+      "mayday-baseline-off": [
+        -2.3726441860198975,
+        -1.9380899667739868
+      ],
+      "mayday-candidate-off": [
+        -2.3726260662078857,
+        -1.9380887746810913
+      ],
+      "mayday-candidate-on": [
+        -2.372629165649414,
+        -1.9380874633789062
+      ]
+    },
+    "embedded_trims": "UNKNOWN: stored in MCU /data/calib.txt; not exported by existing host protocol",
+    "actual_servo_EEPROM_minmax": "UNKNOWN: registers9..12 are defined in source but no safe existing capture retained",
+    "flashed_MCU_identity": "UNKNOWN",
+    "classification": "C for URDF intended relative-joint bound: installed trajectory exceeds it; A applies only to comparison with absolute motor angle and does not erase the URDF violation; physical mechanical limit unverified"
+  },
+  "jackie": {
+    "host_calibration_counts_per_radian": 175.0704374010849,
+    "neutral_angles_degrees": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        45.0,
+        45.0,
+        45.0,
+        45.0
+      ],
+      [
+        -45.0,
+        -45.0,
+        -45.0,
+        -45.0
+      ]
+    ],
+    "multipliers": [
+      [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        -1,
+        1,
+        -1,
+        1
+      ]
+    ],
+    "servo_IDs": [
+      [
+        1,
+        4,
+        7,
+        10
+      ],
+      [
+        2,
+        5,
+        8,
+        11
+      ],
+      [
+        3,
+        6,
+        9,
+        12
+      ]
+    ],
+    "pure_callback_and_conversion_executed": true,
+    "driver_initialized": false,
+    "goal_packets_sent": false,
+    "URDF_exceedances": [
+      {
+        "joint": "lf2_lf3",
+        "joint_index": 2,
+        "minimum": -2.37270975113,
+        "maximum": -1.93964111805,
+        "URDF_lower": -2.18,
+        "URDF_upper": -0.22,
+        "maximum_excursion_below": 0.19270975112999977
+      },
+      {
+        "joint": "rf2_rf3",
+        "joint_index": 5,
+        "minimum": -2.37270975113,
+        "maximum": -1.93964123726,
+        "URDF_lower": -2.18,
+        "URDF_upper": -0.22,
+        "maximum_excursion_below": 0.19270975112999977
+      },
+      {
+        "joint": "lb2_lb3",
+        "joint_index": 8,
+        "minimum": -2.37270975113,
+        "maximum": -1.93964111805,
+        "URDF_lower": -2.18,
+        "URDF_upper": -0.22,
+        "maximum_excursion_below": 0.19270975112999977
+      },
+      {
+        "joint": "rb2_rb3",
+        "joint_index": 11,
+        "minimum": -2.37270975113,
+        "maximum": -1.93964123726,
+        "URDF_lower": -2.18,
+        "URDF_upper": -0.22,
+        "maximum_excursion_below": 0.19270975112999977
+      }
+    ],
+    "at_worst_front_left_knee": {
+      "mode": "baseline",
+      "time_ms": 345,
+      "q_hip": 1.25489771366,
+      "q_knee": -2.37270975113,
+      "lower_segment_angle": -1.11781203747,
+      "servo_ID": 6,
+      "calibrated_servo_goal": 570,
+      "foot_xyz": [
+        0.00278624380007,
+        0.0197000019252,
+        -0.042580191046
+      ],
+      "modeled_hip_to_foot_length_m": 0.04014159830117482,
+      "minimum_at_URDF_lower_m": 0.049311240130687786
+    },
+    "servo_goal_ranges": [
+      {
+        "servo_ID": 1,
+        "calibrated_goal_min": 491,
+        "calibrated_goal_max": 497,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -526,
+          491
+        ]
+      },
+      {
+        "servo_ID": 2,
+        "calibrated_goal_min": 507,
+        "calibrated_goal_max": 656,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -367,
+          507
+        ]
+      },
+      {
+        "servo_ID": 3,
+        "calibrated_goal_min": 407,
+        "calibrated_goal_max": 552,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -471,
+          407
+        ]
+      },
+      {
+        "servo_ID": 4,
+        "calibrated_goal_min": 526,
+        "calibrated_goal_max": 532,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -491,
+          526
+        ]
+      },
+      {
+        "servo_ID": 5,
+        "calibrated_goal_min": 367,
+        "calibrated_goal_max": 516,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -507,
+          367
+        ]
+      },
+      {
+        "servo_ID": 6,
+        "calibrated_goal_min": 471,
+        "calibrated_goal_max": 616,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -407,
+          471
+        ]
+      },
+      {
+        "servo_ID": 7,
+        "calibrated_goal_min": 526,
+        "calibrated_goal_max": 532,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -491,
+          526
+        ]
+      },
+      {
+        "servo_ID": 8,
+        "calibrated_goal_min": 507,
+        "calibrated_goal_max": 656,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -367,
+          507
+        ]
+      },
+      {
+        "servo_ID": 9,
+        "calibrated_goal_min": 407,
+        "calibrated_goal_max": 552,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -471,
+          407
+        ]
+      },
+      {
+        "servo_ID": 10,
+        "calibrated_goal_min": 491,
+        "calibrated_goal_max": 497,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -526,
+          491
+        ]
+      },
+      {
+        "servo_ID": 11,
+        "calibrated_goal_min": 367,
+        "calibrated_goal_max": 516,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -507,
+          367
+        ]
+      },
+      {
+        "servo_ID": 12,
+        "calibrated_goal_min": 471,
+        "calibrated_goal_max": 616,
+        "embedded_trim_needed_to_avoid_raw_clipping_inclusive": [
+          -407,
+          471
+        ]
+      }
+    ],
+    "real_isolated_ROS_knee_ranges": {
+      "jackie-baseline-off": [
+        -2.3726634979248047,
+        -1.9381089210510254
+      ],
+      "jackie-candidate-off": [
+        -2.372629404067993,
+        -1.9380874633789062
+      ],
+      "jackie-candidate-on": [
+        -2.372647523880005,
+        -1.9380900859832764
+      ]
+    },
+    "embedded_trims": "UNKNOWN: stored in MCU /data/calib.txt; not exported by existing host protocol",
+    "actual_servo_EEPROM_minmax": "UNKNOWN: registers9..12 are defined in source but no safe existing capture retained",
+    "flashed_MCU_identity": "UNKNOWN",
+    "classification": "C for URDF intended relative-joint bound: installed trajectory exceeds it; A applies only to comparison with absolute motor angle and does not erase the URDF violation; physical mechanical limit unverified"
+  }
+}

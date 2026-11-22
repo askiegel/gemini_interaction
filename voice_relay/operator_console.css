@@ -3009,3 +3009,17 @@ button.candidate-inventory-item:focus-visible {
     transform: rotate(180deg);
     transform-origin: 50% 50%;
 }
+.operator-admission-warning {
+    margin-top: 12px;
+    padding: 12px;
+    border: 2px solid #b42318;
+    border-radius: 8px;
+    background: #fee4e2;
+    color: #7a271a;
+    font-weight: 700;
+}
+
+.operator-last-mission {
+    overflow-wrap: anywhere;
+    font-size: 0.85rem;
+}

@@ -1,0 +1,433 @@
+{
+  "ok": true,
+  "read_only": true,
+  "authoritative": false,
+  "executed": false,
+  "fresh_gemini_required": false,
+  "session_continuity_used": false,
+  "identity_confirmed": true,
+  "identity_source": "apriltag_36h11_id0",
+  "proposal_label": null,
+  "proposal_confidence": null,
+  "opencv_tracker": {
+    "active": true,
+    "matched": true,
+    "quality": 1.0,
+    "threshold": 1.0,
+    "quality_kind": "dictionary_decode_acceptance_not_probability",
+    "bbox": {
+      "x1": 270.5381164550781,
+      "y1": 194.81427001953125,
+      "x2": 340.15374755859375,
+      "y2": 264.2993469238281
+    },
+    "target_bbox": {
+      "x1": 270.5381164550781,
+      "y1": 194.81427001953125,
+      "x2": 340.15374755859375,
+      "y2": 264.2993469238281
+    },
+    "target_extent_verified": true,
+    "image_width": 640,
+    "image_height": 480,
+    "center_x": 305.4444885253906,
+    "center_y": 229.41009521484375,
+    "source_frame_stamp_ns": 1793660805925622395,
+    "received_monotonic_seconds": 5605.201704615,
+    "apriltag": {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1793660805925622395,
+      "received_monotonic_seconds": 5605.201704615,
+      "source_timestamp": "2026-11-02T23:06:45.925622395Z",
+      "receipt_timestamp": "2026-11-02T23:21:26.515750+00:00",
+      "marker_length_m": 0.08,
+      "arrival_reference": {
+        "verified": true,
+        "robot_id": "jackie",
+        "domain_id": 43,
+        "camera_url": "http://192.168.50.169:8091/camera/latest.jpg",
+        "verified_capture_camera_url": "http://192.168.137.95:8091/camera/latest.jpg",
+        "arrival_method": "stationary_apparent_size",
+        "reference": "/home/tkieg/mayday_acceptance_runs/jackie-readiness-20261031/stationary-reference-observations.json",
+        "reference_camera_distance_m": 0.305,
+        "reference_distance_basis": "operator confirmed ruler-measured camera-lens to marker plane; independent uncertainty not measured",
+        "operator_geometry_confirmation": "/home/tkieg/mayday_acceptance_runs/jackie-readiness-20261031/operator-reference-confirmation.json",
+        "marker_length_m": 0.08,
+        "marker_size_definition": "outer_black_border",
+        "image_width": 640,
+        "image_height": 480,
+        "valid_reference_detections": 19,
+        "captured_reference_frames": 24,
+        "minimum_width_pixels": 158.7,
+        "minimum_height_pixels": 158.4,
+        "minimum_area_pixels_squared": 25278,
+        "threshold_basis": "Lower observed valid native ID0 corner dimensions at the operator-confirmed stationary reference, rounded downward to 0.1 pixel / 1 square pixel. Camera-size criterion only; no metric pose, speed or physical stopping certification.",
+        "reference_width_median_pixels": 159.41363390906213,
+        "reference_height_median_pixels": 159.2847521164009,
+        "reference_area_median_pixels_squared": 25368.59528255608,
+        "calibration_scope": "Jackie camera/lens/focus,640x480,80mm ID0 marker; no Mayday thresholds or intrinsics copied. Five of24 reference frames failed decoding in current low light.",
+        "captured_utc": "2026-10-31T02:06:38.410702+00:00"
+      },
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 9,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          270.5381164550781,
+          196.49813842773438
+        ],
+        [
+          338.17413330078125,
+          194.81427001953125
+        ],
+        [
+          340.15374755859375,
+          262.13623046875
+        ],
+        [
+          272.4372253417969,
+          264.2993469238281
+        ]
+      ],
+      "center_x": 305.4444885253906,
+      "center_y": 229.41009521484375,
+      "width_pixels": 67.70401840080157,
+      "height_pixels": 67.58942993771035,
+      "apparent_area_pixels_squared": 4576.046348036267,
+      "bbox": {
+        "x1": 270.5381164550781,
+        "y1": 194.81427001953125,
+        "x2": 340.15374755859375,
+        "y2": 264.2993469238281
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      }
+    }
+  },
+  "strict_tracker_episode": null,
+  "controller": {
+    "state": "VISUAL_READY_TO_APPROACH",
+    "decision": "FORWARD",
+    "reason": "marvin_visible_forward_preferred",
+    "distance_state": "APPROACH",
+    "center_tolerance_pixels": 192.0,
+    "normalized_horizontal_error": -0.02274298667907715
+  },
+  "received_monotonic_seconds": 5605.201704615,
+  "received_monotonic_clock": "local_process_relative",
+  "target_mode": "apriltag",
+  "apriltag": {
+    "family": "36h11",
+    "marker_id": 0,
+    "valid": true,
+    "source_frame_stamp_ns": 1793660805925622395,
+    "received_monotonic_seconds": 5605.201704615,
+    "source_timestamp": "2026-11-02T23:06:45.925622395Z",
+    "receipt_timestamp": "2026-11-02T23:21:26.515750+00:00",
+    "marker_length_m": 0.08,
+    "arrival_reference": {
+      "verified": true,
+      "robot_id": "jackie",
+      "domain_id": 43,
+      "camera_url": "http://192.168.50.169:8091/camera/latest.jpg",
+      "verified_capture_camera_url": "http://192.168.137.95:8091/camera/latest.jpg",
+      "arrival_method": "stationary_apparent_size",
+      "reference": "/home/tkieg/mayday_acceptance_runs/jackie-readiness-20261031/stationary-reference-observations.json",
+      "reference_camera_distance_m": 0.305,
+      "reference_distance_basis": "operator confirmed ruler-measured camera-lens to marker plane; independent uncertainty not measured",
+      "operator_geometry_confirmation": "/home/tkieg/mayday_acceptance_runs/jackie-readiness-20261031/operator-reference-confirmation.json",
+      "marker_length_m": 0.08,
+      "marker_size_definition": "outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "valid_reference_detections": 19,
+      "captured_reference_frames": 24,
+      "minimum_width_pixels": 158.7,
+      "minimum_height_pixels": 158.4,
+      "minimum_area_pixels_squared": 25278,
+      "threshold_basis": "Lower observed valid native ID0 corner dimensions at the operator-confirmed stationary reference, rounded downward to 0.1 pixel / 1 square pixel. Camera-size criterion only; no metric pose, speed or physical stopping certification.",
+      "reference_width_median_pixels": 159.41363390906213,
+      "reference_height_median_pixels": 159.2847521164009,
+      "reference_area_median_pixels_squared": 25368.59528255608,
+      "calibration_scope": "Jackie camera/lens/focus,640x480,80mm ID0 marker; no Mayday thresholds or intrinsics copied. Five of24 reference frames failed decoding in current low light.",
+      "captured_utc": "2026-10-31T02:06:38.410702+00:00"
+    },
+    "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+    "image_width": 640,
+    "image_height": 480,
+    "pose": {
+      "valid": false,
+      "reason": "apriltag_metric_calibration_unverified"
+    },
+    "detected_ids": [
+      0
+    ],
+    "rejected_quads": 9,
+    "decode_completed": true,
+    "reason": "apriltag_id0_decoded",
+    "corners": [
+      [
+        270.5381164550781,
+        196.49813842773438
+      ],
+      [
+        338.17413330078125,
+        194.81427001953125
+      ],
+      [
+        340.15374755859375,
+        262.13623046875
+      ],
+      [
+        272.4372253417969,
+        264.2993469238281
+      ]
+    ],
+    "center_x": 305.4444885253906,
+    "center_y": 229.41009521484375,
+    "width_pixels": 67.70401840080157,
+    "height_pixels": 67.58942993771035,
+    "apparent_area_pixels_squared": 4576.046348036267,
+    "bbox": {
+      "x1": 270.5381164550781,
+      "y1": 194.81427001953125,
+      "x2": 340.15374755859375,
+      "y2": 264.2993469238281
+    },
+    "quality": {
+      "decoded": true,
+      "error_correction_rate": 0.0,
+      "corner_refinement": "SUBPIX"
+    }
+  },
+  "apriltag_support": [
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1793660805713293765,
+      "received_monotonic_seconds": 5605.094541645,
+      "source_timestamp": "2026-11-02T23:06:45.713293765Z",
+      "receipt_timestamp": "2026-11-02T23:21:26.408578+00:00",
+      "marker_length_m": 0.08,
+      "arrival_reference": {
+        "verified": true,
+        "robot_id": "jackie",
+        "domain_id": 43,
+        "camera_url": "http://192.168.50.169:8091/camera/latest.jpg",
+        "verified_capture_camera_url": "http://192.168.137.95:8091/camera/latest.jpg",
+        "arrival_method": "stationary_apparent_size",
+        "reference": "/home/tkieg/mayday_acceptance_runs/jackie-readiness-20261031/stationary-reference-observations.json",
+        "reference_camera_distance_m": 0.305,
+        "reference_distance_basis": "operator confirmed ruler-measured camera-lens to marker plane; independent uncertainty not measured",
+        "operator_geometry_confirmation": "/home/tkieg/mayday_acceptance_runs/jackie-readiness-20261031/operator-reference-confirmation.json",
+        "marker_length_m": 0.08,
+        "marker_size_definition": "outer_black_border",
+        "image_width": 640,
+        "image_height": 480,
+        "valid_reference_detections": 19,
+        "captured_reference_frames": 24,
+        "minimum_width_pixels": 158.7,
+        "minimum_height_pixels": 158.4,
+        "minimum_area_pixels_squared": 25278,
+        "threshold_basis": "Lower observed valid native ID0 corner dimensions at the operator-confirmed stationary reference, rounded downward to 0.1 pixel / 1 square pixel. Camera-size criterion only; no metric pose, speed or physical stopping certification.",
+        "reference_width_median_pixels": 159.41363390906213,
+        "reference_height_median_pixels": 159.2847521164009,
+        "reference_area_median_pixels_squared": 25368.59528255608,
+        "calibration_scope": "Jackie camera/lens/focus,640x480,80mm ID0 marker; no Mayday thresholds or intrinsics copied. Five of24 reference frames failed decoding in current low light.",
+        "captured_utc": "2026-10-31T02:06:38.410702+00:00"
+      },
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 9,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          270.6929626464844,
+          196.489013671875
+        ],
+        [
+          338.3429870605469,
+          194.75613403320312
+        ],
+        [
+          340.2778625488281,
+          262.2095947265625
+        ],
+        [
+          272.5533447265625,
+          264.3157653808594
+        ]
+      ],
+      "center_x": 305.5589904785156,
+      "center_y": 229.41879272460938,
+      "width_pixels": 67.71473742039586,
+      "height_pixels": 67.66673307695709,
+      "apparent_area_pixels_squared": 4582.016753070056,
+      "bbox": {
+        "x1": 270.6929626464844,
+        "y1": 194.75613403320312,
+        "x2": 340.2778625488281,
+        "y2": 264.3157653808594
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      }
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": 1793660805925622395,
+      "received_monotonic_seconds": 5605.201704615,
+      "source_timestamp": "2026-11-02T23:06:45.925622395Z",
+      "receipt_timestamp": "2026-11-02T23:21:26.515750+00:00",
+      "marker_length_m": 0.08,
+      "arrival_reference": {
+        "verified": true,
+        "robot_id": "jackie",
+        "domain_id": 43,
+        "camera_url": "http://192.168.50.169:8091/camera/latest.jpg",
+        "verified_capture_camera_url": "http://192.168.137.95:8091/camera/latest.jpg",
+        "arrival_method": "stationary_apparent_size",
+        "reference": "/home/tkieg/mayday_acceptance_runs/jackie-readiness-20261031/stationary-reference-observations.json",
+        "reference_camera_distance_m": 0.305,
+        "reference_distance_basis": "operator confirmed ruler-measured camera-lens to marker plane; independent uncertainty not measured",
+        "operator_geometry_confirmation": "/home/tkieg/mayday_acceptance_runs/jackie-readiness-20261031/operator-reference-confirmation.json",
+        "marker_length_m": 0.08,
+        "marker_size_definition": "outer_black_border",
+        "image_width": 640,
+        "image_height": 480,
+        "valid_reference_detections": 19,
+        "captured_reference_frames": 24,
+        "minimum_width_pixels": 158.7,
+        "minimum_height_pixels": 158.4,
+        "minimum_area_pixels_squared": 25278,
+        "threshold_basis": "Lower observed valid native ID0 corner dimensions at the operator-confirmed stationary reference, rounded downward to 0.1 pixel / 1 square pixel. Camera-size criterion only; no metric pose, speed or physical stopping certification.",
+        "reference_width_median_pixels": 159.41363390906213,
+        "reference_height_median_pixels": 159.2847521164009,
+        "reference_area_median_pixels_squared": 25368.59528255608,
+        "calibration_scope": "Jackie camera/lens/focus,640x480,80mm ID0 marker; no Mayday thresholds or intrinsics copied. Five of24 reference frames failed decoding in current low light.",
+        "captured_utc": "2026-10-31T02:06:38.410702+00:00"
+      },
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 9,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          270.5381164550781,
+          196.49813842773438
+        ],
+        [
+          338.17413330078125,
+          194.81427001953125
+        ],
+        [
+          340.15374755859375,
+          262.13623046875
+        ],
+        [
+          272.4372253417969,
+          264.2993469238281
+        ]
+      ],
+      "center_x": 305.4444885253906,
+      "center_y": 229.41009521484375,
+      "width_pixels": 67.70401840080157,
+      "height_pixels": 67.58942993771035,
+      "apparent_area_pixels_squared": 4576.046348036267,
+      "bbox": {
+        "x1": 270.5381164550781,
+        "y1": 194.81427001953125,
+        "x2": 340.15374755859375,
+        "y2": 264.2993469238281
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      }
+    }
+  ],
+  "apriltag_pair_reacquired": false,
+  "source_frame_stamp_ns": 1793660805925622395,
+  "target_found": true,
+  "target_absence_confirmed": false,
+  "perception_reason": "apriltag_id0_decoded",
+  "identity_source_frame_stamp_ns": 1793660805713293765,
+  "marvin_tracking_episode": null,
+  "post_action_tracker_diagnostics": null,
+  "semantic_gap_tracker_continuity": null,
+  "identity_selection": null,
+  "reason": "marvin_visible_forward_preferred",
+  "arrival": {
+    "ok": true,
+    "authority": "visual_tracking",
+    "arrived_at_marvin": false,
+    "motion_safety_authority": "robot_bridge",
+    "motion_authorized": false
+  },
+  "visual_arrival": {
+    "ok": true,
+    "candidate": false,
+    "arrived_at_marvin": false,
+    "calibration_verified": true,
+    "arrival_basis": "apriltag_stationary_camera_reference",
+    "reason": "apriltag_arrival_goal_not_reached",
+    "reference_camera_distance_m": 0.305,
+    "distance_reference": "camera_to_marker_plane",
+    "metric_pose_required": false
+  },
+  "nearest_forward_obstacle_distance_m": null,
+  "candidate_target_return_distance_m": null,
+  "verified_marvin_distance_m": null,
+  "target_range_association_trusted": null,
+  "target_range_association_reason": null,
+  "direct_path_blocked": null,
+  "route_to_marvin_obstructed": null,
+  "blocking_obstacle_distance_m": null,
+  "blocking_obstacle_bearing_deg": null,
+  "blocking_obstacle_x_m": null,
+  "blocking_obstacle_y_m": null,
+  "geometry_continuity": {
+    "accepted": true,
+    "reason": "apriltag_current_decoded_identity",
+    "source_frame_stamp_ns": 1793660805925622395
+  }
+}

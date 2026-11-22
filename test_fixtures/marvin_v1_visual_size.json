@@ -1,0 +1,81 @@
+{
+  "mission_id": "mission-374c6e4d",
+  "source_identity": "Historical successful V1; manual annotations do not retrospectively establish a production tracker episode or3frame STOP consensus.",
+  "frames": [
+    {
+      "file": "marvin_v1_size_far.jpg",
+      "source": "/home/tkieg/mayday_acceptance_runs/find-marvin-native-deadline-classification-live-20261016T221707667925Z/preflight-camera-0.jpg",
+      "sha256": "d9b97d6204cac6e3e0011929f508092c4bb9d9fa4d8745269e6161b9838fc313",
+      "bbox": {
+        "x1": 145,
+        "y1": 104,
+        "x2": 287,
+        "y2": 314
+      },
+      "annotation": "Manual visible full-target extent, approximately +/-3px. Independent image annotation, not retained detector output.",
+      "image_width": 640,
+      "image_height": 480,
+      "width_fraction": 0.221875,
+      "height_fraction": 0.4375,
+      "original_90_width_qualifies": false
+    },
+    {
+      "file": "marvin_v1_size_near0.jpg",
+      "source": "/home/tkieg/mayday_acceptance_runs/find-marvin-native-deadline-classification-live-20261016T221707667925Z/final-camera-0.jpg",
+      "sha256": "5fb093920fda6c7f0dfe2a7b0a4c0e76eec768c37c1af5430ecad830abae18d7",
+      "bbox": {
+        "x1": 174,
+        "y1": 45,
+        "x2": 399,
+        "y2": 379
+      },
+      "annotation": "Manual visible full-target extent, approximately +/-3px. Independent image annotation, not retained detector output.",
+      "image_width": 640,
+      "image_height": 480,
+      "width_fraction": 0.3515625,
+      "height_fraction": 0.6958333333333333,
+      "original_90_width_qualifies": false
+    },
+    {
+      "file": "marvin_v1_size_near1.jpg",
+      "source": "/home/tkieg/mayday_acceptance_runs/find-marvin-native-deadline-classification-live-20261016T221707667925Z/final-camera-1.jpg",
+      "sha256": "5b0fe2fb1731ab8eefeeba75c4ca0fa40a8921cdbdc75f092f7b506d03103d43",
+      "bbox": {
+        "x1": 174,
+        "y1": 45,
+        "x2": 399,
+        "y2": 379
+      },
+      "annotation": "Manual visible full-target extent, approximately +/-3px. Independent image annotation, not retained detector output.",
+      "image_width": 640,
+      "image_height": 480,
+      "width_fraction": 0.3515625,
+      "height_fraction": 0.6958333333333333,
+      "original_90_width_qualifies": false
+    },
+    {
+      "file": "marvin_v1_size_near2.jpg",
+      "source": "/home/tkieg/mayday_baselines/find-marvin-v1-success-20261016/verification/final-camera-0.jpg",
+      "sha256": "beb1b107b459db92e43f75fc31c2276e7380e9813a64a7c00360891128ff3a9b",
+      "bbox": {
+        "x1": 174,
+        "y1": 45,
+        "x2": 399,
+        "y2": 379
+      },
+      "annotation": "Manual visible full-target extent, approximately +/-3px. Independent image annotation, not retained detector output.",
+      "image_width": 640,
+      "image_height": 480,
+      "width_fraction": 0.3515625,
+      "height_fraction": 0.6958333333333333,
+      "original_90_width_qualifies": false
+    }
+  ],
+  "recommendation": {
+    "height_fraction": 0.65,
+    "minimum_width_fraction": 0.3,
+    "forward_center_band": 0.3,
+    "frames": 3,
+    "status": "Operator approved camera-only height65% + width30%, central60%, three fresh strict observations and acknowledged controller zero."
+  }
+}

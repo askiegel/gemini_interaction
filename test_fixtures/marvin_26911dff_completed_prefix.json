@@ -1,0 +1,441 @@
+{
+  "source_mission_id": "mission-26911dff",
+  "source_archive_sha256": "9bcb77dd42e1d82b40de46b1109e0543fc0dace5ca056dc10f0d8acb5c06e764",
+  "actions": [
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 99.5,
+      "source_frame_stamp_ns": 1792200337069801529
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 89.5,
+      "source_frame_stamp_ns": 1792200337683068867
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 69.5,
+      "source_frame_stamp_ns": 1792200338524353562
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 38.5,
+      "source_frame_stamp_ns": 1792200339496607703
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 36.5,
+      "source_frame_stamp_ns": 1792200340306981363
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 39.5,
+      "source_frame_stamp_ns": 1792200341229948943
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 62.5,
+      "source_frame_stamp_ns": 1792200342078767442
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 63.5,
+      "source_frame_stamp_ns": 1792200342927064240
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 60.5,
+      "source_frame_stamp_ns": 1792200343710494321
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 35.5,
+      "source_frame_stamp_ns": 1792200350405617385
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 20.5,
+      "source_frame_stamp_ns": 1792200351156903145
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": -89.0,
+      "source_frame_stamp_ns": 1792200359406401491
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": -73.0,
+      "source_frame_stamp_ns": 1792200360657248630
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": -51.0,
+      "source_frame_stamp_ns": 1792200361598350229
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": -56.0,
+      "source_frame_stamp_ns": 1792200362388675771
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -34.0,
+      "source_frame_stamp_ns": 1792200363359924245
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -14.0,
+      "source_frame_stamp_ns": 1792200364220550452
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 105.0,
+      "source_frame_stamp_ns": 1792200370333194106
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 105.0,
+      "source_frame_stamp_ns": 1792200371080006440
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 69.0,
+      "source_frame_stamp_ns": 1792200371953584713
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 51.0,
+      "source_frame_stamp_ns": 1792200372910840877
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 27.0,
+      "source_frame_stamp_ns": 1792200373897382866
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 18.0,
+      "source_frame_stamp_ns": 1792200374790137291
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 11.0,
+      "source_frame_stamp_ns": 1792200375719708213
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -18.0,
+      "source_frame_stamp_ns": 1792200381720259827
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": -51.0,
+      "source_frame_stamp_ns": 1792200382674159869
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -30.0,
+      "source_frame_stamp_ns": 1792200383442022754
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -31.0,
+      "source_frame_stamp_ns": 1792200384154231376
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -4.0,
+      "source_frame_stamp_ns": 1792200385128312064
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": -51.0,
+      "source_frame_stamp_ns": 1792200385796702255
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": -68.0,
+      "source_frame_stamp_ns": 1792200386620982267
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -8.0,
+      "source_frame_stamp_ns": 1792200387647055427
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 79.5,
+      "source_frame_stamp_ns": 1792200392973206217
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 81.5,
+      "source_frame_stamp_ns": 1792200393751520906
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 50.5,
+      "source_frame_stamp_ns": 1792200394532156784
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 14.5,
+      "source_frame_stamp_ns": 1792200395440685465
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -45.5,
+      "source_frame_stamp_ns": 1792200400481160513
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -45.5,
+      "source_frame_stamp_ns": 1792200400945241003
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -45.5,
+      "source_frame_stamp_ns": 1792200402047619850
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -27.5,
+      "source_frame_stamp_ns": 1792200402688950670
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -34.5,
+      "source_frame_stamp_ns": 1792200403749732126
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -10.0,
+      "source_frame_stamp_ns": 1792200408988906270
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 32.0,
+      "source_frame_stamp_ns": 1792200415471405257
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 32.0,
+      "source_frame_stamp_ns": 1792200416313523755
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 44.0,
+      "source_frame_stamp_ns": 1792200417120386653
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 73.0,
+      "source_frame_stamp_ns": 1792200417716214277
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 86.5,
+      "source_frame_stamp_ns": 1792200422837636785
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 94.5,
+      "source_frame_stamp_ns": 1792200423630973700
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 75.5,
+      "source_frame_stamp_ns": 1792200424368186300
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 61.5,
+      "source_frame_stamp_ns": 1792200425279978231
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 21.5,
+      "source_frame_stamp_ns": 1792200426185493574
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 18.5,
+      "source_frame_stamp_ns": 1792200426906335894
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 41.5,
+      "source_frame_stamp_ns": 1792200427716993937
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 81.5,
+      "source_frame_stamp_ns": 1792200428881925108
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 58.5,
+      "source_frame_stamp_ns": 1792200435095014130
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 39.5,
+      "source_frame_stamp_ns": 1792200435966485812
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 59.5,
+      "source_frame_stamp_ns": 1792200441395570444
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 58.5,
+      "source_frame_stamp_ns": 1792200442133688340
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 33.5,
+      "source_frame_stamp_ns": 1792200443128056326
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 13.5,
+      "source_frame_stamp_ns": 1792200443900163203
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 28.5,
+      "source_frame_stamp_ns": 1792200444793529263
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 21.5,
+      "source_frame_stamp_ns": 1792200445429055521
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 10.5,
+      "source_frame_stamp_ns": 1792200451730583652
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 4.5,
+      "source_frame_stamp_ns": 1792200452527596089
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -23.5,
+      "source_frame_stamp_ns": 1792200453724229489
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": -9.5,
+      "source_frame_stamp_ns": 1792200454631292795
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 18.5,
+      "source_frame_stamp_ns": 1792200455649012244
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 26.5,
+      "source_frame_stamp_ns": 1792200456346620170
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 11.5,
+      "source_frame_stamp_ns": 1792200457530445693
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 43.0,
+      "source_frame_stamp_ns": 1792200467158738136
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 43.5,
+      "source_frame_stamp_ns": 1792200471800797734
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 35.5,
+      "source_frame_stamp_ns": 1792200472494728393
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 29.5,
+      "source_frame_stamp_ns": 1792200473415470505
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 81.0,
+      "source_frame_stamp_ns": 1792200479289975124
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 81.0,
+      "source_frame_stamp_ns": 1792200480120930458
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 48.0,
+      "source_frame_stamp_ns": 1792200481263597559
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 48.0,
+      "source_frame_stamp_ns": 1792200481920203632
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 74.0,
+      "source_frame_stamp_ns": 1792200482817957269
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 68.0,
+      "source_frame_stamp_ns": 1792200483865726235
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 73.0,
+      "source_frame_stamp_ns": 1792200484730512164
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 66.0,
+      "source_frame_stamp_ns": 1792200485616960283
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 28.0,
+      "source_frame_stamp_ns": 1792200486561209505
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 23.0,
+      "source_frame_stamp_ns": 1792200487501045830
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 27.0,
+      "source_frame_stamp_ns": 1792200488423223512
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 31.0,
+      "source_frame_stamp_ns": 1792200489062868402
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 50.0,
+      "source_frame_stamp_ns": 1792200490077793790
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 64.5,
+      "source_frame_stamp_ns": 1792200495786247297
+    }
+  ]
+}

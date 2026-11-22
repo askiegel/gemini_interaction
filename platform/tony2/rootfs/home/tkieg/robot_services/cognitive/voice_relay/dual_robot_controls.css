@@ -1,0 +1,17 @@
+.dual-shared-controls{position:sticky;top:0;z-index:1000;background:#fff;padding:12px 18px;border:3px solid #991b1b;border-radius:12px;margin:12px 0;box-shadow:0 3px 12px #0002}
+.dual-shared-actions,.dual-robot-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dual-shared-actions button,.dual-robot-actions button{min-height:50px;padding:8px;font-size:13px;white-space:normal}
+.dual-shared-actions .dual-stop-both{background:#991b1b;color:white;border:2px solid #450a0a;font-weight:900;font-size:20px}
+.dual-robot-actions .dual-stop{background:#991b1b;color:white;font-weight:800}
+.dual-control-readiness{height:7.5em;overflow:auto;font-size:12px;line-height:1.5;margin:8px 0;overflow-wrap:anywhere}
+.dual-control-stop,.dual-control-result{height:4.5em;overflow:auto;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.dual-both-readiness{font-size:12px;line-height:1.5;margin-top:8px}
+.dual-robot-control-block{margin:10px 0 14px;padding:8px;border:1px solid #94a3b8;border-radius:8px}
+@media(max-width:650px){.dual-shared-actions{grid-template-columns:1fr}.dual-shared-controls{padding:6px}.dual-robot-actions{grid-template-columns:1fr}.dual-control-readiness{height:7.5em;min-height:7.5em}}
+
+.dual-robot-control-block [data-control="mission"]{height:3.2em;overflow:auto}
+
+#jackieAuthorizationState,#jackieCommissioningState{display:block;height:3em;line-height:1.5;overflow:auto;overflow-wrap:anywhere;scrollbar-gutter:stable}
+
+/* Live state text must not change the sticky toolbar's document height. */
+#dualCooperativeState {height:3em;line-height:1.5;overflow:auto;overflow-wrap:anywhere;scrollbar-gutter:stable}

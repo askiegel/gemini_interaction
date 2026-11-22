@@ -1,0 +1,123 @@
+TONY2 persistent WSL2 internet preference — DEPLOYMENT PASS
+Real WSL restart NOT performed; cold-start persistence remains to be verified.
+
+Exact persistent configuration
+New root-owned files:
+  /usr/local/sbin/tony2-wsl-internet-route                 mode 0755
+  /etc/systemd/system/tony2-wsl-internet-route.service    mode 0644
+  /etc/systemd/system/tony2-wsl-internet-route.timer      mode 0644
+Enabled normal systemd links:
+  multi-user.target.wants/tony2-wsl-internet-route.service
+  timers.target.wants/tony2-wsl-internet-route.timer
+No existing configuration file was overwritten.
+
+The existing /etc/wsl.conf already enables systemd; Windows .wslconfig already
+uses mirrored networking, DNS tunneling, firewall and automatic proxy support.
+There is no active NetworkManager/systemd-networkd network configuration to edit.
+Neither wsl.conf nor .wslconfig was changed. No Windows metric or router change.
+
+The service runs once at startup after network.target. Each invocation has a
+10-second maximum and never sleeps waiting for an adapter. The enabled timer
+also checks 2 seconds after boot and 5 seconds after each completed invocation,
+with 1-second timer accuracy. Thus later interface/address availability or WSL
+route mirroring is reconciled without holding startup indefinitely. systemd
+serializes service instances; oneshot service inactive/success between runs is
+normal. The timer is active/waiting and was observed firing repeatedly.
+
+Dynamic selection and bounded scope
+The helper reads current kernel IPv4 addresses and main-table routes. It selects
+exactly one UP/LOWER_UP interface with an actual 192.168.68.0/24 global address
+and an actual connected subnet/gateway route. It separately verifies that
+192.168.68.1 is directly routed through that same interface, without another
+next hop. It does not hardcode eth3, eth5, the DHCP client IP, a MAC, or a Windows
+interface index. Loopback compatibility /32 aliases cannot qualify as this /24.
+
+It atomically applies ONLY:
+  ip -4 route replace default via 192.168.68.1 dev <discovered-interface> proto static metric 10
+No route flush, connected-subnet edit, address edit, policy-rule edit, DNS edit
+or IPv6 modification is performed. Existing correct managed route is a true
+no-op; no repeated route replacement/event churn. Missing/down/ambiguous adapter
+or unsuitable gateway causes no route mutation; the timer retries later.
+An unrelated existing priority-10 default conflict fails closed rather than
+silently overwriting an unknown custom route.
+
+The proven temporary preference was already present when this task began.
+Activation adopted it as one protocol-static metric-10 route. WSL's native
+kernel defaults (robot gateway metric 25 and internet gateway metric 35) remain
+untouched as lower-priority fallback routes. There are three defaults total,
+exactly as before; only ONE is the managed metric-10 entry. Repeated execution
+neither adds duplicate managed defaults nor accumulates extra routing entries.
+
+Current validation
+Internet route:
+  1.1.1.1 via 192.168.68.1 dev eth3 src 192.168.68.152
+The current interface/address are observations, not persistent configuration.
+Direct HTTPS, explicitly bypassing proxy environment settings:
+  https://chatgpt.com -> HTTP/2 200
+  remote 104.18.32.47; local 192.168.68.152; about 0.314 seconds.
+Normal system DNS resolved the hostname; TLS verification remained enabled.
+
+Robot routes:
+  192.168.50.173 dev eth1 src 192.168.50.117
+  192.168.50.169 dev eth1 src 192.168.50.117
+All non-default main-table routes remain exactly unchanged, including the direct
+192.168.50.0/24 Ethernet route. No WSL/Windows policy rules were edited.
+Dashboard /, dashboard controls status, Runtime status, BOTH Bridge status and
+BOTH camera status endpoints all returned HTTP 200. Camera identities/domain
+IDs remain Mayday/domain 42 and Jackie/domain 43. Robot software/configuration
+and the trusted Ethernet relay address were not modified.
+
+Runtime PID 134441, voice relay PID 15799, vision PID 255 remain unchanged and
+active. WSL kernel boot ID is unchanged. No WSL, Runtime, robot, Bridge, camera,
+or existing endpoint service was restarted. No mission, motion or audio command
+was issued. Only the new routing service/timer was started.
+DNS configuration bytes and /etc/resolv.conf symlink target are unchanged.
+Both WSL configuration files are byte-identical to their pre-task snapshots.
+
+Validation results
+10 isolated real-iproute2 scenarios passed inside a PRIVATE user/network
+namespace: missing internet; delayed adapter; 10 repeated no-op applications;
+interface rename; DHCP source change; link down; interface removal; replacement
+adapter; ambiguous uplinks; unrelated priority conflict. Direct robot routes
+remain intact in all applicable cases. These tests never changed host adapters.
+An address change can naturally remove a kernel route; reconciliation correctly
+recreates the single preference when required, without pinning the old address.
+
+10 actual live helper applications passed: changed=false each time, identical
+routing table after every call, exactly one managed entry, original total
+default-route count and every connected robot route preserved.
+Installed helper hashes match the tested candidate. systemd-analyze verify
+returned 0; its only warning concerned an existing snapd RestartMode setting,
+which was not modified. The installed service exits successfully (status 0),
+and the timer's monotonic last-trigger advanced during live observation.
+Rollback script syntax checked; rollback was deliberately not executed.
+
+Backup and rollback
+Exact root-protected archive:
+  /var/backups/tony2-wsl-route-persistent-internet-3h1f0u0d
+It contains original WSL/Windows startup settings, resolver contents, all IPv4
+routes/rules and a manifest recording that the three new files did not exist.
+Additional user-readable pre-task evidence is retained in this report directory.
+
+To roll back from the current WSL shell:
+  /mnt/c/Windows/System32/wsl.exe --distribution Ubuntu-22.04 --user root --exec /usr/bin/python3 /home/tkieg/persistent-internet-3h1f0u0d/rollback.py
+This runs a root process in the existing distro; it does NOT restart WSL.
+The script checks installed hashes, stops/disables ONLY the new routing units,
+removes ONLY their three files/enablement links and reloads systemd's unit list.
+It preserves the original TEMPORARY preference/protocol on the dynamically
+identified current internet interface when available. If that cannot be done,
+it removes only this deployment's managed route and leaves native routes alone.
+It never replays an entire obsolete routing table or alters robot/DNS settings.
+It refuses to overwrite intervening edits to owned configuration.
+
+Persistence limit
+Boot enablement and repeated timer execution are verified in the CURRENT WSL
+session. Interface churn and delayed availability are verified in isolated
+kernel namespaces. A REAL WSL shutdown/restart was not authorized and was not
+performed. Actual cold-start behavior remains to be verified at a later
+operator-authorized WSL restart.
+
+References used for compatibility review:
+https://learn.microsoft.com/en-us/windows/wsl/wsl-config
+https://learn.microsoft.com/en-us/windows/wsl/basic-commands
+https://www.freedesktop.org/software/systemd/man/249/systemd.timer.html

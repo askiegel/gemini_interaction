@@ -1,0 +1,10 @@
+{
+  "total_duration_increase_s": 41.84143900000001,
+  "Jackie_extra_forward": 6,
+  "Jackie_extra_alignment": 12,
+  "Jackie_extra_native_bound_s": 18.0,
+  "Jackie_extra_summed_gaps_s": 19.285079141,
+  "Mayday_extra_native_bound_s": 3.0,
+  "Mayday_extra_summed_gaps_s": 4.009125765999999,
+  "interpretation": "Longer total mainly accompanies more bounded actions and their required stationary cycles, not a collapse in follower median cadence. This decomposition is not a controlled counterfactual or measured physical distance."
+}

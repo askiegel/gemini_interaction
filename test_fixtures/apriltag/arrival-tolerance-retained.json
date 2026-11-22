@@ -1,0 +1,678 @@
+{
+  "provenance": "Original mission-c4ddd823 detector metadata and parsed pre-START refusal; original JPEG inputs not retained. No third historical arrival observation exists. Reference corners are original stationary native camera detections at the operator-positioned 305mm reference.",
+  "mission_id": "mission-c4ddd823",
+  "pair": [
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": "1792456570942233593",
+      "received_monotonic_seconds": 200028.745671724,
+      "source_timestamp": "2026-10-20T00:36:10.942233593Z",
+      "receipt_timestamp": "2026-10-20T00:36:10.876045+00:00",
+      "marker_length_m": 0.08,
+      "arrival_reference": {
+        "verified": true,
+        "arrival_method": "stationary_apparent_size",
+        "reference": "/home/tkieg/mayday_acceptance_runs/apriltag-305mm-calibration-20261019T233835Z/live-decoded/reference-observations.json",
+        "reference_camera_distance_m": 0.305,
+        "reference_distance_basis": "operator_positioned_camera_to_marker_plane; measurement uncertainty not independently established",
+        "marker_length_m": 0.08,
+        "marker_size_definition": "outer_black_border",
+        "image_width": 640,
+        "image_height": 480,
+        "valid_reference_detections": 19,
+        "captured_reference_frames": 20,
+        "minimum_width_pixels": 165.4,
+        "minimum_height_pixels": 164.6,
+        "minimum_area_pixels_squared": 27255.0,
+        "reference_width_median_pixels": 165.57890041685653,
+        "reference_height_median_pixels": 164.74409693823154,
+        "reference_area_median_pixels_squared": 27278.76476468728,
+        "reference_top_edge_median_degrees": 0.8909116229710162,
+        "calibration_scope": "Same camera/lens/focus, 640x480 native source, same 80mm marker, facing camera; apparent size reference, not metric pose or stopping certification"
+      },
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 17,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          302.2384948730469,
+          122.6528549194336
+        ],
+        [
+          461.052978515625,
+          134.5248565673828
+        ],
+        [
+          455.8141174316406,
+          289.735107421875
+        ],
+        [
+          294.8404541015625,
+          282.9071350097656
+        ]
+      ],
+      "center_x": 379.8130187988281,
+      "center_y": 207.04989624023438,
+      "width_pixels": 160.18800647338597,
+      "height_pixels": 157.86179618995612,
+      "apparent_area_pixels_squared": 25279.53188083507,
+      "bbox": {
+        "x1": 294.8404541015625,
+        "y1": 122.6528549194336,
+        "x2": 461.052978515625,
+        "y2": 289.735107421875
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      }
+    },
+    {
+      "family": "36h11",
+      "marker_id": 0,
+      "valid": true,
+      "source_frame_stamp_ns": "1792456570995737498",
+      "received_monotonic_seconds": 200028.800557622,
+      "source_timestamp": "2026-10-20T00:36:10.995737498Z",
+      "receipt_timestamp": "2026-10-20T00:36:10.930930+00:00",
+      "marker_length_m": 0.08,
+      "arrival_reference": {
+        "verified": true,
+        "arrival_method": "stationary_apparent_size",
+        "reference": "/home/tkieg/mayday_acceptance_runs/apriltag-305mm-calibration-20261019T233835Z/live-decoded/reference-observations.json",
+        "reference_camera_distance_m": 0.305,
+        "reference_distance_basis": "operator_positioned_camera_to_marker_plane; measurement uncertainty not independently established",
+        "marker_length_m": 0.08,
+        "marker_size_definition": "outer_black_border",
+        "image_width": 640,
+        "image_height": 480,
+        "valid_reference_detections": 19,
+        "captured_reference_frames": 20,
+        "minimum_width_pixels": 165.4,
+        "minimum_height_pixels": 164.6,
+        "minimum_area_pixels_squared": 27255.0,
+        "reference_width_median_pixels": 165.57890041685653,
+        "reference_height_median_pixels": 164.74409693823154,
+        "reference_area_median_pixels_squared": 27278.76476468728,
+        "reference_top_edge_median_degrees": 0.8909116229710162,
+        "calibration_scope": "Same camera/lens/focus, 640x480 native source, same 80mm marker, facing camera; apparent size reference, not metric pose or stopping certification"
+      },
+      "marker_size_basis": "operator_confirmed_CAD_outer_black_border",
+      "image_width": 640,
+      "image_height": 480,
+      "pose": {
+        "valid": false,
+        "reason": "apriltag_metric_calibration_unverified"
+      },
+      "detected_ids": [
+        0
+      ],
+      "rejected_quads": 20,
+      "decode_completed": true,
+      "reason": "apriltag_id0_decoded",
+      "corners": [
+        [
+          308.17291259765625,
+          120.80612182617188
+        ],
+        [
+          468.3021545410156,
+          128.15020751953125
+        ],
+        [
+          463.8196105957031,
+          287.70440673828125
+        ],
+        [
+          302.69091796875,
+          281.11376953125
+        ]
+      ],
+      "center_x": 385.9537658691406,
+      "center_y": 204.20968627929688,
+      "width_pixels": 160.78049534275044,
+      "height_pixels": 160.0092534537353,
+      "apparent_area_pixels_squared": 25724.25234361412,
+      "bbox": {
+        "x1": 302.69091796875,
+        "y1": 120.80612182617188,
+        "x2": 468.3021545410156,
+        "y2": 287.70440673828125
+      },
+      "quality": {
+        "decoded": true,
+        "error_correction_rate": 0.0,
+        "corner_refinement": "SUBPIX"
+      }
+    }
+  ],
+  "refusal": {
+    "ok": false,
+    "error": "HTTP 409",
+    "http_status": 409,
+    "response_origin": "server_error",
+    "http_response_received": true,
+    "transport_attempted": false,
+    "delivery_uncertain": false,
+    "completed_progress_credit": false,
+    "retry_permitted": false,
+    "evidence_valid": true,
+    "automatic_stop": false,
+    "physical_stop_verified": false,
+    "controller_gait_zero": false,
+    "linear_x": 0.15,
+    "linear_y": 0.0,
+    "angular_z": 0.0,
+    "duration": 0.555387964039865,
+    "reason": "active_lidar_intrusion",
+    "lidar_safety": {
+      "permitted": false,
+      "reason": "active_lidar_intrusion",
+      "producer_session": "80fce7ea-e5c3-4720-90a3-6d2835016bf7",
+      "acquisition_sequence": 786503,
+      "source_stamp_ns": 1792456571135376772,
+      "effective_age_seconds": 0.03535669191384935,
+      "received_monotonic_seconds": 1133582.29098769,
+      "protected_radius_m": 0.3
+    },
+    "state": "refused"
+  },
+  "calibration_observations": [
+    {
+      "source_frame_stamp_ns": 1792453209530972196,
+      "valid": true,
+      "corners": [
+        [
+          256.3482971191406,
+          115.79116821289062
+        ],
+        [
+          421.7994079589844,
+          118.44854736328125
+        ],
+        [
+          418.3722839355469,
+          283.6073913574219
+        ],
+        [
+          252.5896453857422,
+          279.9237060546875
+        ]
+      ],
+      "width_pixels": 165.64800464423942,
+      "height_pixels": 164.68498317106037,
+      "apparent_area_pixels_squared": 27279.49612860894
+    },
+    {
+      "source_frame_stamp_ns": 1792453209691940144,
+      "valid": true,
+      "corners": [
+        [
+          256.21453857421875,
+          115.72877502441406
+        ],
+        [
+          421.3051452636719,
+          118.31944274902344
+        ],
+        [
+          418.26287841796875,
+          283.6095886230469
+        ],
+        [
+          252.5498504638672,
+          279.93914794921875
+        ]
+      ],
+      "width_pixels": 165.43230214757696,
+      "height_pixels": 164.7847006074512,
+      "apparent_area_pixels_squared": 27260.49055189814
+    },
+    {
+      "source_frame_stamp_ns": 1792453209793719068,
+      "valid": true,
+      "corners": [
+        [
+          256.3355712890625,
+          115.77740478515625
+        ],
+        [
+          421.4930419921875,
+          118.39122009277344
+        ],
+        [
+          418.3580627441406,
+          283.6243896484375
+        ],
+        [
+          252.64334106445312,
+          279.9192199707031
+        ]
+      ],
+      "width_pixels": 165.4671453639948,
+      "height_pixels": 164.7231218390186,
+      "apparent_area_pixels_squared": 27256.04108788236
+    },
+    {
+      "source_frame_stamp_ns": 1792453209945137778,
+      "valid": true,
+      "corners": [
+        [
+          256.08856201171875,
+          115.94864654541016
+        ],
+        [
+          421.4919738769531,
+          118.29854583740234
+        ],
+        [
+          418.33062744140625,
+          283.5288391113281
+        ],
+        [
+          252.5856170654297,
+          279.9153137207031
+        ]
+      ],
+      "width_pixels": 165.60224992293507,
+      "height_pixels": 164.63230721529015,
+      "apparent_area_pixels_squared": 27263.199014769925
+    },
+    {
+      "source_frame_stamp_ns": 1792453209990646394,
+      "valid": true,
+      "corners": [
+        [
+          256.298583984375,
+          115.84288024902344
+        ],
+        [
+          421.4869384765625,
+          118.34587860107422
+        ],
+        [
+          418.37042236328125,
+          283.6143493652344
+        ],
+        [
+          252.62356567382812,
+          280.04241943359375
+        ]
+      ],
+      "width_pixels": 165.49632864589586,
+      "height_pixels": 164.76925638803448,
+      "apparent_area_pixels_squared": 27268.455883634742
+    },
+    {
+      "source_frame_stamp_ns": 1792453210241013459,
+      "valid": true,
+      "corners": [
+        [
+          256.291259765625,
+          115.76526641845703
+        ],
+        [
+          421.56494140625,
+          118.26542663574219
+        ],
+        [
+          418.4153747558594,
+          283.58074951171875
+        ],
+        [
+          252.5693817138672,
+          279.96282958984375
+        ]
+      ],
+      "width_pixels": 165.5890208551025,
+      "height_pixels": 164.79253126054698,
+      "apparent_area_pixels_squared": 27287.559920273197
+    },
+    {
+      "source_frame_stamp_ns": 1792453210370832769,
+      "valid": true,
+      "corners": [
+        [
+          256.2785949707031,
+          115.81722259521484
+        ],
+        [
+          421.5616760253906,
+          118.3481674194336
+        ],
+        [
+          418.4203186035156,
+          283.60748291015625
+        ],
+        [
+          252.59666442871094,
+          280.0467529296875
+        ]
+      ],
+      "width_pixels": 165.58216868097895,
+      "height_pixels": 164.77998390248166,
+      "apparent_area_pixels_squared": 27284.385321772133
+    },
+    {
+      "source_frame_stamp_ns": 1792453210486794598,
+      "valid": true,
+      "corners": [
+        [
+          256.15869140625,
+          115.74290466308594
+        ],
+        [
+          421.4656982421875,
+          118.41461181640625
+        ],
+        [
+          418.33636474609375,
+          283.603759765625
+        ],
+        [
+          252.51644897460938,
+          279.9508056640625
+        ]
+      ],
+      "width_pixels": 165.59437157491013,
+      "height_pixels": 164.73353799038392,
+      "apparent_area_pixels_squared": 27278.76476468728
+    },
+    {
+      "source_frame_stamp_ns": 1792453210629289510,
+      "valid": true,
+      "corners": [
+        [
+          256.1838684082031,
+          115.77742004394531
+        ],
+        [
+          421.5032653808594,
+          118.33712005615234
+        ],
+        [
+          418.3443603515625,
+          283.5535888671875
+        ],
+        [
+          252.59963989257812,
+          280.0524597167969
+        ]
+      ],
+      "width_pixels": 165.5604533841887,
+      "height_pixels": 164.78040052761986,
+      "apparent_area_pixels_squared": 27280.92110946856
+    },
+    {
+      "source_frame_stamp_ns": 1792453210786385768,
+      "valid": true,
+      "corners": [
+        [
+          256.2885437011719,
+          115.80538940429688
+        ],
+        [
+          421.6317443847656,
+          118.33771514892578
+        ],
+        [
+          418.3686828613281,
+          283.6168212890625
+        ],
+        [
+          252.59445190429688,
+          279.9407043457031
+        ]
+      ],
+      "width_pixels": 165.5887886315286,
+      "height_pixels": 164.74409693823154,
+      "apparent_area_pixels_squared": 27279.512535391143
+    },
+    {
+      "source_frame_stamp_ns": 1792453210918442690,
+      "valid": true,
+      "corners": [
+        [
+          256.1570129394531,
+          115.79104614257812
+        ],
+        [
+          421.60400390625,
+          118.40249633789062
+        ],
+        [
+          418.3512878417969,
+          283.63165283203125
+        ],
+        [
+          252.62948608398438,
+          280.0812072753906
+        ]
+      ],
+      "width_pixels": 165.61371476159633,
+      "height_pixels": 164.79459856206654,
+      "apparent_area_pixels_squared": 27292.07343700016
+    },
+    {
+      "source_frame_stamp_ns": 1792453211077230286,
+      "valid": true,
+      "corners": [
+        [
+          256.2533874511719,
+          115.89802551269531
+        ],
+        [
+          421.5714111328125,
+          118.30729675292969
+        ],
+        [
+          418.41259765625,
+          283.62664794921875
+        ],
+        [
+          252.6583709716797,
+          279.94561767578125
+        ]
+      ],
+      "width_pixels": 165.56533696964516,
+      "height_pixels": 164.71825279401622,
+      "apparent_area_pixels_squared": 27271.346998758265
+    },
+    {
+      "source_frame_stamp_ns": 1792453211129416071,
+      "valid": true,
+      "corners": [
+        [
+          256.0667419433594,
+          115.86944580078125
+        ],
+        [
+          421.6143493652344,
+          118.44380950927734
+        ],
+        [
+          418.2938537597656,
+          283.6588134765625
+        ],
+        [
+          252.52474975585938,
+          279.9404602050781
+        ]
+      ],
+      "width_pixels": 165.68921222709733,
+      "height_pixels": 164.67880540539733,
+      "apparent_area_pixels_squared": 27285.286104705418
+    },
+    {
+      "source_frame_stamp_ns": 1792453211379357807,
+      "valid": true,
+      "corners": [
+        [
+          256.2970275878906,
+          115.85863494873047
+        ],
+        [
+          421.57965087890625,
+          118.4156265258789
+        ],
+        [
+          418.3363342285156,
+          283.54632568359375
+        ],
+        [
+          252.55792236328125,
+          279.90313720703125
+        ]
+      ],
+      "width_pixels": 165.56041991245309,
+      "height_pixels": 164.62482840362406,
+      "apparent_area_pixels_squared": 27255.0938003473
+    },
+    {
+      "source_frame_stamp_ns": 1792453211496103982,
+      "valid": false,
+      "corners": null,
+      "width_pixels": null,
+      "height_pixels": null,
+      "apparent_area_pixels_squared": null
+    },
+    {
+      "source_frame_stamp_ns": 1792453211630789012,
+      "valid": true,
+      "corners": [
+        [
+          256.1595764160156,
+          115.8036880493164
+        ],
+        [
+          421.3688049316406,
+          118.40514373779297
+        ],
+        [
+          418.30499267578125,
+          283.603759765625
+        ],
+        [
+          252.53941345214844,
+          280.036865234375
+        ]
+      ],
+      "width_pixels": 165.51682976932506,
+      "height_pixels": 164.75004816090873,
+      "apparent_area_pixels_squared": 27268.713380462665
+    },
+    {
+      "source_frame_stamp_ns": 1792453211787889697,
+      "valid": true,
+      "corners": [
+        [
+          256.2842102050781,
+          115.76455688476562
+        ],
+        [
+          421.455810546875,
+          118.37281036376953
+        ],
+        [
+          418.45977783203125,
+          283.59588623046875
+        ],
+        [
+          252.54232788085938,
+          279.93231201171875
+        ]
+      ],
+      "width_pixels": 165.57504246146877,
+      "height_pixels": 164.73031578971114,
+      "apparent_area_pixels_squared": 27274.98911276681
+    },
+    {
+      "source_frame_stamp_ns": 1792453211933706971,
+      "valid": true,
+      "corners": [
+        [
+          256.2703857421875,
+          115.86459350585938
+        ],
+        [
+          421.6370544433594,
+          118.41402435302734
+        ],
+        [
+          418.45550537109375,
+          283.6222839355469
+        ],
+        [
+          252.56822204589844,
+          279.978515625
+        ]
+      ],
+      "width_pixels": 165.65680819594263,
+      "height_pixels": 164.69728300500384,
+      "apparent_area_pixels_squared": 27282.97659568512
+    },
+    {
+      "source_frame_stamp_ns": 1792453212044458731,
+      "valid": true,
+      "corners": [
+        [
+          256.1761169433594,
+          115.72828674316406
+        ],
+        [
+          421.3960266113281,
+          118.3946304321289
+        ],
+        [
+          418.2766418457031,
+          283.5638427734375
+        ],
+        [
+          252.5301971435547,
+          280.03607177734375
+        ]
+      ],
+      "width_pixels": 165.512703218303,
+      "height_pixels": 164.7734484082505,
+      "apparent_area_pixels_squared": 27271.92643563391
+    },
+    {
+      "source_frame_stamp_ns": 1792453212189378884,
+      "valid": true,
+      "corners": [
+        [
+          256.32843017578125,
+          115.76260375976562
+        ],
+        [
+          421.5176696777344,
+          118.38988494873047
+        ],
+        [
+          418.5112609863281,
+          283.64947509765625
+        ],
+        [
+          252.60345458984375,
+          280.0123291015625
+        ]
+      ],
+      "width_pixels": 165.57890041685653,
+      "height_pixels": 164.7894465056803,
+      "apparent_area_pixels_squared": 27285.432305413648
+    }
+  ]
+}

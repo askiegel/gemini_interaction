@@ -1,0 +1,17 @@
+{
+  "mayday": {
+    "domain_id": 42,
+    "bridge_url": "http://192.168.68.142:8090",
+    "camera_url": "http://192.168.68.142:8091/camera/latest.jpg",
+    "commissioning_reference": "protected mission-869a4e1c / f124151",
+    "solo_commissioned": true
+  },
+  "jackie": {
+    "domain_id": 43,
+    "bridge_url": "http://192.168.68.101:8090",
+    "camera_url": "http://192.168.68.101:8091/camera/latest.jpg",
+    "solo_commissioned": false,
+    "commissioning_reference": null,
+    "apriltag_calibration": {}
+  }
+}

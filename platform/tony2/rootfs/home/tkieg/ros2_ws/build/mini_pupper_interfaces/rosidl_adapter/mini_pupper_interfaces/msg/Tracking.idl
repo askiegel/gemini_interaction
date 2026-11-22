@@ -1,0 +1,31 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from mini_pupper_interfaces/msg/Tracking.msg
+// generated code does not contain a copyright notice
+
+
+module mini_pupper_interfaces {
+  module msg {
+    struct Tracking {
+      float confidence;
+
+      @verbatim (language="comment", text=
+        "Normalized x-position (0=left, 1=right)")
+      @unit (value="0-1")
+      float center_x;
+
+      @verbatim (language="comment", text=
+        "Normalized y-position (0=top, 1=bottom)")
+      @unit (value="0-1")
+      float top_y;
+
+      @verbatim (language="comment", text=
+        "Normalized area")
+      @unit (value="0-1")
+      float bounding_area;
+
+      @verbatim (language="comment", text=
+        "Unique ID for tracking (optional, -1 if not tracked)")
+      string track_id;
+    };
+  };
+};

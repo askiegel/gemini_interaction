@@ -23,14 +23,8 @@ def camera_clock(monkeypatch):
 
 
 def lidar():
-    return {
-        "available": True, "valid": True, "reason": "fresh",
-        "producer_session": SESSION,
-        "effective_age_seconds": 0.0, "acquisition_sequence": 1,
-        "local_motion_geometry": {"valid": True, "frame_id": "lidar_link",
-                                  "points": [{"x_m": 1.0, "y_m": y / 1000.0}
-                                             for y in range(-3, 4)]},
-    }
+    from test_marvin_lidar_standoff import lidar_at
+    return dict(lidar_at(1.0), producer_session=SESSION)
 
 
 class Robot:
@@ -59,6 +53,8 @@ class World:
     def get_lidar_obstacles(self, *, expected_session, **_kwargs):
         self.calls.append(expected_session)
         if isinstance(self.value, dict):
+            import time
+            self.value["received_monotonic_seconds"] = time.monotonic()
             self.value["acquisition_sequence"] = len(self.calls)
         return self.value
 
@@ -75,12 +71,12 @@ def test_behavior_uses_existing_lidar_safety_then_one_forward_without_avoidance(
                         lambda *args, **kwargs: calls.append((args, kwargs)) or safety())
     manager.execute_local_obstacle_avoidance_step = Mock(side_effect=AssertionError("avoidance forbidden"))
     result = manager.execute_single_marvin_approach_step(
-        expected_lidar_session=SESSION, linear_speed=0.10, duration=0.50)
+        expected_lidar_session=SESSION, linear_speed=FIND_MARVIN_FORWARD_SPEED_MPS, duration=0.50)
     assert result["ok"] is result["motion_executed"] is True
     assert robot.forward_calls == 1 and world.calls == [SESSION] and len(calls) == 1
-    assert robot.forward_requests == [(0.10, 0.50)]
-    assert calls[0][1]["linear_x"] == 0.10 and calls[0][1]["duration"] == 0.50
-    assert robot.forward_requests[0][0] * robot.forward_requests[0][1] == pytest.approx(0.050)
+    assert robot.forward_requests == [(FIND_MARVIN_FORWARD_SPEED_MPS, 0.50)]
+    assert calls[0][1]["linear_x"] == FIND_MARVIN_FORWARD_SPEED_MPS and calls[0][1]["duration"] == 0.50
+    assert robot.forward_requests[0][0] * robot.forward_requests[0][1] == pytest.approx(0.060)
     manager.execute_local_obstacle_avoidance_step.assert_not_called()
 
 
@@ -93,7 +89,7 @@ def test_behavior_blocked_or_untrusted_lidar_vetoes_without_forward_or_avoidance
                             lambda *args, _safety=checked_safety, **kwargs: _safety)
         manager.execute_local_obstacle_avoidance_step = Mock(side_effect=AssertionError("avoidance forbidden"))
         result = manager.execute_single_marvin_approach_step(
-            expected_lidar_session=SESSION, linear_speed=0.10, duration=0.50)
+            expected_lidar_session=SESSION, linear_speed=FIND_MARVIN_FORWARD_SPEED_MPS, duration=0.50)
         assert result["motion_executed"] is False and robot.forward_calls == 0
         manager.execute_local_obstacle_avoidance_step.assert_not_called()
 
@@ -113,7 +109,7 @@ def test_precise_translation_veto_prevents_transport_even_if_front_is_clear(monk
     )
 
     result = manager.execute_single_marvin_approach_step(
-        expected_lidar_session=SESSION, linear_speed=0.10, duration=0.50,
+        expected_lidar_session=SESSION, linear_speed=FIND_MARVIN_FORWARD_SPEED_MPS, duration=0.50,
     )
 
     assert result["reason"] == "marvin_single_approach_translation_vetoed"
@@ -123,17 +119,17 @@ def test_precise_translation_veto_prevents_transport_even_if_front_is_clear(monk
 def test_one_shot_accepts_only_complete_canonical_bounded_bridge_success(monkeypatch):
     canonical = {
         "ok": True, "action": "motion", "mode": "bounded",
-        "linear_x": 0.10, "angular_z": 0.0, "duration": 0.50,
+        "linear_x": FIND_MARVIN_FORWARD_SPEED_MPS, "angular_z": 0.0, "duration": 0.50,
         "automatic_stop": True, "returned_immediately": False,
     }
     robot, world = Robot(canonical), World()
     manager = BehaviorManager(robot_client=robot, world_model=world)
     monkeypatch.setattr(behavior_manager_module, "evaluate_local_motion_safety", lambda *_a, **_k: safety())
     result = manager.execute_single_marvin_approach_step(
-        expected_lidar_session=SESSION, linear_speed=0.10, duration=0.50)
+        expected_lidar_session=SESSION, linear_speed=FIND_MARVIN_FORWARD_SPEED_MPS, duration=0.50)
     assert result["ok"] is result["motion_executed"] is True
     assert result["forward_result"]["executed"] is True
-    assert robot.forward_requests == [(0.10, 0.50)]
+    assert robot.forward_requests == [(FIND_MARVIN_FORWARD_SPEED_MPS, 0.50)]
 
 
 class RuntimeBehavior:
@@ -150,6 +146,7 @@ class RuntimeBehavior:
     def execute_single_marvin_approach_step(self, **kwargs):
         assert kwargs["dispatch_guard"]() is True
         kwargs.pop("dispatch_guard")
+        assert kwargs["target_tracker"] is None  # Collision gate has no Marvin association.
         self.calls.append(kwargs)
         return {"ok": True, "motion_executed": True, "forward_safety": safety()}
 
@@ -181,32 +178,46 @@ def active_runtime(*, lidar_value=None):
         },
         "controller_state": "VISUAL_READY_TO_APPROACH",
         "controller_decision": "FORWARD",
-        "target_standoff": {"ok": True, "authority": "target_bearing_lidar",
-                            "arrived_at_marvin": False, "target_distance_m": 1.0},
+        "target_standoff": {"ok": True, "authority": "visual_tracking",
+                            "arrived_at_marvin": False, "direct_path_blocked":False,
+                            "route_to_marvin_obstructed":False},
     }
     robot = Robot()
     runtime.behavior_manager = RuntimeBehavior(robot)
     runtime.world_model = World(lidar_value)
     runtime.lidar_worker = SimpleNamespace(session=SESSION, running=True)
+    runtime.behavior_manager.current_lidar = runtime.world_model.value
     return runtime, robot
+
+
+@pytest.mark.parametrize("field,value", [("quality", float("nan")),
+    ("quality", float("inf")), ("threshold", float("nan")),
+    ("threshold", float("-inf")), ("quality", .79), ("threshold", True)])
+def test_runtime_rejects_invalid_or_weak_tracker_quality(field, value):
+    runtime, robot = active_runtime()
+    runtime._marvin_alignment_observation["opencv_tracker"][field] = value
+    result = runtime.execute_single_marvin_approach(
+        linear_speed=FIND_MARVIN_FORWARD_SPEED_MPS, duration=.50, source_frame_stamp_ns=STAMP)
+    assert result["reason"] == "marvin_approach_observation_not_authorized"
+    assert not result["motion_executed"] and runtime.behavior_manager.calls == []
+    assert not robot.forward_calls and not runtime._marvin_alignment_consumed_source_frame_stamps
 
 
 def test_runtime_uses_current_observation_once_then_explicitly_stops():
     runtime, robot = active_runtime()
     result = runtime.execute_single_marvin_approach(
-        linear_speed=0.10, duration=0.50, source_frame_stamp_ns=STAMP,
+        linear_speed=FIND_MARVIN_FORWARD_SPEED_MPS, duration=0.50, source_frame_stamp_ns=STAMP,
     )
     assert result["ok"] is result["motion_executed"] is True
     assert result["actions_executed"] == 1 and robot.stop_calls == 1
     assert runtime.world_model.calls == [SESSION]
     assert runtime.behavior_manager.calls == [{
-        "expected_lidar_session": SESSION, "linear_speed": 0.10, "duration": 0.5,
-        "target_tracker": runtime._marvin_alignment_observation["opencv_tracker"],
-        "camera_model": runtime.marvin_camera_model,
+        "expected_lidar_session": SESSION, "linear_speed": FIND_MARVIN_FORWARD_SPEED_MPS, "duration": 0.5,
+        "target_tracker": None,
     }]
     assert runtime.behavior_manager.post_action_marks == [(STAMP, "forward")]
     second = runtime.execute_single_marvin_approach(
-        linear_speed=0.10, duration=0.50, source_frame_stamp_ns=STAMP,
+        linear_speed=FIND_MARVIN_FORWARD_SPEED_MPS, duration=0.50, source_frame_stamp_ns=STAMP,
     )
     assert second["reason"] == "marvin_approach_observation_already_consumed"
     assert len(runtime.behavior_manager.calls) == 1
@@ -215,7 +226,7 @@ def test_runtime_uses_current_observation_once_then_explicitly_stops():
 def test_runtime_requires_new_source_stamp_before_next_guarded_forward():
     runtime, robot = active_runtime()
     first = runtime.execute_single_marvin_approach(
-        linear_speed=0.10, duration=0.50, source_frame_stamp_ns=STAMP,
+        linear_speed=FIND_MARVIN_FORWARD_SPEED_MPS, duration=0.50, source_frame_stamp_ns=STAMP,
     )
     runtime._marvin_alignment_observation = {
         **runtime._marvin_alignment_observation,
@@ -226,7 +237,7 @@ def test_runtime_requires_new_source_stamp_before_next_guarded_forward():
         },
     }
     second = runtime.execute_single_marvin_approach(
-        linear_speed=0.10, duration=0.50, source_frame_stamp_ns=STAMP + 1,
+        linear_speed=FIND_MARVIN_FORWARD_SPEED_MPS, duration=0.50, source_frame_stamp_ns=STAMP + 1,
     )
     assert first["motion_executed"] is second["motion_executed"] is True
     assert len(runtime.behavior_manager.calls) == 2
@@ -240,7 +251,7 @@ def test_forward_enforces_exact_one_second_camera_age(monkeypatch, age_ns, permi
     runtime, _ = active_runtime()
     monkeypatch.setattr("runtime.time.monotonic", lambda: 100.0 + age_ns / 1e9)
     result = runtime.execute_single_marvin_approach(
-        linear_speed=.10, duration=.5, source_frame_stamp_ns=STAMP)
+        linear_speed=FIND_MARVIN_FORWARD_SPEED_MPS, duration=.5, source_frame_stamp_ns=STAMP)
     assert result["motion_executed"] is permitted
     assert len(runtime.behavior_manager.calls) == int(permitted)
     if not permitted:
@@ -249,8 +260,8 @@ def test_forward_enforces_exact_one_second_camera_age(monkeypatch, age_ns, permi
 
 
 def test_runtime_rejects_noncalibrated_or_bad_lidar_without_forward():
-    for kwargs in ({"linear_speed": 0.101, "duration": 0.50},
-                   {"linear_speed": 0.10, "duration": 0.501},
+    for kwargs in ({"linear_speed": 0.121, "duration": 0.50},
+                   {"linear_speed": FIND_MARVIN_FORWARD_SPEED_MPS, "duration": 0.501},
                    {"linear_speed": 0.04, "duration": 0.50}):
         runtime, robot = active_runtime()
         result = runtime.execute_single_marvin_approach(
@@ -260,13 +271,13 @@ def test_runtime_rejects_noncalibrated_or_bad_lidar_without_forward():
         assert runtime.behavior_manager.calls == []
     runtime, robot = active_runtime(lidar_value={**lidar(), "reason": "stale"})
     assert runtime.execute_single_marvin_approach(
-        linear_speed=0.10, duration=0.50, source_frame_stamp_ns=STAMP,
+        linear_speed=FIND_MARVIN_FORWARD_SPEED_MPS, duration=0.50, source_frame_stamp_ns=STAMP,
     )["motion_executed"] is False
     assert runtime.behavior_manager.calls == [] and robot.stop_calls == 0
 
 
 @pytest.mark.parametrize("speed,duration", [
-    (0.08, 0.50), (0.101, 0.50), (0.10, 0.501),
+    (0.08, 0.50), (0.10, 0.50), (0.121, 0.50), (FIND_MARVIN_FORWARD_SPEED_MPS, 0.501),
 ])
 @pytest.mark.parametrize("layer", ["runtime", "behavior"])
 def test_exact_forward_contract_rejects_old_speed_excess_speed_and_excess_duration(
@@ -293,8 +304,8 @@ def test_forward_speed_change_preserves_safety_and_recovery_limits():
     from marvin_lidar_standoff import TARGET_STANDOFF_M
     from marvin_local_tracker import MarvinLocalTracker
 
-    assert FIND_MARVIN_FORWARD_SPEED_MPS == BehaviorManager.FIND_FORWARD_SPEED == 0.10
-    assert BehaviorManager.FIND_APPROACH_FORWARD_SPEED == 0.10
+    assert FIND_MARVIN_FORWARD_SPEED_MPS == BehaviorManager.FIND_FORWARD_SPEED == 0.12
+    assert BehaviorManager.FIND_APPROACH_FORWARD_SPEED == FIND_MARVIN_FORWARD_SPEED_MPS
     assert BehaviorManager.FIND_APPROACH_FORWARD_SECONDS == 0.50
     assert MAXIMUM_EFFECTIVE_AGE_SECONDS == interlock_age == 0.30
     assert CognitiveRuntime.MARVIN_NEW_LIDAR_TIMEOUT_SECONDS == 0.60
@@ -311,18 +322,18 @@ def test_endpoint_requires_exact_schema_and_calls_only_approach_method():
     handler.path = "/find-marvin/approach-step"
     handler.server = SimpleNamespace(runtime=runtime)
     handler.require_json_request = Mock(return_value={
-        "linear_speed": 0.10, "duration": 0.50,
+        "linear_speed": FIND_MARVIN_FORWARD_SPEED_MPS, "duration": 0.50,
         "source_frame_stamp_ns": STAMP,
     })
     responses = []
     handler.send_json = lambda code, payload: responses.append((code, payload))
     handler.do_POST()
     runtime.execute_single_marvin_approach.assert_called_once_with(
-        linear_speed=0.10, duration=0.50, source_frame_stamp_ns=STAMP,
+        linear_speed=FIND_MARVIN_FORWARD_SPEED_MPS, duration=0.50, source_frame_stamp_ns=STAMP,
     )
     assert responses == [(200, {"ok": True})]
     handler.require_json_request = Mock(return_value={
-        "linear_speed": 0.10, "duration": 0.50,
+        "linear_speed": FIND_MARVIN_FORWARD_SPEED_MPS, "duration": 0.50,
         "source_frame_stamp_ns": STAMP, "extra": True,
     })
     handler.do_POST()
@@ -334,7 +345,7 @@ def _post_approach(runtime_value, stamp_value):
     handler.path = "/find-marvin/approach-step"
     handler.server = SimpleNamespace(runtime=runtime_value)
     handler.require_json_request = Mock(return_value={
-        "linear_speed": 0.10, "duration": 0.50,
+        "linear_speed": FIND_MARVIN_FORWARD_SPEED_MPS, "duration": 0.50,
         "source_frame_stamp_ns": stamp_value,
     })
     responses = []

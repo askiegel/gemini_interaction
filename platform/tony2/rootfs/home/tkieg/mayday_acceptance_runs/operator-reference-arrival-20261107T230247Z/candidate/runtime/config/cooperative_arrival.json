@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "policy": "operator_reference_apriltag_area",
+  "family": "36h11",
+  "marker_id": 0,
+  "confirmation_observations": 2,
+  "reference_image": {
+    "source_path": "/home/tkieg/mayday_acceptance_runs/operator-reference-arrival-20261107T230247Z/operator-reference.png",
+    "sha256": "889451439a2605405c80e2a51c60549a3fcd7103ed3ec7ddf2706587431d1f1c",
+    "width": 492,
+    "height": 378,
+    "corners": [
+      [
+        97.92285919189453,
+        52.35177230834961
+      ],
+      [
+        211.7123565673828,
+        40.46015548706055
+      ],
+      [
+        212.72972106933594,
+        175.99856567382812
+      ],
+      [
+        99.7115478515625,
+        176.4743194580078
+      ]
+    ],
+    "measurement_basis": "decoded_outer_black_border_quad_not_placard_or_body"
+  },
+  "minimum_normalized_area": 0.07921425395868212,
+  "reference_normalized_width": 0.23112637568044994,
+  "reference_normalized_height": 0.34348897212986274,
+  "scope": "cooperative_find_marvin_leader_only",
+  "metric_distance_required": false
+}

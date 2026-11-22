@@ -11,7 +11,7 @@ import pytest
 from mission_manager import MissionManager
 from runtime import CognitiveRuntime
 from runtime_api import create_server
-from runtime_reporting import status_summary
+from runtime_reporting import status_summary, terminal_mission_summary
 from voice_relay.server import VoiceRelayHandler
 from diagnostics import DiagnosticsManager
 
@@ -56,6 +56,53 @@ def test_real_summary_never_touches_retained_evidence_or_robot():
     assert len(json.dumps(result)) < 2000
     runtime._retain_marvin_diagnostic.assert_not_called()
     assert runtime.robot_client.mock_calls == []
+
+
+def terminal_event(mission_id="mission-terminal", timestamp="2026-10-17T19:25:11Z"):
+    return {"timestamp": timestamp, "data": {"updates": {
+        "last_completed_mission": {"mission_id": mission_id, "mission_type": "FIND_OBJECT", "status": "COMPLETED"},
+        "last_behavior_result": {"mission_id": mission_id, "state": "BLOCKED", "reason": "find_marvin_action_delivery_uncertain",
+                                 "history": RetainedEvidence(), "progress_diagnostics": RetainedEvidence()}}}}
+
+
+def test_terminal_projection_survives_stop_without_rewriting_history():
+    runtime = reporting_runtime()
+    event = terminal_event()
+    runtime.world_model.recent_events = [event, {"timestamp": "2026-10-17T19:25:59Z", "data": {"updates": {
+        "last_cancelled_mission": {"mission_id": "stop", "mission_type": "STOP", "status": "CANCELLED"},
+        "last_behavior_result": {"behavior": "STOP", "state": "STOPPED"}}}}]
+    result = runtime.get_status_summary()
+    assert result["last_mission_result"]["completed_at"] == "2026-10-17T19:25:11Z"
+    assert result["last_mission_result"]["mission_id"] == "mission-terminal"
+    assert result["last_mission_result"]["reason"] == "find_marvin_action_delivery_uncertain"
+    assert "history" not in result["last_mission_result"]
+    assert event["data"]["updates"]["last_behavior_result"]["history"] is not None
+    assert len(json.dumps(result)) < 3000
+    assert runtime.robot_client.mock_calls == []
+
+
+def test_terminal_projection_rejects_mismatched_identity_and_bounds_retention():
+    event = terminal_event()
+    event["data"]["updates"]["last_behavior_result"]["mission_id"] = "different"
+    assert terminal_mission_summary(SimpleNamespace(recent_events=[event])) is None
+    assert terminal_mission_summary(SimpleNamespace(recent_events=[terminal_event()] + [{}] * 100)) is None
+    assert terminal_mission_summary(SimpleNamespace()) is None
+
+
+def test_relay_preserves_terminal_identity_and_quarantine_even_when_ready():
+    handler = object.__new__(VoiceRelayHandler)
+    summary = reporting_runtime().get_status_summary()
+    summary["last_mission_result"] = terminal_mission_summary(SimpleNamespace(recent_events=[terminal_event()]))
+    controller = {"available": True, "admission_quarantined": True, "active": False, "gait_zero": True}
+    def fetch(_method, url, **_kwargs):
+        data = summary if ":8770/status" in url else {"ok": True, "ros_ready": True, "status": "READY", "guarded_controller": controller}
+        return {"ok": True, "status_code": 200, "data": data, "error": None}
+    with patch("voice_relay.server.request_json", side_effect=fetch) as request:
+        result = handler.dashboard_status()
+    assert request.call_count == 3
+    assert result["missions"]["last_mission_result"] == summary["last_mission_result"]
+    assert result["robot"]["ready"] is True
+    assert result["robot"]["guarded_controller"] == controller
 
 
 def test_summary_queue_is_bounded_but_count_is_exact():

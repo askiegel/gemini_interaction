@@ -1,10 +1,13 @@
-"""Fail-closed LiDAR health watchdog for positive streaming motion.
+"""LiDAR admission and command/STOP fencing for guarded motion.
 
-Collision geometry is deliberately not decided here.  Guarded bounded forward
-motion performs its just-in-time base-frame swept-path check before reaching
-the Robot Bridge client.  This interlock independently watches whether the
-producer-bound LiDAR state remains readable, valid, and fresh while positive
-motion is pending or active.
+Legacy forward method/state names cover all configured bounded dispatches. Collision
+geometry is deliberately not decided here. Guarded forward and lateral motion
+perform their just-in-time base-frame swept-path checks before reaching
+the Robot Bridge client. Native bounded Bridge commands own continuous sensing;
+HTTP observations gate legacy next dispatches, not active native commands.
+AprilTag pursuit explicitly delegates collision admission to bounded Bridge
+commands while retaining this command/STOP fence. Other transports retain the
+existing continuous health veto.
 """
 
 import copy
@@ -14,6 +17,15 @@ import time
 
 MONITOR_INTERVAL_SECONDS = 0.05
 MAXIMUM_EFFECTIVE_AGE_SECONDS = 0.30
+
+
+def _refusal_evidence(state, fields):
+    if not isinstance(state, dict):
+        return {}
+    return {key: value for key, value in state.items() if key in fields
+        and (value is None or type(value) in (bool, int)
+            or type(value) is str and len(value) <= 160
+            or type(value) is float and math.isfinite(value))}
 
 
 def evaluate_lidar_state(state, expected_session):
@@ -49,12 +61,14 @@ class ForwardMotionInterlock:
     """Monitor a supplied cached-state reader; never performs acquisition."""
 
     def __init__(self, reader, *, expected_session, stop_callback,
-                 monotonic=time.monotonic, interval=MONITOR_INTERVAL_SECONDS):
+                 monotonic=time.monotonic, interval=MONITOR_INTERVAL_SECONDS,
+                 bridge_guarded_bounded=False):
         self.reader = reader
         self.expected_session = expected_session
         self.stop_callback = stop_callback
         self.monotonic = monotonic
         self.interval = float(interval)
+        self.bridge_guarded_bounded = bridge_guarded_bounded is True
         self._lock = threading.RLock()
         self._stop = threading.Event()
         self._thread = None
@@ -74,6 +88,7 @@ class ForwardMotionInterlock:
         self._dispatch_details = {}
         self._bounded_authorization_consumed = False
         self._last_stop_error = None
+        self._stops_inflight = 0
         self._stopped = False
 
     @property
@@ -93,13 +108,23 @@ class ForwardMotionInterlock:
         should_stop = False
         pending = []
         with self._lock:
-            was_active = self._active_forward or bool(self._pending_dispatches.get(self._generation))
+            native_pending = self.bridge_guarded_bounded and any(
+                not streaming for streaming in self._dispatch_modes.values())
+            watched_pending = any(
+                epoch == self._generation
+                and (not self.bridge_guarded_bounded or self._dispatch_modes[dispatch])
+                for dispatch, epoch in self._dispatch_epochs.items())
+            was_active = self._active_forward or watched_pending
             self._state = copy.deepcopy(state) if isinstance(state, dict) else None
             self._permitted = permitted
             if not permitted:
                 self._inhibited = True
-                self._invalidation_reasons[self._generation] = reason
-                self._generation += 1
+                # A delayed HTTP observation cannot revoke a native bounded
+                # command. Keep admission inhibited until fresh evidence returns.
+                # Actual STOP/shutdown still advances the shared owner fence.
+                if was_active or not native_pending:
+                    self._invalidation_reasons[self._generation] = reason
+                    self._generation += 1
                 self._reason = reason
                 should_stop = was_active
                 self._active_forward = False
@@ -107,9 +132,13 @@ class ForwardMotionInterlock:
                 self._bounded_authorization_consumed = False
                 self._inhibited = self._stopped or any(
                     generation != self._generation for generation in self._pending_dispatches
-                )
-                self._reason = reason
+                ) or self._stops_inflight > 0 or self._last_stop_error is not None
+                self._reason = ("forward_interlock_stop_unverified"
+                                if self._last_stop_error is not None else reason)
             if should_stop:
+                # Reserve before releasing the lock: completion cannot admit a
+                # successor while this old command's STOP callback is delayed.
+                self._stops_inflight += 1
                 pending = list(self._dispatch_epochs)
                 for dispatch in pending:
                     details = self._dispatch_details[dispatch]
@@ -122,7 +151,7 @@ class ForwardMotionInterlock:
                             "acquisition_started_at", "completed_at")}))
                     details["stop_pending"] += 1
         if should_stop:
-            event = self._dispatch_stop()
+            event = self._dispatch_stop(reserved=True)
             with self._lock:
                 for dispatch in pending:
                     if dispatch in self._dispatch_details:
@@ -131,8 +160,18 @@ class ForwardMotionInterlock:
                         details["stop_pending"] -= 1
         return permitted, reason
 
-    def _dispatch_stop(self):
+    def _dispatch_stop(self, *, reserved=False):
         """STOP is ungated and always called outside the interlock lock."""
+        if not reserved:
+            with self._lock:
+                self._stops_inflight += 1
+        try:
+            return self._dispatch_stop_reserved()
+        finally:
+            with self._lock:
+                self._stops_inflight -= 1
+
+    def _dispatch_stop_reserved(self):
         error = None
         started = self.monotonic()
         result = None
@@ -145,18 +184,50 @@ class ForwardMotionInterlock:
         if error is not None:
             with self._lock:
                 self._last_stop_error = error
+                self._inhibited = True
         return {"started_monotonic_seconds": started,
                 "completed_monotonic_seconds": self.monotonic(),
                 "result": copy.deepcopy(result), "error": error}
 
-    def begin_positive_dispatch(self, *, streaming):
+    def begin_positive_dispatch(self, *, streaming, native_collision_authority=False):
         with self._lock:
+            if native_collision_authority and (streaming or not self.bridge_guarded_bounded):
+                raise PermissionError("native_bounded_collision_guard_unavailable")
             if not self._configured:
                 raise PermissionError("forward_interlock_not_configured")
-            if not self._permitted or self._inhibited:
-                raise PermissionError(self._reason)
+            if self._stopped:
+                raise PermissionError("interlock_stopped")
+            if self._stops_inflight:
+                raise PermissionError("forward_interlock_stop_pending")
+            if self._last_stop_error is not None:
+                # A callback timeout/failure can still leave a late STOP in
+                # flight. Fresh scans cannot certify resolved motion delivery.
+                raise PermissionError("forward_interlock_stop_unverified")
+            if native_collision_authority and self._pending_dispatches:
+                raise PermissionError("bounded_command_pending")
+            if not native_collision_authority and (not self._permitted or self._inhibited):
+                refusal = PermissionError(self._reason)
+                # Freeze the cached evidence used by this gate, before STOP or
+                # another refresh. Do not reread sensing or recalculate its age.
+                refusal.pre_dispatch_refusal = {
+                    "gate": "ForwardMotionInterlock.begin_positive_dispatch",
+                    "reason": self._reason,
+                    "refusal_monotonic_seconds": self.monotonic(),
+                    "expected_producer_session": self.expected_session,
+                    "lidar_evidence": _refusal_evidence(self._state,
+                        {"producer_session", "acquisition_sequence", "source_stamp_ns",
+                            "received_monotonic_seconds", "age_at_receipt_seconds",
+                            "effective_age_seconds", "available", "valid", "reason"}),
+                    "bridge_scan_identity": _refusal_evidence(
+                        (self._state or {}).get("bridge_scan_identity"),
+                        {"producer_session", "acquisition_sequence", "source_stamp_ns"}),
+                    "source": _refusal_evidence((self._state or {}).get("source"),
+                        {"stamp_seconds", "received_at"}),
+                }
+                raise refusal
             if (
                 not streaming
+                and not native_collision_authority
                 and self._bounded_authorization_consumed
             ):
                 raise PermissionError(
@@ -175,7 +246,7 @@ class ForwardMotionInterlock:
             )
             return dispatch_id
 
-    def finalize_positive_dispatch(self, generation, transport_result):
+    def finalize_positive_dispatch(self, generation, transport_result, *, transport_attempted=None):
         """Finalize an attempted transport, including failures and exceptions.
 
         An invalidated request may have reached the remote side after the
@@ -184,10 +255,24 @@ class ForwardMotionInterlock:
         with self._lock:
             epoch = self._dispatch_epochs.pop(generation, generation)
             streaming = self._dispatch_modes.pop(generation, True)
-            transport_uncertain = transport_result is None
+            native_bounded = self.bridge_guarded_bounded and not streaming
+            # Only the client's local transport boundary can establish that
+            # this command never left the process. Wire response flags cannot.
+            # A refused guard earns no progress and needs no uncertainty STOP;
+            # owner/STOP fences below still take priority over this distinction.
+            not_transmitted = (native_bounded and transport_attempted is False
+                and isinstance(transport_result, dict)
+                and transport_result.get("error") == "motion_dispatch_preempted"
+                and all(transport_result.get(key) is False for key in
+                    ("ok", "forwarded", "transport_attempted", "delivery_uncertain")))
+            transport_uncertain = not not_transmitted and (transport_result is None or (native_bounded and (
+                not isinstance(transport_result, dict)
+                or transport_result.get("evidence_valid") is not True
+                or transport_result.get("delivery_uncertain") is True)))
             invalidated = (
                 epoch != self._generation
-                or self._inhibited
+                or (self._inhibited and not native_bounded)
+                or self._stopped or self._stops_inflight > 0 or self._last_stop_error is not None
                 or transport_uncertain
             )
             invalidation_reason = self._invalidation_reasons.pop(
@@ -202,7 +287,8 @@ class ForwardMotionInterlock:
                 if transport_uncertain and epoch == self._generation:
                     self._reason = "transport_exception"
                     self._generation += 1
-            elif isinstance(transport_result, dict) and transport_result.get("ok") is True:
+            elif (not native_bounded and isinstance(transport_result, dict)
+                  and transport_result.get("ok") is True):
                 self._active_forward = True
             if not streaming:
                 self._bounded_authorization_consumed = True
@@ -231,6 +317,30 @@ class ForwardMotionInterlock:
             return copy.deepcopy(
                 self._dispatch_outcomes.pop(generation, None)
             )
+
+    def recovery_fence(self):
+        with self._lock:
+            return self._generation
+
+    def accept_stationary_recovery(self, response, *, robot, expected_generation,
+                                   request_seconds, received_monotonic, request_timeout=1.):
+        """Release only a historical STOP error, never a sensor/motion veto."""
+        from robot_bridge.http_response import stationary_recovery_response
+        with self._lock:
+            if (self._generation!=expected_generation or self._active_forward
+                    or self._pending_dispatches or self._stops_inflight or self._stopped):
+                return False
+            residence=self.monotonic()-received_monotonic
+            if (any(type(v)not in(int,float)or not math.isfinite(v) for v in
+                    (residence,request_seconds,request_timeout)) or residence<0
+                    or request_timeout<=0 or not 0<=request_seconds<=request_timeout):return False
+            if not stationary_recovery_response(response,robot=robot,
+                    evidence_seconds=residence):
+                return False
+            self._last_stop_error=None
+            # Keep _inhibited/_permitted and sensor policy untouched. This is
+            # neither a dispatch lease nor permission to turn/translate.
+            return True
 
     def stop_active(self):
         with self._lock:
@@ -280,6 +390,8 @@ class ForwardMotionInterlock:
             return {
                 "configured": self._configured,
                 "monitor_running": self.running,
+                "bounded_active_lidar_owner": (
+                    "robot_bridge" if self.bridge_guarded_bounded else "cognitive"),
                 "forward_permitted": self._permitted and not self._inhibited,
                 "inhibited": self._inhibited,
                 "reason": self._reason,
@@ -292,4 +404,5 @@ class ForwardMotionInterlock:
                 "active_forward": self._active_forward,
                 "pending_forward": bool(self._pending_dispatches),
                 "last_stop_error": self._last_stop_error,
+                "stop_pending": self._stops_inflight > 0,
             }

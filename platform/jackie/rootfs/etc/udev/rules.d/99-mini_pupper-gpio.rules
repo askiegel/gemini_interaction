@@ -1,0 +1,2 @@
+KERNELS=="gpiochip0", SUBSYSTEM=="gpio", ACTION=="add", ATTR{label}=="pinctrl-bcm2711", RUN+="/usr/lib/udev/gpio-mini_pupper.sh"
+KERNEL=="gpiomem", OWNER="root", GROUP="gpio", MODE="0660"

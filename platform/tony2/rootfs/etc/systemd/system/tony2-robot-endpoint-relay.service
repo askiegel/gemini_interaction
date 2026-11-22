@@ -1,0 +1,14 @@
+[Unit]
+Description=Tony2 Windows route to robot SSH and HTTP endpoints
+After=network.target
+
+[Service]
+User=tkieg
+Environment=WSL_INTEROP=/run/WSL/1_interop
+ExecStart=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile -NonInteractive -File C:/Users/tkieg/hotspot_lcd_transport_20261030/robot-endpoint-relay.ps1
+Restart=on-failure
+RestartSec=5
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target

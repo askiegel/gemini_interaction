@@ -1,0 +1,143 @@
+--- before/runtime/cooperative_leader_vision.py
++++ after/runtime/cooperative_leader_vision.py
+@@ -2299,6 +2299,19 @@
+         # Only a local pre-POST refusal with verified scoped STOP may reuse the
+         # existing observation pause. Uncertain/executed commands and real STOP,
+         # identity or ownership refusals do not enter this continuation.
++        # The Bridge's nonblocking status reader can return only available=False
++        # while its native snapshot is unavailable. This is no identity/STOP
++        # proof and never grants motion. After a conclusively undispatched local
++        # refusal, use the same bounded STOP/reacquisition as expired samples.
++        unavailable_native=any(
++            guard_diagnostics.get('failed_predicate')==robot+'.identity.bridge.ready'
++            and item.get('bridge',{}).get('status')=='MOTION_INHIBITED'
++            and item.get('bridge',{}).get('ok')is True
++            and item.get('bridge',{}).get('ros_ready')is True
++            and item.get('bridge',{}).get('robot_id',robot)==robot
++            and item.get('native')=={'available':False}
++            and item.get('observation',{}).get('failed_predicate')=='native_unavailable'
++            for robot,item in (guard_diagnostics.get('robots')or{}).items() if robot in IDS)
+         native_reacquire=bool(not completed and isinstance(raw,dict)
+             and raw.get('error')=='motion_dispatch_preempted'
+             and all(raw.get(k)is False for k in ('ok','forwarded','transport_attempted','delivery_uncertain'))
+@@ -2306,10 +2319,10 @@
+             and (raw.get('dispatch_guard_rejection')or{}).get('transport_boundary')=='before_POST_motion'
+             and (raw.get('dispatch_guard_rejection')or{}).get('reason')==guard_diagnostics.get('failed_predicate')
+             and stop.get('ok')is True and native_observation_refusal(guard_diagnostics)
+-            and guard_diagnostics.get('failed_predicate')in tuple(
++            and (unavailable_native or guard_diagnostics.get('failed_predicate')in tuple(
+                 robot+stage+failure for robot in IDS
+                 for stage in ('.identity.status_observation.','.final_status.')
+-                for failure in ('source_sample_expired','native_not_advancing')))
++                for failure in ('source_sample_expired','native_not_advancing'))))
+         if search_plan is not None:
+             certificate=stop.get('stop_certificate')or{}
+             keys=('controller_session','bridge_epoch','generation','sequence','last_operation','last_request_issued_ns')
+--- before/runtime/marvin_progress_diagnostics.py
++++ after/runtime/marvin_progress_diagnostics.py
+@@ -586,7 +586,9 @@
+     "post_enable_stationary_acquisition_deadline", "post_enable_authority_not_current",
+     "post_enable_native_scope_changed", "post_enable_ownership_unverified",
+     "cooperative_recovery_stationary_verification_failed", "follower_visual_sweep_exhausted",
+-    "follower_visual_evidence_invalid"})
++    "follower_visual_evidence_invalid", "follower_visual_turn_or_stop_failed",
++    "follower_visual_search_turn_or_stop_failed", "follower_approach_or_stop_failed",
++    "follower_authority_identity_or_stationary_lost", "follower_stationary_status_retry_failed"})
+ 
+ @contextmanager
+ def cooperative_control_origin(component, route=None, reason_code=None, *, initiating=True):
+--- before/runtime/robot_bridge/status_observation.py
++++ after/runtime/robot_bridge/status_observation.py
+@@ -63,7 +63,7 @@
+             return fail('request_clock_or_timeout_invalid')
+         if received-started>timeout:return fail('request_deadline_exceeded')
+         if result.get('ok') is not True or not isinstance(native,dict):return fail('response_invalid')
+-        # Mayday's Bridge returns this exact bare snapshot when its read-only
++        # Both Bridges return this exact bare snapshot when their read-only
+         # native observation is unavailable. It is not a protocol-version ACK.
+         # Keep it rejected; existing STOP-gated recovery must obtain real proof.
+         if (set(native)=={'available'} and native['available'] is False
+@@ -71,7 +71,7 @@
+                 and result.get('service')=='mini_pupper_robot_bridge'
+                 and result.get('robot')=='mini_pupper_2'
+                 and result.get('controller')=='/quadruped_controller_node'
+-                and result.get('robot_id') in (None,'mayday')):
++                and result.get('robot_id') in (None,'mayday','jackie')):
+             return fail('native_unavailable')
+         if type(native.get('protocol_version'))is not int or native['protocol_version']!=1:
+             return fail('native_protocol_invalid')
+--- before/relay/index.html
++++ after/relay/index.html
+@@ -12,7 +12,7 @@
+     <script src="/operator_console.js"></script>
+     <script src="/marvin_tracking.js"></script>
+     <script src="/dual_robot_sensors.js" defer></script>
+-    <link rel="stylesheet" href="/dual_robot_sensors.css">
++    <link rel="stylesheet" href="/dual_robot_sensors.css?v=stable-camera-slots-20261121">
+     <script src="/sound_direction.js" defer></script>
+     <script src="/spoken_exchange.js" defer></script>
+     <link rel="stylesheet" href="/sound_direction.css">
+@@ -398,7 +398,7 @@
+         href="/operator_console.css"
+     >
+     <link rel="stylesheet" href="/dual_robot_controls.css">
+-    <script src="/dual_robot_controls.js?v=operator-reference-arrival-20261107" defer></script>
++    <script src="/dual_robot_controls.js?v=stable-arrival-slot-20261121" defer></script>
+ </head>
+ 
+ <body>
+@@ -878,6 +878,10 @@
+ 
+ <div id="jackieApriltagStatus" aria-live="polite" tabindex="0">No matching overlay evidence</div>
+ <div class="robot-sensor-meta" data-sensor="camera-meta">Waiting for verified source</div>
++<section id="jackieArrivalConfirmationSlot" class="robot-arrival-confirmation-slot" aria-label="Jackie operator arrival confirmation" tabindex="0">
++ <p>Operator arrival confirmation requires a fresh stopped view and current supervision.</p>
++</section>
++
+ 
+              <article class="audio-direction-panel" data-audio-robot="jackie" aria-labelledby="jackieAudioTitle">
+                 <header class="audio-direction-heading"><h3 id="jackieAudioTitle">JACKIE AUDIO DIRECTION</h3>
+--- before/relay/dual_robot_controls.js
++++ after/relay/dual_robot_controls.js
+@@ -91,7 +91,12 @@
+             return mission.pause?.waiting_for === "AUTHORIZATION" ?
+                 "PAUSED — AUTHORIZATION REQUIRED" : "PAUSED — RECOVERING EVIDENCE";
+         if (["BLOCKED","FAILED","JOIN_BLOCKED","CANCELLED","STOPPED"].includes(mission.state)) {
+-            const first=firstCooperativeCause(mission), cause=first?.reason_code || mission.reason || "cause unavailable";
++            const first=firstCooperativeCause(mission);
++            // Older retained cancellation events omitted this allowlisted code.
++            // Keep their timestamp; show the retained execution reason when the
++            // diagnostic sentinel supplies no cause. A classified first cause wins.
++            const cause=(first?.reason_code && first.reason_code!=="unclassified_reason" ? first.reason_code :
++                mission.reason || first?.reason_code || "cause unavailable");
+             if (cause === "explicit_stop") return "STOPPED — OPERATOR STOP";
+             if (["live_motion_off","live_motion_or_supervision_withdrawn"].includes(cause)) return "STOPPED — LIVE MOTION OFF";
+             if (cause === "page_hidden") return "STOPPED — AUTHORIZATION WITHDRAWN · page_hidden (historical visibility event)";
+@@ -773,7 +778,10 @@
+             if(anchor && !this.doc.getElementById("jackieArrivalConfirmation")) {
+                 const box=this.doc.createElement("div");box.id="jackieArrivalConfirmation";box.hidden=true;
+                 box.innerHTML='<img id="jackieArrivalPreview" alt="Current Jackie camera view for explicit arrival confirmation" width="320" height="240" style="display:block;max-width:100%;object-fit:contain;background:#111"><p id="jackieArrivalViewStatus" role="status"></p><button type="button" id="confirmJackieArrived" disabled>Confirm Jackie Arrived</button>';
+-                anchor.parentNode.parentNode.appendChild(box);
++                // Confirmation state must not resize the controls above a live
++                // viewport. The document reserves this readable slot below it.
++                const slot=this.doc.getElementById("jackieArrivalConfirmationSlot");
++                (slot || anchor.parentNode.parentNode).appendChild(box);
+                 this.doc.getElementById("confirmJackieArrived").addEventListener("click",()=>this.confirmJackieArrived());
+                 this.env.setInterval(()=>this.arrivalPreview(),200);
+                 this.env.setInterval(()=>this.renderArrivalConfirmation(),50);
+--- before/relay/dual_robot_sensors.css
++++ after/relay/dual_robot_sensors.css
+@@ -22,3 +22,13 @@
+ /* A decoded tag status can wrap; reserve two readable lines, then scroll
+    inside this status region instead of moving audio/LiDAR and scroll anchors. */
+ #jackieApriltagStatus {height:3em;line-height:1.5;overflow:auto;overflow-wrap:anywhere;scrollbar-gutter:stable}
++
++/* Replaced images never contribute intrinsic height to the fixed 4:3 slot. */
++.robot-sensor-card .camera-stage {position:relative}
++.robot-sensor-card .camera-stage img {position:absolute;inset:0}
++/* Preview appearance, errors and reconnection stay readable within a reserved
++   region below the camera, without changing either camera or page anchoring. */
++.robot-arrival-confirmation-slot {height:400px;box-sizing:border-box;margin:12px 0;
++    padding:10px;border:1px solid #94a3b8;border-radius:8px;overflow:auto;
++    overflow-wrap:anywhere;scrollbar-gutter:stable;overflow-anchor:none}
++.robot-arrival-confirmation-slot p {line-height:1.5}

@@ -1,0 +1,63 @@
+
+
+InterfaceAlias     : Ethernet
+IPv4Address        : {192.168.50.117}
+IPv4DefaultGateway : {MSFT_NetRoute (InstanceID = ":8:8:8:9:55?:55;C?8;@B8?:8;55;")}
+DNSServer          : {MSFT_DNSClientServerAddress (Name = "20", CreationClassName = "", SystemCreationClassName = "", 
+                     SystemName = "23"), MSFT_DNSClientServerAddress (Name = "20", CreationClassName = "", 
+                     SystemCreationClassName = "", SystemName = "2")}
+
+InterfaceAlias     : Wi-Fi
+IPv4Address        : {192.168.68.125}
+IPv4DefaultGateway : {MSFT_NetRoute (InstanceID = ":8:8:8:9:55;?55;C?8;@B8@B8;55;")}
+DNSServer          : {MSFT_DNSClientServerAddress (Name = "14", CreationClassName = "", SystemCreationClassName = "", 
+                     SystemName = "23"), MSFT_DNSClientServerAddress (Name = "14", CreationClassName = "", 
+                     SystemCreationClassName = "", SystemName = "2")}
+
+InterfaceAlias     : Ethernet 2
+IPv4Address        : {169.254.177.189}
+IPv4DefaultGateway : 
+DNSServer          : {MSFT_DNSClientServerAddress (Name = "19", CreationClassName = "", SystemCreationClassName = "", 
+                     SystemName = "23"), MSFT_DNSClientServerAddress (Name = "19", CreationClassName = "", 
+                     SystemCreationClassName = "", SystemName = "2")}
+
+InterfaceAlias     : Bluetooth Network Connection
+IPv4Address        : {169.254.29.203}
+IPv4DefaultGateway : 
+DNSServer          : {MSFT_DNSClientServerAddress (Name = "10", CreationClassName = "", SystemCreationClassName = "", 
+                     SystemName = "23"), MSFT_DNSClientServerAddress (Name = "10", CreationClassName = "", 
+                     SystemCreationClassName = "", SystemName = "2")}
+
+
+
+
+ifIndex DestinationPrefix  NextHop      RouteMetric ifMetric PolicyStore
+------- -----------------  -------      ----------- -------- -----------
+12      255.255.255.255/32 0.0.0.0              256 25       ActiveStore
+5       255.255.255.255/32 0.0.0.0              256 25       ActiveStore
+14      255.255.255.255/32 0.0.0.0              256 35       ActiveStore
+10      255.255.255.255/32 0.0.0.0              256 65       ActiveStore
+19      255.255.255.255/32 0.0.0.0              256 5        ActiveStore
+20      255.255.255.255/32 0.0.0.0              256 25       ActiveStore
+1       255.255.255.255/32 0.0.0.0              256 75       ActiveStore
+12      224.0.0.0/4        0.0.0.0              256 25       ActiveStore
+5       224.0.0.0/4        0.0.0.0              256 25       ActiveStore
+14      224.0.0.0/4        0.0.0.0              256 35       ActiveStore
+10      224.0.0.0/4        0.0.0.0              256 65       ActiveStore
+19      224.0.0.0/4        0.0.0.0              256 5        ActiveStore
+20      224.0.0.0/4        0.0.0.0              256 25       ActiveStore
+1       224.0.0.0/4        0.0.0.0              256 75       ActiveStore
+14      192.168.68.255/32  0.0.0.0              256 35       ActiveStore
+14      192.168.68.125/32  0.0.0.0              256 35       ActiveStore
+14      192.168.68.0/24    0.0.0.0              256 35       ActiveStore
+20      192.168.50.255/32  0.0.0.0              256 25       ActiveStore
+20      192.168.50.117/32  0.0.0.0              256 25       ActiveStore
+20      192.168.50.0/24    0.0.0.0              256 25       ActiveStore
+1       127.255.255.255/32 0.0.0.0              256 75       ActiveStore
+1       127.0.0.1/32       0.0.0.0              256 75       ActiveStore
+1       127.0.0.0/8        0.0.0.0              256 75       ActiveStore
+14      0.0.0.0/0          192.168.68.1           0 35       ActiveStore
+20      0.0.0.0/0          192.168.50.1           0 25       ActiveStore
+
+
+

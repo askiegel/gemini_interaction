@@ -1,0 +1,14 @@
+{
+  "captured_ns": 1795310722590610584,
+  "libraries": {
+    "/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_base/lib/libquadruped_controller.so": "07381d87e9ab81232b1d89ddb658d35cf992dce6ef055385e24b79236c87aa04"
+  },
+  "journal_search": {
+    "exit": 0,
+    "stderr": "",
+    "excluded_observer_records": 1,
+    "remaining_rows": [],
+    "scope": "last 300 matching retained journal entries; sudo/python/sshd observer text excluded; does not recreate uncaptured MCU serial boot output"
+  },
+  "libraries_match_reference": true
+}

@@ -1,0 +1,14 @@
+MainPID=9750
+ExecMainStartTimestamp=Fri 2026-10-30 13:19:45 CDT
+Id=mayday-cognitive-runtime.service
+ActiveState=active
+
+MainPID=725113
+ExecMainStartTimestamp=Fri 2026-10-30 20:35:23 CDT
+Id=mayday-voice-relay.service
+ActiveState=active
+
+MainPID=434
+ExecMainStartTimestamp=Fri 2026-10-30 12:42:39 CDT
+Id=mayday-vision-service.service
+ActiveState=active

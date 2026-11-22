@@ -2,6 +2,7 @@ from mission_types import (
     create_mission,
     now,
     MISSION_ACTIVE,
+    MISSION_PAUSED,
     MISSION_QUEUED,
     MISSION_COMPLETED,
     MISSION_CANCELLED,
@@ -30,11 +31,22 @@ class MissionManager:
         marvin_one_step_test = intent_json.get("marvin_one_step_test", False)
         marvin_centering_test = intent_json.get("marvin_centering_test", False)
         marvin_guarded_approach_test = intent_json.get("marvin_guarded_approach_test", False)
+        marvin_open_space_confirmed = intent_json.get("marvin_open_space_confirmed", False)
+
+        marvin_target_mode = intent_json.get("marvin_target_mode", "gemini")
+        if (marvin_target_mode not in ("gemini", "apriltag")
+                or marvin_target_mode == "apriltag" and (
+                    intent != "FIND_OBJECT" or str(target or "").strip().lower() != "marvin"
+                    or marvin_one_step_test or marvin_centering_test or marvin_guarded_approach_test)):
+            mission = create_mission("FIND_OBJECT", target=target, status=MISSION_REJECTED)
+            self.mission_history.append(mission)
+            return mission
 
         if (
             type(marvin_one_step_test) is not bool
             or type(marvin_centering_test) is not bool
             or type(marvin_guarded_approach_test) is not bool
+            or type(marvin_open_space_confirmed) is not bool
         ):
             mission = create_mission(
                 mission_type="FIND_OBJECT",
@@ -42,6 +54,18 @@ class MissionManager:
                 speech=speech,
                 status=MISSION_REJECTED,
                 priority=0,
+            )
+            self.mission_history.append(mission)
+            return mission
+
+        if marvin_open_space_confirmed and (
+            intent != "FIND_OBJECT"
+            or str(target or "").strip().lower() != "marvin"
+            or marvin_one_step_test or marvin_centering_test or marvin_guarded_approach_test
+        ):
+            mission = create_mission(
+                mission_type="FIND_OBJECT", target=target, speech=speech,
+                status=MISSION_REJECTED, priority=0,
             )
             self.mission_history.append(mission)
             return mission
@@ -138,6 +162,8 @@ class MissionManager:
                 marvin_one_step_test=marvin_one_step_test,
                 marvin_centering_test=marvin_centering_test,
                 marvin_guarded_approach_test=marvin_guarded_approach_test,
+                marvin_open_space_confirmed=marvin_open_space_confirmed,
+                marvin_target_mode=marvin_target_mode,
             )
             return self.submit_mission(mission)
 
@@ -259,6 +285,20 @@ class MissionManager:
         self.start_next_mission()
         return completed
 
+    def pause_active_mission(self, mission, reason):
+        if self.active_mission is not mission or mission.status not in (MISSION_ACTIVE, MISSION_PAUSED):
+            return False
+        mission.status = MISSION_PAUSED
+        mission.pause_reason = reason
+        return True
+
+    def resume_active_mission(self, mission):
+        if self.active_mission is not mission or mission.status != MISSION_PAUSED:
+            return False
+        mission.status = MISSION_ACTIVE
+        mission.pause_reason = None
+        return True
+
     def cancel_active_mission(self, speech=""):
         if self.active_mission:
             self.active_mission.status = MISSION_CANCELLED
@@ -349,8 +389,10 @@ class MissionManager:
     def _same_mission(self, a, b):
         return (
             a.mission_type == b.mission_type
+            and getattr(a, "robot_id", None) == getattr(b, "robot_id", None)
             and str(a.target).lower() == str(b.target).lower()
-            and a.status == MISSION_ACTIVE
+            and getattr(a, "marvin_target_mode", "gemini") == getattr(b, "marvin_target_mode", "gemini")
+            and a.status in (MISSION_ACTIVE, MISSION_PAUSED)
         )
 
     def get_active_mission(self):

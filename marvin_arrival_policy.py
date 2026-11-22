@@ -1,7 +1,8 @@
-"""Pure calibrated visual stand-off policy for a persistently locked Marvin."""
+"""Camera-only pursuit goal and historical visual-arrival helpers."""
 
 from datetime import datetime, timezone
 import math
+import time
 
 from marvin_preview_reacquisition import DEFAULT_PREVIEW_MAX_AGE_SECONDS
 from marvin_preview_schema import normalize_marvin_preview
@@ -9,6 +10,78 @@ from marvin_preview_schema import normalize_marvin_preview
 
 MARVIN_ARRIVAL_HEIGHT_FRACTION = 0.545833
 MARVIN_ARRIVAL_AREA_FRACTION = 0.160339
+
+
+MARVIN_ARRIVAL_WIDTH_FRACTION = 0.30
+MARVIN_PURSUIT_ARRIVAL_HEIGHT_FRACTION = 0.65
+MARVIN_ARRIVAL_CENTER_ERROR_FRACTION = 0.30
+MARVIN_VISUAL_ARRIVAL_FRAMES = 3
+
+
+def evaluate_marvin_pursuit_arrival(preview_result, *, now_monotonic=None, **_kwargs):
+    """One current camera-only candidate, never metric distance or completion.
+
+    Runtime confirms three genuinely new frames while stopped. Tracking an
+    expanded patch does not measure target extent and cannot meet this goal.
+    """
+    if isinstance(preview_result, dict) and preview_result.get("target_mode") == "apriltag":
+        from marvin_apriltag import evaluate_tag_arrival
+        return evaluate_tag_arrival(preview_result, now_monotonic=now_monotonic)
+    result = dict(ok=False, arrived_at_marvin=False, candidate=False,
+        reason="marvin_visual_arrival_identity_unverified", calibration_verified=False,
+        arrival_basis="camera_only", width_threshold=MARVIN_ARRIVAL_WIDTH_FRACTION,
+        height_threshold=MARVIN_PURSUIT_ARRIVAL_HEIGHT_FRACTION,
+        center_error_threshold=MARVIN_ARRIVAL_CENTER_ERROR_FRACTION)
+    if not isinstance(preview_result, dict):
+        return result
+    v = preview_result
+    t = v.get("opencv_tracker") or {}
+    stamp, identity = v.get("source_frame_stamp_ns"), v.get("identity_source_frame_stamp_ns")
+    source = v.get("identity_source")
+    continuity = (source == "gemini_marvin_candidate_selection" or
+        source == "marvin_locked_tracker_continuity" and
+        v.get("post_action_tracker_continuity") is True and
+        type(v.get("post_action_source_frame_stamp_ns")) is int and
+        type(stamp) is int and stamp > v["post_action_source_frame_stamp_ns"])
+    quality, threshold = t.get("quality"), t.get("threshold")
+    if (v.get("identity_confirmed") is not True or v.get("target_found") is not True
+            or not continuity or type(stamp) is not int or type(identity) is not int
+            or not 0 <= identity < stamp or t.get("source_frame_stamp_ns") != stamp
+            or t.get("active") is not True or t.get("matched") is not True
+            or not all(_number(x) for x in (quality, threshold)) or quality < max(.8, threshold)):
+        return result
+    receipt = t.get("received_monotonic_seconds")
+    now = time.monotonic() if now_monotonic is None else now_monotonic
+    if not all(_number(x) for x in (receipt, now)) or not 0 <= now - receipt <= 1.0:
+        return dict(result, reason="marvin_visual_arrival_frame_stale")
+    # The tracking patch may include background padding. Only separately
+    # measured target extent can establish apparent target size.
+    box = t.get("target_bbox") if "target_bbox" in t else t.get("bbox")
+    geometry = _geometry(dict(bbox=box, image_width=t.get("image_width"), image_height=t.get("image_height")))
+    if geometry is None:
+        return dict(result, reason="marvin_visual_arrival_box_invalid")
+    patch = t.get("bbox") or {}
+    if ("target_bbox" in t and (_geometry(dict(bbox=patch, image_width=t.get("image_width"),
+            image_height=t.get("image_height"))) is None or not (
+                patch["x1"] <= box["x1"] < box["x2"] <= patch["x2"]
+                and patch["y1"] <= box["y1"] < box["y2"] <= patch["y2"]))):
+        return dict(result, reason="marvin_visual_arrival_target_extent_unverified")
+    result.update(geometry, fresh=True, geometry_valid=True)
+    if t.get("target_extent_verified") is not True:
+        return dict(result, reason="marvin_visual_arrival_target_extent_unverified")
+    clipped = _arrival_geometry(box, t["image_width"], t["image_height"])
+    result.update(clipped)
+    if not clipped["arrival_geometry_valid"]:
+        return dict(result, reason="marvin_visual_arrival_box_clipped")
+    if geometry["width_fraction"] < MARVIN_ARRIVAL_WIDTH_FRACTION:
+        return dict(result, ok=True, reason="marvin_visual_arrival_width_not_reached")
+    if geometry["height_fraction"] < MARVIN_PURSUIT_ARRIVAL_HEIGHT_FRACTION:
+        return dict(result, ok=True, reason="marvin_visual_arrival_height_not_reached")
+    center_error = ((box["x1"] + box["x2"]) / 2 - t["image_width"] / 2) / t["image_width"]
+    result["normalized_horizontal_error"] = center_error
+    if abs(center_error) > MARVIN_ARRIVAL_CENTER_ERROR_FRACTION:
+        return dict(result, ok=True, reason="marvin_visual_arrival_forward_region_unverified")
+    return dict(result, ok=True, candidate=True, reason="marvin_visual_arrival_candidate")
 
 
 def evaluate_marvin_arrival(

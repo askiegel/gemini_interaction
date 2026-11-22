@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/mangdangroboticsclub/mini_pupper_2_bsp/bcb545f7b2d0b299f815386a015bfa99685c8144/esp32/main/mini_pupper_servos.cpp",
+    "sha256": "3206248af5f0bd52099eb2eb686cc6ca10b93c65aa02e7bfda3f5527bb03a025",
+    "matches_robot_copy": {
+      "mayday": true,
+      "jackie": true
+    }
+  },
+  {
+    "url": "https://raw.githubusercontent.com/mangdangroboticsclub/mini_pupper_ros/529ac67763e46ec1e47d717a867a9a47b5a548ff/mini_pupper_description/urdf/mini_pupper_2/mini_pupper_description.urdf.xacro",
+    "sha256": "5c57bfc812859d95ca30d90ef2c8e7dea9aa423417bd5a9f9c1df781d26d82fe",
+    "matches_robot_copy": {
+      "mayday": true,
+      "jackie": true
+    }
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "mayday": {
+    "source_drift": [],
+    "native": [
+      {
+        "pid": 1367,
+        "start_ticks": "3230",
+        "args": [
+          "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_base/lib/champ_base/quadruped_controller_node",
+          "--ros-args",
+          "--params-file",
+          "/tmp/launch_params_kxhjti55",
+          "--params-file",
+          "/tmp/launch_params_ahowt6xv",
+          "--params-file",
+          "/tmp/launch_params_w5xfxgsu",
+          "--params-file",
+          "/tmp/launch_params_f_zoepp9",
+          "--params-file",
+          "/tmp/launch_params_pkbmjyop",
+          "--params-file",
+          "/tmp/launch_params_wq6cfdtf",
+          "--params-file",
+          "/tmp/launch_params_8dvfe490",
+          "--params-file",
+          "/home/ubuntu/ros2_ws/install/mini_pupper_description/share/mini_pupper_description/config/champ/mini_pupper_2/joints.yaml",
+          "--params-file",
+          "/home/ubuntu/ros2_ws/install/mini_pupper_description/share/mini_pupper_description/config/champ/mini_pupper_2/links.yaml",
+          "--params-file",
+          "/home/ubuntu/ros2_ws/install/mini_pupper_description/share/mini_pupper_description/config/champ/mini_pupper_2/gait.yaml",
+          "-r",
+          "/cmd_vel/smooth:=/cmd_vel",
+          ""
+        ],
+        "libraries": {
+          "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_base/lib/libquadruped_controller.so": "bb0753fa4bb6100a5685626acdd2edab3e7e850b243853ed29604b47b70e00dc"
+        }
+      }
+    ]
+  },
+  "jackie": {
+    "source_drift": [],
+    "native": [
+      {
+        "pid": 1481,
+        "start_ticks": "3284",
+        "args": [
+          "/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_base/lib/champ_base/quadruped_controller_node",
+          "--ros-args",
+          "--params-file",
+          "/tmp/launch_params_zfu9ny1l",
+          "--params-file",
+          "/tmp/launch_params_mo29ounz",
+          "--params-file",
+          "/tmp/launch_params_p2kqen9l",
+          "--params-file",
+          "/tmp/launch_params_pwcq0lsp",
+          "--params-file",
+          "/tmp/launch_params_emws8v80",
+          "--params-file",
+          "/tmp/launch_params_3f_sle8p",
+          "--params-file",
+          "/tmp/launch_params_q1d7wdr7",
+          "--params-file",
+          "/home/ubuntu/ros2_ws/install/mini_pupper_description/share/mini_pupper_description/config/champ/mini_pupper_2/joints.yaml",
+          "--params-file",
+          "/home/ubuntu/ros2_ws/install/mini_pupper_description/share/mini_pupper_description/config/champ/mini_pupper_2/links.yaml",
+          "--params-file",
+          "/home/ubuntu/ros2_ws/install/mini_pupper_description/share/mini_pupper_description/config/champ/mini_pupper_2/gait.yaml",
+          "-r",
+          "/cmd_vel/smooth:=/cmd_vel",
+          ""
+        ],
+        "libraries": {
+          "/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_base/lib/libquadruped_controller.so": "07381d87e9ab81232b1d89ddb658d35cf992dce6ef055385e24b79236c87aa04"
+        }
+      }
+    ]
+  }
+}

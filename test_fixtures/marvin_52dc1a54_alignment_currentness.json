@@ -1,0 +1,233 @@
+{
+  "mission_id": "mission-52dc1a54",
+  "completed_movements": 3,
+  "completed_forward": 1,
+  "completed_right_turns": 2,
+  "failed_action": {
+    "state": "ALIGNING",
+    "source_frame_stamp_ns": 1792372941301138598,
+    "observation": {
+      "identity_confirmed": true,
+      "identity_source": "marvin_locked_tracker_continuity",
+      "opencv_tracker": {
+        "active": true,
+        "matched": true,
+        "quality": 0.8831015229225159,
+        "threshold": 0.8,
+        "bbox": {
+          "x1": 459,
+          "y1": 104,
+          "x2": 606,
+          "y2": 348
+        },
+        "center_x": 532.5,
+        "center_y": 226.0,
+        "horizontal_error": 212.5,
+        "image_width": 640,
+        "image_height": 480,
+        "source_frame_stamp_ns": 1792372941301138598,
+        "reason": "matched",
+        "received_monotonic_seconds": 174369.645150714,
+        "received_monotonic_clock": "local_process_relative"
+      },
+      "controller": {
+        "state": "VISUAL_READY_TO_ALIGN",
+        "decision": "TURN_RIGHT",
+        "reason": "marvin_visible_recenter_required",
+        "distance_state": "UNKNOWN",
+        "center_tolerance_pixels": 192.0,
+        "normalized_horizontal_error": 0.33203125
+      },
+      "received_monotonic_seconds": 174369.645150714,
+      "source_frame_stamp_ns": 1792372941301138598,
+      "identity_source_frame_stamp_ns": 1792372933490491772
+    },
+    "result": {
+      "ok": false,
+      "action": "single_marvin_alignment_turn",
+      "execution_authorized": false,
+      "motion_executed": false,
+      "actions_executed": 0,
+      "direction": "RIGHT",
+      "angular_speed": 0.25,
+      "duration": 0.5,
+      "source_frame_stamp_ns": 1792372941301138598,
+      "producer_session": "57baa290b9014fecba3c0325918818c7",
+      "turn_result": null,
+      "stop_result": null,
+      "reason": "marvin_alignment_lidar_not_current",
+      "lidar": {
+        "available": false,
+        "valid": false,
+        "reason": "stale",
+        "sectors": {
+          "front": {
+            "valid_sample_count": 35,
+            "minimum_clearance_m": 0.8790000081062317,
+            "robust_clearance_m": 0.9509999752044678,
+            "available": true,
+            "state": "CLEAR",
+            "classification_reason": "clear_of_provisional_thresholds"
+          },
+          "front_left": {
+            "valid_sample_count": 45,
+            "minimum_clearance_m": 1.225000023841858,
+            "robust_clearance_m": 1.2324000120162963,
+            "available": true,
+            "state": "CLEAR",
+            "classification_reason": "clear_of_provisional_thresholds"
+          },
+          "front_right": {
+            "valid_sample_count": 46,
+            "minimum_clearance_m": 0.9490000009536743,
+            "robust_clearance_m": 2.271999955177307,
+            "available": true,
+            "state": "CLEAR",
+            "classification_reason": "clear_of_provisional_thresholds"
+          },
+          "left": {
+            "valid_sample_count": 71,
+            "minimum_clearance_m": 0.5820000171661377,
+            "robust_clearance_m": 1.2139999866485596,
+            "available": true,
+            "state": "CAUTION",
+            "classification_reason": "minimum_at_or_below_caution_threshold"
+          },
+          "right": {
+            "valid_sample_count": 75,
+            "minimum_clearance_m": 0.996999979019165,
+            "robust_clearance_m": 1.0097999811172484,
+            "available": true,
+            "state": "CLEAR",
+            "classification_reason": "clear_of_provisional_thresholds"
+          }
+        },
+        "classification_thresholds": {
+          "provisional": true,
+          "read_only": true,
+          "distance_reference": "sensor_origin",
+          "units": "meters",
+          "clear_authorizes_motion": false,
+          "clearance_note": "Not guaranteed body or foot clearances.",
+          "unknown_when": "unavailable or either distance metric missing/non-finite",
+          "precedence": "first matching rule; otherwise CLEAR",
+          "rules": [
+            {
+              "state": "BLOCKED",
+              "metric": "robust_clearance_m",
+              "operator": "<=",
+              "threshold_m": 0.45,
+              "classification_reason": "robust_at_or_below_blocked_threshold"
+            },
+            {
+              "state": "BLOCKED",
+              "metric": "minimum_clearance_m",
+              "operator": "<=",
+              "threshold_m": 0.3,
+              "classification_reason": "minimum_at_or_below_blocked_threshold"
+            },
+            {
+              "state": "CAUTION",
+              "metric": "robust_clearance_m",
+              "operator": "<=",
+              "threshold_m": 0.75,
+              "classification_reason": "robust_at_or_below_caution_threshold"
+            },
+            {
+              "state": "CAUTION",
+              "metric": "minimum_clearance_m",
+              "operator": "<=",
+              "threshold_m": 0.6,
+              "classification_reason": "minimum_at_or_below_caution_threshold"
+            }
+          ]
+        },
+        "source": {
+          "frame_id": "lidar_link",
+          "stamp_seconds": 1792372941.1357968,
+          "received_at": "2026-10-19T01:22:21.142625+00:00",
+          "age_seconds": 0.15349207702092826,
+          "rotation_to_robot_radians": 1.5707963267948966
+        },
+        "read_only": true,
+        "distance_reference": "sensor_origin",
+        "producer_session": "57baa290b9014fecba3c0325918818c7",
+        "acquisition_sequence": 147417,
+        "request_latency_seconds": 0.11023207899415866,
+        "acquisition_started_at": 1792372941.1209865,
+        "completed_at": 1792372941.2327306,
+        "received_monotonic_seconds": 174369.619000598,
+        "age_at_receipt_seconds": 0.2637241560150869,
+        "effective_age_seconds": 0.3011246870155446,
+        "maximum_effective_age_seconds": 0.3,
+        "freshness_threshold_provisional": true,
+        "freshness_note": "Measurement-based; not a physical stopping guarantee.",
+        "bridge_scan_identity": {
+          "producer_session": "80fce7ea-e5c3-4720-90a3-6d2835016bf7",
+          "acquisition_sequence": 3677,
+          "source_stamp_ns": 1792372941135796728
+        },
+        "local_motion_geometry": {
+          "valid": true,
+          "reason": "fresh_geometry",
+          "frame_id": "lidar_link",
+          "lidar_to_base": {
+            "x_m": -0.078701,
+            "y_m": 0.000495,
+            "z_m": 0.068457,
+            "yaw_radians": 1.5707963267948966
+          },
+          "self_return_filtered_count": 0,
+          "sectors": {
+            "front": {
+              "available": true,
+              "valid_sample_count": 39,
+              "minimum_distance_from_base_m": 0.8025143470325297
+            },
+            "front_left": {
+              "available": true,
+              "valid_sample_count": 49,
+              "minimum_distance_from_base_m": 1.1611580131699208
+            },
+            "left": {
+              "available": true,
+              "valid_sample_count": 51,
+              "minimum_distance_from_base_m": 0.5828533096520068
+            },
+            "rear_left": {
+              "available": true,
+              "valid_sample_count": 60,
+              "minimum_distance_from_base_m": 1.2998697407167203
+            },
+            "rear": {
+              "available": true,
+              "valid_sample_count": 59,
+              "minimum_distance_from_base_m": 1.6472870737444545
+            },
+            "rear_right": {
+              "available": true,
+              "valid_sample_count": 53,
+              "minimum_distance_from_base_m": 1.6468976094500032
+            },
+            "right": {
+              "available": true,
+              "valid_sample_count": 59,
+              "minimum_distance_from_base_m": 1.005528337193425
+            },
+            "front_right": {
+              "available": true,
+              "valid_sample_count": 48,
+              "minimum_distance_from_base_m": 0.8759603231698847
+            }
+          }
+        }
+      }
+    },
+    "action_lidar_evidence": [
+      "57baa290b9014fecba3c0325918818c7",
+      147406
+    ],
+    "motion_executed": false
+  },
+  "fixture_scope": "Original refusal metadata, identity/tracker and geometry diagnostics; raw cloud omitted. Full original is retained in alignment-lidar-review-20261019T012850Z/full-result.json. Future observations and receipts in mission replay are synthetic."
+}

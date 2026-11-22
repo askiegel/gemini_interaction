@@ -1,0 +1,1 @@
+KERNEL=="spidev0.0", OWNER="root", GROUP="spi", MODE="0660"

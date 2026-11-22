@@ -1,0 +1,35 @@
+[
+  {
+    "width": 1914,
+    "maximumDelta": 0,
+    "scrollDelta": 0,
+    "focusKept": true,
+    "nodesKept": true,
+    "stopEnabled": true,
+    "updates": 40,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "width": 600,
+    "maximumDelta": 0,
+    "scrollDelta": 0,
+    "focusKept": true,
+    "nodesKept": true,
+    "stopEnabled": true,
+    "updates": 41,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "maximumDelta": 0,
+    "scrollDelta": 0,
+    "focusKept": true,
+    "nodesKept": true,
+    "stopEnabled": true,
+    "updates": 41,
+    "errors": [],
+    "overflow": false
+  }
+]

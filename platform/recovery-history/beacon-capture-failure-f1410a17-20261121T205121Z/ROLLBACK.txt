@@ -1,0 +1,16 @@
+DEPLOYMENT / EXACT ROLLBACK
+Guarded atomic one-file replacement with exact backup and automatic restore on
+activation failure. Voice relay only restarted: PID628→659498.
+RuntimePID614751 and visionPID259 unchanged; native controller identities/epochs,
+generations/last STOP identities unchanged through activation.607 protected source/
+config/dashboard files match hashes. No robot service/camera/controller restart.
+Activation PASS is for diagnostics/evidence retention, not a capture reliability fix.
+No dashboard reload is required; existing polling reconnects normally.
+
+Guarded rollback (IDLE/OFF/zero) restores only this prechange file and restarts
+voice relay only:
+    python3 /home/tkieg/mayday_acceptance_runs/beacon-capture-failure-f1410a17-20261121T205121Z/deployment/activate.py --rollback
+Backup: deployment/backup/respeaker_input.py. Candidate, full hashes and exact
+change: MANIFEST.json and correction.patch. Existing pulse restoration, successful
+baselines, renewal correction and prior rollback archives remain intact.
+

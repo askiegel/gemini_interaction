@@ -1,0 +1,17 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from mini_pupper_interfaces/msg/Matrix3x4.msg
+// generated code does not contain a copyright notice
+
+
+module mini_pupper_interfaces {
+  module msg {
+    typedef double double__4[4];
+    struct Matrix3x4 {
+      double__4 row1;
+
+      double__4 row2;
+
+      double__4 row3;
+    };
+  };
+};

@@ -21,6 +21,71 @@ function fixture(fetch) {
     return {api: window.MaydayTelemetry, document, listeners, advance: (ms) => { now += ms; }};
 }
 
+test("inactive historical BLOCKED is distinct from current IDLE and quarantine", () => {
+    const f = fixture(() => {});
+    const status = {runtime: {state: "IDLE", tracking: {active: false, state: "BLOCKED"}},
+        missions: {active: null, last_mission_result: {mission_id: "mission-7bc739a3",
+            completed_at: "2026-10-17T19:25:11Z", state: "BLOCKED", reason: "find_marvin_action_delivery_uncertain"}},
+        robot: {status: "READY", guarded_controller: {available: true, admission_quarantined: true}}};
+    const result = f.api.presentation(status);
+    assert.equal(result.currentState, "IDLE");
+    assert.equal(result.admission, "QUARANTINED");
+    assert.equal(result.lastMission, "mission-7bc739a3 · 2026-10-17T19:25:11Z · BLOCKED · find_marvin_action_delivery_uncertain");
+    status.runtime.tracking.state = "STOPPED";
+    assert.equal(f.api.presentation(status).currentState, "STOPPED");
+    assert.equal(f.api.presentation(status).lastMission, result.lastMission);
+    status.runtime.connected = false;
+    assert.equal(f.api.presentation(status).currentState, "OFFLINE");
+});
+
+test("active mission and unknown admission remain explicit", () => {
+    const f = fixture(() => {});
+    const status = {runtime: {state: "MISSION_ACTIVE", tracking: {active: true, state: "BLOCKED_WAIT"}},
+        missions: {active: {mission_id: "active"}}, robot: {ready: true}};
+    assert.equal(f.api.presentation(status).currentState, "BLOCKED_WAIT");
+    assert.equal(f.api.presentation(status).admission, "UNKNOWN");
+    status.robot.guarded_controller = {available: true, admission_quarantined: false, command_pending: true};
+    assert.equal(f.api.presentation(status).admission, "COMMAND PENDING");
+    status.robot.guarded_controller.command_pending = false;
+    assert.equal(f.api.presentation(status).admission, "NOT QUARANTINED");
+});
+
+test("new found and completed results replace historical BLOCKED without changing current readiness", () => {
+    const f = fixture(() => {});
+    const status = {runtime: {state: "IDLE", tracking: {active: false, state: "BLOCKED"}},
+        missions: {active: null, last_result: {state: "BLOCKED"},
+            last_mission_result: {mission_id: "new", completed_at: "now", state: "MARVIN_FOUND"}},
+        robot: {guarded_controller: {available: true, admission_quarantined: false}}};
+    assert.equal(f.api.presentation(status).currentState, "IDLE");
+    assert.match(f.api.presentation(status).lastMission, /MARVIN FOUND — approach stopped before calibrated arrival/);
+    assert.doesNotMatch(f.api.presentation(status).lastMission, /BLOCKED/);
+    status.missions.last_mission_result.state = "SAFE_APPROACH_COMPLETE";
+    assert.match(f.api.presentation(status).lastMission, /MARVIN FOUND — APPROACH COMPLETE/);
+    status.missions.last_mission_result = {state: "BLOCKED", target: "marvin", target_identified: true};
+    assert.match(f.api.marvinOutcome(status.missions.last_mission_result), /identified earlier; approach incomplete/);
+    assert.equal(f.api.marvinOutcome({state: "ARRIVED", target: "backpack"}), "ARRIVED");
+});
+
+test("STOP fences pending status before and after transport, including failure", async () => {
+    for (const success of [true, false]) {
+        const old = deferred(), stop = deferred();
+        let oldSignal, commandCalls = 0;
+        const f = fixture((url, options) => {
+            if (options.method === "POST") { commandCalls++; return stop.promise; }
+            oldSignal = options.signal; return old.promise;
+        });
+        const pending = f.api.fetch("/dashboard/status");
+        const rejected = assert.rejects(pending, {name: "AbortError"});
+        const command = f.api.fetch("/stop", {method: "POST", body: "{}"});
+        assert.equal(oldSignal.aborted, true);
+        old.resolve(Response.json({runtime: {tracking: {state: "BLOCKED"}}}));
+        await rejected;
+        if (success) { stop.resolve(Response.json({ok: true})); await command; }
+        else { const failed = assert.rejects(command, /fixture failure/); stop.reject(new Error("fixture failure")); await failed; }
+        assert.equal(commandCalls, 1);
+    }
+});
+
 test("same-endpoint requests coalesce and independent consumers read complete JSON", async () => {
     const request = deferred(); let calls = 0;
     const f = fixture(() => { calls++; return calls === 1 ? request.promise : Promise.resolve(Response.json({state: "IDLE"})); });

@@ -144,6 +144,10 @@ class ConversationService:
         self,
         user_text: str,
         submit_missions: bool = True,
+        *,
+        marvin_open_space_confirmed: bool = False,
+        marvin_operator_workflow: bool = False,
+        marvin_target_mode: str = "gemini",
     ) -> ConversationServiceResult:
         """
         Process one user message through deterministic robot addressing before
@@ -154,6 +158,13 @@ class ConversationService:
         """
         if not isinstance(submit_missions, bool):
             raise ValueError("submit_missions must be a boolean.")
+        if type(marvin_open_space_confirmed) is not bool:
+            raise ValueError("marvin_open_space_confirmed must be a boolean.")
+
+        if marvin_target_mode not in ("gemini", "apriltag"):
+            raise ValueError("marvin_target_mode_invalid")
+        if type(marvin_operator_workflow) is not bool:
+            raise ValueError("marvin_operator_workflow must be a boolean.")
 
         addressed = self.address_parser.parse(user_text)
 
@@ -203,6 +214,11 @@ class ConversationService:
             original_text=addressed.original_text,
             addressed=addressed,
             submit_missions=submit_missions,
+            marvin_target_mode=marvin_target_mode,
+            marvin_open_space_confirmed=(marvin_open_space_confirmed or (
+                marvin_operator_workflow and submit_missions and re.fullmatch(
+                    r"(?:please\s+)?find\s+(?:the\s+)?marvin[.!?]*",
+                    addressed.command_text.strip(), re.IGNORECASE) is not None)),
         )
 
         return replace(
@@ -302,6 +318,8 @@ class ConversationService:
         original_text: str,
         addressed: AddressedCommand,
         submit_missions: bool,
+        marvin_open_space_confirmed: bool = False,
+        marvin_target_mode: str = "gemini",
     ) -> ConversationServiceResult:
         result = self.conversation_manager.process(
             command_text
@@ -337,6 +355,15 @@ class ConversationService:
             )
 
         intent = self._build_runtime_intent(result)
+        # Authorization comes only from this request's explicit operator input,
+        # never provider output or conversation history. The webpage may bind
+        # live execution plus an explicit addressed Find Marvin command.
+        if intent["intent"] == "FIND_OBJECT" and str(intent.get("target") or "").strip().lower() == "marvin":
+            intent["marvin_open_space_confirmed"] = marvin_open_space_confirmed
+            if marvin_target_mode == "apriltag":
+                if re.fullmatch(r"(?:please\s+)?find\s+(?:the\s+)?marvin[.!?]*", command_text.strip(), re.IGNORECASE) is None:
+                    raise ConversationError("apriltag_mode_requires_explicit_find_marvin")
+                intent["marvin_target_mode"] = "apriltag"
 
         submission = self._submit_runtime_mission(
             original_text=original_text,

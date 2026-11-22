@@ -1,0 +1,20 @@
+Metadata-Version: 2.1
+Name: MangDang
+Version: 1.0.3.dev7
+Summary: MangDang code for mini_pupper
+Home-page: https://www.mangdang.net
+Author: MangDang
+Author-email: fae@mangdang.net
+License: UNKNOWN
+Platform: UNKNOWN
+Requires-Dist: cobs
+Requires-Dist: Pillow
+Requires-Dist: RPi.GPIO
+Requires-Dist: numpy
+Requires-Dist: playsound
+Requires-Dist: spidev
+
+
+
+
+

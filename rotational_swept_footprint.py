@@ -1,6 +1,6 @@
 """Fail-closed base-frame safety for bounded pure in-place turns.
 
-The approved rotational safety zone is an exact 0.45 m radius circle centered
+The approved rotational safety zone is a configured protected radius circle centered
 on ``base_link``. A circle is invariant under pure yaw, so direction and the
 requested angle are command diagnostics rather than collision geometry.
 Translation safety remains exclusively in ``local_motion_safety_envelope``.
@@ -10,14 +10,14 @@ import math
 
 from lidar_perception import read_lidar_state
 from local_motion_safety_envelope import (
-    EXPECTED_LIDAR_FRAME,
+    EXPECTED_LIDAR_FRAME, LOCAL_LIDAR_PROTECTED_RADIUS_M,
     MINIMUM_VALID_SAMPLES_PER_REQUIRED_SECTOR,
     OCTANT_SECTORS,
 )
 from voice_relay.lidar_sectors import finite_number
 
 
-ROTATIONAL_PROTECTED_RADIUS_M = 0.45
+ROTATIONAL_PROTECTED_RADIUS_M = LOCAL_LIDAR_PROTECTED_RADIUS_M
 
 
 def _finite_positive(value):
@@ -73,7 +73,7 @@ def _result(*, permitted, reason, direction, requested_angle, geometry=None,
 
 def evaluate_rotational_swept_footprint(state, *, expected_session, direction,
                                         angular_speed, duration, now=None):
-    """Evaluate one pure in-place turn against the 0.45 m base-frame circle."""
+    """Evaluate one pure in-place turn against the configured base-frame circle."""
     if direction not in {"LEFT", "RIGHT"}:
         return _result(permitted=False, reason="invalid_direction", direction=direction,
                        requested_angle=None)

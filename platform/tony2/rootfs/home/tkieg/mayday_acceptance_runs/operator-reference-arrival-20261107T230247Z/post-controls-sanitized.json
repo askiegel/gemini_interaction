@@ -1,0 +1,139 @@
+{
+  "ok": true,
+  "robots": {
+    "mayday": {
+      "robot_id": "mayday",
+      "online": true,
+      "native_zero": true,
+      "guarded_controller": {
+        "active": false,
+        "admission_quarantined": false,
+        "angular_z": 0.0,
+        "available": true,
+        "bridge_epoch": "c42742d1-a5ab-4ae7-b675-f915cf364981",
+        "command_pending": false,
+        "controller_session": "89bbead1-9422-4a66-becd-3a44d097a5af",
+        "deadline_ns": 26200578522623,
+        "effective_age_seconds": 0.01564224,
+        "evaluated_ns": 28153430674959,
+        "first_failure": null,
+        "gait_zero": true,
+        "generation": 37,
+        "last_operation": 4,
+        "last_request_accepted": true,
+        "last_request_generation": 0,
+        "last_request_issued_ns": 26207033675026,
+        "last_request_sequence": 0,
+        "linear_x": 0.0,
+        "linear_y": 0.0,
+        "protocol_version": 1,
+        "recovery_state": "STOPPING",
+        "sequence": 19
+      },
+      "motion_admission": null,
+      "find_marvin": {
+        "available": true,
+        "reasons": [],
+        "target_mode": "apriltag",
+        "tag_id": 0,
+        "control_token": "<redacted>",
+        "commissioning": null
+      },
+      "listening": {
+        "available": true,
+        "reason": "Bounded reSpeaker/Gemini listening; explicit robot name required"
+      },
+      "mission_state": "IDLE",
+      "mission_id": null,
+      "last_stop": null,
+      "last_listen": null
+    },
+    "jackie": {
+      "robot_id": "jackie",
+      "online": true,
+      "native_zero": true,
+      "guarded_controller": {
+        "active": false,
+        "admission_quarantined": false,
+        "angular_z": 0.0,
+        "available": true,
+        "bridge_epoch": "4777c762-aeef-46dd-870a-be738f8bab40",
+        "command_pending": false,
+        "controller_session": "11759694-d40d-44ab-b547-85f52e13ec9e",
+        "deadline_ns": 17898987798479,
+        "effective_age_seconds": 0.018028982,
+        "evaluated_ns": 28161208333195,
+        "first_failure": null,
+        "gait_zero": true,
+        "generation": 38,
+        "last_operation": 4,
+        "last_request_accepted": true,
+        "last_request_generation": 0,
+        "last_request_issued_ns": 26214899730207,
+        "last_request_sequence": 0,
+        "linear_x": 0.0,
+        "linear_y": 0.0,
+        "protocol_version": 1,
+        "recovery_state": "STOPPING",
+        "sequence": 1
+      },
+      "motion_admission": "DISABLED",
+      "find_marvin": {
+        "available": false,
+        "reasons": [
+          "Live Motion and explicit Jackie mission request required"
+        ],
+        "target_mode": "apriltag",
+        "tag_id": 0,
+        "control_token": "<redacted>",
+        "commissioning": {
+          "mode": "ordinary",
+          "state": "NORMAL_GUARDED_MISSION",
+          "eligible": false,
+          "reasons": [
+            "Live Motion and explicit Jackie mission request required"
+          ],
+          "checks": {},
+          "operator_authorization": {
+            "fresh": false,
+            "live_motion": false,
+            "supervised": false,
+            "remaining_seconds": 0
+          },
+          "verification_ready": false
+        }
+      },
+      "listening": {
+        "available": true,
+        "reason": "Bounded reSpeaker/Gemini listening; explicit robot name required"
+      },
+      "mission_state": "IDLE",
+      "mission_id": null,
+      "last_stop": null,
+      "last_listen": null
+    }
+  },
+  "both": {
+    "find_marvin": {
+      "available": false,
+      "reasons": [
+        "Cooperative Live Motion authorization required"
+      ],
+      "control_token": "<redacted>"
+    },
+    "mission": {
+      "state": "IDLE",
+      "follower_homing_enabled": false,
+      "follower_translation_supported": true,
+      "metric_distance_required": false,
+      "completion_policy": "visual_proximity_or_stationary_audio_to_visual",
+      "homing_limitation": null
+    },
+    "listening": {
+      "available": true
+    }
+  },
+  "observed_at": 1794094027.8912249,
+  "mission_submitted": false,
+  "read_only": false
+}

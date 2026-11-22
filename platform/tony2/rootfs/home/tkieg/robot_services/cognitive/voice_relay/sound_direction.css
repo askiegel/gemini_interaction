@@ -1,0 +1,24 @@
+/* Scoped audio panels only. Existing camera and LiDAR styles are unchanged. */
+.audio-direction-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;margin-bottom:18px;align-items:stretch}
+.audio-direction-panel {min-width:0;height:var(--audio-panel-height,560px);display:flex;flex-direction:column;border:1px solid #cbd5e1;border-radius:14px;background:#f8fafc;padding:16px;overflow:hidden;color:#17202a}
+.audio-direction-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;background:transparent;color:inherit;padding:0;margin-bottom:8px}
+.audio-direction-heading h3 {font-size:18px;line-height:1.3;margin:0}
+.audio-direction-heading span {font-size:11px;font-weight:800;letter-spacing:.05em;color:#64748b;white-space:nowrap}
+.audio-direction-visual {position:relative;flex:1;min-height:0;display:grid;place-items:center}
+.audio-direction-dial {position:absolute;inset:0;margin:auto;width:100%;height:100%;max-width:280px;max-height:100%;overflow:hidden;fill:#64748b;font-size:11px;font-weight:650}
+.audio-direction-ring {fill:#fff;stroke:#cbd5e1;stroke-width:2}
+.audio-direction-grid {fill:none;stroke:#e2e8f0;stroke-dasharray:3 5}
+.audio-direction-dial [data-audio="pointer"] {fill:#2563eb;stroke:#2563eb;stroke-width:3}
+.audio-direction-center {fill:#334155}
+.audio-direction-dial-state {font-size:12px;fill:#475569}
+.audio-direction-metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.audio-direction-metrics div {min-width:0}
+.audio-direction-metrics dt {font-size:11px;color:#64748b;margin:0 0 3px}
+.audio-direction-metrics dd {font-size:15px;font-weight:750;margin:0}
+.audio-direction-reference,.audio-direction-timestamp {font-size:11px;line-height:1.6;color:#64748b;overflow-wrap:anywhere}
+.audio-direction-note {font-size:11px;color:#64748b;margin:8px 0 0}
+.audio-direction-panel[data-live="true"] [data-audio="status"] {color:#15803d}
+@media(max-width:980px){.audio-direction-row {grid-template-columns:1fr}}
+
+.audio-direction-utterance {font-size:10px;line-height:1.5;color:#475569;margin-top:4px;min-height:30px;max-height:30px;overflow:hidden}
+.audio-direction-utterance > div {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

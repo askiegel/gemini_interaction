@@ -1,0 +1,12 @@
+{
+  "parent": "mission-ef3849f7",
+  "video": "/home/tkieg/mayday_acceptance_runs/performance-baseline-ef3849f7-20261122T143623Z/20261122-1424-53.0620360.mp4",
+  "video_review": "Sampled full-clip keyframes and half-second sequences; corroborates ordered approach, settled completion and exact BOTH_ARRIVED banner; no contradictory terminal evidence found",
+  "physical_measurement_limitations": [
+    "No external Jackie body/feet view",
+    "No calibrated floor distance or pitch/roll measurement",
+    "No frame-perfect command acceptance/video mapping"
+  ],
+  "reference_comparison": "repeatable success and near-one-second follower median cadence; longer duration/more alignment and slower publication than ad6",
+  "no_changes": true
+}

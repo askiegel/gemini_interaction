@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "available": false,
+  "admission_ready": false,
+  "control_token": "9d506ff5a3484a0d94b04875aa7c6fae:jackie:2:2",
+  "reasons": [
+    "jackie: Jackie guarded motion admission is DISABLED or unverified",
+    "jackie: Jackie supervised Find Marvin commissioning at baseline speeds not verified",
+    "jackie: Jackie camera-specific AprilTag ID 0 approach/arrival calibration unverified"
+  ],
+  "robots": {
+    "jackie": {
+      "available": false,
+      "reasons": [
+        "Jackie guarded motion admission is DISABLED or unverified",
+        "Jackie supervised Find Marvin commissioning at baseline speeds not verified",
+        "Jackie camera-specific AprilTag ID 0 approach/arrival calibration unverified"
+      ],
+      "admission_snapshot": {
+        "ok": true,
+        "evaluation_timestamp": "2026-10-31T02:05:36.601852+00:00",
+        "runtime": {
+          "running": true,
+          "state": "IDLE",
+          "last_error": null,
+          "active_mission": null,
+          "queue": [],
+          "queue_count": 0
+        },
+        "lidar": {
+          "running": true,
+          "available": true,
+          "valid": true,
+          "reason": "fresh",
+          "age_seconds": 0.11629773500044394,
+          "acquisition_sequence": 307493,
+          "producer_session": "7c921a2edbc04f58b81170392e85c78f",
+          "expected_session": "7c921a2edbc04f58b81170392e85c78f",
+          "session_matches": true,
+          "worker_error": null,
+          "front_state": "CAUTION",
+          "local_motion_geometry_valid": true,
+          "required_sectors_valid": true
+        },
+        "forward_interlock": {
+          "configured": true,
+          "monitor_running": true,
+          "age_seconds": 0.11629773500044394,
+          "reason": "fresh_clear",
+          "front_state": "CAUTION",
+          "forward_permitted": true,
+          "producer_session": "7c921a2edbc04f58b81170392e85c78f",
+          "session_matches": true,
+          "active_forward": false,
+          "pending_forward": false,
+          "monitor_reported_reason": "fresh_clear",
+          "monitor_reported_age_seconds": 0.1010797030003232,
+          "monitor_reported_forward_permitted": true,
+          "monitor_inhibited": false,
+          "last_stop_error": null
+        },
+        "bridge": {
+          "connected": true,
+          "status": "READY",
+          "ros_ready": true,
+          "linear_x": 0.0,
+          "angular_z": 0.0,
+          "streaming": false,
+          "error": null
+        },
+        "robot_binding_status": {
+          "robot_id": "jackie",
+          "motion_admission": "DISABLED"
+        },
+        "reasons": [],
+        "admission_ready": true,
+        "apriltag_admission": {
+          "admission_ready": true,
+          "reasons": []
+        }
+      },
+      "control_token": "9d506ff5a3484a0d94b04875aa7c6fae:jackie:2:2"
+    }
+  },
+  "state": {
+    "state": "IDLE",
+    "follower_homing_enabled": false
+  },
+  "mission_submitted": false
+}

@@ -1,0 +1,26 @@
+{
+  "robot_id": "jackie",
+  "serial": "100005504262500326",
+  "reference": "Mayday speaker directly in front; both robots stationary",
+  "operator_geometry": "jackie front is facing mayday front",
+  "front_raw_degrees": 273,
+  "clockwise_sign": 1,
+  "voice_samples": 17,
+  "calibration_method": "rounded circular mean, first transmission only",
+  "calibration_raw_range": [
+    272,
+    274
+  ],
+  "validation_samples": 23,
+  "validation_raw_range": [
+    273,
+    273
+  ],
+  "validation_max_front_error_degrees": 0,
+  "orientation_basis": "Independent raw front reference 273 degrees; operator physically confirmed upward-facing microphone array. Upright clockwise convention +1. Off-axis directions have not been independently tested.",
+  "evidence_directory": "/home/tkieg/mayday_acceptance_runs/jackie-audio-20261028T033000Z",
+  "orientation_confirmed": true,
+  "mounting_orientation": "microphone side upward",
+  "orientation_confirmation": "Operator confirmed: Microphone side faces upward",
+  "orientation_confirmed_utc": "2026-10-28T22:16:43.015732+00:00"
+}

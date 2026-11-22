@@ -4,6 +4,8 @@ from copy import deepcopy
 from datetime import datetime, timezone
 import math
 from typing import Any, Dict, Optional
+from marvin_blocked_wait import blocked_wait_diagnostics
+from marvin_tracking_display import tracker_snapshot, negative_apriltag_snapshot
 
 
 VISUAL_BEHAVIORS = {
@@ -439,6 +441,7 @@ def empty_tracking_state(
         "identity_score_margin": None,
         "identity_decision": None,
         "bbox": None,
+        "marvin_tracker": None,
     }
 
 
@@ -753,4 +756,21 @@ def build_tracking_state(
             "identity_decision"
         ],
         "bbox": bbox,
+        "marvin_tracker": tracker_snapshot(result),
+        "apriltag_absence": negative_apriltag_snapshot(result),
+        **{key: merged.get(key) for key in (
+            "local_avoidance_active", "local_avoidance_actions", "last_detour_direction",
+            "local_bypass_active", "local_bypass_side", "local_bypass_target_x_m",
+            "local_bypass_target_y_m", "local_bypass_actions", "local_bypass_reason",
+            "route_to_bypass_obstructed", "bypass_corridor_occupancy",
+            "bypass_corridor_overlap_m", "bypass_forward_permitted",
+            "bypass_target_x_m", "bypass_target_y_m", "bypass_distance_m", "bypass_bearing_deg",
+            "route_to_marvin_obstructed", "blocking_obstacle_distance_m", "blocking_obstacle_bearing_deg",
+            "blocking_obstacle_x_m", "blocking_obstacle_y_m", "selected_action_type",
+            "previous_action_type", "progress_improved",
+            "left_clearance_m", "right_clearance_m", "direct_path_blocked", "avoidance_reason",
+            "last_detour_improved_direct_path", "nearest_forward_obstacle_distance_m",
+            "candidate_target_return_distance_m", "verified_marvin_distance_m",
+            "target_range_association_trusted", "target_range_association_reason",
+            *blocked_wait_diagnostics()) if key in merged},
     }

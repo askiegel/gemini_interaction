@@ -1,0 +1,134 @@
+#!/usr/bin/python3
+"""Netplan WPA priorities, native fallback scans, and changed-only BSP LCD frames."""
+import ipaddress
+import json
+import os
+from pathlib import Path
+import re
+import socket
+import struct
+import subprocess
+import sys
+import time
+
+PRIMARY = 'TONY2 5728'
+FALLBACK = 'NETGEAR94'
+PRIORITIES = {'Mayday-Jackie-ROS': 200, PRIMARY: 100, FALLBACK: 10}
+RUNTIME = Path('/run/mini-pupper-wifi-lcd')
+
+def command(*args):
+    return subprocess.check_output(args, text=True, timeout=4).strip()
+
+def preferred_config(text):
+    found = set()
+    def network(match):
+        block = match.group(0)
+        ssid = re.search(r'^\s*ssid=P?("(?:[^"\\]|\\.)*")\s*$', block, re.M)
+        if not ssid:
+            return block
+        name = json.loads(ssid.group(1))
+        if name not in PRIORITIES:
+            return block
+        found.add(name)
+        block = re.sub(r'^\s*priority=.*\n', '', block, flags=re.M)
+        return block[:-1] + '  priority=' + str(PRIORITIES[name]) + '\n}'
+    result = re.sub(r'(?m)^network=\{\n.*?^\}', network, text, flags=re.S)
+    if found != set(PRIORITIES):
+        raise ValueError('Expected both commissioned SSIDs in Netplan output')
+    return result
+
+def prepare():
+    # Generated Netplan output remains untouched and is the credential source.
+    target = Path('/run/netplan/wpa-wlan0-preferred.conf')
+    text = preferred_config(Path('/run/netplan/wpa-wlan0.conf').read_text())
+    fd = os.open(str(target) + '.tmp', os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, 'w') as stream:
+        stream.write(text)
+    os.replace(str(target) + '.tmp', target)
+
+def network_state():
+    status = dict(line.split('=', 1) for line in command('/sbin/wpa_cli', '-i', 'wlan0', 'status').splitlines() if '=' in line)
+    addresses = json.loads(command('/sbin/ip', '-j', '-4', 'address', 'show'))
+    routes = json.loads(command('/sbin/ip', '-j', '-4', 'route', 'show', 'default'))
+    for interface in ('wlan0', 'eth0'):
+        if interface == 'wlan0' and status.get('wpa_state') != 'COMPLETED':
+            continue
+        route = next((r for r in routes if r.get('dev') == interface), None)
+        if route is None:
+            continue
+        for device in addresses:
+            if device['ifname'] != interface:
+                continue
+            for addr in device.get('addr_info', []):
+                ip = ipaddress.IPv4Address(addr['local'])
+                if addr.get('scope') == 'global' and not ip.is_link_local and not ip.is_loopback:
+                    return dict(hostname=socket.gethostname(), interface=interface, ip=str(ip),
+                                ssid=status.get('ssid', '') if interface == 'wlan0' else '', gateway=route.get('gateway'))
+    return dict(hostname=socket.gethostname(), interface='wlan0', ip=None, ssid=status.get('ssid', ''), gateway=None)
+
+def power_allows_ip_frame():
+    # Exact existing BSP read-only power-status request (opcode 5). No servo API.
+    # Fail closed: an unavailable power reading must not obscure a battery warning.
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as connection:
+            connection.settimeout(1)
+            connection.connect('/tmp/esp32-proxy.socket')
+            connection.sendall(struct.pack('BB', 2, 5))
+            response = connection.recv(10)
+        return len(response) == 10 and response[:2] == bytes((10, 5)) and struct.unpack('2f', response[2:])[0] > 4.20
+    except OSError:
+        return False
+
+def render(display, state):
+    from PIL import Image, ImageDraw, ImageFont
+    image = Image.open('/var/lib/mini_pupper_bsp/usi_robotics.png').convert('RGB').resize((320, 240))
+    draw = ImageDraw.Draw(image)
+    font = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+    # Original USI logo/title retained. Hostname occupies the existing blank margin.
+    draw.text((178, 132), state['hostname'], font=ImageFont.truetype(font, 12), fill='#000000')
+    draw.rectangle((24, 190, 300, 222), fill='#ffffff')
+    text = 'IP: ' + state['ip'] if state['ip'] else 'Connecting / no IPv4'
+    draw.text((29, 194), text, font=ImageFont.truetype(font, 22 if state['ip'] else 20), fill='#000000')
+    display.disp.display(image)  # The existing MangDang SPI implementation.
+    image.save(RUNTIME / 'last-frame.png')
+    record = dict(state, displayed_text=text, written_at=time.time(), spi_write_completed=True)
+    temporary = RUNTIME / 'display.json.tmp'
+    temporary.write_text(json.dumps(record) + '\n')
+    temporary.replace(RUNTIME / 'display.json')
+    print(json.dumps(record), flush=True)
+
+def run():
+    from MangDang.mini_pupper.display import Display
+    RUNTIME.mkdir(mode=0o755, parents=True, exist_ok=True)
+    display = None
+    previous = None
+    startup_repaint_pending = False
+    next_scan = 0
+    while True:
+        try:
+            state = network_state()
+            content = (state['hostname'], state['ip'])
+            if (content != previous or startup_repaint_pending) and power_allows_ip_frame():
+                if display is None:
+                    display = Display()
+                render(display, state)
+                # One complete confirmation frame on the next startup loop.
+                # Keep normal updates changed-only after this bounded repaint.
+                startup_repaint_pending = previous is None
+                previous = content
+            # Ordinary WPA scans allow its native priority selection to return to
+            # the hotspot. Do not disable fallback or force a blind association.
+            if state['ssid'] == FALLBACK and time.monotonic() >= next_scan and not Path('/run/mini-pupper-wifi-validation').exists():
+                command('/sbin/wpa_cli', '-i', 'wlan0', 'scan')
+                next_scan = time.monotonic() + 30
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            print('wifi-lcd: ' + type(error).__name__, flush=True)
+        time.sleep(2)
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['prepare']:
+        prepare()
+    elif sys.argv[1:] == ['run']:
+        run()
+    else:
+        raise SystemExit('Expected prepare or run')

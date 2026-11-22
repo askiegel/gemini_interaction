@@ -138,7 +138,7 @@ def main():
     )
     assert "tracking.bbox" in dashboard_source
     assert '"FIND_OBJECT"' in dashboard_source
-    assert "drawTrackingOverlay(\n                detections,\n                activeTarget,\n                tracking" in dashboard_source
+    assert "drawTrackingOverlay(\n                detections,\n                activeTarget,\n                displayTracking" in dashboard_source
     assert "findObjectPreviewButton" in dashboard_source
     assert "/dashboard/find-object-preview?target=" in dashboard_source
     assert "findObjectPreviewTracking" in dashboard_source

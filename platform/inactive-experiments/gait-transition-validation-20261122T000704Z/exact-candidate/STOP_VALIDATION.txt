@@ -1,0 +1,1 @@
+PASS: normal fixed expiry, 500ms missing heartbeat, scoped STOP, emergency, legacy zero; retired authority cannot resume; candidate output zero immediately

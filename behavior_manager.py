@@ -1,7 +1,9 @@
+from marvin_apriltag import AprilTagObserver, TAG_SOURCE, tag_identity_valid, camera_read_timed_out
 import math
 import threading
 import time
 from datetime import datetime, timezone
+from requests.exceptions import Timeout as RequestsTimeout, ConnectionError as RequestsConnectionError
 
 from robot_bridge.client import RobotBridgeClient
 from guarded_turn_policy import (
@@ -9,6 +11,8 @@ from guarded_turn_policy import (
     validate_guarded_turn,
 )
 from lidar_perception import MAXIMUM_EFFECTIVE_AGE_SECONDS
+from marvin_blocked_wait import pre_transport_jit_veto_evidence
+from robot_bridge.http_response import certified_active_lidar_interruption, certified_pre_start_stale_refusal
 from local_obstacle_policy import (
     plan_local_obstacle_avoidance,
     recommend_local_avoidance,
@@ -41,9 +45,8 @@ from local_motion_safety_envelope import (
     evaluate_local_motion_safety,
 )
 from camera_motion_gate import evaluate_camera_gate
-
-
-FIND_MARVIN_FORWARD_SPEED_MPS = 0.10
+from marvin_coverage_candidates import marvin_coverage_candidates
+from marvin_motion_config import FIND_MARVIN_FORWARD_SPEED_MPS, FIND_MARVIN_FORWARD_MAX_SECONDS, MAYDAY_COLLISION_RADIUS_M
 
 
 def _valid_source_frame_stamp(value):
@@ -58,6 +61,7 @@ def _bridge_status_zero(status):
         and status.get("ros_ready") is True
         and isinstance(motion, dict)
         and motion.get("linear_x") == 0
+        and motion.get("linear_y", 0.0) == 0
         and motion.get("angular_z") == 0
         and motion.get("streaming") is False
 )
@@ -68,14 +72,14 @@ LOCAL_AVOIDANCE_LIDAR_POLL_INTERVAL_SECONDS = 0.05
 
 
 class _GuardedTurnMonitor:
-    """Monitor one explicit bounded turn without owning transport locks."""
+    """Fence turn cancellation; native bounded transport owns motion duration."""
 
     INTERVAL_SECONDS = 0.05
     # A short producer scheduling gap is tolerated only after the turn has
     # already passed its initial LiDAR validation.  This does not change the
     # global LiDAR freshness contract or any forward-motion authorization.
     TRANSIENT_STALE_GRACE_SECONDS = 0.15
-    # Allow the synchronous bounded Robot Bridge request to return after the
+    # Legacy/custom transports allow their synchronous request to return after the
     # physical window.  This covers the bridge's documented post-zero delay
     # and ordinary scheduling/HTTP overhead; it never changes the requested
     # motion duration.
@@ -106,6 +110,14 @@ class _GuardedTurnMonitor:
         self.now = now
         self.target_directed = bool(target_directed)
         self.safety_mode = safety_mode
+        # Only the native bounded route with equivalent full-circle protection
+        # replaces continuous HTTP revalidation. Legacy broad-sector policy and
+        # custom transports retain their additional checks.
+        self._native_bounded = type(robot) is RobotBridgeClient
+        self._bridge_guarded = (
+            self._native_bounded
+            and safety_mode == ROTATIONAL_SWEPT_FOOTPRINT
+        )
         self._lock = threading.RLock()
         self._stop = threading.Event()
         self._thread = None
@@ -165,10 +177,15 @@ class _GuardedTurnMonitor:
             self._pending = False
             self._active = True
             self._dispatch_started = dispatch_started
-            self._deadline = dispatch_started + self.duration
-            self._completion_deadline = (
-                self._deadline + self.TRANSPORT_COMPLETION_ALLOWANCE_SECONDS
-            )
+            # Native /motion assigns its immutable deadline after admission.
+            # Starting a second motion clock before HTTP would include transport
+            # latency and cancel valid native execution. Its existing HTTP
+            # timeout/uncertain-result STOP fence remains in RobotBridgeClient.
+            if not self._native_bounded:
+                self._deadline = dispatch_started + self.duration
+                self._completion_deadline = (
+                    self._deadline + self.TRANSPORT_COMPLETION_ALLOWANCE_SECONDS
+                )
             self._transport_began = True
             return True
 
@@ -198,6 +215,8 @@ class _GuardedTurnMonitor:
             if after_deadline:
                 self._physical_deadline_reached = True
             self._normal_completion = bool(accepted and not self._invalidated)
+            if self._native_bounded:
+                self._window_complete = self._normal_completion
             self._completed_after_deadline = bool(
                 self._normal_completion
                 and after_deadline
@@ -220,6 +239,8 @@ class _GuardedTurnMonitor:
 
     def wait_for_window(self):
         """Keep the monitor alive through the approved monotonic window."""
+        if self._native_bounded:
+            return not self.is_invalidated()  # Completion already came from Bridge.
         while not self._stop.is_set():
             with self._lock:
                 if self._invalidated:
@@ -236,6 +257,9 @@ class _GuardedTurnMonitor:
         return False
 
     def _read_validation(self):
+        with self._lock:
+            if self._bridge_guarded and self._transport_began:
+                return dict(self._validation)  # Pre-dispatch evidence, not a new scan.
         try:
             state = self.world_model.get_lidar_obstacles(
                 expected_session=self.expected_session,
@@ -275,6 +299,7 @@ class _GuardedTurnMonitor:
             deadline_stop = False
             with self._lock:
                 self._validation = validation
+                active_lidar_veto = not (self._bridge_guarded and self._transport_began)
                 now_monotonic = time.monotonic()
                 deadline_expired = (
                     self._active
@@ -307,11 +332,11 @@ class _GuardedTurnMonitor:
                 if deadline_expired:
                     self._window_complete = True
                     self._physical_deadline_reached = True
-                if stale_transient:
+                if active_lidar_veto and stale_transient:
                     # Keep the initial successful validation reason while a
                     # single continuous stale interval is within grace.
                     pass
-                elif not validation.get("permitted"):
+                elif active_lidar_veto and not validation.get("permitted"):
                     if not self._invalidated:
                         self._first_invalidating_validation = dict(validation)
                         self._reason = validation.get("reason")
@@ -437,6 +462,10 @@ class _GuardedTurnMonitor:
             return {
                 "monitor_configured": self.world_model is not None,
                 "monitor_running": self.running,
+                "active_lidar_safety_owner": (
+                    "robot_bridge" if self._bridge_guarded else "cognitive"),
+                "bounded_duration_owner": (
+                    "robot_bridge" if self._native_bounded else "cognitive"),
                 "direction": self.direction,
                 "pending_turn": self._pending,
                 "active_turn": self._active,
@@ -538,10 +567,18 @@ class BehaviorManager:
     MARVIN_PROPOSAL_MAX_WIDTH_TO_HEIGHT_RATIO = 1.25
     MARVIN_TRACKER_HORIZONTAL_PADDING_FRACTION = 0.20
     MARVIN_TRACKER_VERTICAL_PADDING_FRACTION = 0.05
+    MARVIN_TRACKER_UNPADDED_WIDTH_FRACTION = 0.90
 
     SEARCH_TURN_SPEED = 0.30
     SEARCH_TURN_SECONDS = 1.0
     MARVIN_SEARCH_TURN_SPEED = 0.25
+    MARVIN_APRILTAG_SEARCH_TURN_SPEED = 0.80
+    MARVIN_APRILTAG_ALIGNMENT_TURN_SPEED = 0.40
+    # Shared camera/barrier budget after a completed SEARCH, not an extra sleep.
+    # Retained STOP/status/dispatch overhead is approximately 0.3–0.7 seconds.
+    MARVIN_APRILTAG_POST_SEARCH_FRAME_SECONDS = 1.50
+    # No minimum SEARCH dwell once the required fresh negative pair is ready.
+    MARVIN_APRILTAG_POST_SEARCH_ABSENCE_SECONDS = 0.0
     MARVIN_SEARCH_TURN_SECONDS = 1.0
     MARVIN_SCAN_MAX_TURNS = MAX_SCAN_TURNS
     MARVIN_POST_TURN_FRAME_TIMEOUT_SECONDS = 3.0
@@ -576,7 +613,7 @@ class BehaviorManager:
     FIND_FORWARD_SPEED = FIND_MARVIN_FORWARD_SPEED_MPS
     FIND_FORWARD_SECONDS = 0.80
     FIND_APPROACH_FORWARD_SPEED = FIND_MARVIN_FORWARD_SPEED_MPS
-    FIND_APPROACH_FORWARD_SECONDS = 0.50
+    FIND_APPROACH_FORWARD_SECONDS = FIND_MARVIN_FORWARD_MAX_SECONDS
     FIND_APPROACH_MAX_CHUNKS = 4
     # A stale LiDAR veto proven to have occurred before transport begins is
     # not a physical action.  Permit one such fresh-perception replan in a
@@ -777,7 +814,7 @@ class BehaviorManager:
             and footprint.get("permitted") is False
             and footprint.get("reason") == "rotational_protected_region_violated"
             and footprint.get("model") == "base_link_circular_rotational_envelope"
-            and footprint.get("protected_radius_m") == 0.45
+            and footprint.get("protected_radius_m") == MAYDAY_COLLISION_RADIUS_M
             and isinstance(geometry, dict) and geometry.get("valid") is True
             and geometry.get("frame_id") == EXPECTED_LIDAR_FRAME
             and isinstance(geometry.get("points"), list)
@@ -790,7 +827,7 @@ class BehaviorManager:
             isinstance(x_value, (int, float)) and not isinstance(x_value, bool)
             and isinstance(y_value, (int, float)) and not isinstance(y_value, bool)
             and math.isfinite(x_value) and math.isfinite(y_value)
-            and math.hypot(x_value, y_value) <= 0.45
+            and math.hypot(x_value, y_value) <= MAYDAY_COLLISION_RADIUS_M
         )
 
     @classmethod
@@ -819,7 +856,7 @@ class BehaviorManager:
             and isinstance(initial_footprint, dict)
             and initial_footprint.get("permitted") is True
             and initial_footprint.get("model") == "base_link_circular_rotational_envelope"
-            and initial_footprint.get("protected_radius_m") == 0.45
+            and initial_footprint.get("protected_radius_m") == MAYDAY_COLLISION_RADIUS_M
             and result.get("generation_invalidated") is True
             and result.get("transport_began") is True
             and result.get("transport_accepted") is True
@@ -1461,6 +1498,17 @@ class BehaviorManager:
             except Exception:
                 pass
 
+    def _capture_marvin_shadow_lidar_reference(self, snapshot):
+        """Diagnostic owned reference only, never an authority or extra read.
+
+        Copying/logging/issuance is deferred until runtime confirms STOP.
+        """
+        if getattr(self, "_marvin_shadow_capture_enabled", False) is True:
+            try:
+                self._marvin_shadow_lidar_reference = snapshot
+            except Exception:
+                pass
+
     def _emit_marvin_semantic_frame_diagnostic(self, frame, candidate=None):
         try:
             box = self._target_bbox(candidate) if candidate is not None else None
@@ -1521,6 +1569,8 @@ class BehaviorManager:
             safety_mode=safety_mode,
         )
         result = dict(validation)
+        if getattr(self, "_marvin_shadow_capture_enabled", False) is True:
+            self._capture_marvin_shadow_lidar_reference(state)
         # Preserve the snapshot that authorized this turn, rather than a later
         # monitor or post-STOP acquisition. Marvin's next cycle must exceed it.
         if isinstance(state, dict):
@@ -1528,6 +1578,8 @@ class BehaviorManager:
                 "producer_session": state.get("producer_session"),
                 "acquisition_sequence": state.get("acquisition_sequence"),
             }
+            if isinstance(state.get("bridge_scan_identity"), dict):
+                result["action_lidar_evidence"]["bridge_scan_identity"] = dict(state["bridge_scan_identity"])
         result.update(
             ok=False,
             forwarded=False,
@@ -1638,7 +1690,7 @@ class BehaviorManager:
             if dispatch_guard is not None and dispatch_guard() is not True:
                 raise RuntimeError("marvin_motion_observation_stale_or_preempted")
             self._emit_marvin_command_diagnostic(
-                "start", start_monotonic_seconds=time.monotonic(), linear_x=0.0,
+                "start", start_monotonic_seconds=time.monotonic(), linear_x=0.0, linear_y=0.0,
                 angular_z=validation["angular_z"], duration=validation["duration"],
             )
             transport_result = self.robot.motion(
@@ -1650,6 +1702,11 @@ class BehaviorManager:
         except Exception as exc:
             transport_error = exc
 
+        # Freeze original Bridge evidence before any fallback/terminal STOP.
+        bridge_refusal = certified_pre_start_stale_refusal(transport_result)
+        if bridge_refusal is not None and (bridge_refusal["axes"] != (0., 0., validation["angular_z"])
+                or bridge_refusal["duration"] != validation["duration"]):
+            bridge_refusal = None
         self._emit_marvin_command_diagnostic(
             "complete", completion_monotonic_seconds=time.monotonic(),
             bridge_acknowledgement=transport_result,
@@ -1729,6 +1786,33 @@ class BehaviorManager:
                 "error": fallback_error,
                 "error_type": fallback_error_type,
             }]
+        refusal = RobotBridgeClient.certified_pre_http_refusal(transport_result)
+        if (bridge_refusal is not None and transport_error is None and not invalidated and not forced_post
+                and isinstance(result.get("stop_fallback_result"), dict)
+                and result["stop_fallback_result"].get("ok") is True
+                and (result["stop_fallback_result"].get("stop_result") or {}).get("ok") is True
+                and (result["stop_fallback_result"].get("stop_result") or {}).get("controller_gait_zero") is True
+                and result["stop_fallback_result"].get("delivery_uncertain") in (None, False)
+                and (result["stop_fallback_result"].get("stop_result") or {}).get("delivery_uncertain") in (None, False)
+                and result.get("stop_fallback_error") is None):
+            result.update(bridge_pre_start_refusal=bridge_refusal, http_request_attempted=True,
+                transport_attempted=False, delivery_resolved=True, delivery_uncertain=False)
+        if refusal is not None:
+            result.update(transport_attempted=False, pre_dispatch_refusal=refusal)
+            if (refusal.get("gate") == "ForwardMotionInterlock.begin_positive_dispatch"
+                    and refusal["reason"] in {"stale", "stale_lidar", "not_fresh"}
+                    and not invalidated and not forced_post
+                    and isinstance(result.get("stop_fallback_result"), dict)
+                    and result["stop_fallback_result"].get("ok") is True
+                    and result.get("stop_fallback_error") is None):
+                result.update(delivery_uncertain=False, reason=refusal["reason"])
+        if (not transport_ok and not invalidated and not forced_post
+                and certified_active_lidar_interruption(transport_result) is not None
+                and isinstance(result.get("stop_fallback_result"), dict)
+                and result["stop_fallback_result"].get("ok") is True
+                and result.get("stop_fallback_error") is None):
+            result["delivery_uncertain"] = False
+            result["reason"] = transport_result["reason"]
         result.update(
             ok=transport_ok and not invalidated and not forced_post,
             forwarded=transport_ok,
@@ -1741,6 +1825,13 @@ class BehaviorManager:
                 else (
                     validation.get("reason")
                     if transport_ok
+                    else refusal["reason"]
+                    if refusal is not None and result["delivery_uncertain"] is False
+                    else bridge_refusal["reason"]
+                    if bridge_refusal is not None and result["delivery_uncertain"] is False
+                    else transport_result["reason"]
+                    if certified_active_lidar_interruption(transport_result) is not None
+                        and result["delivery_uncertain"] is False
                     else "transport_failed"
                 )
             )),
@@ -2573,6 +2664,108 @@ class BehaviorManager:
             "identity_refresh": identity_refresh,
         }
 
+    def set_marvin_target_mode(self, mode):
+        if mode not in {"gemini", "apriltag"}:
+            raise ValueError("marvin_target_mode_invalid")
+        self._clear_marvin_v2_tracker_episode()
+        self._marvin_target_mode = mode
+        self._marvin_apriltag_observer = None
+        self._marvin_apriltag_stopped_at = None
+        self._marvin_apriltag_post_search = False
+
+    def _retain_camera_evidence(self, kind, metadata):
+        sink = getattr(self, 'marvin_diagnostic_observer', None)
+        if callable(sink):
+            try:
+                now = time.monotonic()
+                metadata = dict(metadata, observed_monotonic_seconds=now)
+                if 'acquisition_deadline_monotonic_seconds' in metadata:
+                    self._marvin_diagnostic_deadline = metadata['acquisition_deadline_monotonic_seconds']
+                deadline = metadata.get('acquisition_deadline_monotonic_seconds',
+                    getattr(self, '_marvin_diagnostic_deadline', None))
+                metadata['acquisition_deadline_monotonic_seconds'] = deadline
+                metadata['remaining_acquisition_seconds'] = deadline-now if type(deadline) in (int,float) else None
+                sink(kind, metadata)
+            except Exception:
+                pass
+
+    def _observe_marvin_apriltag(self, minimum_stamp=None, *, deadline=None):
+        observer = getattr(self, "_marvin_apriltag_observer", None)
+        if observer is None:
+            fetch_frame = getattr(self, "marvin_camera_frame_fetch", None)
+            if fetch_frame is None:
+                from marvin_apriltag import MaydayAprilTagCamera
+                camera = MaydayAprilTagCamera(
+                    clock_evidence=getattr(self, 'marvin_camera_clock_evidence', None),
+                    timeout_seconds=min(1., self.MARVIN_POST_TURN_FRAME_TIMEOUT_SECONDS))
+                fetch_frame = camera.fetch_frame
+            observer = AprilTagObserver(fetch_frame,
+                calibration=getattr(self, "marvin_apriltag_calibration", None),
+                timeout_seconds=self.MARVIN_POST_TURN_FRAME_TIMEOUT_SECONDS,
+                poll_seconds=self.MARVIN_POST_TURN_FRAME_POLL_SECONDS)
+            self._marvin_apriltag_observer = observer
+        sink = (self._retain_camera_evidence
+            if callable(getattr(self, 'marvin_diagnostic_observer', None)) else None)
+        observer.diagnostic_observer = sink
+        reader = getattr(observer.fetch_frame, '__self__', None)
+        if reader is not None:
+            try:
+                reader.diagnostic_observer = sink
+            except Exception:
+                pass
+        guard = self._strict_v2_current_execution_guard()
+        stopped_at = getattr(self, "_marvin_apriltag_stopped_at", None)
+        initial_frame = None
+        absence_after = None
+        if stopped_at is not None:
+            # Share the existing window with baseline acquisition. The helper
+            # discards the relay's cached source after STOP, then waits for real
+            # source advancement without comparing clocks across hosts.
+            window = (self.MARVIN_APRILTAG_POST_SEARCH_FRAME_SECONDS
+                if getattr(self, "_marvin_apriltag_post_search", False)
+                else self.MARVIN_POST_TURN_FRAME_TIMEOUT_SECONDS)
+            started = time.monotonic()
+            original_window = window
+            if (getattr(self, 'cooperative_camera_acquisition', False)
+                    and not getattr(self, '_marvin_apriltag_post_search', False)
+                    and deadline is not None):
+                # Same stopped acquisition, not a new retry/deadline per read.
+                window = 2 * self.MARVIN_POST_TURN_FRAME_TIMEOUT_SECONDS
+                absence_after = started + original_window
+            if getattr(self, "_marvin_apriltag_post_search", False):
+                # End redundant negative-frame processing once a fresh pair is
+                # ready; keep the full existing deadline for slower evidence.
+                absence_after = started + self.MARVIN_APRILTAG_POST_SEARCH_ABSENCE_SECONDS
+            deadline = min(started + window,
+                deadline if deadline is not None else float("inf"))
+            try:
+                baseline = self._fetch_strict_v2_frame_after(
+                    max(observer.last_stamp, minimum_stamp or 0), execution_guard=guard,
+                    minimum_received_monotonic_seconds=stopped_at, deadline=deadline,
+                    fetch_frame=observer.fetch_frame)
+            except TimeoutError as exc:
+                if str(exc) != "new_camera_source_frame_unavailable":
+                    raise
+                raise ValueError("apriltag_new_camera_frame_timeout") from exc
+            # Only the advanced source returned by the post-STOP barrier may
+            # seed the pair. Never reuse its discarded cached source or an
+            # observation acquired while the bounded command was active.
+            initial_frame = baseline
+        timeout_options = {}
+        if getattr(self, 'cooperative_camera_acquisition', False):
+            timeout_options['timeout_handler'] = lambda exc, limit, attempts: self._cooperative_camera_timeout(
+                exc, phase='apriltag_pair', deadline=limit, execution_guard=guard, attempts=attempts)
+            if stopped_at is not None and window > original_window:
+                timeout_options['timeout_seconds'] = window
+        preview = observer.observe(minimum_stamp=minimum_stamp, guard=guard,
+            deadline=deadline, wait_before_search=stopped_at is not None,
+            initial_frame=initial_frame, absence_after=absence_after, **timeout_options)
+        if stopped_at is not None:
+            self._marvin_apriltag_stopped_at = None
+            self._marvin_apriltag_post_search = False
+        return dict(preview_result=preview, target_lock_result={}, target_lock_snapshot={},
+            selected_identity_id=None, identity_evidence=None, bridge_result=None, read_only=True)
+
     def observe_find_marvin_v2(self, *, now=None):
         """Read strict V2 Marvin evidence without resolving or promoting identity.
 
@@ -2581,8 +2774,17 @@ class BehaviorManager:
         refresh and TargetLock.resolve() boundary.  It is therefore suitable
         for operator inspection only, never for execution.
         """
+        if getattr(self, "_marvin_target_mode", "gemini") == "apriltag":
+            return self._observe_marvin_apriltag()
         continuity = self._continue_strict_v2_tracker_after_action()
-        if continuity is not None:
+        # An empty-response bridge buys one observation, not an indefinitely
+        # renewable identity lease. Refresh after self-motion, then reverify.
+        with self._marvin_v2_tracker_episode_lock:
+            semantic_refresh_due = bool(
+                (self._marvin_v2_tracker_episode or {}).get("semantic_gap_used")
+            )
+        if continuity is not None and not (
+                continuity.get("found") is True and semantic_refresh_due):
             if continuity.get("found") is not True:
                 preview = {
                     "ok": False, "preview": True, "authoritative": False,
@@ -2626,11 +2828,14 @@ class BehaviorManager:
             require_fresh_gemini=True,
             read_only=True,
         )
+        return self._prepare_marvin_search_observation(evidence)
+
+    def _prepare_marvin_search_observation(self, evidence):
+        """Share the existing fresh search-frame preparation across both paths."""
         preview = evidence.get("preview_result") or {}
-        if preview.get("reason") in {
-            "Marvin was not found in the current camera frame.",
-            "marvin_identity_not_confirmed",
-        }:
+        if (preview.get("reason") == "Marvin was not found in the current camera frame."
+                or preview.get("reason") == "marvin_identity_not_confirmed"
+                and preview.get("target_absence_confirmed") is True):
             # Semantic absence is not an action frame: inference/proposal
             # latency can make its source stamp too old for a search turn.
             baseline = _valid_source_frame_stamp(
@@ -2665,8 +2870,41 @@ class BehaviorManager:
                 preview["reason"] = "find_marvin_search_fresh_frame_unavailable"
         return evidence
 
-    def reacquire_find_marvin_v2(self, *, minimum_source_frame_stamp_ns):
-        """Start a new Gemini episode while the runtime holds the stopped robot."""
+    def reacquire_find_marvin_v2(self, *, minimum_source_frame_stamp_ns,
+                                allow_tracker_continuity=False, camera_deadline=None):
+        """Refresh stopped evidence; preserve a current lock only when requested.
+
+        A resolved stationary LiDAR wait need not erase independently valid
+        visual identity. Reuse the bounded post-action tracker confirmation,
+        never the old observation. Any continuity failure uses fresh Gemini.
+        """
+        if getattr(self, "_marvin_target_mode", "gemini") == "apriltag":
+            return self._observe_marvin_apriltag(minimum_source_frame_stamp_ns, deadline=camera_deadline)
+        if allow_tracker_continuity is True:
+            with self._marvin_v2_tracker_episode_lock:
+                episode = self._marvin_v2_tracker_episode
+                receipt = (episode or {}).get("last_tracker_received_monotonic_seconds")
+                stamp = (episode or {}).get("last_tracker_source_frame_stamp_ns")
+                eligible = bool(
+                    isinstance(episode, dict)
+                    and episode.get("identity_source") == "gemini_marvin_candidate_selection"
+                    and type(episode.get("identity_source_frame_stamp_ns")) is int
+                    and episode.get("marvin_tracker") is not None
+                    and not episode.get("semantic_gap_used")
+                    and not episode.get("post_action_in_progress")
+                    and type(stamp) is int and type(minimum_source_frame_stamp_ns) is int
+                    and episode["identity_source_frame_stamp_ns"] < stamp
+                    and stamp >= minimum_source_frame_stamp_ns
+                    and type(receipt) in (int, float) and math.isfinite(receipt)
+                    and 0 <= time.monotonic() - receipt <= 1.0)
+                if eligible:
+                    episode.update(post_action_pending=True,
+                        post_action_source_frame_stamp_ns=stamp,
+                        post_action_kind="stationary_refresh")
+            if eligible:
+                evidence = self.observe_find_marvin_v2()
+                if self._marvin_v2_preview_is_verified(evidence.get("preview_result")):
+                    return evidence
         self._clear_marvin_v2_tracker_episode()
         guard = self._strict_v2_current_execution_guard()
         # Discard the first relay sample after STOP; require camera advancement
@@ -2679,15 +2917,33 @@ class BehaviorManager:
             self.MARVIN_SEMANTIC_TARGET, require_fresh_gemini=True,
             minimum_source_frame_stamp_ns=frame.source_frame_stamp_ns,
         )
-        return {"preview_result": preview, "target_lock_result": {},
-                "target_lock_snapshot": {}, "selected_identity_id": None}
+        return self._prepare_marvin_search_observation({
+            "preview_result": preview, "target_lock_result": {},
+            "target_lock_snapshot": {}, "selected_identity_id": None})
 
-    def mark_strict_v2_action_stopped(self, source_frame_stamp_ns, stopped_at):
+    def mark_strict_v2_action_stopped(self, source_frame_stamp_ns, stopped_at, *, search_completed=False):
+        if getattr(self, "_marvin_target_mode", "gemini") == "apriltag":
+            self._marvin_apriltag_stopped_at = stopped_at
+            self._marvin_apriltag_post_search = search_completed is True
+            return
         with self._marvin_v2_tracker_episode_lock:
             episode = self._marvin_v2_tracker_episode
             if (isinstance(episode, dict) and episode.get("post_action_pending") is True
                     and episode.get("post_action_source_frame_stamp_ns") == source_frame_stamp_ns):
                 episode["post_action_stopped_monotonic_seconds"] = stopped_at
+
+    def _cooperative_camera_timeout(self, exc, *, phase, deadline, execution_guard, attempts):
+        # One policy for the stopped-source barrier AND decoder-pair reads.
+        # Never renew the caller's acquisition deadline or manufacture a frame.
+        if not getattr(self, 'cooperative_camera_acquisition', False):
+            raise exc
+        self._retain_camera_evidence('camera_timeout', dict(
+            phase=phase, error=str(exc), error_type=type(exc).__name__,
+            continuing_within_same_window=time.monotonic()<deadline,
+            acquisition_deadline_monotonic_seconds=deadline, attempts=attempts))
+        if execution_guard is not None:
+            execution_guard()
+        time.sleep(min(self.MARVIN_POST_TURN_FRAME_POLL_SECONDS, max(0., deadline-time.monotonic())))
 
     def _fetch_strict_v2_frame_after(self, minimum_stamp, *, execution_guard=None,
                                      minimum_received_monotonic_seconds=None,
@@ -2696,7 +2952,8 @@ class BehaviorManager:
 
         The relay may briefly return its cached latest frame. Polling is
         perception only, uses the existing new-frame timeout, and checks STOP
-        around every fetch. Transport/invalid-stamp failures are not retried.
+        around every fetch. Cooperative frame timeouts may consume the remaining
+        existing window; invalid stamps and other transport failures fail closed.
         """
         if deadline is None:
             deadline = time.monotonic() + self.MARVIN_POST_TURN_FRAME_TIMEOUT_SECONDS
@@ -2708,18 +2965,37 @@ class BehaviorManager:
         # semantics, then wait for advancement. This excludes a cached frame
         # produced during Gemini without comparing clocks across hosts.
         establish_source_floor = minimum_received_monotonic_seconds is not None
+        attempts = 0
+        last_stamp = None
+        self._retain_camera_evidence('camera_window', dict(phase='post_stop_source_barrier',
+            minimum_source_stamp_ns=minimum_stamp, acquisition_deadline_monotonic_seconds=deadline))
         while time.monotonic() < deadline:
             if execution_guard is not None:
                 execution_guard()
-            frame = fetch_frame()
+            try:
+                frame = fetch_frame()
+            except (TimeoutError, RequestsTimeout, RequestsConnectionError) as exc:
+                if (not getattr(self,'cooperative_camera_acquisition',False)
+                        or not camera_read_timed_out(exc)):raise
+                attempts += 1
+                self._cooperative_camera_timeout(exc, phase='post_stop_source_barrier',
+                    deadline=deadline, execution_guard=execution_guard, attempts=attempts)
+                continue
+            attempts += 1
             if execution_guard is not None:
                 execution_guard()
             if on_frame is not None:
                 on_frame(frame)
             stamp = _valid_source_frame_stamp(getattr(frame, "source_frame_stamp_ns", None))
+            last_stamp = stamp
             if stamp is None:
+                self._retain_camera_evidence('camera_source_check', dict(predicate='camera_source_stamp_valid',
+                    accepted=False, acquisition_deadline_monotonic_seconds=deadline))
                 raise ValueError("camera_source_stamp_invalid")
             if time.monotonic() >= deadline:
+                self._retain_camera_evidence('camera_source_check', dict(predicate='frame_received_before_acquisition_deadline',
+                    accepted=False, source_frame_stamp_ns=stamp, minimum_source_stamp_ns=minimum_stamp,
+                    source_advanced=stamp > minimum_stamp, acquisition_deadline_monotonic_seconds=deadline))
                 break
             receipt = getattr(frame, "received_monotonic_seconds", None)
             if minimum_received_monotonic_seconds is not None and (
@@ -2727,7 +3003,15 @@ class BehaviorManager:
                 or receipt < minimum_received_monotonic_seconds
                 or receipt > time.monotonic()
             ):
+                self._retain_camera_evidence('camera_source_check', dict(predicate='camera_local_receipt_valid',
+                    accepted=False, source_frame_stamp_ns=stamp, received_monotonic_seconds=receipt,
+                    acquisition_deadline_monotonic_seconds=deadline))
                 raise ValueError("camera_local_receipt_invalid")
+            self._retain_camera_evidence('camera_source_check', dict(predicate='post_stop_source_advance',
+                source_frame_stamp_ns=stamp, minimum_source_stamp_ns=minimum_stamp,
+                received_monotonic_seconds=receipt, source_advanced=stamp > minimum_stamp,
+                baseline_discarded=establish_source_floor,
+                acquisition_deadline_monotonic_seconds=deadline))
             if establish_source_floor:
                 minimum_stamp = max(minimum_stamp, stamp)
                 establish_source_floor = False
@@ -2738,6 +3022,11 @@ class BehaviorManager:
                 execution_guard()
             time.sleep(min(self.MARVIN_POST_TURN_FRAME_POLL_SECONDS,
                            max(0.0, deadline - time.monotonic())))
+        self._retain_camera_evidence('camera_timeout', dict(predicate='post_stop_source_advance_before_deadline',
+            error='new_camera_source_frame_unavailable', attempts=attempts,
+            minimum_source_stamp_ns=minimum_stamp, last_source_stamp_ns=last_stamp,
+            baseline_established=not establish_source_floor,
+            acquisition_deadline_monotonic_seconds=deadline))
         raise TimeoutError("new_camera_source_frame_unavailable")
 
     def _strict_v2_current_execution_guard(self):
@@ -2754,6 +3043,9 @@ class BehaviorManager:
 
     def mark_strict_v2_action_dispatched(self, source_frame_stamp_ns, action):
         """Require tracked evidence from a newer frame after V2 self-motion."""
+        if getattr(self, "_marvin_target_mode", "gemini") == "apriltag":
+            observer = getattr(self, "_marvin_apriltag_observer", None)
+            return observer is not None and type(source_frame_stamp_ns) is int and observer.last_stamp == source_frame_stamp_ns
         if type(source_frame_stamp_ns) is not int or source_frame_stamp_ns < 0:
             return False
         with self._marvin_v2_tracker_episode_lock:
@@ -3915,10 +4207,44 @@ class BehaviorManager:
         return "paused_for_search"
 
     @staticmethod
+    def _marvin_v2_locked_tracker_source_is_valid(preview, tracker):
+        """Validate the provenance of the two bounded locked-tracker paths."""
+        if not isinstance(preview, dict) or not isinstance(tracker, dict):
+            return False
+        stamp = tracker.get("source_frame_stamp_ns")
+        if type(stamp) is not int:
+            return False
+        if preview.get("post_action_tracker_continuity") is True:
+            floor = preview.get("post_action_source_frame_stamp_ns")
+            return type(floor) is int and stamp > floor
+        gap = preview.get("semantic_gap_tracker_continuity")
+        if not isinstance(gap, dict):
+            return False
+        floor = gap.get("previous_tracker_source_frame_stamp_ns")
+        semantic = gap.get("empty_selection_source_frame_stamp_ns")
+        identity = preview.get("identity_source_frame_stamp_ns")
+        elapsed = gap.get("elapsed_since_previous_tracker_seconds")
+        iou = gap.get("minimum_tracker_iou")
+        return bool(
+            type(floor) is int and type(semantic) is int
+            and type(identity) is int and identity < floor
+            and stamp > max(floor, semantic)
+            and type(gap.get("empty_response_count")) is int
+            and gap["empty_response_count"] == 1
+            and gap.get("semantic_refresh_required") is True
+            and type(elapsed) in (int, float) and math.isfinite(elapsed)
+            and 0 <= elapsed <= BehaviorManager.TARGET_MAX_AGE_SECONDS
+            and type(iou) in (int, float) and math.isfinite(iou)
+            and iou >= BehaviorManager.MARVIN_V2_TRACKER_ASSOCIATION_MIN_IOU
+        )
+
+    @staticmethod
     def _marvin_v2_preview_is_verified(preview):
         """Validate fresh semantic acquisition or locked post-action tracking."""
         if not isinstance(preview, dict):
             return False
+        if preview.get("identity_source") == TAG_SOURCE or preview.get("target_mode") == "apriltag":
+            return tag_identity_valid(preview)
         identity_stamp = _valid_source_frame_stamp(
             preview.get("identity_source_frame_stamp_ns")
         )
@@ -3966,17 +4292,22 @@ class BehaviorManager:
             and validated_bbox is not None
             and tracker_bbox_matches
         )
-        if (preview.get("identity_source") == "marvin_locked_tracker_continuity"
-                and preview.get("post_action_tracker_continuity") is True):
+        if preview.get("identity_source") == "marvin_locked_tracker_continuity":
             episode = preview.get("marvin_tracking_episode")
+            post_action = preview.get("post_action_tracker_continuity") is True
             return bool(
                 preview.get("identity_confirmed") is True
                 and isinstance(episode, dict)
-                and episode.get("state") == "POST_ACTION_TRACKED"
+                and (
+                    post_action and episode.get("state") == "POST_ACTION_TRACKED"
+                    and type(episode.get("post_action_source_frame_stamp_ns")) is int
+                    and type(tracker_stamp) is int
+                    and tracker_stamp > episode["post_action_source_frame_stamp_ns"]
+                    or not post_action and episode.get("state") == "SEMANTIC_GAP_TRACKED"
+                )
                 and type(identity_stamp) is int
                 and tracker_stamp is not None and tracker_stamp > identity_stamp
-                and type(episode.get("post_action_source_frame_stamp_ns")) is int
-                and tracker_stamp > episode["post_action_source_frame_stamp_ns"]
+                and BehaviorManager._marvin_v2_locked_tracker_source_is_valid(preview, tracker)
                 and common_current_tracker
             )
         return bool(
@@ -4383,7 +4714,9 @@ class BehaviorManager:
 
     def execute_single_marvin_approach_step(
         self, *, expected_lidar_session, linear_speed, duration,
-        target_tracker=None, camera_model=None, dispatch_guard=None,
+        target_tracker=None, camera_model=None, dispatch_guard=None, target_range_validator=None,
+        local_selection_validator=None,
+        planning_lidar_sequence=None, requested_direction=None,
     ):
         """Run one bounded Marvin forward primitive, with no avoidance branch."""
         base = {"ok": False, "decision": "no_motion", "executed_primitive": None,
@@ -4396,45 +4729,115 @@ class BehaviorManager:
             return dict(base, reason="lidar_producer_session_unavailable")
         try:
             lidar = self.world_model.get_lidar_obstacles(expected_session=expected_lidar_session)
-            if target_tracker is not None:
-                from marvin_lidar_standoff import TARGET_STANDOFF_M, evaluate_marvin_lidar_standoff
-                standoff = evaluate_marvin_lidar_standoff(
-                    target_tracker, lidar, camera_model, expected_session=expected_lidar_session,
-                )
-                base["target_standoff"] = standoff
-                base["action_lidar_evidence"] = {
-                    "producer_session": lidar.get("producer_session"),
-                    "acquisition_sequence": lidar.get("acquisition_sequence"),
-                    "source": lidar.get("source"),
-                    "received_monotonic_seconds": lidar.get("received_monotonic_seconds"),
-                    "effective_age_seconds": lidar.get("effective_age_seconds"),
-                }
-                if standoff.get("ok") is not True or standoff.get("arrived_at_marvin") is True:
-                    return dict(base, reason="marvin_single_approach_target_standoff_vetoed")
-                duration = min(duration, (standoff["target_distance_m"] - TARGET_STANDOFF_M) / linear_speed)
+            base["action_lidar_evidence"] = {key:lidar.get(key) for key in (
+                "producer_session", "acquisition_sequence", "source",
+                "received_monotonic_seconds", "effective_age_seconds", "bridge_scan_identity")}
+            # Vision identity belongs to Runtime's current observation lease.
+            # Compatibility tracker/calibration parameters are not distance
+            # evidence and never change this bounded collision-only primitive.
             base["duration"] = duration
+            refusal = {}
             safety = evaluate_local_motion_safety(
                 lidar, expected_session=expected_lidar_session,
-                linear_x=linear_speed, duration=duration,
+                linear_x=linear_speed, duration=duration, complete_swept_footprint=True,
+                decision_evidence=refusal,
             )
         except Exception as exc:
             return dict(base, reason="marvin_single_approach_lidar_read_or_evaluation_failed",
                         error=str(exc), error_type=type(exc).__name__)
         base["forward_safety"] = safety
-        if not self._marvin_pursuit_lidar_is_trusted(lidar, safety, expected_lidar_session):
-            return dict(base, reason="marvin_single_approach_lidar_not_trusted")
         if safety.get("permitted") is not True:
+            if safety.get("reason") == "stale":
+                # Freeze the evaluator's actual decision, not its still-fresh
+                # input or a later World Model read after terminal STOP.
+                refusal["gate"] = "marvin_primitive.approach.clearance"
+                refusal["input_lidar_reason"] = lidar.get("reason")
+                rejected = dict(lidar, available=False, valid=False, reason="stale",
+                    effective_age_seconds=refusal.get("effective_age_seconds"))
+                return dict(base, reason="marvin_single_approach_lidar_not_trusted",
+                    lidar=rejected, pre_dispatch_refusal=refusal,
+                    transport_attempted=False, delivery_resolved=True)
             return dict(base, reason="marvin_single_approach_translation_vetoed")
+        if getattr(self, "_marvin_shadow_capture_enabled", False) is True:
+            self._capture_marvin_shadow_lidar_reference(lidar)
+        bypass_sample = None
+        last_bypass_facts = {}
+        def bypass_dispatch_guard():
+            nonlocal bypass_sample, last_bypass_facts
+            def record(reason, **facts):
+                decision = dict(getattr(dispatch_guard, "decision", {}) or {})
+                decision.update(last_bypass_facts)
+                decision.update(guard_stage="bypass_dispatch", evaluation_monotonic_seconds=time.monotonic(),
+                    reason=reason, **facts)
+                bypass_dispatch_guard.decision = decision
+                return reason is None
+            if dispatch_guard is None or not dispatch_guard():
+                return record((getattr(dispatch_guard, "decision", {}) or {}).get("reason")
+                    or "UNKNOWN_FINAL_GUARD_FAILURE")
+            sample = self.world_model.get_lidar_obstacles(expected_session=expected_lidar_session)
+            bypass_sample = sample
+            if getattr(self, "_marvin_shadow_capture_enabled", False) is True:
+                self._capture_marvin_shadow_lidar_reference(sample)
+            selection = local_selection_validator(sample)
+            safe = evaluate_local_motion_safety(sample, expected_session=expected_lidar_session,
+                linear_x=linear_speed, duration=duration, complete_swept_footprint=True)
+            base.update(local_detour=selection, forward_safety=safe,
+                target_standoff=selection.get("target_association"),
+                action_lidar_evidence={key: sample.get(key) for key in (
+                    "producer_session", "acquisition_sequence", "source",
+                    "received_monotonic_seconds", "effective_age_seconds")})
+            interlock = getattr(self.robot, "forward_interlock", None)
+            facts = dict(producer_session=sample.get("producer_session"),
+                acquisition_sequence=sample.get("acquisition_sequence"),
+                requested_action_type="BYPASS_FORWARD", requested_direction=requested_direction,
+                final_selected_action_type=selection.get("action_type"),
+                final_selected_direction=selection.get("direction"),
+                planning_lidar_sequence=planning_lidar_sequence,
+                final_jit_lidar_sequence=sample.get("acquisition_sequence"),
+                selection_rejection_class=self._marvin_selection_rejection_class(
+                    selection, "BYPASS_FORWARD", requested_direction),
+                local_evaluation_monotonic_seconds=time.monotonic(),
+                local_selection_accepted=selection.get("accepted") is True,
+                local_selection_reason=selection.get("reason"),
+                local_safety_permitted=safe.get("permitted") is True, local_safety_reason=safe.get("reason"),
+                interlock_permitted=None, interlock_reason=None)
+            last_bypass_facts = facts
+            runtime_reason = (getattr(dispatch_guard, "decision", {}) or {}).get("reason")
+            if runtime_reason is not None:
+                return record(runtime_reason, **facts)
+            if "action_type" not in selection or not isinstance(selection.get("reason"), str):
+                return record("UNKNOWN_FINAL_GUARD_FAILURE", **facts)
+            if selection.get("accepted") is not True:
+                return record("LOCAL_SELECTION_REJECTED", **facts)
+            if safe.get("permitted") is not True:
+                return record("LOCAL_MOTION_SAFETY_REJECTED", **facts)
+            permitted, interlock_reason = interlock.refresh() if interlock is not None else (False, "not_configured")
+            facts.update(interlock_permitted=permitted is True, interlock_reason=interlock_reason)
+            if permitted is not True:
+                return record("FORWARD_INTERLOCK_REJECTED", **facts)
+            if not dispatch_guard():
+                return record((getattr(dispatch_guard, "decision", {}) or {}).get("reason")
+                    or "UNKNOWN_FINAL_GUARD_FAILURE", **facts)
+            return record(None, **facts)
+
         try:
             if dispatch_guard is not None and dispatch_guard() is not True:
                 return dict(base, reason="marvin_motion_observation_stale_or_preempted")
+            if local_selection_validator is not None and not bypass_dispatch_guard():
+                veto = ((base.get("local_detour") or {}).get("accepted") is False
+                    or (base.get("forward_safety") or {}).get("permitted") is False)
+                return dict(base, reason="marvin_local_bypass_jit_veto",
+                    **({"pre_transport_jit_veto": pre_transport_jit_veto_evidence(
+                        bypass_sample, (base.get("local_detour") or {}).get("target_association"))}
+                       if veto and bypass_sample is not None else {}))
             self._emit_marvin_command_diagnostic(
-                "start", start_monotonic_seconds=time.monotonic(), linear_x=linear_speed,
+                "start", start_monotonic_seconds=time.monotonic(), linear_x=linear_speed, linear_y=0.0,
                 angular_z=0.0, duration=duration,
             )
             forward = self.robot.move_forward(
                 speed=linear_speed,
                 seconds=duration,
+                **({"dispatch_guard": bypass_dispatch_guard} if local_selection_validator is not None else {}),
             )
             self._emit_marvin_command_diagnostic(
                 "complete", completion_monotonic_seconds=time.monotonic(),
@@ -4452,6 +4855,27 @@ class BehaviorManager:
         forward_ok = bool(isinstance(forward, dict) and forward.get("ok") is True
                           and forward.get("executed") is True)
         if not forward_ok:
+            refusal = RobotBridgeClient.certified_pre_http_refusal(forward)
+            if (refusal is not None
+                    and refusal.get("gate") == "ForwardMotionInterlock.begin_positive_dispatch"
+                    and refusal["reason"] in {"stale", "stale_lidar", "not_fresh"}
+                    and forward.get("reason") in (None, refusal["reason"])):
+                return dict(base, decision="approach_forward", executed_primitive="forward",
+                    forward_result=forward, pre_dispatch_refusal=refusal, reason=refusal["reason"],
+                    transport_attempted=False, delivery_resolved=True, delivery_uncertain=False)
+            rejection = forward.get("dispatch_guard_rejection") if isinstance(forward, dict) else None
+            if (isinstance(rejection, dict) and forward.get("error") == "motion_dispatch_preempted"
+                    and forward.get("transport_attempted") is False and forward.get("delivery_uncertain") is False
+                    and forward.get("ok") is False and forward.get("forwarded") is False):
+                extra = {}
+                if (rejection.get("reason") in {"LOCAL_SELECTION_REJECTED", "LOCAL_MOTION_SAFETY_REJECTED"}
+                        or rejection.get("reason") == "FORWARD_INTERLOCK_REJECTED"
+                            and rejection.get("interlock_reason") == "front_blocked") and bypass_sample is not None:
+                    extra["pre_transport_jit_veto"] = pre_transport_jit_veto_evidence(
+                        bypass_sample, (base.get("local_detour") or {}).get("target_association"))
+                return dict(base, decision="approach_forward", executed_primitive="forward",
+                    forward_result=forward, dispatch_guard_rejection=rejection, **extra,
+                    reason="marvin_dispatch_guard_" + rejection["reason"].lower())
             return dict(base, decision="approach_forward", executed_primitive="forward",
                         forward_result=forward,
                         reason=(forward.get("reason", "marvin_single_approach_forward_failed")
@@ -4459,6 +4883,136 @@ class BehaviorManager:
         return dict(base, ok=True, decision="approach_forward", executed_primitive="forward",
                     motion_executed=True, forward_result=forward,
                     reason="marvin_single_approach_forward_complete")
+
+    def execute_guarded_marvin_lateral_step(self, *, expected_lidar_session,
+            linear_y, duration, dispatch_guard, selection_validator, planning_lidar_sequence=None):
+        """One pure lateral command through the existing Bridge health interlock."""
+        from marvin_local_obstacle_avoidance import (
+            LOCAL_AVOIDANCE_STRAFE_SPEED_MPS, LOCAL_AVOIDANCE_STRAFE_MAX_SECONDS)
+        base = {"ok": False, "motion_executed": False, "lateral_result": None}
+        if (type(linear_y) not in (int, float) or not math.isfinite(linear_y)
+                or abs(linear_y) != LOCAL_AVOIDANCE_STRAFE_SPEED_MPS
+                or type(duration) not in (int, float) or not math.isfinite(duration)
+                or not 0 < duration <= LOCAL_AVOIDANCE_STRAFE_MAX_SECONDS):
+            return dict(base, reason="marvin_lateral_parameters_invalid")
+        interlock = getattr(self.robot, "forward_interlock", None)
+        if interlock is None or not callable(getattr(self.robot, "move_lateral", None)):
+            return dict(base, reason="marvin_lateral_interlock_unavailable")
+        evidence = {}
+        veto_sample = None
+        last_facts = {}
+        requested_direction = "LEFT" if linear_y > 0 else "RIGHT"
+        requested_action = "STRAFE_" + requested_direction
+
+        def final_guard():
+            nonlocal veto_sample, last_facts
+            def record(reason):
+                decision = dict(getattr(dispatch_guard, "decision", {}) or {})
+                decision.update(last_facts)
+                decision.update(guard_stage="lateral_dispatch", reason=reason,
+                    evaluation_monotonic_seconds=time.monotonic())
+                final_guard.decision = decision
+                return reason is None
+            if not dispatch_guard():
+                evidence["reason"] = "marvin_motion_observation_stale_or_preempted"
+                return record((getattr(dispatch_guard, "decision", {}) or {}).get("reason")
+                    or "UNKNOWN_FINAL_GUARD_FAILURE")
+            try:
+                # A new evaluation must never certify a previous scan's refusal.
+                veto_sample = None
+                last_facts = {}
+                lidar = self.world_model.get_lidar_obstacles(expected_session=expected_lidar_session)
+                veto_sample = lidar
+                if getattr(self, "_marvin_shadow_capture_enabled", False) is True:
+                    self._capture_marvin_shadow_lidar_reference(lidar)
+                safe = evaluate_local_motion_safety(lidar, expected_session=expected_lidar_session,
+                    linear_y=linear_y, duration=duration, lateral_swept_footprint=True)
+                selection = selection_validator(lidar)
+                evidence.update(lateral_safety=safe, local_detour=selection,
+                    action_lidar_evidence={k: lidar.get(k) for k in (
+                        "producer_session", "acquisition_sequence", "source", "received_monotonic_seconds",
+                        "effective_age_seconds")})
+                last_facts = dict(producer_session=lidar.get("producer_session"),
+                    acquisition_sequence=lidar.get("acquisition_sequence"),
+                    requested_action_type=requested_action, requested_direction=requested_direction,
+                    final_selected_action_type=selection.get("action_type"),
+                    final_selected_direction=selection.get("direction"),
+                    planning_lidar_sequence=planning_lidar_sequence,
+                    final_jit_lidar_sequence=lidar.get("acquisition_sequence"),
+                    selection_rejection_class=self._marvin_selection_rejection_class(
+                        selection, requested_action, requested_direction),
+                    local_evaluation_monotonic_seconds=time.monotonic(),
+                    local_selection_accepted=selection.get("accepted") is True,
+                    local_selection_reason=selection.get("reason"),
+                    local_safety_permitted=safe.get("permitted") is True,
+                    local_safety_reason=safe.get("reason"), interlock_permitted=None, interlock_reason=None)
+                if "action_type" not in selection or not isinstance(selection.get("reason"), str):
+                    return record("UNKNOWN_FINAL_GUARD_FAILURE")
+                if not safe["permitted"] or not selection.get("accepted"):
+                    evidence["reason"] = "marvin_local_detour_jit_veto"
+                    return record("LOCAL_SELECTION_REJECTED" if selection.get("accepted") is not True
+                        else "LOCAL_MOTION_SAFETY_REJECTED")
+                permitted, reason = interlock.refresh()
+                last_facts.update(interlock_permitted=permitted is True, interlock_reason=reason)
+                if not permitted:
+                    evidence["reason"] = reason
+                    return record("FORWARD_INTERLOCK_REJECTED")
+            except Exception as exc:
+                evidence.update(reason="marvin_lateral_lidar_evaluation_failed", error=str(exc))
+                return record("UNKNOWN_FINAL_GUARD_FAILURE")
+            if not dispatch_guard():
+                return record((getattr(dispatch_guard, "decision", {}) or {}).get("reason")
+                    or "UNKNOWN_FINAL_GUARD_FAILURE")
+            return record(None)
+
+        if not final_guard():
+            if evidence.get("reason") == "marvin_local_detour_jit_veto":
+                return dict(base, **evidence,
+                    pre_transport_jit_veto=pre_transport_jit_veto_evidence(
+                        veto_sample, (evidence.get("local_detour") or {}).get("target_association")))
+            return dict(base, **evidence)
+        try:
+            self._emit_marvin_command_diagnostic("start", start_monotonic_seconds=time.monotonic(),
+                linear_x=0.0, linear_y=linear_y, angular_z=0.0, duration=duration)
+            result = self.robot.move_lateral(speed=linear_y, seconds=duration, dispatch_guard=final_guard)
+            self._emit_marvin_command_diagnostic("complete", completion_monotonic_seconds=time.monotonic(),
+                bridge_acknowledgement=result)
+        except Exception as exc:
+            return dict(base, **dict(evidence, reason="marvin_lateral_transport_failed", error=str(exc)))
+        rejection = result.get("dispatch_guard_rejection") if isinstance(result, dict) else None
+        if (isinstance(rejection, dict) and result.get("error") == "motion_dispatch_preempted"
+                and result.get("transport_attempted") is False and result.get("delivery_uncertain") is False
+                and result.get("ok") is False and result.get("forwarded") is False):
+            extra = {}
+            if (rejection.get("reason") in {"LOCAL_SELECTION_REJECTED", "LOCAL_MOTION_SAFETY_REJECTED"}
+                    or rejection.get("reason") == "FORWARD_INTERLOCK_REJECTED"
+                        and rejection.get("interlock_reason") == "front_blocked") and veto_sample is not None:
+                extra["pre_transport_jit_veto"] = pre_transport_jit_veto_evidence(
+                    veto_sample, (evidence.get("local_detour") or {}).get("target_association"))
+            return dict(dict(base, **evidence), lateral_result=result,
+                dispatch_guard_rejection=rejection, **extra,
+                reason="marvin_dispatch_guard_" + rejection["reason"].lower())
+        canonical = (isinstance(result, dict) and result.get("ok") is True
+            and result.get("action") == "motion" and result.get("mode") == "bounded"
+            and result.get("automatic_stop") is True and result.get("returned_immediately") is False
+            and result.get("linear_x") == 0 and result.get("angular_z") == 0
+            and result.get("linear_y") == linear_y and result.get("duration") == duration
+            and not result.get("error") and result.get("executed") is not False)
+        return dict(dict(base, **evidence), ok=canonical, motion_executed=canonical,
+            lateral_result=result, reason="marvin_lateral_step_complete" if canonical else
+                ((result.get("reason") or result.get("error") or "marvin_lateral_step_failed")
+                 if isinstance(result, dict) else "marvin_lateral_response_invalid"))
+
+    @staticmethod
+    def _marvin_selection_rejection_class(selection, requested_action, requested_direction):
+        """Explain only an explicit primitive switch; never infer missing selection."""
+        selected = selection.get("action_type")
+        primitives = {"STRAFE_LEFT", "STRAFE_RIGHT", "BYPASS_FORWARD"}
+        if (selection.get("accepted") is False and selected in primitives
+                and selection.get("direction") in {"LEFT", "RIGHT"}
+                and (selected != requested_action or selection["direction"] != requested_direction)):
+            return "LOCAL_SELECTION_CHANGED_AT_FINAL_JIT"
+        return None
 
     def execute_guarded_local_forward(self, *, expected_lidar_session, now=None):
         """Run the established single bounded forward primitive for local use.
@@ -5899,6 +6453,7 @@ class BehaviorManager:
                     source_frame_stamp_ns=observation.get("source_frame_stamp_ns"),
                     identity_source_frame_stamp_ns=observation.get("identity_source_frame_stamp_ns"),
                     motion_authorized_marvin_candidate=False,
+                    target_absence_confirmed=observation.get("target_absence_confirmed") is True,
                     reason=observation.get("reason", "Marvin was not found in the current camera frame."),
                 )
                 if isinstance(observation.get("opencv_tracker"), dict):
@@ -5907,6 +6462,8 @@ class BehaviorManager:
                     negative_preview["strict_tracker_episode"] = observation[
                         "strict_tracker_episode"
                     ]
+                if isinstance(observation.get("identity_selection"), dict):
+                    negative_preview["identity_selection"] = dict(observation["identity_selection"])
                 return negative_preview
             result = self._build_find_object_preview(
                 normalized_target,
@@ -5925,6 +6482,8 @@ class BehaviorManager:
                 "track_id", "tracker_source", "marvin_continuity",
                 "opencv_tracker", "identity_source_frame_stamp_ns",
                 "marvin_tracking_episode", "strict_tracker_episode",
+                "identity_selection", "coverage_candidate_bbox",
+                "semantic_gap_tracker_continuity",
             ):
                 if key in observation:
                     result[key] = observation[key]
@@ -6546,25 +7105,42 @@ class BehaviorManager:
             execution_guard()
         if require_fresh_gemini:
             self._emit_marvin_semantic_frame_diagnostic(frame)
-        identity = semantic_vision.select_marvin_candidate(frame, candidates)
+        selection = {
+            "identity_selection_path": "PROPOSAL",
+            "normal_proposal_count": len(proposal_candidates),
+            "normal_submitted_crop_count": len(candidates),
+            "coverage_recovery_attempted": False,
+            "coverage_candidate_count": 0,
+            "coverage_selected_index": None,
+            "coverage_selected_bbox": None,
+            "provisional_tracker_initialized": False,
+            "final_identity_rejection_reason": None,
+        }
+        try:
+            identity = semantic_vision.select_marvin_candidate(frame, candidates)
+        except ValueError as exc:
+            # Empty SDK output is unknown, not an explicit negative identity.
+            # Tagged safety/token-limit refusals, malformed output and transport errors
+            # never enter this narrow continuation path.
+            if require_fresh_gemini and str(exc) == "marvin_candidate_selection_response_empty":
+                return self._continue_marvin_tracker_through_empty_selection(
+                    frame, execution_guard=execution_guard,
+                )
+            if require_fresh_gemini:
+                self._clear_marvin_v2_tracker_episode()
+            raise
+        except Exception:
+            if require_fresh_gemini:
+                self._clear_marvin_v2_tracker_episode()
+            raise
         if execution_guard is not None:
             execution_guard()
         if not isinstance(identity, dict) or identity.get("confirmed") is not True:
-            if require_fresh_gemini:
-                self._clear_marvin_v2_tracker_episode()
-            # The source stamp identifies the camera observation, not the
-            # semantic result. Preserve it on a negative preview without
-            # promoting the candidate or granting any motion authority.
-            return {
-                "found": False,
-                "source_frame_stamp_ns": diagnostics.get(
-                    "latest_source_frame_stamp_ns"
-                ),
-                "identity_source_frame_stamp_ns": _valid_source_frame_stamp(
-                    getattr(frame, "source_frame_stamp_ns", None)
-                ),
-                "reason": "marvin_identity_not_confirmed",
-            }
+            return self._recover_marvin_coverage_identity(
+                frame, diagnostics, selection, execution_guard=execution_guard,
+            )
+        diagnostics["identity_selection"] = selection
+        selection["identity_selection_path"] = "PROPOSAL"
         identity_source = identity.get(
             "source", "gemini_marvin_candidate_selection",
         )
@@ -6591,7 +7167,7 @@ class BehaviorManager:
         yolo_candidate = candidates[selected_index]
         if require_fresh_gemini:
             self._emit_marvin_semantic_frame_diagnostic(frame, yolo_candidate)
-            return self._acquire_strict_v2_tracker_observation_from_candidate(
+            result = self._acquire_strict_v2_tracker_observation_from_candidate(
                 yolo_candidate, diagnostics,
                 identity_source=identity_source,
                 identity_source_frame_stamp_ns=identity_source_stamp,
@@ -6600,6 +7176,10 @@ class BehaviorManager:
                 action_frame_minimum_stamp_ns=identity_source_stamp,
                 action_frame_minimum_received_monotonic_seconds=time.monotonic(),
             )
+            result["identity_selection"] = selection
+            if result.get("found") is False:
+                selection["final_identity_rejection_reason"] = result.get("reason")
+            return result
         result = self._acquire_marvin_tracker_observation_from_candidate(
             yolo_candidate,
             diagnostics,
@@ -6615,7 +7195,213 @@ class BehaviorManager:
             self._set_marvin_preview_continuity(result)
         return result
 
+    def _recover_marvin_coverage_identity(
+        self, frame, diagnostics, selection, *, execution_guard,
+    ):
+        """One coverage selection on the same frame, then normal strict tracking.
+
+        Fixed boxes and semantic selection are only provisional seed evidence.
+        The existing episode association/newer camera/quality gates own identity.
+        """
+        selection["identity_selection_path"] = "NONE"
+        stamp = _valid_source_frame_stamp(getattr(frame, "source_frame_stamp_ns", None))
+        negative = {
+            "found": False,
+            "source_frame_stamp_ns": diagnostics.get("latest_source_frame_stamp_ns"),
+            "identity_source_frame_stamp_ns": stamp,
+            "reason": "marvin_identity_not_confirmed",
+            "identity_selection": selection,
+        }
+        recovery = getattr(self.semantic_vision, "select_marvin_coverage_candidate", None)
+        if stamp is None or not callable(recovery):
+            self._clear_marvin_v2_tracker_episode()
+            selection["final_identity_rejection_reason"] = "marvin_identity_not_confirmed"
+            return negative
+        if execution_guard is not None:
+            execution_guard()
+        try:
+            candidates = marvin_coverage_candidates(frame.width, frame.height, stamp)
+            selection["coverage_candidate_count"] = len(candidates)
+            selection["coverage_recovery_attempted"] = True
+            identity = recovery(frame, candidates)  # One call site, no retry.
+            if execution_guard is not None:
+                execution_guard()
+            if (not isinstance(identity, dict) or identity.get("confirmed") is not True
+                    or identity.get("source") != "gemini_marvin_candidate_selection"):
+                self._clear_marvin_v2_tracker_episode()
+                selection["final_identity_rejection_reason"] = "marvin_identity_not_confirmed"
+                # Only the validated full-coverage negative is absence. A
+                # missing/malformed identity result or unavailable selector is
+                # uncertainty and must not authorize lost-target searching.
+                negative["target_absence_confirmed"] = (
+                    isinstance(identity, dict) and identity.get("target") == "marvin"
+                    and identity.get("source") == "gemini_marvin_candidate_selection"
+                    and identity.get("confirmed") is False
+                    and type(identity.get("candidate_index")) is int
+                    and identity["candidate_index"] == -1)
+                return negative
+            index = identity.get("candidate_index")
+            if type(index) is not int or not 0 <= index < len(candidates):
+                raise ValueError("marvin_candidate_selection_index_invalid")
+            candidate = candidates[index]
+            selection.update(identity_selection_path="COVERAGE_RECOVERY",
+                             coverage_selected_index=index,
+                             coverage_selected_bbox=dict(candidate["bbox"]))
+            diagnostics["identity_selection"] = selection
+            result = self._acquire_strict_v2_tracker_observation_from_candidate(
+                candidate, diagnostics,
+                identity_source="gemini_marvin_candidate_selection",
+                identity_source_frame_stamp_ns=stamp,
+                execution_guard=execution_guard, frame=frame,
+                action_frame_minimum_stamp_ns=stamp,
+                action_frame_minimum_received_monotonic_seconds=time.monotonic(),
+            )
+            result["identity_selection"] = selection
+            if result.get("found") is False:
+                selection["final_identity_rejection_reason"] = result.get("reason")
+            elif (not self._marvin_v2_preview_is_verified(result)
+                    or type((result.get("opencv_tracker") or {}).get("quality"))
+                    not in (int, float)
+                    or result["opencv_tracker"]["quality"] < MarvinLocalTracker.MIN_MATCH_QUALITY):
+                raise ValueError("marvin_coverage_tracker_unverified")
+            return result
+        except _SemanticPreempted:
+            self._clear_marvin_v2_tracker_episode()
+            raise
+        except Exception as exc:
+            self._clear_marvin_v2_tracker_episode()
+            reason = ("find_marvin_post_semantic_tracker_refresh_failed"
+                      if isinstance(exc, _MarvinLocalTrackerConfirmationRequired)
+                      else "marvin_coverage_identity_failed")
+            negative["reason"] = reason
+            selection["final_identity_rejection_reason"] = reason
+            return negative
+
     MARVIN_V2_TRACKER_ASSOCIATION_MIN_IOU = 0.70
+
+    def _marvin_semantic_gap_episode_is_current(self, episode):
+        if not isinstance(episode, dict):
+            return False
+        tracker = episode.get("last_tracker_diagnostics") or {}
+        receipt = episode.get("last_tracker_received_monotonic_seconds")
+        identity = episode.get("identity_source_frame_stamp_ns")
+        stamp = episode.get("last_tracker_source_frame_stamp_ns")
+        quality, threshold = tracker.get("quality"), tracker.get("threshold")
+        return bool(
+            episode.get("identity_source") == "gemini_marvin_candidate_selection"
+            and episode.get("marvin_tracker") is not None
+            and not episode.get("post_action_pending")
+            and not episode.get("semantic_gap_used")
+            and not episode.get("semantic_gap_in_progress")
+            and type(identity) is int and type(stamp) is int and identity < stamp
+            and tracker.get("source_frame_stamp_ns") == stamp
+            and tracker.get("active") is True and tracker.get("matched") is True
+            and type(quality) in (int, float) and math.isfinite(quality)
+            and type(threshold) in (int, float) and math.isfinite(threshold)
+            and quality >= max(threshold, MarvinLocalTracker.MIN_MATCH_QUALITY)
+            and type(receipt) in (int, float) and math.isfinite(receipt)
+            and 0 <= time.monotonic() - receipt <= self.TARGET_MAX_AGE_SECONDS
+        )
+
+    def prepare_find_marvin_tracker_handoff(self):
+        """Retain only a recent strict episode; this grants no motion authority."""
+        with self._marvin_v2_tracker_episode_lock:
+            if not self._marvin_semantic_gap_episode_is_current(self._marvin_v2_tracker_episode):
+                self._marvin_v2_tracker_episode = None
+
+    def _continue_marvin_tracker_through_empty_selection(self, frame, *, execution_guard):
+        """One empty response may bridge the same tracker on two newer frames.
+
+        The entire hiatus is bounded by the existing 3 s target freshness
+        window. No reseeding, proposal switching or semantic retry occurs.
+        """
+        negative = {"found": False, "reason": "marvin_empty_selection_reacquisition_required"}
+        with self._marvin_v2_tracker_episode_lock:
+            current = self._marvin_v2_tracker_episode
+            if not self._marvin_semantic_gap_episode_is_current(current):
+                self._marvin_v2_tracker_episode = None
+                return negative
+            episode = dict(current)
+            current["semantic_gap_in_progress"] = True
+        tracker = episode["marvin_tracker"]
+        previous_stamp = episode["last_tracker_source_frame_stamp_ns"]
+        empty_stamp = _valid_source_frame_stamp(getattr(frame, "source_frame_stamp_ns", None))
+        diagnostics = {}
+        try:
+            if empty_stamp is None or empty_stamp <= previous_stamp:
+                raise ValueError("empty_selection_camera_not_newer")
+            boundary = time.monotonic()
+            deadline = episode["last_tracker_received_monotonic_seconds"] + self.TARGET_MAX_AGE_SECONDS
+            floor = max(previous_stamp, empty_stamp)
+
+            def fresh_frame():
+                nonlocal floor
+                fresh = self._fetch_strict_v2_frame_after(
+                    floor, execution_guard=execution_guard,
+                    minimum_received_monotonic_seconds=boundary, deadline=deadline,
+                )
+                floor = fresh.source_frame_stamp_ns
+                return fresh
+
+            confirmed = self._confirm_marvin_local_tracker_frames(
+                tracker, minimum_timestamp=episode.get("last_tracker_received_at"),
+                minimum_source_frame_stamp_ns=previous_stamp, fetch_frame=fresh_frame,
+                check_current=execution_guard, diagnostics=diagnostics,
+            )
+            if (confirmed is None or time.monotonic() > deadline
+                    or len(diagnostics.get("frames", [])) < self.MARVIN_LOCAL_TRACKER_MIN_SUPPORT):
+                raise ValueError("empty_selection_tracker_continuity_lost")
+            boxes = [episode["tracker_bbox"]]
+            for sample in diagnostics["frames"]:
+                opencv = sample.get("opencv_tracker") or {}
+                quality, threshold = opencv.get("quality"), opencv.get("threshold")
+                receipt = opencv.get("received_monotonic_seconds")
+                if (opencv.get("active") is not True or opencv.get("matched") is not True
+                        or type(quality) not in (int, float) or not math.isfinite(quality)
+                        or type(threshold) not in (int, float) or not math.isfinite(threshold)
+                        or quality < max(threshold, MarvinLocalTracker.MIN_MATCH_QUALITY)
+                        or type(receipt) not in (int, float) or not math.isfinite(receipt)
+                        or not boundary <= receipt <= time.monotonic()
+                        or time.monotonic() - receipt > 1.0):
+                    raise ValueError("empty_selection_tracker_evidence_invalid")
+                boxes.append(opencv["bbox"])
+            iou = min(self._target_bbox_iou({"bbox": a}, {"bbox": b})
+                      for a, b in zip(boxes, boxes[1:]))
+            if iou < self.MARVIN_V2_TRACKER_ASSOCIATION_MIN_IOU:
+                raise ValueError("empty_selection_tracker_identity_discontinuity")
+            opencv = confirmed["opencv_tracker"]
+            gap = {"previous_tracker_source_frame_stamp_ns": previous_stamp,
+                   "empty_selection_source_frame_stamp_ns": empty_stamp,
+                   "elapsed_since_previous_tracker_seconds": time.monotonic() - episode["last_tracker_received_monotonic_seconds"],
+                   "minimum_tracker_iou": iou, "empty_response_count": 1,
+                   "semantic_refresh_required": True}
+            confirmed.update(identity_confirmed=True, identity_source="marvin_locked_tracker_continuity",
+                identity_source_frame_stamp_ns=episode["identity_source_frame_stamp_ns"],
+                motion_authorized_marvin_candidate=True, source_frame_stamp_ns=opencv["source_frame_stamp_ns"],
+                semantic_gap_tracker_continuity=gap,
+                marvin_tracking_episode={"episode_id": episode["episode_id"], "state": "SEMANTIC_GAP_TRACKED"},
+                strict_tracker_episode=self._strict_v2_tracker_diagnostic(
+                    active=True, continued=True, initialized=False, accepted=True, iou=iou,
+                    reason="empty_selection_tracker_continuity_matched"))
+            if execution_guard is not None:
+                execution_guard()
+            with self._marvin_v2_tracker_episode_lock:
+                if self._marvin_v2_tracker_episode is not current:
+                    return negative  # Never resurrect a cleared/replaced episode.
+                episode.update(tracker_bbox=dict(opencv["bbox"]), last_tracker_diagnostics=dict(opencv),
+                    last_tracker_source_frame_stamp_ns=opencv["source_frame_stamp_ns"],
+                    last_tracker_received_at=confirmed["source_timestamp"],
+                    last_tracker_received_monotonic_seconds=confirmed["received_monotonic_seconds"],
+                    semantic_gap_used=True, semantic_gap_in_progress=False)
+                self._marvin_v2_tracker_episode = episode
+            return confirmed
+        except _SemanticPreempted:
+            self._clear_marvin_v2_tracker_episode()
+            raise
+        except Exception as exc:
+            negative["continuity_failure"] = str(exc)
+            self._clear_marvin_v2_tracker_episode()
+            return negative
 
     def _clear_marvin_v2_tracker_episode(self):
         with self._marvin_v2_tracker_episode_lock:
@@ -6763,6 +7549,7 @@ class BehaviorManager:
                 last_tracker_received_monotonic_seconds=result.get("received_monotonic_seconds"),
                 identity_source=identity_source,
                 identity_source_frame_stamp_ns=identity_source_frame_stamp_ns,
+                semantic_gap_used=False,
                 episode_id=(episode.get("episode_id") or
                             "marvin-v2-" + str(identity_source_frame_stamp_ns)),
             )
@@ -6837,7 +7624,11 @@ class BehaviorManager:
                 "reason": "matched" if bbox is not None else "frame_unavailable",
             }
         diagnostic = dict(diagnostic) if isinstance(diagnostic, dict) else {}
+        size_diagnostics = getattr(tracker, "target_size_diagnostics", None)
+        if callable(size_diagnostics):
+            diagnostic.update(size_diagnostics())
         diagnostic["active"] = True
+        diagnostic.setdefault("target_extent_verified", getattr(tracker, "_marvin_target_extent_verified", False) is True)
         diagnostic["matched"] = bbox is not None
         diagnostic["bbox"] = dict(bbox) if isinstance(bbox, dict) else None
         diagnostic["image_width"] = getattr(
@@ -6937,6 +7728,15 @@ class BehaviorManager:
             episode["marvin_tracker"] = self.marvin_local_tracker_factory(
                 frame, tracker_seed_bbox,
             )
+            episode["marvin_tracker"]._marvin_target_extent_verified = (
+                tracker_seed_bbox == yolo_bbox
+                and yolo_candidate.get("geometry_source") != "deterministic_coverage")
+            enable_size = getattr(episode["marvin_tracker"], "enable_target_size_tracking", None)
+            if callable(enable_size) and yolo_candidate.get("geometry_source") != "deterministic_coverage":
+                enable_size(yolo_bbox)
+            selection = diagnostics.get("identity_selection")
+            if isinstance(selection, dict):
+                selection["provisional_tracker_initialized"] = True
         else:
             episode["marvin_tracker"] = existing_tracker
         current_frame_floor = minimum_source_frame_stamp_ns
@@ -7028,6 +7828,13 @@ class BehaviorManager:
             opencv_tracker=confirmed.get("opencv_tracker"),
             **tracker_metadata,
         )
+        if isinstance(diagnostics.get("identity_selection"), dict):
+            result["identity_selection"] = dict(diagnostics["identity_selection"])
+        if yolo_candidate.get("geometry_source") == "deterministic_coverage":
+            result.update(geometry_source="deterministic_coverage",
+                          coverage_candidate_bbox=yolo_bbox,
+                          yolo_seed_bbox=None,
+                          tracker_seed_source="bounded_coverage_candidate_expansion")
         if require_fresh_gemini:
             tracker = result.get("opencv_tracker")
             tracker = tracker if isinstance(tracker, dict) else {}
@@ -7232,6 +8039,11 @@ class BehaviorManager:
         x1, y1, x2, y2 = values
         width = x2 - x1
         height = y2 - y1
+        # A legitimate already-wide seed must retain its actual extent rather
+        # than grow a padded envelope into false arrival evidence. Existing
+        # trackers are never resized or reset to make the threshold pass.
+        if width >= cls.MARVIN_TRACKER_UNPADDED_WIDTH_FRACTION * image_width:
+            return dict(zip(("x1", "y1", "x2", "y2"), (x1, y1, x2, y2)))
         horizontal_margin = width * cls.MARVIN_TRACKER_HORIZONTAL_PADDING_FRACTION
         vertical_margin = height * cls.MARVIN_TRACKER_VERTICAL_PADDING_FRACTION
         expanded = {

@@ -1,0 +1,149 @@
+{
+  "mission": "mission-a0077700",
+  "source_result_sha256": "8e0ad7566c95ef81be2cdcfd0df692d2d4a181a6ed47ee505594d28bb0af24b7",
+  "FORWARD": [
+    {
+      "action": 17,
+      "next_action": 18,
+      "STOP_ack_ns": 159074467558162,
+      "START_ns": 159076269682511,
+      "camera_span_seconds": 1.5129047720110975
+    },
+    {
+      "action": 18,
+      "next_action": 19,
+      "STOP_ack_ns": 159077283307262,
+      "START_ns": 159078482183671,
+      "camera_span_seconds": 0.7633148129680194
+    },
+    {
+      "action": 19,
+      "next_action": 20,
+      "STOP_ack_ns": 159079503238107,
+      "START_ns": 159080613030386,
+      "camera_span_seconds": 0.7305624739965424
+    },
+    {
+      "action": 20,
+      "next_action": 21,
+      "STOP_ack_ns": 159081617680979,
+      "START_ns": 159082672656152,
+      "camera_span_seconds": 0.8097620590124279
+    },
+    {
+      "action": 21,
+      "next_action": 22,
+      "STOP_ack_ns": 159083687540881,
+      "START_ns": 159085563635744,
+      "camera_span_seconds": 1.1676549480180256
+    },
+    {
+      "action": 22,
+      "next_action": 23,
+      "STOP_ack_ns": 159086584671939,
+      "START_ns": 159087506555980,
+      "camera_span_seconds": 0.624284252000507
+    }
+  ],
+  "SEARCH": [
+    {
+      "action": 1,
+      "next_action": 2,
+      "STOP_ack_ns": 159042186729418,
+      "START_ns": 159043046260454,
+      "camera_span_seconds": 0.662217885022983
+    },
+    {
+      "action": 2,
+      "next_action": 3,
+      "STOP_ack_ns": 159044067669466,
+      "START_ns": 159044978971599,
+      "camera_span_seconds": 0.6201121970079839
+    },
+    {
+      "action": 3,
+      "next_action": 4,
+      "STOP_ack_ns": 159046004179905,
+      "START_ns": 159046884887715,
+      "camera_span_seconds": 0.5569373660255224
+    },
+    {
+      "action": 4,
+      "next_action": 5,
+      "STOP_ack_ns": 159047902675194,
+      "START_ns": 159048807484233,
+      "camera_span_seconds": 0.5963212400092743
+    },
+    {
+      "action": 5,
+      "next_action": 6,
+      "STOP_ack_ns": 159049822650070,
+      "START_ns": 159050801730795,
+      "camera_span_seconds": 0.6087225449737161
+    },
+    {
+      "action": 6,
+      "next_action": 7,
+      "STOP_ack_ns": 159051808173552,
+      "START_ns": 159053007260818,
+      "camera_span_seconds": 0.8244026269530877
+    },
+    {
+      "action": 7,
+      "next_action": 8,
+      "STOP_ack_ns": 159054017647422,
+      "START_ns": 159055005388619,
+      "camera_span_seconds": 0.6473660899791867
+    },
+    {
+      "action": 8,
+      "next_action": 9,
+      "STOP_ack_ns": 159056027968297,
+      "START_ns": 159057007279264,
+      "camera_span_seconds": 0.6630904810153879
+    },
+    {
+      "action": 9,
+      "next_action": 10,
+      "STOP_ack_ns": 159058023130946,
+      "START_ns": 159058932184201,
+      "camera_span_seconds": 0.5697400710196234
+    },
+    {
+      "action": 10,
+      "next_action": 11,
+      "STOP_ack_ns": 159059962591983,
+      "START_ns": 159060870568813,
+      "camera_span_seconds": 0.6219983409973793
+    },
+    {
+      "action": 11,
+      "next_action": 12,
+      "STOP_ack_ns": 159061882597686,
+      "START_ns": 159063015735233,
+      "camera_span_seconds": 0.6515107409795746
+    },
+    {
+      "action": 12,
+      "next_action": 13,
+      "STOP_ack_ns": 159064032624339,
+      "START_ns": 159065496632732,
+      "camera_span_seconds": 0.8316362060140818
+    },
+    {
+      "action": 13,
+      "next_action": 14,
+      "STOP_ack_ns": 159066533759264,
+      "START_ns": 159067741479725,
+      "camera_span_seconds": 0.6227664250181988
+    },
+    {
+      "action": 14,
+      "next_action": 15,
+      "STOP_ack_ns": 159068753670727,
+      "START_ns": 159069795016288,
+      "camera_span_seconds": 0.6240830869646743
+    }
+  ],
+  "limitations": "Earlier unretained frames and per-fetch/detector durations unavailable. These are actual aggregate intervals,not proof that earlier fresh evidence existed."
+}

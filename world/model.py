@@ -18,6 +18,56 @@ def now_iso():
     return datetime.utcnow().isoformat() + "Z"
 
 
+def _cooperative_history_event(event):
+    """Keep current cooperative state authoritative; bound duplicate history.
+
+    Repeated native/camera/STOP snapshots belong to current state and the
+    existing mission evidence ledger, not every robot_state_updated event.
+    Normalize legacy history too, so a prior large event cannot stall renewal.
+    """
+    if not isinstance(event, dict) or event.get("type") != "robot_state_updated":
+        return event
+    data = event.get("data")
+    if not isinstance(data, dict) or not isinstance(data.get("updates"), dict):
+        return event
+    updates = data["updates"]
+    state = updates.get("cooperative_find_marvin")
+    if not isinstance(state, dict) or state.get("history_summary") is True:
+        return event
+    def fields(value, keys):
+        if not isinstance(value, dict):
+            return {}
+        return {k: (v[:256] if isinstance(v, str) else v)
+                for k in keys if k in value
+                and (v := value[k]) is not None and type(v) in (bool, int, float, str)}
+    summary = fields(state, ("parent_mission_id", "generation", "state", "coordination_mode",
+        "leader", "follower", "reason", "follower_homing_enabled"))
+    summary["history_summary"] = True  # Never a full STOP/arrival certificate.
+    results = state.get("results") if isinstance(state.get("results"), dict) else {}
+    summary["results"] = {robot: fields(results.get(robot),
+        ("mission_id", "state", "ok", "reason", "completion_kind", "actions_executed"))
+        for robot in ("mayday", "jackie")}
+    audio = state.get("acoustic") if isinstance(state.get("acoustic"), dict) else {}
+    summary["acoustic"] = fields(audio, ("request_id", "status", "reason", "beacon_playback_verified"))
+    summary["acoustic"]["beacon"] = fields(audio.get("beacon"),
+        ("status", "reason", "playback_confirmed", "audibility_verified"))
+    diagnostics = state.get("control_diagnostics") if isinstance(state.get("control_diagnostics"), dict) else {}
+    summary["first_failures"] = {}
+    for key in ("first_cooperative_cancellation", "first_cooperative_stop_failure",
+                "first_acoustic_permit_failure", "first_camera_timeout"):
+        failure = diagnostics.get(key) or {}
+        if not isinstance(failure, dict):
+            continue
+        metadata = failure.get("metadata") if isinstance(failure.get("metadata"), dict) else {}
+        retained = fields(metadata, ("event_id", "utc", "monotonic_seconds", "component",
+            "caller", "reason_code", "requested_action", "robot_scope", "failed_predicate"))
+        retained["detail"] = fields(metadata.get("detail"),
+            ("failed_predicate", "accepted", "outcome", "auth_age_seconds", "exception_type"))
+        if failure:
+            summary["first_failures"][key] = dict(kind=failure.get("kind"), metadata=retained)
+    return dict(event, data=dict(data, updates=dict(updates, cooperative_find_marvin=summary)))
+
+
 @dataclass
 class EntityObservation:
     timestamp: str
@@ -141,6 +191,7 @@ class WorldModel:
             "data": data,
         }
 
+        event = _cooperative_history_event(event)
         with self._thread_lock:
             self.recent_events.append(event)
             self.recent_events = self.recent_events[-100:]
@@ -847,12 +898,9 @@ class WorldModel:
                         )
                     )
 
-                    merged_events = (
-                        disk_events
-                        + copy.deepcopy(
-                            self._pending_events
-                        )
-                    )[-100:]
+                    merged_events = [_cooperative_history_event(event) for event in (
+                        disk_events + self._pending_events
+                    )[-100:]]
 
                     merged_data = {
                         "robot_state": merged_robot_state,
@@ -1194,11 +1242,9 @@ class WorldModel:
                     temporary_file.name
                 )
 
-                json.dump(
-                    data,
-                    temporary_file,
-                    indent=2,
-                )
+                # Encode once with the C JSON encoder; keep the same synchronous
+                # flush/fsync/atomic-replace barrier and all persisted values.
+                temporary_file.write(json.dumps(data, separators=(",", ":")))
 
                 temporary_file.flush()
                 os.fsync(
@@ -1238,12 +1284,8 @@ class WorldModel:
             )
         )
 
-        self.recent_events = list(
-            data.get(
-                "recent_events",
-                [],
-            )
-        )[-100:]
+        self.recent_events = [_cooperative_history_event(event) for event in
+            data.get("recent_events", [])[-100:]]
 
         self.entities = {
             entity_id: WorldEntity.from_dict(

@@ -1,0 +1,211 @@
+JACKIE FIND MARVIN — STATIONARY READINESS CORRECTIONS
+Updated 2026-10-31T02:13:27.349735+00:00
+
+DECISION: NO-GO for a physical Find Marvin mission at the requested speeds.
+Stationary camera reference: PASS, deployed and active.
+Guarded current-owner STOP/SYNC/zero: PASS.
+Runtime calibration and ownership blockers: CLEARED.
+Remaining admission/commissioning gates remain CLOSED as required.
+No nonzero command, START, HEARTBEAT, physical motion test or mission submission.
+
+1. CAMERA CALIBRATION AND IDENTITY
+Jackie actual hotspot IPv4 192.168.137.95, hostname jackie, domain43.
+Actual native640x480 camera frames attest robot_idjackie/domain43/session.
+Operator initially replied "Marvin has been placed". This was not assumed to
+establish measurements. A follow-up explicitly confirmed ruler-measured30.5cm
+camera-lens-to-marker-plane distance,80mm outer black marker square and safe
+body/feet clearance: "All three confirmed". Confirmation saved separately.
+No robot repositioning or movement was commanded for calibration.
+
+Captured24 fresh unique-source frames,19 valid36h11 ID0 detections;5 ID0-absent
+outputs in the visibly dark scene. All valid corners remain within the frame.
+The19 successful detections use19 distinct original camera stamps; no archived
+image was relabeled as fresh. Native JPEGs and detection metadata retained.
+Reference measurements(min/median/max),pixels:
+ width158.7486 /159.4136 /159.8705
+ height158.4621 /159.2848 /159.6683
+ area25278.4509 /25368.5953 /25464.4232 square pixels
+ center_x317.7153 /318.5283 /319.0810 versus image center320
+ center_y188.3856 /188.9689 /189.6010
+Horizontal alignment was within2.285pixels (0.357% image width) of center.
+Vertical offset is recorded, not silently adjusted or interpreted as range.
+
+Jackie-specific stationary apparent-size criteria deployed:
+ minimum_width_pixels=158.7
+ minimum_height_pixels=158.4
+ minimum_area_pixels_squared=25278
+These are the lower measured valid corner dimensions, rounded downward only
+by0.1pixel /1square pixel. All19 valid reference frames satisfy all3 criteria.
+No arbitrary speed compensation or Mayday arrival tolerance was copied.
+
+This is an operator-measured stationary camera-size reference, NOT a derived
+metric distance for future frames. Metric camera intrinsics/distortion/base
+transform/uncertainty remain unverified; metric pose correctly remains invalid.
+Physical braking distance or achieved body standoff at0.15m/s is not certified.
+
+2. COMPATIBILITY WITH MAYDAY / DIRECTION / LOSS / ARRIVAL
+Mayday historical305mm reference medians165.5789x164.7441pixels; Jackie is
+about3.7% narrower/3.3% shorter in this capture. This supports a robot-specific
+empirical reference, not proof of a different panel/lens or precise metrology.
+Mayday active135x130/17500 thresholds include later Mayday stopped-approach
+experience and are NOT generic camera geometry. Neither those thresholds nor
+Mayday intrinsics/extrinsics were transferred to Jackie. Mayday reference file,
+configuration entry, controller, source behavior and speed policy unchanged.
+
+The existing image convention is shared: horizontal_error=center_x-width/2;
+negative is image LEFT -> positive ROS angular_z, positive is RIGHT -> negative
+angular_z. Native positive LEFT direction has prior Jackie physical evidence.
+No right-turn or alignment movement test was performed here. The actual
+reference is already inside the existing centered image band128..512.
+
+The existing detector/observer requires unique current36h11 ID0; other IDs,
+duplicates, stale/ambiguous/clipped frames do not establish authority. Reacquisition
+requires advancing current decoded support; loss is not converted into a cached
+bearing/arrival or blind forward command. Five actual decoding misses remain
+invalid. Focused fake-client tests verify loss/reacquisition, guard cancellation,
+source-floor/deadline preservation and arrival rejection on bad support.
+
+Approach/arrival uses all3 apparent-size criteria on actual ID0 corner quads,
+current centered support and the existing post-STOP multi-observation confirmation.
+Native STOP acknowledgment, current zero/owner and the existing action lease must
+pass. SAFE_APPROACH_COMPLETE remains distinct from physical ARRIVED. The
+stationary reference does not certify stopping performance at target speed.
+Previous roughly53px ID0 observations do not satisfy the new159px-scale size
+goal; no metric distance was inferred from that apparent-size comparison.
+
+3. NATIVE GUARDED OWNERSHIP
+First existing Jackie POST/stop produced native gait-zero but left the native
+owner epoch empty after boot. This alone did NOT clear the ownership gate.
+Then reused the previously deployed zero-only commissioning procedure, reduced
+to the required operations. A temporary diagnostic node on43 observed the sole
+expected Bridge publisher/controller; it only published one fresh all-zero SYNC
+using the existing Bridge's actual host/session/epoch, never a new owner.
+Packets in the bounded procedure: EMERGENCY STOP -> SYNC -> EMERGENCY STOP.
+All velocities/generation/sequence/start/deadline fields in the SYNC are0.
+No expired-packet experiment, /motion request, START or HEARTBEAT was sent.
+The temporary diagnostic publisher was removed in cleanup. Final graph again
+has only robot_bridge_publisher for guarded_command/cmd_vel and the expected
+quadruped_controller_node for guarded status. No persistent ROS node added.
+Native acknowledgment confirms available,inactive,gait_zero,all axes0,no pending,
+no quarantine; motion admissionDISABLED. Fresh Runtime ownership gate now passes.
+Controller session: 4fb4f069-e80c-4afe-8d42-1970a28db8a1
+Existing Bridge epoch: e5e886c5-17dd-47d5-b6c7-0072b072134c
+Final native operation4 accepted, generation0, sequence0.
+
+Mayday was independently read before/after. Its native controller-session,
+Bridge epoch,generation,sequence,last-operation/request and velocities remained
+unchanged. No Mayday control POST or synchronization was sent. Both current
+camera graph domains remain42/43; no domain bridge or command topic exposed.
+
+4. MOVEMENT READINESS — EXACT LIMITS AND EVIDENCE
+Loaded native controller library SHA256 is IDENTICAL on both robots:
+465d075c4a5a5a8fea3c5ea3e27426a544411ba59b5152b6e413aa9ae0ec2d92
+Both Bridge caps: |linear_x|<=0.50m/s,|angular_z|<=1.00rad/s,duration<=2.00s.
+HeartbeatCommands.execute AST hash identical:
+7dd4e7073197cbe56c7c2def630bb42a8c5d659a1fa8779fd463a68eea4c39ae
+Supervised Find Marvin handling accepts SEARCH0.80/0.60,ALIGNMENT+/-0.40 with
+its existing<=0.50s bound and FORWARD0.15 with its existing bounded context.
+Native immutable deadlines,250ms receipt/watchdog,lease,STOP and ownership
+semantics are unchanged. Command acceptance is not physical commissioning.
+
+Retained physical evidence reviewed, without rerunning motion:
+- jackie-forward-locomotion-20261030T133718Z/REPORT.txt:
+  nominal0.05m/s for0.50s; operator confirmed slight forward translation and stop.
+  Actual displacement/rate were not measured. This is not evidence for0.15m/s.
+- jackie-one-second-left-turn-20261030T141418Z/REPORT.txt:
+  nominal+0.40rad/s for1s; operator confirmed LEFT and stationary end state.
+  Native active/completion/deadline/STOP passed; sustained physical rotation
+  throughout the second and achieved angular rate were not confirmed.
+- Guarded stationary commissioning and domain-isolation evidence reviewed.
+No code/parameter tuning or new investigation of brief-turn duration was made.
+
+Speed assessment:
+ SEARCH initial0.80: code/native protocol supported; physical commissioning MISSING.
+ SEARCH subsequent0.60: supported; physical commissioning MISSING.
+ ALIGNMENT0.40: physical LEFT direction observed at nominal0.40; actual rate and
+ sustained behavior remain unmeasured, so this is not full mission certification.
+ FORWARD0.15: supported; only nominal0.05 forward movement physically demonstrated.
+The mission-critical limitation is unverified physical progress/stopping behavior
+at the requested SEARCH/forward speeds, not an established command-cap bug.
+No solo_commissioned=true flag or commissioning reference was invented.
+
+5. EXISTING MISSION INTEGRATION
+Existing single Cognitive Runtime, MissionManager, provider and WorldModel reused.
+Jackie-only branch retains robot_idjackie/domain43, her own Bridge/camera/observer,
+child lease and source floors; Mayday behavior stays on the existing parent path.
+Readiness/mission routing, ID0 target selection, state transitions, target loss,
+reacquisition, arrival, independent STOP JACKIE/STOP BOTH cancellation, busy/stale
+native ownership and delayed-callback rejection were verified with fake clients.
+No live mission or live STOP BOTH (which would touch Mayday) was used as a test.
+Cooperative follower homing remains disabled. No second Runtime was introduced.
+
+After deployment, actual Runtime readiness has exactly these remaining reasons:
+- jackie: Jackie guarded motion admission is DISABLED or unverified
+- jackie: Jackie supervised Find Marvin commissioning at baseline speeds not verified
+These are intentional fail-closed gates. Admission remainsDISABLED under the
+current task, independently of future execution authorization. The full target-
+speed commissioning requirement cannot be satisfied without physical evidence;
+additional motion tests are expressly excluded from this task.
+
+6. DEPLOYMENT / TESTS / REVISIONS
+Only production file changed:
+/home/tkieg/robot_services/cognitive_deployed/config/find_marvin_robots.json
+Only Jackie.apriltag_calibration changed. Mayday entry, both resource bindings,
+solo_commissioned=false and commissioning_reference=null are unchanged.
+Existing protected Runtime compatibility URLs192.168.68.142/.101 remain LOCAL
+aliases routed to hotspot clients by the already-running relay, not claims of
+NETGEAR fallback. Capture attested the actual Jackie hotspot source. Calibration
+binds to her existing Runtime camera resource and also records actual capture URL.
+
+Config SHA256 before:
+274e6bcac470f1196a880ea5ea7171e964e5b5a3e77d8350caae7a02027f3aec
+Config SHA256 after:
+739184f9926cbaa32f2eb83095344c2780a6d1a0ec15e674a5abc71cde1042c9
+Byte-for-byte config rollback: /home/tkieg/mayday_acceptance_runs/jackie-readiness-20261031/rollback/find_marvin_robots.json
+Exact reviewable diff: calibration-deployment.diff
+No production Python, Bridge, native, ROS/DDS, network, LCD, UI or audio source
+changed. Runtime source HEAD remainsf124151ea67f55d04ee7c011658860be8a7628d6.
+Isolated worktree: /home/tkieg/robot_services/cognitive-jackie-readiness-20261031
+131 focused tests PASS in9.35s using the deployed OpenCV5.0 dependency set.
+Tests include the native reference, robot-binding negatives, kept-closed gates,
+source-scoped routing, STOP/cancellation races, real detector fixtures, target
+loss/reacquisition and visual arrival. All transport clients are fakes; sockets,
+subprocesses and robot access forbidden by the inherited offline fixture.
+Initial system OpenCV4.5.4 lacked DetectorParameters and caused environment
+failures; that log was retained, no production code weakened to accommodate it.
+The rerun used existing deployed OpenCV5.0, with no installation or upgrade.
+
+One authorized maintenance restart of mayday-cognitive-runtime.service to reload
+its cached fleet calibration data, after confirming IDLE/no active or queued
+mission, stationary native status and disabled Jackie admission. This was
+activation of the validated data change, not a restart for test execution.
+Started2026-10-31T02:09:30Z; Runtime PID9750->827545,active.
+Voice/dashboard PID725113 and vision PID434 unchanged; no robot service restart.
+Mayday native ownership state remained unchanged across this restart.
+No rollback required. All protected source/Mayday-reference/audio/UI hashes pass.
+
+7. FINAL LIVE CHECK / REMAINING ITEMS
+Mayday192.168.137.20/domain42 and Jackie192.168.137.95/domain43 both have LIVE
+HTTP status,camera and LiDAR in final checks. Actual distinct camera provenance
+retained. Working hotspot, prior audio renewal and camera/LiDAR display fixes
+remain intact. Prior intermittent1-second source timeouts were not redesigned
+or masked by this calibration task; uninterrupted feed status remains a limit
+from the prior operations report. Current Runtime IDLE,active_missionnull,queue0.
+Stationary calibration lighting produced5 misses in24 frames; improve scene
+illumination before relying on sustained target visibility in a future mission.
+No physical body-speed/stopping calibration is claimed from this camera capture.
+
+Next required scope is separately authorized, bounded physical commissioning
+of the requested mission-speed behavior and stopping/progress evidence, with
+existing native safety/STOP/ownership intact. That is NOT performed or authorized
+by this task. Until evidence supports commissioning and execution admission is
+separately authorized, the real Jackie Find Marvin button remains blocked.
+
+Evidence: operator-reference-confirmation.json,24 reference-frame JPEGs,
+stationary-reference-observations.json,jackie-apriltag-reference.json,
+zero-only-current-owner.py / zero-only-current-owner-result.json,
+guarded-stop-result.json,131-case focused-tests.txt,native-limits.json files,
+calibration-deployment-journal.json,protected-hashes-before.json,
+final-verification.json,rollback/,runtime-config-before.json.
+
+JACKIE FIND MARVIN READINESS — NO-GO.

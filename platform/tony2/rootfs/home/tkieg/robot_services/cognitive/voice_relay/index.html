@@ -1,0 +1,3552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Mini Pupper 2 Operator Console</title>
+    <script src="/operator_console.js"></script>
+    <script src="/marvin_tracking.js"></script>
+    <script src="/dual_robot_sensors.js" defer></script>
+    <link rel="stylesheet" href="/dual_robot_sensors.css?v=paired-sensor-rows-20261121">
+    <script src="/sound_direction.js" defer></script>
+    <script src="/spoken_exchange.js" defer></script>
+    <link rel="stylesheet" href="/sound_direction.css">
+
+    <style>
+        :root {
+            color-scheme: light;
+            font-family:
+                Inter,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #eef2f6;
+            color: #17202a;
+        }
+
+        header {
+            background: #17202a;
+            color: white;
+            padding: 20px 28px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        header p {
+            margin: 6px 0 0;
+            opacity: 0.8;
+        }
+
+        main {
+            max-width: 1250px;
+            margin: 22px auto;
+            padding: 0 18px 36px;
+        }
+
+        .health-grid,
+        .dashboard-grid,
+        .command-grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        .health-grid {
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            margin-bottom: 16px;
+        }
+
+        .dashboard-grid {
+            grid-template-columns:
+                repeat(auto-fit, minmax(320px, 1fr));
+        }
+
+        .command-grid {
+            grid-template-columns:
+                repeat(auto-fit, minmax(130px, 1fr));
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow:
+                0 3px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .health-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .health-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #9aa4ad;
+            flex: 0 0 auto;
+        }
+
+        .health-dot.good {
+            background: #1c9b55;
+        }
+
+        .health-dot.bad {
+            background: #d73a49;
+        }
+
+        .health-title {
+            font-weight: 700;
+        }
+
+        .health-detail {
+            margin-top: 3px;
+            color: #5f6b76;
+            font-size: 14px;
+        }
+
+        h2 {
+            margin: 0 0 14px;
+            font-size: 19px;
+        }
+
+        .mode-panel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: white;
+            padding: 15px 18px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow:
+                0 3px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .mode-label {
+            font-weight: 700;
+        }
+
+        /* Reserve two lines while authorization changes state. */
+        #modeDescription { line-height: 1.2; height: 2.4em; overflow: auto; overflow-wrap: anywhere; scrollbar-gutter: stable; }
+
+        .live-warning {
+            color: #b44900;
+        }
+
+        .dry-label {
+            color: #18794e;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+        }
+
+        button {
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-weight: 650;
+            cursor: pointer;
+            background: #e3e8ed;
+            color: #17202a;
+        }
+
+        button:hover {
+            filter: brightness(0.96);
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
+        .primary {
+            background: #1666c5;
+            color: white;
+        }
+
+        .stop {
+            width: 100%;
+            background: #d62535;
+            color: white;
+            font-size: 20px;
+            padding: 17px;
+            margin-bottom: 12px;
+        }
+
+        .listening {
+            background: #d62535;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #c8d0d8;
+            border-radius: 8px;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .heard {
+            min-height: 52px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f1f4f7;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .robot-reply {
+            min-height: 64px;
+            padding: 12px;
+            border: 1px solid #b9ddc7;
+            border-radius: 8px;
+            background: #eefaf2;
+            color: #174f2c;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            border-bottom: 1px solid #e5e9ed;
+            padding: 9px 0;
+        }
+
+        .metric:last-child {
+            border-bottom: 0;
+        }
+
+        .metric-name {
+            color: #63707b;
+        }
+
+        .metric-value {
+            text-align: right;
+            font-weight: 650;
+            overflow-wrap: anywhere;
+        }
+
+        .state-badge {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 6px 10px;
+            background: #e3e8ed;
+            font-weight: 700;
+        }
+
+        .state-badge.active {
+            background: #fff0c7;
+            color: #744d00;
+        }
+
+        .state-badge.success {
+            background: #dff5e8;
+            color: #11623b;
+        }
+
+        .queue-item,
+        .detection-item {
+            padding: 9px 0;
+            border-bottom: 1px solid #e5e9ed;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #121923;
+            color: #f4f7fa;
+            border-radius: 9px;
+            padding: 14px;
+            min-height: 145px;
+            max-height: 360px;
+            overflow-y: auto;
+            margin-bottom: 0;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .small-text {
+            color: #64717c;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .mode-panel {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+    .camera-stage {
+        position: relative;
+        width: 100%;
+        max-width: 640px;
+        margin: 0 auto 18px auto;
+        overflow: hidden;
+        border-radius: 12px;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        background: #020617;
+        aspect-ratio: 4 / 3;
+    }
+
+    .camera-stage img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #020617;
+    }
+
+    .camera-overlay {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .tracking-metrics {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(135px, 1fr));
+        gap: 10px;
+        margin: 0 0 16px 0;
+    }
+
+    .tracking-metric {
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.68);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .tracking-metric-name {
+        display: block;
+        color: #94a3b8;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .tracking-metric-value {
+        display: block;
+        margin-top: 4px;
+        font-weight: 700;
+        color: #e2e8f0;
+        overflow-wrap: anywhere;
+    }
+
+    .camera-placeholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        text-align: center;
+        color: #94a3b8;
+        background: #020617;
+    }
+
+    .camera-caption {
+        margin: -8px 0 16px 0;
+        text-align: center;
+        color: #94a3b8;
+        font-size: 0.85rem;
+    }
+
+</style>
+    <link
+        rel="stylesheet"
+        href="/operator_console.css"
+    >
+    <link rel="stylesheet" href="/dual_robot_controls.css">
+    <script src="/dual_robot_controls.js?v=no-arrival-box-paired-rows-20261121" defer></script>
+</head>
+
+<body>
+<header>
+    <h1>Mini Pupper 2 Cognitive Robotics Platform</h1>
+    <p>
+        Voice control, mission status, perception, and robot operations
+    </p>
+</header>
+
+<nav class="console-navigation" aria-label="Operator Console navigation">
+    <div class="console-navigation-inner">
+        <button type="button" class="console-nav-button active" data-console-page="missionPage" aria-controls="missionPage" aria-selected="true">Mission Control</button>
+        <button type="button" class="console-nav-button" data-console-page="historyPage" aria-controls="historyPage" aria-selected="false">Mission History</button>
+    </div>
+</nav>
+
+<main id="missionPage" class="console-page active">
+    <section class="health-grid">
+        <div class="card health-card">
+            <div
+                id="runtimeDot"
+                class="health-dot"
+            ></div>
+
+            <div>
+                <div class="health-title">
+                    Cognitive Runtime
+                </div>
+
+                <div
+                    id="runtimeHealth"
+                    class="health-detail"
+                >
+                    Checking...
+                </div>
+            </div>
+        </div>
+
+        <div class="card health-card">
+            <div
+                id="visionDot"
+                class="health-dot"
+            ></div>
+
+            <div>
+                <div class="health-title">
+                    Vision
+                </div>
+
+                <div
+                    id="visionHealth"
+                    class="health-detail"
+                >
+                    Checking...
+                </div>
+            </div>
+        </div>
+
+        <div class="card health-card">
+            <div
+                id="robotDot"
+                class="health-dot"
+            ></div>
+
+            <div>
+                <div class="health-title">
+                    Robot Bridge
+                </div>
+
+                <div
+                    id="robotHealth"
+                    class="health-detail"
+                >
+                    Checking...
+                </div>
+            </div>
+        </div>
+
+        <div class="card health-card">
+            <div class="health-dot good"></div>
+
+            <div>
+                <div class="health-title">
+                    Voice Relay
+                </div>
+
+                <div class="health-detail">
+                    Connected
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mode-panel">
+        <div>
+            <div
+                id="modeLabel"
+                class="mode-label dry-label"
+            >
+                DRY-RUN MODE
+            </div>
+
+            <div
+                id="modeDescription"
+                class="small-text"
+                role="status" tabindex="0"
+            >
+                Commands will be interpreted without moving the robot.
+            </div>
+        </div>
+
+        <div class="toggle-row">
+            <input
+                id="liveMode"
+                type="checkbox"
+            >
+
+            <label for="liveMode">
+                Enable live robot execution
+            </label>
+        </div>
+    </section>
+
+<p class="small-text">Live Motion ON requests backend authorization and confirms continuous supervision. Keep this page visible and STOP immediately reachable.</p>
+<button type="button" id="jackieCommissioningVerify" hidden>VERIFY JACKIE RESULT</button>
+<section class="dual-shared-controls" aria-label="Shared robot controls">
+ <div class="dual-shared-actions">
+  <button type="button" class="dual-stop-both" data-robot-target="both" data-robot-action="stop">STOP BOTH</button>
+  <button type="button" data-robot-target="both" data-robot-action="find-marvin" disabled>BOTH FIND MARVIN</button>
+  <button type="button" data-robot-target="both" data-robot-action="listen" disabled>START LISTENING — BOTH</button>
+ </div>
+ <div class="dual-both-readiness" id="dualBothReadiness">Checking cooperative mission readiness…</div>
+ <div class="small-text" id="dualCooperativeState" role="status" tabindex="0">Cooperative: IDLE · no leader · MARVIN_FOUND unverified</div>
+</section>
+
+    <section class="dashboard-grid">
+        <div class="card">
+            <h2>Mayday Voice Command</h2>
+
+            <button
+                id="listenButton"
+                class="primary"
+            >
+                Start Listening
+            </button>
+
+            <div
+                id="heard"
+                class="heard"
+            >
+                Ready for a command.
+            </div>
+
+            <div
+                id="robotReply"
+                class="robot-reply"
+                role="status"
+                aria-live="polite"
+            >
+                Robot ready to answer.
+            </div>
+
+            <input
+                id="manualCommand"
+                type="text"
+                value="Find my backpack"
+                aria-label="Manual command"
+            >
+
+            <button
+                id="sendButton"
+                class="primary"
+            >
+                Send Command
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>Mission</h2>
+
+            <div class="metric">
+                <span class="metric-name">
+                    Active
+                </span>
+
+                <span
+                    id="activeMission"
+                    class="metric-value"
+                >
+                    None
+                </span>
+            </div>
+
+            <div class="metric">
+                <span class="metric-name">
+                    Runtime state
+                </span>
+
+                <span
+                    id="runtimeState"
+                    class="state-badge"
+                >
+                    UNKNOWN
+                </span>
+            </div>
+
+            <div class="metric">
+                <span class="metric-name">
+                    Behavior state
+                </span>
+
+                <span
+                    id="behaviorState"
+                    class="metric-value"
+                >
+                    None
+                </span>
+            </div>
+
+            <div class="metric">
+                <span class="metric-name">
+                    Queue
+                </span>
+
+                <span
+                    id="queueCount"
+                    class="metric-value"
+                >
+                    0
+                </span>
+            </div>
+
+            <div class="metric">
+                <span class="metric-name">
+                    Mission history
+                </span>
+
+                <span
+                    id="historyCount"
+                    class="metric-value"
+                >
+                    0
+                </span>
+            </div>
+
+            <div id="queueList"></div>
+        </div>
+
+        <div class="card">
+            <h2>Quick Commands</h2>
+
+            <button
+                id="stopButton"
+                class="stop"
+            >
+                STOP MAYDAY
+            </button>
+
+            <label>Find Marvin target
+                <select id="marvinTargetMode">
+                    <option value="apriltag" selected>AprilTag 36h11 · ID 0 · LiDAR display only</option>
+                    <option value="gemini">Semantic identification (legacy)</option>
+                </select>
+            </label>
+            
+            <div class="command-grid">
+                <button
+                    id="findMarvinButton"
+                    class="motion-capable-control"
+                    type="button"
+                    disabled
+                >
+                    Find Marvin
+                </button>
+
+                <button
+                    id="marvinOneStepTestButton"
+                    class="motion-capable-control"
+                    type="button"
+                    disabled
+                >
+                    Marvin One-Step Test
+                </button>
+
+                <button
+                    id="marvinCenteringStepButton"
+                    class="motion-capable-control"
+                    type="button"
+                    disabled
+                >
+                    Marvin Centering Step
+                </button>
+
+                <button
+                    id="marvinGuardedApproachButton"
+                    class="motion-capable-control"
+                    type="button"
+                    disabled
+                >
+                    Marvin Guarded Approach
+                </button>
+
+                <button data-command="Find my backpack">
+                    Find Backpack
+                </button>
+
+                <button data-command="Follow me">
+                    Follow Me
+                </button>
+
+                <button data-command="Move forward">
+                    Forward
+                </button>
+
+                <button data-command="Turn left">
+                    Turn Left
+                </button>
+
+                <button data-command="Turn right">
+                    Turn Right
+                </button>
+
+                <button data-command="Return home">
+                    Return Home
+                </button>
+            </div>
+
+            <div class="find-marvin-status" aria-live="polite">
+                <strong>Motion-capable control · Marvin (teddy bear)</strong>
+                <span id="findMarvinPreflight">Waiting for safety telemetry.</span>
+                <span id="findMarvinMission">No Find Marvin mission submitted.</span>
+                <span id="findMarvinConfirmation">Accepted mission open-space mode: —</span>
+                <span id="findMarvinProgress">Centering —/— · Approach —/—</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Perception</h2>
+
+<section class="robot-sensor-grid" aria-label="Independent robot sensors">
+<article class="robot-sensor-card" data-sensor-robot="mayday" aria-label="MAYDAY sensors">
+ <header><h2>MAYDAY</h2><span data-sensor="robot-state" data-sensor-state>ROBOT OFFLINE</span></header>
+ <div class="robot-sensor-meta" data-sensor="identity">MAYDAY · awaiting source identity</div>
+ <div class="robot-sensor-meta" data-sensor="mission">Mission UNAVAILABLE · role UNASSIGNED</div>
+ <div class="robot-sensor-meta" data-sensor="motion">Motion telemetry unavailable</div>
+             <section class="dual-robot-control-block" data-control-robot="mayday" aria-label="MAYDAY controls">
+ <div class="dual-robot-actions">
+  <button type="button" class="dual-stop" data-robot-target="mayday" data-robot-action="stop">STOP MAYDAY</button>
+  <button type="button" data-robot-target="mayday" data-robot-action="find-marvin" disabled>FIND MARVIN — MAYDAY</button>
+  <button type="button" data-robot-target="mayday" data-robot-action="listen" disabled>START LISTENING — MAYDAY</button>
+ </div>
+ <div class="dual-control-readiness" data-control="readiness">Checking robot-specific admission…</div>
+ <div class="robot-sensor-meta" data-control="mission">Mission status unavailable</div>
+ <div class="dual-control-stop" data-control="stop" role="status">Native STOP not requested in this page session.</div>
+ <div class="dual-control-result" data-control="result" role="status">Ready for an explicitly addressed listening request.</div>
+</section>
+<div class="camera-live-panel">
+            <h3>Live Camera <span data-sensor="camera-state" data-sensor-state>CAMERA OFFLINE</span></h3>
+            <div class="camera-stage">
+                <img
+                    id="cameraImage" data-sensor-image
+                    alt="MAYDAY live camera"
+                >
+
+                <canvas
+                    id="cameraOverlay"
+                    class="camera-overlay"
+                    width="640"
+                    height="480"
+                ></canvas>
+
+                <div
+                    id="cameraPlaceholder"
+                    class="camera-placeholder" hidden style="display:none"
+                >
+                    Waiting for the Mini Pupper camera...
+                </div>
+                <div data-sensor="camera-message" class="robot-camera-message">CAMERA OFFLINE</div>
+            </div>
+
+            
+            </div>
+<div
+                id="cameraCaption"
+                class="camera-caption"
+            >
+                Live camera unavailable
+            </div>
+<div id="apriltagStatus" class="robot-tag-result" aria-label="MAYDAY tag results" tabindex="0" aria-live="polite">AprilTag not detected</div>
+
+
+<div class="robot-sensor-meta" data-sensor="camera-meta">Waiting for verified source</div>
+
+             <article class="audio-direction-panel" data-audio-robot="mayday" aria-labelledby="maydayAudioTitle">
+                <header class="audio-direction-heading"><h3 id="maydayAudioTitle">MAYDAY AUDIO DIRECTION</h3>
+                    <span data-audio="status">CONNECTING</span></header>
+                <div class="audio-direction-visual">
+                    <svg class="audio-direction-dial" viewBox="0 0 240 240" role="img" aria-label="Mayday 360-degree sound direction; front is up">
+                        <circle class="audio-direction-ring" cx="120" cy="120" r="84"></circle>
+                        <path class="audio-direction-grid" d="M120 36V204 M36 120H204"></path>
+                        <text x="120" y="18" text-anchor="middle">FRONT · 0°</text>
+                        <text x="228" y="124" text-anchor="middle">90°</text>
+                        <text x="120" y="228" text-anchor="middle">180°</text>
+                        <text x="12" y="124" text-anchor="middle">270°</text>
+                        <g data-audio="pointer" visibility="hidden">
+                            <line x1="120" y1="120" x2="120" y2="51"></line>
+                            <path d="M120 36L111 56L129 56Z"></path>
+                        </g>
+                        <circle class="audio-direction-center" cx="120" cy="120" r="5"></circle>
+                        <text class="audio-direction-dial-state" data-audio="dial-state" x="120" y="150" text-anchor="middle">—</text>
+                    </svg>
+                </div>
+                <dl class="audio-direction-metrics">
+                    <div><dt>Detected angle</dt><dd data-audio="angle">—</dd></div>
+                    <div><dt>Direction</dt><dd data-audio="direction">—</dd></div>
+                    <div><dt>Voice activity</dt><dd data-audio="voice">UNKNOWN</dd></div>
+                    <div><dt>Freshness</dt><dd data-audio="freshness">—</dd></div>
+                </dl>
+                <div class="audio-direction-reference" data-audio="calibration">Front = raw 272° · clockwise</div>
+                <div class="audio-direction-timestamp">Last detected <time data-audio="timestamp">—</time></div>
+                <div class="audio-direction-timestamp">Telemetry <time data-audio="observation">—</time> · <span data-audio="observation-age">OFFLINE</span></div>
+                <div class="audio-direction-utterance" aria-label="Recognized speech and its capture-associated direction">
+                    <div data-speech="transcript">Heard: no acoustic exchange recorded yet</div>
+                    <div data-speech="association">Utterance DoA: DIRECTION_UNKNOWN</div>
+                </div>
+                <p class="audio-direction-note" data-audio="connection">CONNECTING · Informational only · no movement</p>
+            </article>
+ <h3 class="robot-lidar-heading">MAYDAY Live LiDAR <span data-sensor="lidar-state" data-sensor-state>LIDAR OFFLINE</span></h3>
+ <div class="robot-lidar-stage"><canvas data-sensor-scan width="640" height="480" aria-label="MAYDAY measured LiDAR scan"></canvas></div>
+ <div class="robot-sensor-meta" data-sensor="lidar-meta">Waiting for scan · visualization only</div>
+ </article>
+<article class="robot-sensor-card" data-sensor-robot="jackie" aria-label="JACKIE sensors">
+ <header><h2>JACKIE</h2><span data-sensor="robot-state" data-sensor-state>ROBOT OFFLINE</span></header>
+ <div class="robot-sensor-meta" data-sensor="identity">JACKIE · awaiting source identity</div>
+ <div class="robot-sensor-meta" data-sensor="mission">Mission UNAVAILABLE · role UNASSIGNED</div>
+ <div class="robot-sensor-meta" data-sensor="motion">Motion telemetry unavailable</div>
+             <section class="dual-robot-control-block" data-control-robot="jackie" aria-label="JACKIE controls">
+ <div class="dual-robot-actions">
+  <button type="button" class="dual-stop" data-robot-target="jackie" data-robot-action="stop">STOP JACKIE</button>
+  <button type="button" data-robot-target="jackie" data-robot-action="find-marvin" disabled>FIND MARVIN — JACKIE</button>
+  <button type="button" data-robot-target="jackie" data-robot-action="listen" disabled>START LISTENING — JACKIE</button>
+ </div>
+ <div class="dual-control-readiness" data-control="readiness">Checking robot-specific admission…</div>
+ <div class="robot-sensor-meta" data-control="mission">Mission status unavailable</div>
+ <div class="dual-control-stop" data-control="stop" role="status">Native STOP not requested in this page session.</div>
+ <div class="dual-control-result" data-control="result" role="status">Ready for an explicitly addressed listening request.</div>
+</section>
+<div class="camera-live-panel">
+            <h3>Live Camera <span data-sensor="camera-state" data-sensor-state>CAMERA OFFLINE</span></h3>
+            <div class="camera-stage">
+                <img
+                    id="jackieCameraImage" data-sensor-image
+                    alt="JACKIE live camera"
+                >
+
+                <canvas
+                    id="jackieCameraOverlay"
+                    class="camera-overlay"
+                    width="640"
+                    height="480"
+                ></canvas>
+
+                <div
+                    id="jackieCameraPlaceholder"
+                    class="camera-placeholder" hidden style="display:none"
+                >
+                    Waiting for the Mini Pupper camera...
+                </div>
+                <div data-sensor="camera-message" class="robot-camera-message">CAMERA OFFLINE</div>
+            </div>
+
+            
+            </div>
+<div
+                id="jackieCameraCaption"
+                class="camera-caption"
+            >
+                Live camera unavailable
+            </div>
+
+
+<div class="robot-tag-result" aria-label="JACKIE tag results" id="jackieApriltagStatus" aria-live="polite" tabindex="0">No matching overlay evidence</div>
+<div class="robot-sensor-meta" data-sensor="camera-meta">Waiting for verified source</div>
+
+
+             <article class="audio-direction-panel" data-audio-robot="jackie" aria-labelledby="jackieAudioTitle">
+                <header class="audio-direction-heading"><h3 id="jackieAudioTitle">JACKIE AUDIO DIRECTION</h3>
+                    <span data-audio="status">OFFLINE</span></header>
+                <div class="audio-direction-visual">
+                    <svg class="audio-direction-dial" viewBox="0 0 240 240" role="img" aria-label="Jackie 360-degree sound direction; front is up">
+                        <circle class="audio-direction-ring" cx="120" cy="120" r="84"></circle>
+                        <path class="audio-direction-grid" d="M120 36V204 M36 120H204"></path>
+                        <text x="120" y="18" text-anchor="middle">FRONT · 0°</text>
+                        <text x="228" y="124" text-anchor="middle">90°</text>
+                        <text x="120" y="228" text-anchor="middle">180°</text>
+                        <text x="12" y="124" text-anchor="middle">270°</text>
+                        <g data-audio="pointer" visibility="hidden">
+                            <line x1="120" y1="120" x2="120" y2="51"></line>
+                            <path d="M120 36L111 56L129 56Z"></path>
+                        </g>
+                        <circle class="audio-direction-center" cx="120" cy="120" r="5"></circle>
+                        <text class="audio-direction-dial-state" data-audio="dial-state" x="120" y="150" text-anchor="middle">OFFLINE</text>
+                    </svg>
+                </div>
+                <dl class="audio-direction-metrics">
+                    <div><dt>Detected angle</dt><dd data-audio="angle">—</dd></div>
+                    <div><dt>Direction</dt><dd data-audio="direction">—</dd></div>
+                    <div><dt>Voice activity</dt><dd data-audio="voice">OFFLINE</dd></div>
+                    <div><dt>Freshness</dt><dd data-audio="freshness">OFFLINE</dd></div>
+                </dl>
+                <div class="audio-direction-reference" data-audio="calibration">Calibration not connected</div>
+                <div class="audio-direction-timestamp">Last detected <time data-audio="timestamp">—</time></div>
+                <div class="audio-direction-timestamp">Telemetry <time data-audio="observation">—</time> · <span data-audio="observation-age">OFFLINE</span></div>
+                <div class="audio-direction-utterance" aria-label="Recognized speech and its capture-associated direction">
+                    <div data-speech="transcript">Heard: no acoustic exchange recorded yet</div>
+                    <div data-speech="association">Utterance DoA: DIRECTION_UNKNOWN</div>
+                </div>
+                <p class="audio-direction-note" data-audio="connection">OFFLINE · Informational only · no movement</p>
+            </article>
+ <h3 class="robot-lidar-heading">JACKIE Live LiDAR <span data-sensor="lidar-state" data-sensor-state>LIDAR OFFLINE</span></h3>
+ <div class="robot-lidar-stage"><canvas data-sensor-scan width="640" height="480" aria-label="JACKIE measured LiDAR scan"></canvas></div>
+ <div class="robot-sensor-meta" data-sensor="lidar-meta">Waiting for scan · visualization only</div>
+ </article>
+</section>
+<details><summary>Existing Mayday safety LiDAR diagnostics</summary>
+            <aside class="mission-lidar-panel" aria-label="Live LiDAR beside camera">
+                <div class="mission-lidar-heading">
+                    <h3>Live LiDAR</h3>
+                    <strong id="missionLidarState">Unavailable</strong>
+                </div>
+                <div class="mission-lidar-stage">
+                    <canvas
+                        id="missionLidarCanvas"
+                        width="640"
+                        height="480"
+                        aria-label="Read-only robot-relative LiDAR scan; forward is up"
+                    ></canvas>
+                    <div id="missionLidarMessage" class="mission-lidar-message">
+                        Waiting for fresh LiDAR telemetry.
+                    </div>
+                </div>
+                <div class="mission-lidar-telemetry">
+                    <span>Session <strong id="missionLidarSession">—</strong></span>
+                    <span>Sequence <strong id="missionLidarSequence">—</strong></span>
+                    <span>Reason <strong id="missionLidarReason">unavailable</strong></span>
+                    <span>Front <strong id="missionLidarFront">UNKNOWN</strong></span>
+                    <span>Cognitive safety age <strong id="missionLidarAge">—</strong></span>
+                    <span>Cognitive safety <strong id="missionCognitiveLidarState">Unavailable</strong></span>
+                    <span>Bridge scan age <strong id="missionBridgeLidarAge">—</strong></span>
+                </div>
+                <p class="small-text">Read-only robot-relative scan. Forward is up.</p>
+            </aside>
+</details>
+            <div class="tracking-preview-controls">
+                <label for="findObjectPreviewTarget">
+                    FIND_OBJECT preview target
+                </label>
+                <input
+                    id="findObjectPreviewTarget"
+                    type="text"
+                    value="marvin"
+                    autocomplete="off"
+                >
+                <button
+                    id="findObjectPreviewButton"
+                    type="button"
+                >
+                    Preview Target
+                </button>
+                <button
+                    id="clearFindObjectPreviewButton"
+                    type="button"
+                    class="secondary-action"
+                >
+                    Clear Preview
+                </button>
+                <span id="findObjectPreviewStatus"></span>
+            </div>
+
+            <div class="tracking-metrics">
+                <div class="tracking-metric">
+                    <span class="tracking-metric-name">
+                        Target
+                    </span>
+
+                    <span
+                        id="trackingTarget"
+                        class="tracking-metric-value"
+                    >
+                        None
+                    </span>
+                </div>
+
+                <div class="tracking-metric">
+                    <span class="tracking-metric-name">
+                        Follow State
+                    </span>
+
+                    <span
+                        id="trackingState"
+                        class="tracking-metric-value"
+                    >
+                        None
+                    </span>
+                </div>
+
+                <div class="tracking-metric">
+                    <span class="tracking-metric-name">
+                        Horizontal Error
+                    </span>
+
+                    <span
+                        id="trackingError"
+                        class="tracking-metric-value"
+                    >
+                        —
+                    </span>
+                </div>
+
+                <div class="tracking-metric">
+                    <span class="tracking-metric-name">
+                        Target Area
+                    </span>
+
+                    <span
+                        id="trackingArea"
+                        class="tracking-metric-value"
+                    >
+                        —
+                    </span>
+                </div>
+            </div>
+
+            <div class="metric">
+                <span class="metric-name">
+                    Camera
+                </span>
+
+                <span
+                    id="cameraState"
+                    class="metric-value"
+                >
+                    Unknown
+                </span>
+            </div>
+
+            <div class="metric">
+                <span class="metric-name">
+                    Detections
+                </span>
+
+                <span
+                    id="detectionCount"
+                    class="metric-value"
+                >
+                    0
+                </span>
+            </div>
+
+            <div
+                id="visionDescription"
+                class="small-text"
+            ></div>
+
+            <div id="detectionList"></div>
+        </div>
+
+        <div class="card full-width">
+            <h2>Pipeline Output</h2>
+            <pre id="output">Dashboard ready.</pre>
+        </div>
+    </section>
+</main>
+
+
+
+
+
+
+
+<main id="historyPage" class="console-page mission-history-page" hidden>
+    <section class="console-page-heading">
+        <div><div class="console-eyebrow">Operator Console v4</div><h2>Mission History</h2><p>Review what the robot was asked to do, when it ran, and how it finished.</p></div>
+        <span id="missionHistoryStatusPill" class="console-status-pill planned">Loading history</span>
+    </section>
+    <div id="missionHistoryMessage" class="configuration-message error" role="status" hidden></div>
+    <section class="card mission-history-toolbar">
+        <label>Search<input id="missionHistorySearch" type="search" placeholder="Mission, target, speech, or status"></label>
+        <label>Status<select id="missionHistoryFilter"><option value="ALL">All statuses</option><option value="ACTIVE">Active</option><option value="QUEUED">Queued</option><option value="COMPLETED">Completed</option><option value="CANCELLED">Cancelled</option><option value="REJECTED">Rejected</option><option value="INFO_ONLY">Info only</option></select></label>
+        <button id="refreshMissionHistoryButton" type="button" class="secondary-action">Refresh Now</button>
+    </section>
+    <section class="mission-history-layout">
+        <article class="card mission-history-list-card">
+            <div class="mission-history-card-heading"><div><h2>Timeline</h2><p id="missionHistorySummary">No missions loaded.</p></div></div>
+            <div id="missionHistoryList" class="mission-history-list"></div>
+        </article>
+        <article class="card mission-history-detail-card">
+            <h2>Mission Details</h2>
+            <div id="missionHistoryDetail" class="mission-history-empty">Select a mission to inspect its details.</div>
+        </article>
+    </section>
+</main>
+
+
+
+
+
+
+
+
+
+
+<script>
+    const elements = {
+        output: document.getElementById("output"),
+        heard: document.getElementById("heard"),
+        robotReply:
+            document.getElementById("robotReply"),
+        listenButton:
+            document.getElementById("listenButton"),
+        sendButton:
+            document.getElementById("sendButton"),
+        stopButton:
+            document.getElementById("stopButton"),
+        manualCommand:
+            document.getElementById("manualCommand"),
+        liveMode:
+            document.getElementById("liveMode"),
+        modeLabel:
+            document.getElementById("modeLabel"),
+        modeDescription:
+            document.getElementById("modeDescription"),
+        runtimeDot:
+            document.getElementById("runtimeDot"),
+        runtimeHealth:
+            document.getElementById("runtimeHealth"),
+        visionDot:
+            document.getElementById("visionDot"),
+        visionHealth:
+            document.getElementById("visionHealth"),
+        robotDot:
+            document.getElementById("robotDot"),
+        robotHealth:
+            document.getElementById("robotHealth"),
+        activeMission:
+            document.getElementById("activeMission"),
+        runtimeState:
+            document.getElementById("runtimeState"),
+        behaviorState:
+            document.getElementById("behaviorState"),
+        queueCount:
+            document.getElementById("queueCount"),
+        historyCount:
+            document.getElementById("historyCount"),
+        queueList:
+            document.getElementById("queueList"),
+        findMarvinButton:
+            document.getElementById("findMarvinButton"),
+        findMarvinConfirmation:
+            document.getElementById("findMarvinConfirmation"),
+        findMarvinPreflight:
+            document.getElementById("findMarvinPreflight"),
+        findMarvinMission:
+            document.getElementById("findMarvinMission"),
+        findMarvinProgress:
+            document.getElementById("findMarvinProgress"),
+        marvinOneStepTestButton:
+            document.getElementById("marvinOneStepTestButton"),
+        marvinCenteringStepButton:
+            document.getElementById("marvinCenteringStepButton"),
+        marvinGuardedApproachButton:
+            document.getElementById("marvinGuardedApproachButton"),
+        cameraImage:
+            document.getElementById("cameraImage"),
+        cameraOverlay:
+            document.getElementById("cameraOverlay"),
+        cameraPlaceholder:
+            document.getElementById("cameraPlaceholder"),
+        cameraCaption:
+            document.getElementById("cameraCaption"),
+        findObjectPreviewTarget:
+            document.getElementById("findObjectPreviewTarget"),
+        findObjectPreviewButton:
+            document.getElementById("findObjectPreviewButton"),
+        clearFindObjectPreviewButton:
+            document.getElementById("clearFindObjectPreviewButton"),
+        findObjectPreviewStatus:
+            document.getElementById("findObjectPreviewStatus"),
+        trackingTarget:
+            document.getElementById("trackingTarget"),
+        trackingState:
+            document.getElementById("trackingState"),
+        trackingError:
+            document.getElementById("trackingError"),
+        trackingArea:
+            document.getElementById("trackingArea"),
+        cameraState:
+            document.getElementById("cameraState"),
+        detectionCount:
+            document.getElementById("detectionCount"),
+        visionDescription:
+            document.getElementById(
+                "visionDescription"
+            ),
+        detectionList:
+            document.getElementById("detectionList")
+    };
+
+    let findObjectPreviewTracking = null;
+    let findMarvinMissionId = null;
+    function showMarvinConfirmation(mission) {
+        if (!mission || mission.mission_type !== "FIND_OBJECT"
+                || String(mission.target || "").trim().toLowerCase() !== "marvin") return;
+        const value = mission.marvin_open_space_confirmed;
+        const mode = mission.marvin_target_mode || "gemini";
+        elements.findMarvinConfirmation.textContent = "Accepted target: " + mode + " · open-space mode: "
+            + (value === true ? "enabled" : value === false ? "disabled" : "unavailable")
+            + " · " + (mission.mission_id || "unknown mission");
+    }
+    let findMarvinSubmitting = false;
+    let marvinOneStepSubmitting = false;
+    let marvinCenteringSubmitting = false;
+    let marvinGuardedApproachSubmitting = false;
+
+    function findMarvinReadiness(status, {requireClearFront = true, cameraOnly = false} = {}) {
+        const runtime = status.runtime || {};
+        const missions = status.missions || {};
+        const lidar = runtime.lidar || {};
+        const interlock = runtime.forward_interlock || {};
+        const robot = status.robot || {};
+        const motion = robot.motion || {};
+        const safe = (
+            runtime.connected === true
+            && runtime.running === true
+            && runtime.state === "IDLE"
+            && !missions.active
+            && missions.queue_count === 0
+            && runtime.last_error === null
+            && (cameraOnly ? interlock.bounded_active_lidar_owner === "robot_bridge" : (lidar.running === true
+            && lidar.available === true
+            && lidar.valid === true
+            && lidar.reason === "fresh"
+            && ["CLEAR", "CAUTION", "BLOCKED"].includes(lidar.front_state)
+            && lidar.session_matches === true
+            && lidar.local_motion_geometry_valid === true
+            && lidar.required_sectors_valid === true
+            && (!requireClearFront || lidar.front_state === "CLEAR")
+            && interlock.forward_permitted === true
+            && interlock.reason === "fresh_clear"
+            && interlock.producer_session === lidar.producer_session))
+            && interlock.configured === true
+            && interlock.monitor_running === true
+            && !interlock.stop_pending
+            && !interlock.last_stop_error
+            && interlock.active_forward === false
+            && interlock.pending_forward === false
+            && robot.connected === true
+            && robot.status === "READY"
+            && robot.ros_ready === true
+            && motion.linear_x === 0
+            && motion.angular_z === 0
+            && motion.streaming === false
+        );
+        return {
+            safe,
+            reason: safe
+                ? "Safety preflight passed. Ready to find Marvin."
+                : cameraOnly ? "Disabled: runtime, mission, native command readiness or stopped-state preflight is not satisfied."
+                    : "Disabled: runtime, mission, LiDAR, interlock, or stopped-state preflight is not satisfied."
+        };
+    }
+
+    function findMarvinPreflight(status) {
+        return findMarvinReadiness(status, {requireClearFront: true});
+    }
+
+    function marvinOneStepPreflight(status) {
+        const ordinary = findMarvinPreflight(status);
+        const runtime = status.runtime || {};
+        if (!ordinary.safe) return ordinary;
+        return runtime.state === "IDLE"
+            ? {safe: true, reason: "One-step Marvin test ready."}
+            : {safe: false, reason: "Runtime must be IDLE for one-step test."};
+    }
+
+    function findMarvinMissionPreflight(status) {
+        return findMarvinReadiness(status, {requireClearFront: false,
+            cameraOnly: document.getElementById("marvinTargetMode").value === "apriltag"});
+    }
+
+    function marvinRotationalPreflight(status) {
+        const runtime = status.runtime || {};
+        const missions = status.missions || {};
+        const lidar = runtime.lidar || {};
+        const robot = status.robot || {};
+        const motion = robot.motion || {};
+        const safe = (
+            runtime.connected === true
+            && runtime.running === true
+            && runtime.state === "IDLE"
+            && runtime.last_error === null
+            && !missions.active
+            && missions.queue_count === 0
+            && robot.connected === true
+            && robot.status === "READY"
+            && robot.ros_ready === true
+            && motion.linear_x === 0
+            && motion.angular_z === 0
+            && motion.streaming === false
+            && lidar.running === true
+            && lidar.available === true
+            && lidar.valid === true
+            && lidar.reason === "fresh"
+        );
+        return {
+            safe,
+            reason: safe
+                ? "Rotational Marvin preflight passed."
+                : "Disabled: runtime, mission, LiDAR, or stopped-state rotational preflight is not satisfied."
+        };
+    }
+
+    function clearTrackingOverlay() {
+        const canvas = elements.cameraOverlay;
+        const context = canvas.getContext("2d");
+
+        context.clearRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+    }
+
+    function detectionCenterX(detection) {
+        if (detection.center_x !== undefined) {
+            return Number(detection.center_x);
+        }
+
+        if (detection.cx !== undefined) {
+            return Number(detection.cx);
+        }
+
+        return (
+            Number(detection.x1 || 0) +
+            Number(detection.x2 || 0)
+        ) / 2;
+    }
+
+    function drawTrackingOverlay(
+        detections,
+        activeTarget,
+        tracking
+    ) {
+        const canvas = elements.cameraOverlay;
+        const context = canvas.getContext("2d");
+        // The robot-scoped camera renderer owns this frame's only overlay.
+        if (window.MaydayDualSensors) { clearTrackingOverlay(); return; }
+
+
+        const trackingImageWidth =
+            tracking ? Number(tracking.image_width) : NaN;
+
+        const trackingImageHeight =
+            tracking ? Number(tracking.image_height) : NaN;
+
+        const imageWidth =
+            Number.isFinite(trackingImageWidth) &&
+            trackingImageWidth > 0
+                ? trackingImageWidth
+                : detections.length
+                ? Number(
+                    detections[0].image_width || 640
+                )
+                : 640;
+
+        const imageHeight =
+            Number.isFinite(trackingImageHeight) &&
+            trackingImageHeight > 0
+                ? trackingImageHeight
+                : detections.length
+                ? Number(
+                    detections[0].image_height || 480
+                )
+                : 480;
+
+        canvas.width = imageWidth;
+        canvas.height = imageHeight;
+
+        context.clearRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        const centerX = imageWidth / 2;
+        const tolerance = 95;
+
+        // Center tolerance region.
+        context.fillStyle =
+            "rgba(59, 130, 246, 0.10)";
+
+        context.fillRect(
+            centerX - tolerance,
+            0,
+            tolerance * 2,
+            imageHeight
+        );
+
+        // Tolerance boundaries.
+        context.strokeStyle =
+            "rgba(96, 165, 250, 0.70)";
+
+        context.lineWidth = 1;
+        context.setLineDash([8, 8]);
+
+        for (
+            const x of [
+                centerX - tolerance,
+                centerX + tolerance
+            ]
+        ) {
+            context.beginPath();
+            context.moveTo(x, 0);
+            context.lineTo(x, imageHeight);
+            context.stroke();
+        }
+
+        // Camera center line.
+        context.strokeStyle =
+            "rgba(250, 204, 21, 0.95)";
+
+        context.lineWidth = 2;
+        context.setLineDash([]);
+
+        context.beginPath();
+        context.moveTo(centerX, 0);
+        context.lineTo(centerX, imageHeight);
+        context.stroke();
+
+        detections.forEach((detection) => {
+            const label =
+                String(
+                    detection.label || "unknown"
+                ).toLowerCase();
+
+            const isTarget =
+                activeTarget &&
+                activeTarget.toLowerCase() !== "marvin" &&
+                label === activeTarget.toLowerCase();
+
+            const x1 = Number(detection.x1 || 0);
+            const y1 = Number(detection.y1 || 0);
+            const x2 = Number(detection.x2 || 0);
+            const y2 = Number(detection.y2 || 0);
+
+            const width = Math.max(0, x2 - x1);
+            const height = Math.max(0, y2 - y1);
+
+            const confidence =
+                Math.round(
+                    Number(
+                        detection.confidence || 0
+                    ) * 100
+                );
+
+            context.strokeStyle =
+                isTarget
+                    ? "#22c55e"
+                    : "#38bdf8";
+
+            context.lineWidth =
+                isTarget ? 4 : 2;
+
+            context.strokeRect(
+                x1,
+                y1,
+                width,
+                height
+            );
+
+            const text =
+                label +
+                " " +
+                confidence +
+                "%" +
+                (
+                    isTarget
+                        ? "  TARGET"
+                        : ""
+                );
+
+            context.font =
+                "bold 15px sans-serif";
+
+            const textWidth =
+                context.measureText(text).width;
+
+            const textX = x1;
+            const textY = Math.max(20, y1);
+
+            context.fillStyle =
+                isTarget
+                    ? "rgba(22, 101, 52, 0.92)"
+                    : "rgba(3, 105, 161, 0.92)";
+
+            context.fillRect(
+                textX,
+                textY - 20,
+                textWidth + 12,
+                22
+            );
+
+            context.fillStyle = "#ffffff";
+
+            context.fillText(
+                text,
+                textX + 6,
+                textY - 4
+            );
+
+            // Detection center marker.
+            const cx = detectionCenterX(detection);
+            const cy =
+                detection.center_y !== undefined
+                    ? Number(detection.center_y)
+                    : (
+                        detection.cy !== undefined
+                            ? Number(detection.cy)
+                            : (y1 + y2) / 2
+                    );
+
+            context.fillStyle =
+                isTarget
+                    ? "#22c55e"
+                    : "#38bdf8";
+
+            context.beginPath();
+            context.arc(cx, cy, 5, 0, Math.PI * 2);
+            context.fill();
+        });
+
+        // FIND_OBJECT's selected target may be below the normal published
+        // detection threshold. Draw its authoritative tracking bbox
+        // separately from the general detector overlay.
+        const targetBbox =
+            tracking &&
+            String(tracking.behavior || "").toUpperCase() ===
+                "FIND_OBJECT"
+                && String(tracking.target_label || "").toLowerCase() !== "marvin"
+                ? tracking.bbox
+                : null;
+
+        if (
+            targetBbox &&
+            ["x1", "y1", "x2", "y2"].every(
+                (key) => Number.isFinite(Number(targetBbox[key]))
+            ) &&
+            Number(targetBbox.x2) > Number(targetBbox.x1) &&
+            Number(targetBbox.y2) > Number(targetBbox.y1)
+        ) {
+            const x1 = Number(targetBbox.x1);
+            const y1 = Number(targetBbox.y1);
+            const x2 = Number(targetBbox.x2);
+            const y2 = Number(targetBbox.y2);
+            const targetLabel =
+                String(tracking.target_label || "target").toLowerCase();
+            const targetConfidence =
+                tracking.target_confidence === null ||
+                tracking.target_confidence === undefined
+                    ? ""
+                    : " " +
+                        Math.round(
+                            Number(tracking.target_confidence) * 100
+                        ) +
+                        "%";
+            const horizontalError =
+                tracking.horizontal_error === null ||
+                tracking.horizontal_error === undefined
+                    ? ""
+                    : " " +
+                        Math.round(Number(tracking.horizontal_error)) +
+                        "px";
+            const text =
+                (
+                    String(tracking.state || "").toUpperCase() ===
+                    "PREVIEW"
+                        ? (
+                            String(tracking.source || "") ===
+                                "marvin_local_tracker"
+                                ? "PREVIEW OPENCV "
+                                : "PREVIEW "
+                        )
+                        : "FIND_OBJECT "
+                ) +
+                targetLabel +
+                targetConfidence +
+                horizontalError;
+
+            context.save();
+            context.strokeStyle = "#f97316";
+            context.lineWidth = 5;
+            context.setLineDash([10, 5]);
+            context.strokeRect(x1, y1, x2 - x1, y2 - y1);
+            context.setLineDash([]);
+            context.font = "bold 15px sans-serif";
+            const textWidth = context.measureText(text).width;
+            const textY = Math.max(20, y1);
+            context.fillStyle = "rgba(154, 52, 18, 0.95)";
+            context.fillRect(x1, textY - 20, textWidth + 12, 22);
+            context.fillStyle = "#ffffff";
+            context.fillText(text, x1 + 6, textY - 4);
+            context.restore();
+        }
+    }
+
+    function setHealth(dot, detail, ready, text) {
+        dot.className =
+            "health-dot " + (ready ? "good" : "bad");
+
+        detail.textContent = text;
+    }
+
+    let onboardVoiceGeneration = 0;
+    let onboardListening = false;
+
+    function isLiveModeEnabled() {
+        return elements.liveMode.checked && window.DualRobotControlsUI?.activeLease() === true;
+    }
+
+    function updateModeDisplay() {
+        elements.modeDescription.title = "";
+        if (isLiveModeEnabled()) {
+            elements.modeLabel.className =
+                "mode-label live-warning";
+
+            elements.modeLabel.textContent =
+                "LIVE ROBOT MODE";
+
+            elements.modeDescription.textContent =
+                "Commands may move the Mini Pupper.";
+        }
+        else {
+            elements.modeLabel.className =
+                "mode-label dry-label";
+
+            elements.modeLabel.textContent =
+                "DRY-RUN MODE";
+
+            elements.modeDescription.textContent =
+                "Commands will be interpreted without moving the robot.";
+            const lease = window.DualRobotControlsUI;
+            if (elements.liveMode.checked) {
+                elements.modeLabel.textContent = "AUTHORIZING LIVE MOTION";
+                elements.modeDescription.textContent = "Waiting for confirmed backend authorization.";
+            } else if (lease?.leaseError) {
+                elements.modeLabel.textContent = "LIVE MOTION OFF";
+                elements.modeDescription.textContent = lease.leaseError;
+                elements.modeDescription.title = lease.leaseError;
+            }
+        }
+    }
+
+    document.addEventListener("live-authorization-change", updateModeDisplay);
+    elements.liveMode.addEventListener(
+        "change",
+        () => { onboardVoiceGeneration += 1; updateModeDisplay(); }
+    );
+
+    function speakReply(reply, speechOutput) {
+        const normalizedReply =
+            typeof reply === "string"
+                ? reply.trim()
+                : "";
+
+        if (!normalizedReply) {
+            return;
+        }
+
+        elements.robotReply.textContent =
+            normalizedReply;
+
+        const pupperSpoke =
+            speechOutput &&
+            speechOutput.ok === true &&
+            speechOutput.fallback_required === false;
+
+        if (pupperSpoke) {
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
+
+            return;
+        }
+
+        if (
+            !("speechSynthesis" in window) ||
+            typeof SpeechSynthesisUtterance ===
+                "undefined"
+        ) {
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const utterance =
+            new SpeechSynthesisUtterance(
+                normalizedReply
+            );
+
+        utterance.lang = "en-US";
+        utterance.rate = 1.0;
+        utterance.pitch = 1.0;
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    async function sendCommand(command) {
+        if (!command) {
+            return;
+        }
+
+        const execute = isLiveModeEnabled();
+
+        elements.output.textContent =
+            "Submitting command:\n" +
+            command +
+            "\n\nMode: " +
+            (execute ? "LIVE" : "DRY RUN");
+
+        try {
+            const response = await window.MaydayTelemetry.fetch(
+                "/conversation",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        command: command,
+                        execute: execute,
+                        marvin_target_mode: document.getElementById("marvinTargetMode").value
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            elements.output.textContent =
+                JSON.stringify(result, null, 2);
+
+            if (!response.ok || result.ok === false) {
+                throw new Error(
+                    result.error ||
+                    "Conversation request failed."
+                );
+            }
+
+            speakReply(
+                result.reply,
+                result.speech_output
+            );
+
+            showMarvinConfirmation(result.mission_submission?.mission);
+
+            await refreshStatus();
+        }
+        catch (error) {
+            elements.robotReply.textContent =
+                "I could not answer that request.";
+
+            elements.output.textContent =
+                "Command error:\n" +
+                error.toString();
+        }
+    }
+
+    async function stopRobot() {
+        onboardVoiceGeneration += 1; // Discard any pending microphone result.
+
+        const confirmed = window.confirm(
+            "Send an immediate stop request to the robot?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        elements.stopButton.disabled = true;
+        elements.stopButton.textContent =
+            "STOPPING...";
+
+        elements.output.textContent =
+            "Sending stop request...";
+
+        try {
+            const response = await window.MaydayTelemetry.fetch(
+                "/stop",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({})
+                }
+            );
+
+            const result = await response.json();
+
+            elements.output.textContent =
+                JSON.stringify(result, null, 2);
+
+            await refreshStatus();
+        }
+        catch (error) {
+            elements.output.textContent =
+                "Stop error:\n" +
+                error.toString();
+        }
+        finally {
+            elements.stopButton.disabled = false;
+            elements.stopButton.textContent =
+                "STOP MAYDAY";
+        }
+    }
+
+    function missionStatusPageIsVisible() {
+        const page = document.getElementById("missionPage");
+
+        return Boolean(
+            page
+            && !page.hidden
+            && page.classList.contains("active")
+        );
+    }
+
+    async function refreshStatus() {
+        if (!missionStatusPageIsVisible()) return;
+
+        try {
+            const response = await window.MaydayTelemetry.fetch(
+                "/dashboard/status",
+                {
+                    cache: "no-store"
+                }
+            );
+
+            const status = await response.json();
+
+            const runtime = status.runtime || {};
+            const presentation = window.MaydayTelemetry.presentation(status);
+            const tracking = runtime.tracking || {};
+            const vision = status.vision || {};
+            const robot = status.robot || {};
+            const missions = status.missions || {};
+
+            setHealth(
+                elements.runtimeDot,
+                elements.runtimeHealth,
+                Boolean(
+                    runtime.connected &&
+                    runtime.running
+                ),
+                runtime.connected
+                    ? (
+                        runtime.running
+                            ? "Running"
+                            : "Connected, not running"
+                    )
+                    : "Offline"
+            );
+
+            setHealth(
+                elements.visionDot,
+                elements.visionHealth,
+                Boolean(
+                    vision.connected &&
+                    vision.camera_running
+                ),
+                vision.connected
+                    ? (
+                        vision.camera_running
+                            ? "Camera active"
+                            : "Server active, camera unavailable"
+                    )
+                    : "Offline"
+            );
+
+            setHealth(
+                elements.robotDot,
+                elements.robotHealth,
+                Boolean(robot.ready),
+                robot.ready
+                    ? "READY"
+                    : (
+                        robot.connected
+                            ? "Connected, ROS2 not ready"
+                            : "Offline"
+                    )
+            );
+
+            const active = missions.active;
+
+            const marvinActive = Boolean(
+                active
+                && String(active.mission_type || "").toUpperCase() === "FIND_OBJECT"
+                && String(active.target || "").toLowerCase() === "marvin"
+            );
+
+            elements.activeMission.textContent =
+                active
+                    ? (marvinActive ? "Marvin (teddy bear)" : active.mission_type)
+                    : "None";
+
+            elements.runtimeState.textContent =
+                runtime.state || "UNKNOWN";
+
+            elements.runtimeState.className =
+                "state-badge " +
+                (
+                    active
+                        ? "active"
+                        : "success"
+                );
+
+            const lastResult =
+                missions.last_mission_result || missions.last_result || {};
+
+            const preflight = findMarvinMissionPreflight(status);
+            showMarvinConfirmation(active);
+            elements.findMarvinButton.disabled = (
+                findMarvinSubmitting || !preflight.safe
+            );
+            const oneStepPreflight = marvinOneStepPreflight(status);
+            elements.marvinOneStepTestButton.disabled = (
+                marvinOneStepSubmitting || !oneStepPreflight.safe
+            );
+            const rotationalPreflight = marvinRotationalPreflight(status);
+            elements.marvinCenteringStepButton.disabled = (
+                marvinCenteringSubmitting || !rotationalPreflight.safe
+            );
+            elements.marvinGuardedApproachButton.disabled = (
+                marvinGuardedApproachSubmitting || !rotationalPreflight.safe
+            );
+            elements.findMarvinPreflight.textContent = preflight.reason;
+
+            const marvinResult = (
+                String(lastResult.behavior || "").toUpperCase() === "FIND_OBJECT"
+                && String(lastResult.target || "").toLowerCase() === "marvin"
+            ) ? lastResult : null;
+            const marvinTelemetry = marvinActive ? tracking : (marvinResult || {});
+            if (marvinActive || marvinResult) {
+                const state = marvinTelemetry.state
+                    || (active ? active.status : null)
+                    || "ACCEPTED";
+                const reason = marvinTelemetry.reason
+                    ? " · " + marvinTelemetry.reason
+                    : "";
+                elements.findMarvinMission.textContent =
+                    (marvinActive ? "Marvin · " : "Last Marvin mission · ")
+                    + (marvinActive ? state : window.MaydayTelemetry.marvinOutcome(marvinTelemetry)) + reason
+                    + (findMarvinMissionId ? " · " + findMarvinMissionId : "");
+                elements.findMarvinProgress.textContent =
+                    marvinTelemetry.mode === "marvin_guarded_approach_test"
+                    ? "Turns "
+                        + String(marvinTelemetry.turn_chunks_completed ?? "—")
+                        + "/"
+                        + String(marvinTelemetry.max_turns ?? 3)
+                        + " · Forward "
+                        + String(marvinTelemetry.approach_chunks_completed ?? "—")
+                        + "/"
+                        + String(marvinTelemetry.max_forward_steps ?? 3)
+                        + " · Marvin "
+                        + String(marvinTelemetry.current_alignment || "—")
+                        + " "
+                        + String(marvinTelemetry.current_yolo_horizontal_error_pixels ?? "—")
+                        + "px"
+                    : marvinTelemetry.mode === "marvin_centering_test"
+                    ? "Center "
+                        + String(marvinTelemetry.centering_direction || "—")
+                        + " "
+                        + String(marvinTelemetry.pre_turn_yolo_horizontal_error_pixels ?? "—")
+                        + "px → "
+                        + String(marvinTelemetry.post_turn_yolo_horizontal_error_pixels ?? "—")
+                        + "px · improved="
+                        + String(marvinTelemetry.centering_improved ?? "—")
+                        + " · "
+                        + String(marvinTelemetry.post_turn_alignment || "—")
+                    : "Centering "
+                        + String(marvinTelemetry.centering_turn_chunks_attempted ?? "—")
+                        + "/"
+                        + String(marvinTelemetry.centering_turn_chunks_completed ?? "—")
+                        + " · Approach "
+                        + String(marvinTelemetry.approach_chunks_attempted ?? "—")
+                        + "/"
+                        + String(marvinTelemetry.approach_chunks_completed ?? "—");
+            }
+
+            elements.behaviorState.textContent =
+                presentation.currentState;
+
+            elements.queueCount.textContent =
+                String(
+                    missions.queue_count || 0
+                );
+
+            elements.historyCount.textContent =
+                String(
+                    missions.history_count || 0
+                );
+
+            const queue = missions.queue || [];
+
+            elements.queueList.innerHTML =
+                queue.length
+                    ? queue.map(
+                        (mission) =>
+                            '<div class="queue-item">' +
+                            mission.mission_type +
+                            (
+                                mission.target
+                                    ? " — " + mission.target
+                                    : ""
+                            ) +
+                            "</div>"
+                    ).join("")
+                    : (
+                        '<div class="small-text">' +
+                        "Queue is empty." +
+                        "</div>"
+                    );
+
+            elements.cameraState.textContent =
+                vision.camera_running
+                    ? "Running"
+                    : "Unavailable";
+
+            if (!window.MaydayDualSensors) {
+            const cameraUrl = vision.camera_url;
+
+            if (
+                vision.camera_running &&
+                cameraUrl
+            ) {
+                window.MaydayMarvinCamera.setAvailable(true);
+
+                elements.cameraImage.style.display =
+                    "block";
+
+                elements.cameraPlaceholder.style.display =
+                    "none";
+
+                elements.cameraCaption.textContent =
+                    "Live Mini Pupper camera";
+            }
+            else {
+                window.MaydayMarvinCamera.setAvailable(false);
+                elements.cameraImage.removeAttribute("src");
+
+                elements.cameraImage.style.display =
+                    "none";
+
+                elements.cameraPlaceholder.style.display =
+                    "flex";
+
+                elements.cameraCaption.textContent =
+                    "Live camera unavailable";
+
+                clearTrackingOverlay();
+            }
+
+            }
+
+            elements.detectionCount.textContent =
+                String(
+                    vision.detection_count || 0
+                );
+
+            elements.visionDescription.textContent =
+                vision.description || "";
+
+            const detections =
+                vision.detections || [];
+
+            const statusFindObjectTracking =
+                String(tracking.behavior || "").toUpperCase() ===
+                    "FIND_OBJECT" &&
+                String(tracking.state || "").toUpperCase() !==
+                    "PREVIEW";
+            const realFindObjectTracking =
+                missions.active &&
+                String(missions.active.mission_type || "").toUpperCase() ===
+                    "FIND_OBJECT" &&
+                String(missions.active.status || "").toUpperCase() ===
+                    "ACTIVE" &&
+                statusFindObjectTracking;
+            if (realFindObjectTracking) {
+                findObjectPreviewTracking = null;
+            }
+            const displayTracking =
+                realFindObjectTracking
+                    ? tracking
+                    : (
+                        findObjectPreviewTracking ||
+                        (statusFindObjectTracking ? {} : tracking)
+                    );
+
+            const activeTarget =
+                displayTracking.target_label || null;
+
+            drawTrackingOverlay(
+                detections,
+                activeTarget,
+                displayTracking
+            );
+
+            elements.trackingTarget.textContent =
+                activeTarget || "None";
+
+            elements.trackingState.textContent =
+                active || findObjectPreviewTracking ? displayTracking.state || "None" : presentation.currentState;
+
+            const horizontalError =
+                displayTracking.horizontal_error;
+
+            elements.trackingError.textContent =
+                horizontalError === undefined ||
+                horizontalError === null
+                    ? "—"
+                    : (
+                        Math.round(
+                            Number(horizontalError)
+                        ) + " px"
+                    );
+
+            const targetArea =
+                realFindObjectTracking
+                    ? tracking.target_area
+                    : displayTracking.target_area;
+
+            elements.trackingArea.textContent =
+                targetArea === undefined ||
+                targetArea === null
+                    ? "—"
+                    : Math.round(
+                        Number(targetArea)
+                    ).toLocaleString();
+
+            elements.detectionList.innerHTML =
+                detections.length
+                    ? detections.map(
+                        (detection) =>
+                            '<div class="detection-item">' +
+                            "<strong>" +
+                            (
+                                detection.label ||
+                                "unknown"
+                            ) +
+                            "</strong>" +
+                            " — " +
+                            Math.round(
+                                (
+                                    detection.confidence ||
+                                    0
+                                ) * 100
+                            ) +
+                            "% confidence" +
+                            "</div>"
+                    ).join("")
+                    : (
+                        '<div class="small-text">' +
+                        "No current detections." +
+                        "</div>"
+                    );
+        }
+        catch (error) {
+            if (error.name === "AbortError") return;
+            setHealth(
+                elements.runtimeDot,
+                elements.runtimeHealth,
+                false,
+                "Dashboard status unavailable"
+            );
+        }
+    }
+
+    elements.sendButton.addEventListener(
+        "click",
+        () => {
+            sendCommand(
+                elements.manualCommand.value.trim()
+            );
+        }
+    );
+
+    elements.manualCommand.addEventListener(
+        "keydown",
+        (event) => {
+            if (event.key === "Enter") {
+                sendCommand(
+                    elements.manualCommand.value.trim()
+                );
+            }
+        }
+    );
+
+    elements.stopButton.addEventListener(
+        "click",
+        stopRobot
+    );
+
+    async function previewFindObject() {
+        const target =
+            elements.findObjectPreviewTarget.value.trim();
+        if (!target) {
+            elements.findObjectPreviewStatus.textContent =
+                "Enter a target label.";
+            return;
+        }
+
+        elements.findObjectPreviewButton.disabled = true;
+        elements.findObjectPreviewStatus.textContent =
+            "Requesting read-only preview...";
+        try {
+            const response = await window.MaydayTelemetry.fetch(
+                "/dashboard/find-object-preview?target=" +
+                    encodeURIComponent(target)
+            );
+            const result = await response.json();
+            if (!response.ok || result.ok !== true) {
+                findObjectPreviewTracking = null;
+                throw new Error(
+                    result.reason ||
+                    result.error ||
+                    "Target preview unavailable."
+                );
+            }
+            findObjectPreviewTracking = result.tracking || null;
+            elements.findObjectPreviewStatus.textContent =
+                "Preview ready: " +
+                String(result.target || target);
+            await refreshStatus();
+        }
+        catch (error) {
+            elements.findObjectPreviewStatus.textContent =
+                String(error.message || error);
+            clearTrackingOverlay();
+        }
+        finally {
+            elements.findObjectPreviewButton.disabled = false;
+        }
+    }
+
+    function clearFindObjectPreview() {
+        findObjectPreviewTracking = null;
+        elements.findObjectPreviewStatus.textContent =
+            "Preview cleared.";
+        refreshStatus();
+    }
+
+    elements.findObjectPreviewButton.addEventListener(
+        "click",
+        previewFindObject
+    );
+
+    elements.clearFindObjectPreviewButton.addEventListener(
+        "click",
+        clearFindObjectPreview
+    );
+
+    elements.findMarvinButton.addEventListener("click", async () => {
+        if (elements.findMarvinButton.disabled || findMarvinSubmitting) return;
+        findMarvinSubmitting = true;
+        elements.findMarvinButton.disabled = true;
+        elements.findMarvinMission.textContent = "Submitting guarded Find Marvin mission...";
+        try {
+            const response = await fetch("/dashboard/find-marvin", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    execute: isLiveModeEnabled(),
+                    marvin_target_mode: document.getElementById("marvinTargetMode").value
+                }),
+            });
+            const payload = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    payload.error ||
+                    (payload.reasons || []).join("; ") ||
+                    "Find Marvin request failed."
+                );
+            }
+
+            if (payload.dry_run === true) {
+                findMarvinMissionId = null;
+                elements.findMarvinMission.textContent =
+                    "Dry-run: Marvin (teddy bear) mission not submitted.";
+                return;
+            }
+
+            if (payload.accepted !== true || !payload.mission) {
+                throw new Error(
+                    payload.error ||
+                    (payload.reasons || []).join("; ") ||
+                    "Mission rejected."
+                );
+            }
+
+            findMarvinMissionId = payload.mission.mission_id || null;
+            showMarvinConfirmation(payload.mission);
+            elements.findMarvinMission.textContent =
+                "Accepted Marvin (teddy bear)"
+                + (findMarvinMissionId ? " · " + findMarvinMissionId : "");
+        } catch (error) {
+            elements.findMarvinMission.textContent = "Find Marvin rejected · " + error.message;
+        } finally {
+            findMarvinSubmitting = false;
+            refreshStatus();
+        }
+    });
+
+    elements.marvinOneStepTestButton.addEventListener("click", async () => {
+        if (elements.marvinOneStepTestButton.disabled || marvinOneStepSubmitting) return;
+        marvinOneStepSubmitting = true;
+        elements.marvinOneStepTestButton.disabled = true;
+        elements.findMarvinMission.textContent = "Submitting Marvin one-step test...";
+        try {
+            const response = await fetch("/dashboard/find-marvin-one-step", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({execute: isLiveModeEnabled()}),
+            });
+            const payload = await response.json();
+            if (!response.ok) throw new Error(payload.error || (payload.reasons || []).join("; ") || "One-step test rejected.");
+            elements.findMarvinMission.textContent = payload.dry_run === true
+                ? "Dry-run: Marvin one-step test not submitted."
+                : "Marvin one-step test accepted.";
+        } catch (error) {
+            elements.findMarvinMission.textContent = "Marvin one-step test rejected · " + error.message;
+        } finally {
+            marvinOneStepSubmitting = false;
+            refreshStatus();
+        }
+    });
+
+    elements.marvinCenteringStepButton.addEventListener("click", async () => {
+        if (elements.marvinCenteringStepButton.disabled || marvinCenteringSubmitting) return;
+        marvinCenteringSubmitting = true;
+        elements.marvinCenteringStepButton.disabled = true;
+        elements.findMarvinMission.textContent = "Submitting Marvin centering step...";
+        try {
+            const response = await fetch("/dashboard/find-marvin-centering-step", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({execute: isLiveModeEnabled()}),
+            });
+            const payload = await response.json();
+            if (!response.ok) throw new Error(payload.error || (payload.reasons || []).join("; ") || "Centering step rejected.");
+            elements.findMarvinMission.textContent = payload.dry_run === true
+                ? "Dry-run: Marvin centering step not submitted."
+                : "Marvin centering step accepted.";
+        } catch (error) {
+            elements.findMarvinMission.textContent = "Marvin centering step rejected · " + error.message;
+        } finally {
+            marvinCenteringSubmitting = false;
+            refreshStatus();
+        }
+    });
+
+    elements.marvinGuardedApproachButton.addEventListener("click", async () => {
+        if (elements.marvinGuardedApproachButton.disabled || marvinGuardedApproachSubmitting) return;
+        marvinGuardedApproachSubmitting = true;
+        elements.marvinGuardedApproachButton.disabled = true;
+        elements.findMarvinMission.textContent = "Submitting Marvin guarded approach...";
+        try {
+            const response = await fetch("/dashboard/find-marvin-guarded-approach", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({execute: isLiveModeEnabled()}),
+            });
+            const payload = await response.json();
+            if (!response.ok) throw new Error(payload.error || (payload.reasons || []).join("; ") || "Guarded approach rejected.");
+            elements.findMarvinMission.textContent = payload.dry_run === true
+                ? "Dry-run: Marvin guarded approach not submitted."
+                : "Marvin guarded approach accepted.";
+        } catch (error) {
+            elements.findMarvinMission.textContent = "Marvin guarded approach rejected · " + error.message;
+        } finally {
+            marvinGuardedApproachSubmitting = false;
+            refreshStatus();
+        }
+    });
+
+    document.querySelectorAll(
+        "[data-command]"
+    ).forEach(
+        (button) => {
+            button.addEventListener(
+                "click",
+                () => {
+                    const command =
+                        button.dataset.command;
+
+                    elements.heard.textContent =
+                        'Selected: "' +
+                        command +
+                        '"';
+
+                    sendCommand(command);
+                }
+            );
+        }
+    );
+
+    // ONBOARD_VOICE_BEGIN: existing button and Live Motion; no browser audio input.
+    async function listenOnMayday() {
+        if (onboardListening) return;
+        onboardListening = true;
+        const generation = onboardVoiceGeneration;
+        elements.listenButton.disabled = true;
+        elements.listenButton.textContent = "Recording/transcribing on Mayday...";
+        elements.heard.textContent = "Mayday records six seconds, then transcribes. Voice STOP works only during a listening window; use STOP MAYDAY independently, including during speech.";
+        try {
+            const response = await fetch("/onboard-voice/listen", {
+                method: "POST", headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({})
+            });
+            const result = await response.json();
+            if (generation !== onboardVoiceGeneration) return;
+            elements.output.textContent = JSON.stringify(result, null, 2);
+            if (!response.ok || result.ok !== true) throw new Error(result.error || "Onboard listening failed.");
+            elements.heard.textContent = result.text ? 'Heard: "' + result.text + '"' : "No command recognized.";
+            if (result.action === "find_marvin") {
+                if (typeof result.capture_id !== "string" || !/^[a-f0-9]{32}$/.test(result.capture_id)) {
+                    throw new Error("Onboard command receipt is missing or invalid.");
+                }
+                // Read Live Motion now. Any mode change or STOP since capture
+                // began invalidates this result; never retry a command POST.
+                const submitted = await fetch("/dashboard/find-marvin", {
+                    method: "POST", headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({execute: isLiveModeEnabled(),
+                        marvin_target_mode: "apriltag", onboard_voice_capture: result.capture_id})
+                });
+                const mission = await submitted.json();
+                if (generation !== onboardVoiceGeneration) return;
+                elements.output.textContent = JSON.stringify(mission, null, 2);
+                elements.robotReply.textContent = mission.reply || mission.error || "Search not started.";
+                if (!submitted.ok) throw new Error(mission.error || "Find Marvin was rejected.");
+                findMarvinMissionId = mission.mission?.mission_id || null;
+                showMarvinConfirmation(mission.mission);
+            } else {
+                // Reply already played on Mayday. Never use browser TTS here.
+                elements.robotReply.textContent = result.reply || "Command ignored.";
+            }
+        } catch (error) {
+            elements.output.textContent = "Onboard voice error: " + error.message;
+        } finally {
+            onboardListening = false;
+            elements.listenButton.disabled = false;
+            elements.listenButton.textContent = "Start Listening";
+            refreshStatus();
+        }
+    }
+    elements.listenButton.addEventListener("click", listenOnMayday);
+    // ONBOARD_VOICE_END
+
+    updateModeDisplay();
+    refreshStatus();
+
+    window.setInterval(
+        refreshStatus,
+        1000
+    );
+</script>
+
+<!-- MAYDAY_STARTUP_TAB_BEGIN -->
+<style>
+#maydayStartupTabButton {
+    position: fixed;
+    top: 12px;
+    right: 18px;
+    z-index: 10000;
+    padding: 10px 18px;
+    border: 1px solid #64748b;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #f8fafc;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#maydayStartupTabButton.ready {
+    background: #166534;
+}
+
+#maydayStartupTabButton.not-ready {
+    background: #991b1b;
+}
+
+#maydayStartupPanel {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow: auto;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 76px 24px 48px;
+}
+
+#maydayStartupPanel[hidden] {
+    display: none;
+}
+
+.mayday-startup-shell {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.mayday-startup-heading {
+    display: flex;
+    gap: 18px;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.mayday-startup-heading h1 {
+    margin: 0 0 6px;
+}
+
+.mayday-startup-heading p {
+    margin: 0;
+    color: #94a3b8;
+}
+
+.mayday-startup-close {
+    border: 1px solid #64748b;
+    background: transparent;
+    color: #f8fafc;
+    border-radius: 7px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.mayday-startup-verdict {
+    text-align: center;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: 2px solid #64748b;
+    font-size: 1.45rem;
+    font-weight: 800;
+}
+
+.mayday-startup-verdict.ready {
+    border-color: #22c55e;
+    background: #052e16;
+    color: #bbf7d0;
+}
+
+.mayday-startup-verdict.failed {
+    border-color: #ef4444;
+    background: #450a0a;
+    color: #fecaca;
+}
+
+.mayday-startup-verdict.running {
+    border-color: #f59e0b;
+    background: #451a03;
+    color: #fde68a;
+}
+
+.mayday-startup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.mayday-startup-actions button {
+    padding: 10px 16px;
+    border-radius: 7px;
+    border: 1px solid #64748b;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+#maydayPrepareButton {
+    background: #1d4ed8;
+    color: white;
+}
+
+#maydayProveButton {
+    background: #334155;
+    color: white;
+}
+
+#maydayCopyProofButton {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.mayday-startup-note {
+    margin: 0 0 20px;
+    padding: 12px 14px;
+    border-left: 4px solid #38bdf8;
+    background: #172554;
+}
+
+#maydayStartupChecks {
+    display: grid;
+    gap: 8px;
+}
+
+.mayday-startup-check {
+    display: grid;
+    grid-template-columns: 78px minmax(180px, 280px) 1fr;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #111827;
+    align-items: start;
+}
+
+.mayday-startup-check .result {
+    font-weight: 800;
+}
+
+.mayday-startup-check.pass .result {
+    color: #4ade80;
+}
+
+.mayday-startup-check.fail .result {
+    color: #f87171;
+}
+
+.mayday-startup-check.optional .result {
+    color: #fbbf24;
+}
+
+.mayday-startup-check.waiting .result {
+    color: #94a3b8;
+}
+
+.mayday-startup-check.checking {
+    border-color: #f59e0b;
+}
+
+.mayday-startup-check.checking .result {
+    color: #fde68a;
+}
+
+.mayday-startup-check .label {
+    font-weight: 700;
+}
+
+.mayday-startup-check .detail {
+    color: #cbd5e1;
+    overflow-wrap: anywhere;
+}
+
+.mayday-startup-summary {
+    margin: 18px 0;
+    color: #cbd5e1;
+}
+
+#maydayStartupProofLog {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 260px;
+    margin-top: 12px;
+    background: #020617;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+</style>
+
+<button
+    id="maydayStartupTabButton"
+    type="button"
+>
+    Startup
+</button>
+
+<section
+    id="maydayStartupPanel"
+    aria-label="Mayday Startup"
+    hidden
+>
+    <div class="mayday-startup-shell">
+        <div class="mayday-startup-heading">
+            <div>
+                <h1>Mayday Startup Proof</h1>
+                <p>
+                    Prepare the stationary platform, then independently
+                    prove every required layer before navigation.
+                </p>
+            </div>
+
+            <button
+                id="maydayStartupCloseButton"
+                class="mayday-startup-close"
+                type="button"
+            >
+                Close
+            </button>
+        </div>
+
+        <div
+            id="maydayStartupVerdict"
+            class="mayday-startup-verdict failed"
+        >
+            NOT PROVEN
+        </div>
+
+        <div class="mayday-startup-actions">
+            <button
+                id="maydayPrepareButton"
+                type="button"
+            >
+                Prepare Session
+            </button>
+
+            <button
+                id="maydayProveButton"
+                type="button"
+            >
+                Prove Ready
+            </button>
+
+            <button
+                id="maydayCopyProofButton"
+                type="button"
+            >
+                Copy Proof Log
+            </button>
+        </div>
+
+        <p class="mayday-startup-note">
+            Prepare Session may restore missing hardware/Robot Bridge
+            services and reassert STOP. It does not start Nav2,
+            initialize localization, submit a goal, or command motion.
+            READY is granted only by the independent Prove Ready check.
+        </p>
+
+        <div id="maydayStartupChecks"></div>
+
+        <div
+            id="maydayStartupSummary"
+            class="mayday-startup-summary"
+        >
+            No startup proof has been completed.
+        </div>
+
+        <details>
+            <summary>Startup Proof Log</summary>
+            <pre id="maydayStartupProofLog"></pre>
+        </details>
+    </div>
+</section>
+
+<script>
+(function () {
+    "use strict";
+
+    const PROOF_URL =
+        "/dashboard/startup-proof";
+
+    const PROOF_STREAM_URL =
+        "/dashboard/startup-proof-stream";
+
+    const PREPARE_URL =
+        "/dashboard/startup-prepare";
+
+    const tabButton =
+        document.getElementById(
+            "maydayStartupTabButton"
+        );
+
+    const panel =
+        document.getElementById(
+            "maydayStartupPanel"
+        );
+
+    const closeButton =
+        document.getElementById(
+            "maydayStartupCloseButton"
+        );
+
+    const prepareButton =
+        document.getElementById(
+            "maydayPrepareButton"
+        );
+
+    const proveButton =
+        document.getElementById(
+            "maydayProveButton"
+        );
+
+    const copyButton =
+        document.getElementById(
+            "maydayCopyProofButton"
+        );
+
+    const verdict =
+        document.getElementById(
+            "maydayStartupVerdict"
+        );
+
+    const checks =
+        document.getElementById(
+            "maydayStartupChecks"
+        );
+
+    const summary =
+        document.getElementById(
+            "maydayStartupSummary"
+        );
+
+    const proofLog =
+        document.getElementById(
+            "maydayStartupProofLog"
+        );
+
+    let lastProof = null;
+
+    let progressPlan = [];
+
+    const progressRows =
+        new Map();
+
+    function setVerdict(
+        text,
+        state
+    ) {
+        verdict.textContent = text;
+        verdict.className =
+            "mayday-startup-verdict "
+            + state;
+
+        tabButton.classList.remove(
+            "ready",
+            "not-ready"
+        );
+
+        if (state === "ready") {
+            tabButton.classList.add(
+                "ready"
+            );
+        } else if (
+            state === "failed"
+        ) {
+            tabButton.classList.add(
+                "not-ready"
+            );
+        }
+    }
+
+    function renderProgressPlan(
+        items
+    ) {
+        checks.textContent = "";
+
+        progressRows.clear();
+
+        progressPlan =
+            Array.isArray(items)
+                ? items.slice()
+                : [];
+
+        progressPlan.forEach(
+            function (item) {
+                const row =
+                    document.createElement(
+                        "div"
+                    );
+
+                row.className =
+                    "mayday-startup-check "
+                    + "waiting"
+                    + (
+                        item.required
+                            ? ""
+                            : " optional"
+                    );
+
+                row.dataset.checkId =
+                    item.id;
+
+                const result =
+                    document.createElement(
+                        "div"
+                    );
+
+                result.className =
+                    "result";
+
+                result.textContent =
+                    "WAITING";
+
+                const label =
+                    document.createElement(
+                        "div"
+                    );
+
+                label.className =
+                    "label";
+
+                label.textContent =
+                    item.label || item.id;
+
+                const detail =
+                    document.createElement(
+                        "div"
+                    );
+
+                detail.className =
+                    "detail";
+
+                detail.textContent =
+                    "Waiting for backend check.";
+
+                row.appendChild(
+                    result
+                );
+
+                row.appendChild(
+                    label
+                );
+
+                row.appendChild(
+                    detail
+                );
+
+                checks.appendChild(
+                    row
+                );
+
+                progressRows.set(
+                    item.id,
+                    {
+                        row: row,
+                        result: result,
+                        detail: detail,
+                        item: item,
+                        complete: false
+                    }
+                );
+            }
+        );
+
+        const required =
+            progressPlan.filter(
+                function (item) {
+                    return item.required;
+                }
+            ).length;
+
+        summary.textContent =
+            "0 / "
+            + String(required)
+            + " required checks completed.";
+
+        proofLog.textContent = "";
+
+        if (progressPlan.length > 0) {
+            markChecking(
+                progressPlan[0].id
+            );
+        }
+    }
+
+    function markChecking(
+        checkId
+    ) {
+        const entry =
+            progressRows.get(
+                checkId
+            );
+
+        if (
+            !entry
+            || entry.complete
+        ) {
+            return;
+        }
+
+        entry.row.className =
+            "mayday-startup-check "
+            + "checking"
+            + (
+                entry.item.required
+                    ? ""
+                    : " optional"
+            );
+
+        entry.result.textContent =
+            "CHECKING";
+
+        entry.detail.textContent =
+            "Backend check in progress.";
+    }
+
+    function completeProgressCheck(
+        item
+    ) {
+        const entry =
+            progressRows.get(
+                item.id
+            );
+
+        if (!entry) {
+            return;
+        }
+
+        entry.item = item;
+        entry.complete = true;
+
+        let rowClass =
+            item.passed
+                ? "pass"
+                : "fail";
+
+        if (!item.required) {
+            rowClass += " optional";
+        }
+
+        entry.row.className =
+            "mayday-startup-check "
+            + rowClass;
+
+        if (item.passed) {
+            entry.result.textContent =
+                "PASS";
+        } else if (item.required) {
+            entry.result.textContent =
+                "FAIL";
+        } else {
+            entry.result.textContent =
+                "INFO";
+        }
+
+        entry.detail.textContent =
+            item.detail || "";
+
+        const index =
+            progressPlan.findIndex(
+                function (candidate) {
+                    return (
+                        candidate.id
+                        === item.id
+                    );
+                }
+            );
+
+        if (
+            index >= 0
+            && index + 1
+                < progressPlan.length
+        ) {
+            markChecking(
+                progressPlan[
+                    index + 1
+                ].id
+            );
+        }
+
+        let completedRequired = 0;
+        let totalRequired = 0;
+
+        progressPlan.forEach(
+            function (candidate) {
+                if (!candidate.required) {
+                    return;
+                }
+
+                totalRequired += 1;
+
+                const candidateEntry =
+                    progressRows.get(
+                        candidate.id
+                    );
+
+                if (
+                    candidateEntry
+                    && candidateEntry.complete
+                ) {
+                    completedRequired += 1;
+                }
+            }
+        );
+
+        summary.textContent =
+            String(completedRequired)
+            + " / "
+            + String(totalRequired)
+            + " required checks completed.";
+    }
+
+    function appendStreamEvent(
+        event
+    ) {
+        proofLog.textContent +=
+            JSON.stringify(event)
+            + "\n";
+    }
+
+    function renderProof(data) {
+        lastProof = data;
+
+        checks.textContent = "";
+
+        const items =
+            Array.isArray(data.checks)
+                ? data.checks
+                : [];
+
+        items.forEach(function (item) {
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+            let rowClass =
+                item.passed
+                    ? "pass"
+                    : "fail";
+
+            if (!item.required) {
+                rowClass += " optional";
+            }
+
+            row.className =
+                "mayday-startup-check "
+                + rowClass;
+
+            const result =
+                document.createElement(
+                    "div"
+                );
+
+            result.className =
+                "result";
+
+            if (item.passed) {
+                result.textContent =
+                    "PASS";
+            } else if (
+                item.required
+            ) {
+                result.textContent =
+                    "FAIL";
+            } else {
+                result.textContent =
+                    "INFO";
+            }
+
+            const label =
+                document.createElement(
+                    "div"
+                );
+
+            label.className =
+                "label";
+
+            label.textContent =
+                item.label || item.id;
+
+            const detail =
+                document.createElement(
+                    "div"
+                );
+
+            detail.className =
+                "detail";
+
+            detail.textContent =
+                item.detail || "";
+
+            row.appendChild(
+                result
+            );
+
+            row.appendChild(
+                label
+            );
+
+            row.appendChild(
+                detail
+            );
+
+            checks.appendChild(
+                row
+            );
+        });
+
+        if (data.ready === true) {
+            setVerdict(
+                "READY FOR NAVIGATION",
+                "ready"
+            );
+        } else {
+            setVerdict(
+                "NOT READY",
+                "failed"
+            );
+        }
+
+        summary.textContent =
+            String(
+                data.passed_required || 0
+            )
+            + " / "
+            + String(
+                data.required_checks || 0
+            )
+            + " required checks passed"
+            + (
+                data.proved_at
+                    ? " — "
+                        + data.proved_at
+                    : ""
+            );
+
+        proofLog.textContent =
+            JSON.stringify(
+                data,
+                null,
+                2
+            );
+    }
+
+    function renderError(error) {
+        setVerdict(
+            "NOT READY",
+            "failed"
+        );
+
+        summary.textContent =
+            String(error);
+
+        proofLog.textContent =
+            String(error);
+    }
+
+    async function proveReady() {
+        setVerdict(
+            "PROVING READINESS...",
+            "running"
+        );
+
+        summary.textContent =
+            "Waiting for backend proof stream.";
+
+        prepareButton.disabled = true;
+        proveButton.disabled = true;
+
+        lastProof = null;
+
+        try {
+            const response =
+                await window.MaydayTelemetry.fetch(
+                    PROOF_STREAM_URL,
+                    {
+                        cache: "no-store"
+                    }
+                );
+
+            if (!response.ok) {
+                throw new Error(
+                    "Startup proof stream HTTP "
+                    + response.status
+                );
+            }
+
+            if (!response.body) {
+                throw new Error(
+                    "Browser does not expose "
+                    + "the proof response stream."
+                );
+            }
+
+            const reader =
+                response.body.getReader();
+
+            const decoder =
+                new TextDecoder();
+
+            let buffer = "";
+            let finalProof = null;
+
+            function processLine(
+                line
+            ) {
+                if (!line.trim()) {
+                    return;
+                }
+
+                const event =
+                    JSON.parse(line);
+
+                if (event.type === "plan") {
+                    renderProgressPlan(
+                        event.checks
+                    );
+
+                    appendStreamEvent(
+                        event
+                    );
+
+                    return;
+                }
+
+                if (event.type === "check") {
+                    completeProgressCheck(
+                        event.check
+                    );
+
+                    appendStreamEvent(
+                        event
+                    );
+
+                    return;
+                }
+
+                if (
+                    event.type
+                    === "complete"
+                ) {
+                    finalProof =
+                        event.proof;
+
+                    renderProof(
+                        finalProof
+                    );
+
+                    return;
+                }
+
+                if (
+                    event.type
+                    === "error"
+                ) {
+                    throw new Error(
+                        event.error
+                        || "Startup proof failed."
+                    );
+                }
+            }
+
+            while (true) {
+                const chunk =
+                    await reader.read();
+
+                buffer +=
+                    decoder.decode(
+                        chunk.value
+                            || new Uint8Array(),
+                        {
+                            stream:
+                                !chunk.done
+                        }
+                    );
+
+                let newline =
+                    buffer.indexOf("\n");
+
+                while (newline >= 0) {
+                    const line =
+                        buffer.slice(
+                            0,
+                            newline
+                        );
+
+                    buffer =
+                        buffer.slice(
+                            newline + 1
+                        );
+
+                    processLine(
+                        line
+                    );
+
+                    newline =
+                        buffer.indexOf("\n");
+                }
+
+                if (chunk.done) {
+                    break;
+                }
+            }
+
+            if (buffer.trim()) {
+                processLine(
+                    buffer
+                );
+            }
+
+            if (!finalProof) {
+                throw new Error(
+                    "Startup proof stream ended "
+                    + "without a final verdict."
+                );
+            }
+
+            return finalProof;
+
+        } catch (error) {
+            renderError(error);
+            throw error;
+
+        } finally {
+            prepareButton.disabled =
+                false;
+
+            proveButton.disabled =
+                false;
+        }
+    }
+
+    async function prepareSession() {
+        setVerdict(
+            "PREPARING SESSION...",
+            "running"
+        );
+
+        summary.textContent =
+            "Restoring required services "
+            + "and reasserting safe STOP.";
+
+        prepareButton.disabled = true;
+        proveButton.disabled = true;
+
+        try {
+            const response =
+                await fetch(
+                    PREPARE_URL,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+                        body: "{}"
+                    }
+                );
+
+            const data =
+                await response.json();
+
+            proofLog.textContent =
+                JSON.stringify(
+                    data,
+                    null,
+                    2
+                );
+
+            await proveReady();
+        } catch (error) {
+            renderError(error);
+        } finally {
+            prepareButton.disabled =
+                false;
+
+            proveButton.disabled =
+                false;
+        }
+    }
+
+    async function copyProof() {
+        if (!lastProof) {
+            return;
+        }
+
+        const text =
+            JSON.stringify(
+                lastProof,
+                null,
+                2
+            );
+
+        try {
+            await navigator.clipboard.writeText(
+                text
+            );
+
+            summary.textContent =
+                "Startup Proof Log copied.";
+        } catch (error) {
+            summary.textContent =
+                "Could not copy proof log: "
+                + error;
+        }
+    }
+
+    tabButton.addEventListener(
+        "click",
+        function () {
+            panel.hidden = false;
+
+            proveReady().catch(
+                function () {}
+            );
+        }
+    );
+
+    closeButton.addEventListener(
+        "click",
+        function () {
+            panel.hidden = true;
+        }
+    );
+
+    prepareButton.addEventListener(
+        "click",
+        prepareSession
+    );
+
+    proveButton.addEventListener(
+        "click",
+        function () {
+            proveReady().catch(
+                function () {}
+            );
+        }
+    );
+
+    copyButton.addEventListener(
+        "click",
+        copyProof
+    );
+})();
+</script>
+<!-- MAYDAY_STARTUP_TAB_END -->
+
+</body>
+</html>

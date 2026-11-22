@@ -1,0 +1,181 @@
+F303D0EC — RENEWAL CRITICAL PATH / MINIMAL CORRECTION
+Completed 2026-11-21T20:28:08.692199+00:00
+
+CONCLUSION
+Demonstrated local bottleneck: a renewal reply is unusable at request-start+2s,
+but the serialized RPC worker previously allowed a 3s transport budget. Existing
+STOP-gated same-owner reverify drained that pending operation before sending its
+one fresh verification request. During this run, it remained blocked for479.124ms
+after both stationary proofs were ready, despite the reply already being too late
+to validate for541.810ms. The full unusable tail from the ACK boundary to worker
+response handling was1.020934s. No earlier sequencer contention is demonstrated:
+229 was created42.6µs after monitor wake and reached transport189.1µs later.
+
+This is an avoidable deadline inconsistency, now corrected and deployed. It is
+NOT identification of the original HTTP stall's physical location and does NOT
+prove this historical mission would have succeeded after the correction. Native
+heartbeat_expired remains a genuine refusal. The actual pre-expiry renewal
+opportunity at PC proof-ready time cannot be measured retrospectively from these
+clocks. Do not turn the illustrative clock model below into such a measurement.
+
+ONE TIMING TABLE
+PC and J are distinct monotonic clock domains; rows retain their original times.
+Mixed-clock rows do not assert a globally synchronized ordering. Native acceptance
+always governs the robot deadline. UTC journal times are receipt, not packet send.
+| Event | Original clock/time | Evidence / budget |
+|---|---|---|
+| 228 request / receipt | PC 115341.153423284 → 115341.245428233 | Validated ACK; 92.005ms RPC; confirmed proof through PC 115343.153423284. Server arrival/acceptance not individually retained. |
+| 229 monitor wake / slot creation | PC 115341.554672815 / 115341.554715415 | 42.600µs to operation creation, including local checks/lock acquisition; queue-entry event not retained. |
+| 229 transport entry | PC 115341.554904518 | 189.103µs after operation creation. Actual socket send/robot handler entry unavailable; acceptance proves transmission. |
+| Next nominal normal-renewal due | PC 115341.954672815 | Due variable set to wake+400ms. Monitor remains inside keepalive; no separate normal request is queued or dispatched. |
+| 229 robot acceptance / native deadline | J 615.402495345 / 617.402495345 | Accepted on robot, two-second heartbeat. This is distinct from client ACK proof. |
+| 229 HTTP200 response preparation log | J 615.423194; journal UTC 19:30:15.212481Z | At most 20.699ms after acceptance in robot clock; 1.979301s remains at logging. Actual response write/delivery not recorded. |
+| Prior client proof expires / recovery requested | PC 115343.153423284 / 115343.153676813 | Pending 229 is uncertain; existing STOP-gated verification ticket starts; no permission extension. |
+| 229 latest usable ACK deadline | PC 115343.554715415 | Existing _accept_ack rejects replies at/after request start+2s. Old transport operation nevertheless allowed until PC 115344.554715415. |
+| Last action STOP learned / recovery entry | PC 115343.653428759 / 115343.668669352 | Last native turn had ended normally; recovery waits for action/scoped STOP and then collects status. |
+| Fresh stationary proof ready | PC 115344.096525115 | Both native identities/zero/scoped STOP pass. 541.810ms beyond unusable-ACK boundary; pending RPC still occupies sequencer. |
+| First robot invalidation | J 617.418013628; journal UTC 19:30:17.213116Z | heartbeat_expired, 15.518ms beyond J deadline. No accepted successor before expiry. |
+| 229 headers / worker response handling | PC 115344.575583415 / 115344.575649130 | HTTP200 headers, no validated body/ACK; operation_deadline. Total RPC 3.020934s, not time since robot acceptance. |
+| Slot drains / reverify230 begins | PC ≤115344.575795377 | Release is bounded by worker handling and new operation creation, not independently timestamped. Extra wait after proof: 479.124ms. |
+| 230 transport / response | PC 115344.576033138 / 115344.633181167 | Existing fresh post-STOP reverify, HTTP409 ownership_expired_cancelled_or_conflicting; cannot revive owner. |
+| Parent cancellation | PC 115344.633652777; original UTC 19:30:17.597408Z | keepalive_failed; Live Motion still fresh/supervised at initiating cancellation; authorization withdrawal/cleanup follows. |
+
+Correlation IDs:
+228 dfebe014f11b4a5ba0ce430cb9ab7ee5
+229 8856088b59bd4094a0cebab01ac02124
+230 d98e80a3e7144a7bab7fd520b9590c44 (reverify, not the missed normal slot).
+
+WHAT CONSUMED THE BUDGET
+The due variable schedules the next nominal400ms opportunity, but the single
+lease-monitor caller blocks inside keepalive while its one shared operation is
+pending. There is no distinct queued renewal awaiting a connection-pool slot.
+At prior ACK exhaustion, the existing verification ticket begins. It waits about
+499.752ms for the in-flight action/STOP evidence to finish, then15.241ms to recovery
+entry, then427.856ms for current stationary proof. Jackie status RPC duration was
+422.894ms; Mayday302.992ms, collected concurrently. These are original measured
+client intervals. No camera acquisition was required for this ownership recovery.
+After STOP/status proof, draining the now-unusable request adds479.124ms before
+fresh reverify can begin. The code's recovery grace is not ownership permission.
+
+The server accepted229 and reached the access-log/response-preparation stage
+within20.699ms on Jackie's clock, leaving1.979301s of its native heartbeat then.
+There is no retained timestamp for request arrival/handler start, kernel response
+write, or PC first-byte receipt/read start. Therefore the3.020934s aggregate RPC
+cannot be partitioned into request delivery, handler/serialization, response
+delivery, PC scheduling, or response processing. It is not3.020934s after robot
+acceptance. A single constant PC-J offset fitted to the full retained ACK stream
+is inconsistent; no cross-host numerical subtraction is used to assert the missing
+acceptance-to-PC-response duration. Logging preparation does not prove completed
+socket transmission. The source shows no shared HTTP connection-pool queue:
+RobotBridgeClient builds a fresh urllib request outside admission/state locks.
+Historical host scheduling/socket/handler internals were not recorded.
+
+Last native command and STOP are preserved in the preceding report: Jackie
+motion27, fine turn+.40rad/s for1s, J613.939332144→614.939332144;
+retirement614.942840220 command_deadline_expired, normal bounded completion.
+Genuine scoped STOP generation30 sequence15 evaluated614.943348219, inactive,
+gait-zero, accepted; output-zero614.945575754. Ownership later expired while
+stationary. Cleanup STOP/authority withdrawal did not initiate this failure.
+
+NARROW REAL TRANSPORT OBSERVATION
+Eight bounded, stationary, read-only GET /status requests through the installed
+client: RTT20.666–173.619ms; connect4.159–19.250ms; headers9.774–161.564ms.
+Own-process strace plus temporary18s remote tcpdump;51 packets captured,0 dropped.
+Remote capture began during port49964 response, so early requests have client
+trace only; later complete exchanges are retained. No production instrumentation,
+new ownership, key-bearing renewal, mission, or command was sent. No historical
+slow renewal was reproduced. These are actual current GET measurements, not
+injected delays, and do not prove a network/Bridge/Windows cause for old229.
+
+EXACT CORRECTION
+Only /home/tkieg/robot_services/cognitive_deployed/resident_admission.py changed.
+Renewal operation end becomes:
+    min(now + self.client.timeout, now + 2., self._ownership_deadline)
+The2s term is the existing ACK acceptance contract, not a new heartbeat policy.
+Configured client timeout remains3s; per-operation transport uses the earlier
+useful deadline. It is a budget/check, not a guarantee against OS scheduling
+suspension or arbitrary blocking below the transport. A failed operation remains
+uncertain, never proven unsent. No discarded late reply extends authority.
+No overlapping client renewals; the existing post-STOP reverify remains required,
+with identity/generation/sequence/cancellation fences and genuine409 refusal.
+No mission logic, watchdog, fixed deadline, camera policy, speed, arrival,
+continuous implementation, configuration, network or dashboard change.
+
+Before SHA256 bea8b1b3b39ee684073c61084640a16d3ff6c592a678258d2b513097edad9bef
+After  SHA256 7b1fc030459760535ca48cff5da87fcd37b6bf8a4d88d968870aa9908589ac13
+See correction.patch, MANIFEST.json and deployment/backup/resident_admission.py.
+
+FOCUSED BEFORE/AFTER VALIDATION
+1. Actual installed HTTP client to a fake loopback server, external connections
+   denied. Injected recorded aggregate3.020934s delay before headers. This chooses
+   an injection location to exercise blocking; it does not localize the past stall.
+   Old transport cap3s: pending at proof, reverify wait0.463746s.
+   Candidate cap2s: no pending operation at proof, wait0.003598s.
+   Both maximum concurrent client RPCs=1. Normal maintain cannot launch a new
+   request after confirmed ACK exhaustion; only existing STOP-gated reverify can.
+2. The same client with actual retained installed Bridge TrialAdmission and fake
+   native status/STOP, explicit illustrative robot-clock scenario: old reverify
+   receives409 after expiry; corrected request is accepted while modeled owner is
+   active (arrival2.544609s, acceptance2.602138s in the injected scenario).
+   The modeled194.773ms remaining at proof is NOT a measured historical budget:
+   installed effective_age is source age plus local residence, not a proof of
+   response transit or global clock offset. MODELED_CLOCK_QUALIFICATION.json.
+3.38 focused admission/recovery checks passed: single-flight, independent waiter
+   cancellation, STOP transport independence, invalid identity/generation/owner,
+   revoked Live Motion, genuine heartbeat/absolute expiry, late ACK, caller budgets,
+   same-owner STOP-gated recovery, missing STOP and in-flight STOP. Historical
+   recovery fixture initially lacked the current completion.mission field; its
+   two fixture errors are retained. Adding the actual child identity to that fake
+   object made the existing cases pass; no production workaround was introduced.
+4. One reused cooperative bounded-pulse lifecycle passed with actual isolated
+   ROS/native output disabled, only loopback in a private network/IPC namespace,
+   fake audio and explicit fresh sensor fixtures using preserved1fba geometry.
+   Both successive bounded forward actions, genuine scoped STOP between actions,
+   fresh subsequent evidence, sensor-qualified arrival and parent BOTH_ARRIVED.
+   PULSE_COMPLETION.xml and test-results/.../PULSE_RESULT.json retain packets.
+   Existing native watchdog/fixed-expiration code/binaries unchanged and hashed;
+   these tests do not constitute new physical reliability measurements.
+5. Installed-source validation after activation confirms2s cap, refusal of late
+   ACK, and unchanged acceptance of the slowest retained valid ACK from all three
+   successful references: d9dbf102(.609619466s),08bfff7b(.425980955s),
+   5ee36234(1.116195981s). No repeated broad audit or physical retry.
+
+ACTIVATION / ROLLBACK
+Pre/post guarded safety snapshots and atomic single-file replacement, original
+mode/uid preserved, exact automatic restore on failed activation. The first
+activation saw a temporary dashboard robot-status503 after Runtime IDLE appeared;
+it restored the baseline and passed safety. Failed attempt retained. The retry
+waited within the existing20s activation window for dashboard ROS readiness too;
+all unmodified safety predicates then passed. Runtime only restarted for candidate,
+automatic restoration, and retry. Final RuntimePID614751,
+enabled/active. RelayPID628 and visionPID259 unchanged. Robot boots, controller
+PIDs/start ticks, Bridge/native file hashes and libraries unchanged.601 other
+source/config/dashboard files and protected historical references match hashes.
+Successful baseline and rollback archives were not rewritten.
+
+Exact guarded rollback (when IDLE/OFF/zero, no active owner):
+    python3 /home/tkieg/mayday_acceptance_runs/renewal-critical-path-f303d0ec-20261121T200614Z/deployment/activate.py --rollback
+Restores only the prechange resident_admission.py, restarts Runtime only, verifies
+current safety/identities, and automatically restores the correction if rollback
+activation fails. No Bridge/controller restart. Reapplication uses the candidate
+file and hashes in MANIFEST.json through the same guarded activation procedure;
+retain activation records and use a new activation label for any later attempt.
+
+FINAL STATE / PRECISE REMAINING GAP
+Runtime IDLE, no active mission or queued work; Live Motion OFF/fresh=false/
+supervised=false. Both Bridges READY, advancing fresh native samples, accepted
+zero, inactive, no pending command/quarantine/stream, zero axes and no active owner.
+Both native recovery_state fields remain STOPPING after prior emergency cleanup;
+no safety/recover, SYNC or new scoped STOP was issued during this task. Current
+accepted native operation4 is emergency zero; original operation3 scoped receipts
+remain historical mission evidence, not newly manufactured maintenance receipts.
+Native zero does not establish physical servo holding torque.
+
+The missing historical measurement is a correlated per-request timeline of TCP
+send/connect, server handler entry/acceptance and response write, PC packet arrival,
+read return and worker scheduling. Current GET tracing cannot recover it. For a
+future naturally observed stall, bounded passive captures at both endpoints plus
+owner request-ID handler/write markers and PC transport/scheduling markers would
+separate those stages without a physical Find Marvin trial. No live renewal or
+new authority was created to obtain that trace here. The demonstrated local wait
+is corrected; the initiating historical transport stall remains UNLOCALIZED.

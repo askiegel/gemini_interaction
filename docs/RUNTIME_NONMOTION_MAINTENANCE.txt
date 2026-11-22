@@ -1,0 +1,108 @@
+RUNTIME-ONLY POST-STOP MAINTENANCE — SEPARATE 500ms EVIDENCE CONTRACT
+
+Scope
+Only installation/activation of shared Runtime SOFTWARE while both robots are
+stopped. Tool: maintenance_nonmotion.evaluate. Exact allowed service is
+mayday-cognitive-runtime.service; maintenance_kind must be runtime_software.
+Bridge, controller, bringup, actuator, sensor and voice-service restarts are NOT
+made safe or authorized by this procedure. Preserve existing250ms motion/STOP/
+arrival, native source/ACK/watchdog/deadline rules. This procedure grants no
+motion, mission, speaker or native STOP authority.
+
+Prerequisites and source compatibility
+Obtain separate operator authorization for any installation/restart. Verify
+candidate/base/protected hashes and exact source backups/rollback. Prepare all
+commands BEFORE acquiring the final safety evidence. Operator must confirm both
+browser LiveMotionOFF for the maintenance interval. Verify current Runtime
+health/IDLE, no active/queued mission, no ownership/admission or native command
+work. Require an actual current Runtime interlock snapshot (not invented false
+flags) and existing robot-specific model: Mayday trusted Bridge route/controller
+binding; Jackie domain43, admissionDISABLED/residentinactive/ownershipIDLE.
+
+Mandatory genuine previously verified STOP
+For EACH robot obtain a trusted captured Runtime STOP result from the existing
+cooperative result or retained primary evidence. Sources include GET /world-model
+robot_state.cooperative_find_marvin.results[leader].stop_result and follower_stop,
+or a source-identified/hashes-preserved export of those exact results. The new
+nonmotion_verification provenance is written ONLY after the existing strict
+native STOP and current-child checks pass. It retains original receive/check
+clock pair, verifier boot identity and actual Runtime interlock snapshot.
+load_retained_stop reparses the actual native receipt/certificate, scoped child/
+parent/robot identity and original <250ms evidence. A caller-provided success
+flag, hand-edited JSON or bare status/IDLE is not a substitute. Secure source
+ownership/hash of the exported file before using it. No public endpoint accepts
+an uploaded record as authority.
+Older results without this strict provenance FAIL CLOSED. Do not manufacture the
+metadata. A500ms observation cannot retroactively verify a previously unverified
+STOP. Initial activation may require an existing stricter supported maintenance
+procedure/valid evidence; the new procedure is not a bootstrap bypass.
+
+Independent fresh current observations
+Use the existing bounded, read-only ROS-domain42/43 status observer and same-host
+loopback Bridge /status collection from CORRECTED_PREFLIGHT.md. Use actual
+installed environment.sh and supported /usr/bin/python3; validate champ_msgs
+imports before the safety window. Do not infer setup paths. Do not publish.
+Record trusted current host boot/controller/Bridge PID, source/publisher GID,
+message type/domain/QoS,3advancing native samples and all real monotonic capture/
+emission/client request/receipt/decision times. Obtain fresh Bridge-manager
+quarantine/pending/stream state separately; ROS native status does not contain
+those manager fields. Quarantine must be knownFALSE. No active/pending command,
+nonzero native/Bridge velocity, nonzero gait, stream, changed owner identity or
+contradictory evidence is acceptable. Exact STOP generation/sequence/request
+continuity remains mandatory. Later SYNC or EMERGENCY is not silently accepted
+as the old scoped operation3 STOP.
+
+Conservative timing / common decision
+Same-host clock intervals only, matched to their boot identity. Let C0,C1,Cd be
+caller request/receipt/final decision; R0,Re reporter entry/emission. Require
+U=(C1-C0)-(Re-R0)>=0. Native upper age=(Re-native_evaluated_ns)+U+(Cd-C1).
+Manager state upper age=(Re-local_Bridge_request_start_ns)+U+(Cd-C1).
+All3native samples, Bridge-native cache and manager state must be <=500000000ns
+at ONE common actual decision for BOTH robots. Count unknown transport, all
+post-source/manager residence and actual caller post-receipt residence. Credit
+only directly measured robot-side work; never subtract cross-host clock epochs,
+ignore RTT, infer age from file mtime or reuse a saved positive decision.
+The native Bridge source/ACK validity remains250ms. No constant in a Bridge or
+controller is changed. Recheck the evidence at actual activation after any delay.
+If any input is missing/stale/mismatched/active, BLOCK. No automatic retry.
+
+Checker invocation (pure and non-actuating)
+from maintenance_nonmotion import evaluate
+common_decision_ns = time.monotonic_ns()
+results = {robot: evaluate(bundles[robot], expected_identities[robot],
+    decision_ns=common_decision_ns, preconditions=observed_preconditions,
+    stop_receipt=trusted_stop_results[robot],
+    service_name='mayday-cognitive-runtime.service', maintenance_kind='runtime_software')
+    for robot in ('mayday','jackie')}
+Require BOTH maintenance_eligible fieldsTRUE. observed_preconditions must include
+fresh actual runtime_interlock plus runtime_idle, no_mission_or_queue,
+no_ownership_or_admission, live_motion_off, operator_off_confirmed and
+identity_verified. These are observations from supported sources, not a checkbox
+that overrides native evidence. The checker creates no command or motion lease.
+
+Activation / acceptance
+Only after the full authorized preflight PASS install exact files and perform
+only the specifically authorized Runtime activation. Preserve all robot native
+processes/configuration, operatorOFF and inactive authority. After activation,
+repeat required read-only stationary/identity/quarantine/IDLE acceptance with
+fresh evidence. Do not issue a live STOP/mission/audio request as a test.
+A further restart or rollback activation needs its own authorization if outside
+the original maintenance plan. Existing emergencySTOP remains available.
+
+Acoustic protocol deployment is a separate bounded service-activation plan
+This cumulative candidate also changes the existing relay module and one
+internal URL. Under separately authorized stationary maintenance, activate the
+relay before Runtime: new relay+old Runtime rejects missing lifetime metadata;
+new Runtime rejects unversioned old-relay permit requests. Both directions fail
+closed. This does NOT authorize a relay restart through the Runtime-only500ms
+maintenance checker. Obtain the separately required activation authorization
+and its supported safety preflight. No Bridge/controller restart is required.
+
+Retained evidence limitation
+Actual native protocol SYNC=0, STOP=3, EMERGENCY=4. Earlier records calling
+operation4 SYNC were mislabeled. The retained Jackie operation4 request differs
+from her operation3 child STOP even when generation/sequence remain4/1. It is
+not accepted as exact STOP continuity. Fresh zero is useful stationary evidence,
+but alone cannot fulfill this procedure's genuine prior STOP prerequisite.
+Do not reset quarantine, create a mission, issue dummy motion or recast emergency
+cleanup as a child-scoped routine certificate to make this procedure pass.

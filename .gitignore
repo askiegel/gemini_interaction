@@ -29,3 +29,16 @@ logs/
 *_backup_*/
 *backup*
 *:Zone.Identifier
+
+# Backup security; private recovery is never published
+.secrets/
+**/.secrets/
+**/.ssh/
+*.key
+*.pem
+*.p12
+*.pfx
+*.mp4
+*.MOV
+*.wav
+private-recovery*/

@@ -1,0 +1,43 @@
+{
+  "utc": "2026-11-07T23:26:46.786318+00:00",
+  "installed": [
+    {
+      "path": "runtime/marvin_apriltag.py",
+      "sha256": "e007de671e93a607acd4ab30de881b0ea142958cfd7b06c298e1c5cb871b5cb0"
+    },
+    {
+      "path": "runtime/runtime.py",
+      "sha256": "38048b73ce9060a993e2360660f9640e8ac88d2e1358dddab1295fff6db25bff"
+    },
+    {
+      "path": "runtime/marvin_robot_context.py",
+      "sha256": "e052810297d61879f50afdc6f75e4969692e8080ca7ea744564e005cb4b6e5e7"
+    },
+    {
+      "path": "runtime/cooperative_find_marvin.py",
+      "sha256": "38c4d16836aff2637a8381c9a10d63b4d0e945d327adef10fe354d4614dcf1eb"
+    },
+    {
+      "path": "relay/voice_relay/dual_robot_controls.js",
+      "sha256": "964dd38653cf9baff33945249a3dfee2ed2b20ad4d17171d1de43f22b992b700"
+    },
+    {
+      "path": "relay/voice_relay/index.html",
+      "sha256": "b59c7c4c5f7ea6a272cdc448181a595af8b263841c0b224ce6a86278cbc82619"
+    },
+    {
+      "path": "runtime/config/cooperative_arrival.json",
+      "sha256": "81c204774ba8bdc2ca10a8150823635ccb1755e931b6e2aeef433336ed23bff4"
+    }
+  ],
+  "restarts": [
+    {
+      "service": "mayday-cognitive-runtime.service",
+      "attempted": true,
+      "utc": "2026-11-07T23:26:46.981897+00:00",
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "activation_completed": true
+}

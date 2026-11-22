@@ -1,0 +1,20 @@
+{
+  "marvin-id0.jpg": {
+    "source": "Read-only stationary camera check 2026-10-19T23:01:30Z",
+    "original_source_frame_stamp_ns": "1792450890717527969",
+    "synthetic": false,
+    "note": "Native camera JPEG. Test receipt times are synthetic replay only; never fresh physical evidence."
+  },
+  "stool-no-tag.jpg": {
+    "source": "Recording 20261019-0306-34.8140746.mp4 at 86 seconds, resized camera-panel crop",
+    "original_source_frame_stamp_ns": null,
+    "synthetic": false,
+    "note": "UI overlay/recompressed recording; not the original native JPEG."
+  },
+  "marvin-id0-305mm.jpg": {
+    "source": "/home/tkieg/mayday_acceptance_runs/apriltag-305mm-calibration-20261019T233835Z/live-decoded/reference-00.jpg",
+    "operator_camera_reference_m": 0.305,
+    "synthetic": false,
+    "note": "Native JPEG at operator-positioned reference; test receipt times are synthetic replay, never fresh physical evidence."
+  }
+}

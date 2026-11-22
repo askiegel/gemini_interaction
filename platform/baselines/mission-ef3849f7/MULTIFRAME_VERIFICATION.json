@@ -1,0 +1,37 @@
+{
+  "navigation_three_frame_identity_predicate": true,
+  "frames": [
+    {
+      "source_stamp_ns": 1795357651649740602,
+      "received_PC_monotonic": 182159.662331177,
+      "source_age_at_receipt_s": 0.11639533302513883,
+      "age_at_qualification_s": 0.35841298301238567,
+      "persistent_frames": 1,
+      "source_session": "8671dab3-ce31-455d-bf6b-0c51bec0d14d",
+      "publisher_gid": "010f30b6dc056be900000000000012030000000000000000"
+    },
+    {
+      "source_stamp_ns": 1795357651818645409,
+      "received_PC_monotonic": 182159.781924367,
+      "source_age_at_receipt_s": 0.05628392001381144,
+      "age_at_qualification_s": 0.17870838000089861,
+      "persistent_frames": 2,
+      "source_session": "8671dab3-ce31-455d-bf6b-0c51bec0d14d",
+      "publisher_gid": "010f30b6dc056be900000000000012030000000000000000"
+    },
+    {
+      "source_stamp_ns": 1795357651924517140,
+      "received_PC_monotonic": 182159.879038414,
+      "source_age_at_receipt_s": 0.05883365197223611,
+      "age_at_qualification_s": 0.08414406498195603,
+      "persistent_frames": 3,
+      "source_session": "8671dab3-ce31-455d-bf6b-0c51bec0d14d",
+      "publisher_gid": "010f30b6dc056be900000000000012030000000000000000"
+    }
+  ],
+  "endpoint_pair_count": 1,
+  "endpoint_predicate": "STOP_CAMERA_LIDAR",
+  "primary_contract": "Three advancing frames establish navigation identity; primary endpoint accepts one fresh camera-associated reflector/Marvin-ID0 pair in the verified STOP scope. The legacy three-terminal-pair check does not apply.",
+  "native_jpeg_sha256": "5091af71926e4231c22c926666ab175cdd7c54998a1e1b475ba53955b5125e64",
+  "evidence_metadata_on_disk": true
+}

@@ -1,0 +1,11 @@
+missing internet leaves all routes untouched PASS
+delayed interface discovered; correct default and robot route PASS
+10 repeated applications; no mutations or route accumulation PASS
+interface rename handled without pinned name PASS
+DHCP address change; source selected dynamically PASS
+down adapter fails safely without route mutation PASS
+removed adapter does not redirect direct robot traffic PASS
+replacement adapter discovered and route recreated PASS
+ambiguous uplinks cause no route mutation PASS
+unrelated reserved-priority conflict fails closed PASS
+10 isolated route checks PASS

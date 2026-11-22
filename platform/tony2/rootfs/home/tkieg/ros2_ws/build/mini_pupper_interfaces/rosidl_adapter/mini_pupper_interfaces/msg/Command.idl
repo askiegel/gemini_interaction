@@ -1,0 +1,52 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from mini_pupper_interfaces/msg/Command.msg
+// generated code does not contain a copyright notice
+
+#include "mini_pupper_interfaces/msg/Matrix3x4.idl"
+
+module mini_pupper_interfaces {
+  module msg {
+    typedef double double__2[2];
+    @verbatim (language="comment", text=
+      "Horizontal velocity (2D vector)")
+    struct Command {
+      double__2 horizontal_velocity;
+
+      @verbatim (language="comment", text=
+        "Yaw rate")
+      double yaw_rate;
+
+      @verbatim (language="comment", text=
+        "Height")
+      double height;
+
+      @verbatim (language="comment", text=
+        "Orientation (pitch, roll, yaw)")
+      double pitch;
+
+      double roll;
+
+      double yaw;
+
+      @verbatim (language="comment", text=
+        "Activation")
+      int32 activation;
+
+      @verbatim (language="comment", text=
+        "For dancing")
+      mini_pupper_interfaces::msg::Matrix3x4 legs_location;
+
+      @verbatim (language="comment", text=
+        "Events")
+      boolean hop_event;
+
+      boolean trot_event;
+
+      boolean activate_event;
+
+      boolean dance_activate_event;
+
+      boolean pseudo_dance_event;
+    };
+  };
+};

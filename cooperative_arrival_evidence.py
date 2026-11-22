@@ -1,0 +1,284 @@
+"""Bounded asynchronous diagnostics only; never movement or arrival authority."""
+import copy
+import hashlib
+import json
+import math
+import os
+import queue
+import re
+import shutil
+import threading
+import time
+import uuid
+from pathlib import Path
+
+ROOT = Path(os.environ.get('FIND_MARVIN_ARRIVAL_EVIDENCE_DIR','/home/tkieg/mayday_acceptance_runs/cooperative-arrival-evidence'))
+MAX_MISSIONS = 8
+MAX_EVALUATIONS = 4
+MAX_FRAME_BYTES = 2 * 1024 * 1024
+MAX_ASSOCIATIONS = 12
+MAX_SCAN_SAMPLES = 2048
+MAX_SCAN_BYTES = 256 * 1024
+
+
+def _safe_id(value):
+    if not isinstance(value, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,100}', value):
+        raise ValueError('diagnostic_mission_id_invalid')
+    return value
+
+
+def _predicates(rows, profile, evaluated):
+    """Describe the original evaluation time; no clock or evidence is renewed."""
+    from cooperative_leader_vision import MAX_AGE
+    side = profile.get('approved_stopping_view') or {}
+    rear = profile.get('approved_rear_stopping_view') or {}
+    stamps, receipts, measures, results = [], [], [], []
+    for row in rows:
+        box = row.get('bbox') or {}
+        width = box.get('x2', 0) - box.get('x1', 0)
+        height = box.get('y2', 0) - box.get('y1', 0)
+        area = row.get('area_pixels', 0)
+        received = row.get('received_monotonic_seconds')
+        age = row.get('source_age_at_receipt_bound_seconds')
+        numeric = lambda x: type(x) in (int, float) and math.isfinite(x)
+        fresh_receipt = numeric(age) and 0 <= age < MAX_AGE
+        fresh_use = fresh_receipt and numeric(received) and 0 <= evaluated - received and age + evaluated - received < MAX_AGE
+        stamp = row.get('source_frame_stamp_ns')
+        try: advancing = not stamps or int(stamp) > int(stamps[-1]) and received > receipts[-1]
+        except (ValueError, TypeError): advancing = False
+        stamps.append(stamp); receipts.append(received); measures.append((width,height,area))
+        geometric = lambda goal: {key: bool(type(value) in (int,float) and value >= goal.get(key, float('inf'))) for key,value in (
+            ('minimum_width_pixels',width),('minimum_height_pixels',height),('minimum_yellow_pixels',area))}
+        proof = row.get('rear_view_evidence') or {}
+        rear_features = False
+        if rear and proof:
+            from cooperative_leader_vision import rear_body_qualifies
+            rear_features = bool(proof.get('reference_sha256') == rear.get('reference_sha256')
+                and all(proof.get(k)==row.get(k) for k in ('source_frame_stamp_ns','source_session','publisher_gid'))
+                and rear_body_qualifies(proof.get('body') or {},row,rear))
+        results.append(dict(source_stamp=str(stamp),fresh_at_receipt=fresh_receipt,
+            fresh_at_evaluation=fresh_use,advancing_from_previous=advancing,
+            acquired=row.get('acquired') is True,role_identity_confirmed=row.get('role_identity_confirmed') is True,
+            aligned=row.get('decision')=='ALIGNED',width=width,height=height,yellow_area=area,
+            centroid=copy.deepcopy(row.get('centroid')),side_geometry=geometric(side),
+            rear_geometry=geometric(rear),rear_aspect=bool(height>0 and rear.get('aspect_min',float('inf'))<=width/height<=rear.get('aspect_max',float('-inf'))),
+            rear_appearance_qualified=rear_features))
+    stable = len(rows)==3 and all(min(axis)>0 and max(axis)/min(axis)-1 <= profile['visual_approach']['maximum_stationary_scale_spread'] for axis in zip(*measures))
+    if profile.get('primary_arrival'):
+        for result in results:
+            result.update(side_geometry={'not_applicable':True},rear_geometry={'not_applicable':True},
+                rear_aspect=None,rear_appearance_qualified=None)
+    return dict(primary_arrival=profile.get('primary_arrival'),legacy_geometry_applicable=not bool(profile.get('primary_arrival')),
+        frames=results,three_frames=len(rows)==3,scale_stable=None if profile.get('primary_arrival')else stable,
+        source_advancing=all(r['advancing_from_previous'] for r in results),
+        receipt_spacing_valid=len(receipts)==3 and all(type(a)in(int,float) and type(b)in(int,float) and 0<b-a<.5 for a,b in zip(receipts,receipts[1:])),
+        all_fresh_at_receipt=bool(results) and all(r['fresh_at_receipt']for r in results),
+        latest_fresh_at_evaluation=bool(results) and results[-1]['fresh_at_evaluation'])
+
+
+class ArrivalEvidenceWriter:
+    def __init__(self, root=ROOT):
+        self.root=Path(root)
+        self.queue=queue.Queue(maxsize=2)
+        self.lock=threading.Lock()
+        self.worker=None
+        self.dropped=0
+
+    def submit(self, metadata, images, callback=None, on_queued=None):
+        """No HTTP, image hashing, decode, filesystem access or waiting for I/O."""
+        parent=_safe_id(metadata['parent_mission_id'])
+        event=uuid.uuid4().hex
+        reference=dict(event_id=event,record_path=str(self.root/parent/event/'metadata.json'),
+            status='queued',authoritative=False,frame_count=len(metadata['observations']))
+        if on_queued:on_queued(reference)
+        item=(reference,copy.deepcopy(metadata),tuple(images),callback,None)
+        # Only the diagnostic startup/queue lock is held, never an authority,
+        # native command or STOP lock. The writer performs all disk work.
+        with self.lock:
+            if self.worker is None:
+                self.worker=threading.Thread(target=self._run,name='arrival-evidence',daemon=True)
+                self.worker.start()
+            try:self.queue.put_nowait(item)
+            except queue.Full:
+                try:self.queue.get_nowait();self.queue.task_done();self.dropped+=1
+                except queue.Empty:pass
+                try:self.queue.put_nowait(item)
+                except queue.Full:self.dropped+=1;reference['status']='dropped'
+        return reference
+
+    def submit_association(self, payload):
+        """Queue immutable sensor references; all copying/hash/projection/I/O is async.
+
+        A full queue drops this diagnostic attempt rather than blocking or
+        evicting a queued final STOP/arrival record. It grants no authority.
+        """
+        parent=_safe_id(payload['parent_mission_id']);event=uuid.uuid4().hex
+        reference=dict(event_id=event,record_path=str(self.root/parent/'associations'/event/'metadata.json'),
+            status='queued',authoritative=False,frame_count=1)
+        item=(reference,None,None,None,payload)
+        # Thread startup is done at follower entry, before observations/dispatch.
+        if self.worker is None:return dict(reference,status='unavailable',reason='writer_not_started')
+        try:self.queue.put_nowait(item)
+        except queue.Full:self.dropped+=1;reference['status']='dropped'
+        return reference
+
+    def _run(self):
+        while True:
+            reference,metadata,images,callback,association=self.queue.get()
+            try:
+                if association is not None:
+                    metadata,images=self._association_payload(association)
+                self._write(reference,metadata,images)
+                reference=dict(reference,status='retained')
+            except Exception as exc:
+                reference=dict(reference,status='unavailable',error=type(exc).__name__)
+            try:
+                if callback:callback(reference)
+            except Exception:
+                pass  # Diagnostic callback failures cannot kill the bounded writer.
+            finally:self.queue.task_done()
+
+    @staticmethod
+    def _trim(root, maximum):
+        children=sorted((p for p in root.iterdir() if p.is_dir() and not p.is_symlink() and p.name!='associations'),key=lambda p:p.stat().st_mtime_ns)
+        for old in children[:-maximum]:shutil.rmtree(old)
+
+    def _write(self, reference, metadata, images):
+        root=Path(reference['record_path']).parent
+        root.mkdir(mode=0o700,parents=True,exist_ok=False)
+        scans=metadata.pop('_diagnostic_raw_scans',None)
+        if scans is not None:
+            records=[]
+            for index,item in enumerate(scans):
+                observation=item['observation']
+                record=dict(selected=item['selected'],authoritative=False)
+                try:
+                    if len(observation['scan']['ranges'])>MAX_SCAN_SAMPLES:raise ValueError('diagnostic_scan_sample_bound')
+                    # Original decoded native message. Nonfinite native values
+                    # retain their representation; never replace them by zero.
+                    raw=json.dumps(observation,allow_nan=True,separators=(',',':')).encode()
+                    if len(raw)>MAX_SCAN_BYTES:raise ValueError('diagnostic_scan_byte_bound')
+                    digest=hashlib.sha256(raw).hexdigest();path=root/f'scan-{index}-{digest[:16]}.json'
+                    path.write_bytes(raw);path.chmod(0o600)
+                    projected=self._diagnostic_projection(observation['scan'],metadata['profile'].get('camera_lidar_arrival',{}).get('model'))
+                    projection_path=root/f'projection-{index}.json'
+                    projection_path.write_text(json.dumps(projected,allow_nan=False));projection_path.chmod(0o600)
+                    native=observation.get('native')or{}
+                    record.update(raw_scan_path=str(path),sha256=digest,payload_bytes=len(raw),
+                        source_stamp_ns=native.get('source_stamp_ns'),producer_session=native.get('producer_session'),
+                        acquisition_sequence=native.get('acquisition_sequence'),
+                        received_monotonic_seconds=observation.get('received_monotonic_seconds'),
+                        age_at_receipt_seconds=observation.get('age_at_receipt_seconds'),
+                        projection_path=str(projection_path),projection_sha256=hashlib.sha256(projection_path.read_bytes()).hexdigest())
+                except Exception as exc:record.update(unavailable=type(exc).__name__+':'+str(exc))
+                records.append(record)
+            metadata['raw_scan_records']=records
+        by_stamp={str(stamp):(data,scope)for stamp,data,scope in images}
+        frames=[]
+        for row in metadata['observations']:
+            stamp=str(row['source_frame_stamp_ns']);item=by_stamp.get(stamp)
+            record=dict(observation=row,native_image_available=item is not None)
+            if item is not None:
+                data,scope=item
+                if not isinstance(data,bytes) or not 0<len(data)<=MAX_FRAME_BYTES:raise ValueError('diagnostic_image_size_invalid')
+                digest=hashlib.sha256(data).hexdigest();name=stamp+'-'+digest[:16]+'.jpg'
+                path=root/name;path.write_bytes(data);path.chmod(0o600)
+                record.update(native_image_path=str(path),sha256=digest,payload_bytes=len(data),camera_scope=scope)
+            frames.append(record)
+        metadata=dict(metadata,frames=frames,predicate_results=_predicates(metadata['observations'],metadata['profile'],metadata['evaluated_monotonic']),
+            retention=dict(maximum_missions=MAX_MISSIONS,maximum_evaluations_per_mission=MAX_EVALUATIONS,
+                maximum_associations_per_mission=MAX_ASSOCIATIONS,maximum_scans_per_association=4,
+                maximum_scan_samples=MAX_SCAN_SAMPLES,maximum_scan_bytes=MAX_SCAN_BYTES,
+                maximum_frames_per_evaluation=3,maximum_frame_bytes=MAX_FRAME_BYTES,queue_dropped=self.dropped),
+            authoritative=False,authorizes_motion=False,certifies_arrival=False)
+        tmp=root/'metadata.tmp';tmp.write_text(json.dumps(metadata,allow_nan=False,indent=2));tmp.chmod(0o600);tmp.replace(root/'metadata.json')
+        self._trim(root.parent,MAX_ASSOCIATIONS if metadata.get('kind')=='camera_lidar_association'else MAX_EVALUATIONS)
+        self._trim(self.root,MAX_MISSIONS)
+
+    @staticmethod
+    def _diagnostic_projection(scan, model):
+        """Writer-thread reprojection only; never a target-association decision."""
+        if not model:return dict(authoritative=False,reason='model_unavailable',returns=[])
+        import cv2
+        import numpy as np
+        K=np.array(model['camera_matrix']);D=np.array(model['distortion_coefficients']);T=np.array(model['T_camera_optical_from_lidar'])
+        indices=[];angles=[];ranges=[];points=[]
+        for i,r in enumerate(scan['ranges']):
+            if type(r)not in(int,float)or not math.isfinite(r)or not scan['range_min']<=r<=scan['range_max']:continue
+            a=scan['angle_min']+i*scan['angle_increment'];q=T[:3,:3]@np.array([r*math.cos(a),r*math.sin(a),0])+T[:3,3]
+            if q[2]>0:indices.append(i);angles.append(a);ranges.append(r);points.append(q)
+        if not points:return dict(authoritative=False,returns=[])
+        xyz=np.array(points);uv=cv2.projectPoints(xyz,np.zeros(3),np.zeros(3),K,D)[0].reshape(-1,2)
+        result=[]
+        for i,a,r,q,pixel in zip(indices,angles,ranges,xyz,uv):
+            if not(0<=pixel[0]<640 and 0<=pixel[1]<480):continue
+            inv=cv2.undistortPoints(pixel.reshape(1,1,2),K,D,criteria=(cv2.TERM_CRITERIA_EPS|cv2.TERM_CRITERIA_MAX_ITER,100,1e-12)).reshape(2)
+            if np.linalg.norm(inv-q[:2]/q[2])<=1e-6:
+                result.append(dict(raw_index=i,raw_angle_rad=a,range_m=r,native_pixel=pixel.tolist()))
+        return dict(authoritative=False,association_inferred=False,returns=result)
+
+    @staticmethod
+    def _association_payload(p):
+        value=p['frame'];row=copy.deepcopy(p['row']);scope={k:value.get(k)for k in('robot_id','domain_id','hostname','source_session','publisher_gid','source_frame_stamp_ns','received_monotonic_seconds','source_age_at_receipt_bound_seconds')}
+        for key in('source_frame_stamp_ns','source_session','publisher_gid','received_monotonic_seconds','source_age_at_receipt_bound_seconds'):
+            row.setdefault(key,value.get(key))  # Evidence join only; never target qualification.
+        selected=p['selected_scan'];candidates=list(p['scan_candidates'])[-4:]
+        if selected is not None:
+            candidates=[s for s in candidates if s.get('native')!=selected.get('native')]
+            candidates=(candidates+[selected])[-4:]
+        diagnostics=copy.deepcopy(p['diagnostics'])
+        scans=[dict(observation=copy.deepcopy(s),selected=selected is not None and s.get('native')==selected.get('native'))for s in candidates]
+        metadata=dict(kind='camera_lidar_association',parent_mission_id=p['parent_mission_id'],follower_mission_id=p['follower_mission_id'],robot_id='jackie',leader_id='mayday',domain_id=43,
+            evaluated_monotonic=p['evaluated_monotonic'],observations=[row],profile=copy.deepcopy(p['profile']),
+            decision=p['reason'],stop_reference=copy.deepcopy(p['stop_reference']),
+            association=diagnostics,progress=copy.deepcopy(p['progress']),_diagnostic_raw_scans=scans,
+            selected_scan_available=selected is not None,
+            unselected_scans_are_unqualified=True)
+        return metadata,[(value['source_frame_stamp_ns'],value['frame'].data,scope)]
+
+
+_writer=None
+_writer_lock=threading.Lock()
+
+def prepare_association_writer():
+    """Initialize the existing writer at follower entry, outside dispatch."""
+    global _writer
+    try:
+        with _writer_lock:
+            if _writer is None:_writer=ArrivalEvidenceWriter()
+            if _writer.worker is None:
+                _writer.worker=threading.Thread(target=_writer._run,name='arrival-evidence',daemon=True)
+                _writer.worker.start()
+        return True
+    except Exception:return False
+
+def retain_association(payload):
+    try:
+        if _writer is None:return None
+        return _writer.submit_association(payload)
+    except Exception:return None  # Diagnostic loss never changes command/STOP outcomes.
+
+def retain(run, mission, frames, observations, profile, decision, stop, *, evaluated=None):
+    global _writer
+    try:
+        rows=copy.deepcopy(list(observations)[-3:])
+        if not rows:return getattr(run,'arrival_evidence',None)
+        metadata=dict(parent_mission_id=run.parent.mission_id,follower_mission_id=mission.mission_id,
+            robot_id=run.follower,leader_id=run.leader,domain_id=43 if run.follower=='jackie' else 42,
+            evaluated_monotonic=time.monotonic()if evaluated is None else evaluated,
+            observations=rows,profile=copy.deepcopy(profile),decision=decision,
+            stop_reference=copy.deepcopy(stop),completed_movements=getattr(run,'angular_result',{}).get('movement_budget_used') if isinstance(getattr(run,'angular_result',None),dict)else None)
+        selected=[]
+        for value in frames:
+            if any(str(row.get('source_frame_stamp_ns'))==str(value.get('source_frame_stamp_ns'))
+                    and row.get('source_session')==value.get('source_session') and row.get('publisher_gid')==value.get('publisher_gid')for row in rows):
+                selected.append((value['source_frame_stamp_ns'],value['frame'].data,{k:value.get(k)for k in ('robot_id','domain_id','source_session','publisher_gid','source_frame_stamp_ns','received_monotonic_seconds','source_age_at_receipt_bound_seconds')}))
+        with _writer_lock:
+            if _writer is None:_writer=ArrivalEvidenceWriter()
+        def ready(reference):
+            if (getattr(run,'arrival_evidence',None)or{}).get('event_id')==reference['event_id']:run.arrival_evidence=reference
+        reference=_writer.submit(metadata,selected,ready,
+            on_queued=lambda value:setattr(run,'arrival_evidence',value))
+        return reference
+    except Exception as exc:
+        return dict(status='unavailable',error=type(exc).__name__,authoritative=False)

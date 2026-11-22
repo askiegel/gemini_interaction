@@ -14,6 +14,40 @@ DEFAULT_TIMEOUT_SECONDS = 5.0  # Camera/JPEG fetch only.
 GEMINI_REQUEST_TIMEOUT_SECONDS = 12.0
 DEFAULT_MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
+
+class StaleCameraFrame(TimeoutError):
+    """A received frame missed its existing source-age bound; never authority."""
+
+
+def _retain_camera_request(sink, started, response, error, *, clock=time.monotonic):
+    """Optional metadata sink; never retain image bodies or authentication."""
+    if not callable(sink):
+        return
+    try:
+        ended = clock()
+        if response is None:
+            response = getattr(error, 'response', None)
+        if response is None and hasattr(error, 'code'):
+            response = error  # urllib HTTPError exposes the actual HTTP reply.
+        headers = getattr(response, 'headers', {}) or {}
+        if not hasattr(headers, 'items'):
+            headers = {}
+        allowed = ('x-robot-id', 'x-robot-hostname', 'x-ros-domain-id',
+            'x-camera-session', 'x-camera-publisher-gid', 'x-frame-age-seconds',
+            'x-mayday-source-stamp-sec', 'x-mayday-source-stamp-nanosec',
+            'x-mayday-source-stamp-ns', 'x-frame-proxy-preselect-seconds')
+        provenance = {k.lower(): str(v)[:256] for k,v in headers.items()
+            if k.lower() in allowed}
+        sink('camera_request', dict(request_start_monotonic_seconds=started,
+            request_end_monotonic_seconds=ended, elapsed_seconds=ended-started,
+            http_status=getattr(response, 'status_code', getattr(response, 'status', getattr(response, 'code', None))),
+            outcome='returned_frame' if error is None else 'exception',
+            error_type=type(error).__name__ if error is not None else None,
+            provenance=provenance, source_stamp_sec=provenance.get('x-mayday-source-stamp-sec'),
+            source_stamp_nanosec=provenance.get('x-mayday-source-stamp-nanosec')))
+    except Exception:
+        pass  # Diagnostic failure cannot alter the original return/exception.
+
 MARVIN_DESCRIPTION = (
     "a small white humanoid robot toy with a round white head, dark/black "
     "face visor, white body, black joint accents, two arms, and two legs"
@@ -29,6 +63,8 @@ class JpegFrame:
     source_frame_stamp_ns: int = None
     # Local process clock only; never compare this to a remote ROS stamp.
     received_monotonic_seconds: float = None
+    source_age_at_receipt_bound_seconds: float = None
+    source_provenance: dict = None
 
 
 def _jpeg_dimensions(data):
@@ -130,42 +166,51 @@ class SemanticVisionClient:
     def fetch_frame(self):
         if not isinstance(self.camera_url, str) or not self.camera_url.strip():
             raise ValueError("camera_url_not_configured")
-        deadline = time.monotonic() + self.timeout_seconds
-        # Streaming enforces the size bound before buffering an entire response.
-        # Redirects are disabled so retrieval is one HTTP request.
-        with requests.get(self.camera_url, timeout=self.timeout_seconds,
-                          stream=True, allow_redirects=False) as response:
-            response.raise_for_status()
-            if not 200 <= response.status_code < 300:
-                raise ValueError("camera_http_not_success")
-            content_type = response.headers.get("Content-Type", "").split(";", 1)[0].lower()
-            if content_type and content_type != "image/jpeg":
-                raise ValueError("camera_frame_not_jpeg")
-            length = response.headers.get("Content-Length")
-            if length is not None and int(length) > self.max_image_bytes:
-                raise ValueError("camera_frame_too_large")
-            data = bytearray()
-            for chunk in response.iter_content(chunk_size=64 * 1024):
+        started = time.monotonic()
+        response = error = None
+        try:
+            deadline = started + self.timeout_seconds
+            # Streaming enforces the size bound before buffering an entire response.
+            # Redirects are disabled so retrieval is one HTTP request.
+            with requests.get(self.camera_url, timeout=self.timeout_seconds,
+                              stream=True, allow_redirects=False) as response:
+                response.raise_for_status()
+                if not 200 <= response.status_code < 300:
+                    raise ValueError("camera_http_not_success")
+                content_type = response.headers.get("Content-Type", "").split(";", 1)[0].lower()
+                if content_type and content_type != "image/jpeg":
+                    raise ValueError("camera_frame_not_jpeg")
+                length = response.headers.get("Content-Length")
+                if length is not None and int(length) > self.max_image_bytes:
+                    raise ValueError("camera_frame_too_large")
+                data = bytearray()
+                for chunk in response.iter_content(chunk_size=64 * 1024):
+                    if time.monotonic() >= deadline:
+                        raise TimeoutError("camera_frame_timeout")
+                    if len(data) + len(chunk) > self.max_image_bytes:
+                        raise ValueError("camera_frame_too_large")
+                    data.extend(chunk)
                 if time.monotonic() >= deadline:
                     raise TimeoutError("camera_frame_timeout")
-                if len(data) + len(chunk) > self.max_image_bytes:
-                    raise ValueError("camera_frame_too_large")
-                data.extend(chunk)
-            if time.monotonic() >= deadline:
-                raise TimeoutError("camera_frame_timeout")
-            if not data:
-                raise ValueError("camera_frame_empty")
-            received_at = datetime.now(timezone.utc).isoformat()
-            received_monotonic_seconds = time.monotonic()
-            source_frame_stamp_ns = self._source_frame_stamp_ns(
-                response.headers
+                if not data:
+                    raise ValueError("camera_frame_empty")
+                received_at = datetime.now(timezone.utc).isoformat()
+                received_monotonic_seconds = time.monotonic()
+                source_frame_stamp_ns = self._source_frame_stamp_ns(
+                    response.headers
+                )
+            data = bytes(data)
+            width, height = _jpeg_dimensions(data)
+            return JpegFrame(
+                data, width, height, received_at, source_frame_stamp_ns,
+                received_monotonic_seconds,
             )
-        data = bytes(data)
-        width, height = _jpeg_dimensions(data)
-        return JpegFrame(
-            data, width, height, received_at, source_frame_stamp_ns,
-            received_monotonic_seconds,
-        )
+        except Exception as exc:
+            error = exc
+            raise
+        finally:
+            _retain_camera_request(getattr(self, 'diagnostic_observer', None),
+                started, response, error, clock=time.monotonic)
 
     @staticmethod
     def _source_frame_stamp_ns(headers):
@@ -283,13 +328,19 @@ class SemanticVisionClient:
             "source": "gemini_marvin_identity",
         }
 
-    def select_marvin_candidate(self, frame, candidates):
+    def select_marvin_coverage_candidate(self, frame, candidates):
+        """Select a fixed coverage crop; never ask the model for coordinates."""
+        return self.select_marvin_candidate(
+            frame, candidates, coverage_recovery=True,
+        )
+
+    def select_marvin_candidate(self, frame, candidates, *, coverage_recovery=False):
         """Select one locally observed YOLO proposal as Marvin by identity."""
         if (
             type(frame.width) is not int or type(frame.height) is not int
             or frame.width <= 0 or frame.height <= 0
             or not isinstance(candidates, list)
-            or not candidates or len(candidates) > 8
+            or not candidates or len(candidates) > (16 if coverage_recovery else 8)
         ):
             raise ValueError("marvin_candidate_selection_input_invalid")
         try:
@@ -368,6 +419,13 @@ class SemanticVisionClient:
             "confirmed=false and candidate_index=-1. Do not return bounding "
             "boxes, directions, navigation, or motion data."
         )
+        if coverage_recovery:
+            prompt = prompt.replace("YOLO proposal crops", "fixed camera coverage crops")
+            prompt += (
+                " Prefer the smallest crop containing Marvin's head and body "
+                "without unrelated objects; do not select a television, screen, "
+                "or another robot as Marvin."
+            )
         response = self.client.models.generate_content(
             model=self.model,
             contents=[
@@ -399,6 +457,11 @@ class SemanticVisionClient:
         ):
             raise ValueError("marvin_candidate_selection_response_invalid")
         index = parsed.get("candidate_index")
+        if coverage_recovery and (
+            type(index) is not int
+            or (not parsed["confirmed"] and index != -1)
+        ):
+            raise ValueError("marvin_candidate_selection_index_invalid")
         if parsed["confirmed"]:
             if type(index) is not int or not 0 <= index < len(candidates):
                 raise ValueError("marvin_candidate_selection_index_invalid")

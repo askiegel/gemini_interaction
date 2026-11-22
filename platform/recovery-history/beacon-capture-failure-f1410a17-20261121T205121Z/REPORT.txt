@@ -1,0 +1,216 @@
+MISSION-F1410A17 — BEACON CAPTURE FAILURE
+Completed 2026-11-21T21:06:52.333777+00:00
+
+CONCRETE RESULT
+First established causal condition is the existing reSpeaker capture SSH completion
+transaction timing out after its24s post-readiness wait. ALSA capture DID reach
+RUNNING. It is UNKNOWN whether all requested12s/192000six-channel frames were
+recorded, because no completed metadata/WAV was retained. The failure stage is
+bounded after genuine readiness and before successful SSH result/exit receipt;
+retained logs do not partition recording, final USB/DoA cleanup, serialization,
+pipe delivery/SSH EOF, or TONY2 processing.
+
+This run is an audio failure BEFORE parent cancellation, with healthy ownership.
+No demonstrated capture-policy/transport root cause justifies a speculative fix.
+A demonstrated evidence-loss defect was reproduced and corrected: TimeoutExpired
+partial stdout/stderr and local exit details were discarded. Narrow bounded
+lifecycle diagnostics are now deployed on the existing path; the historical
+capture stall and physical reliability remain UNRESOLVED. No timeout was raised,
+no incomplete/previous-mission audio was accepted, and no new audio subsystem,
+movement, capture, physical mission, playback or robot service restart occurred.
+
+IDENTITIES / PRESERVATION
+Parent mission-f1410a17; authorized20:42:17.690697Z, closed20:43:57.323689Z.
+Attempt52c85298f8d44c73807c900f0e181d05.
+Mayday leader child mission-0c6057b6:SAFE_APPROACH_COMPLETE,22 completed actions,
+verified arrival/scoped STOP. Jackie initial search mission-dcaf6d43; follower
+child mission-be5c0763:JOIN_BLOCKED/follower_beacon_unverified,0 follower actions
+and0 follower dispatch attempts. These zero counts do not describe earlier search.
+Audio request aecca2be498d4c85a2ac6e0e0526bf60; evidence directory originally
+spoken-communication/cooperative-beacon/bda64e36bbe206aecf55333af573e1ac/0.
+No hash-based capture_id was generated; no explicit per-capture session UUID
+existed in the old protocol. Remote sudo session PID78790 and retained readiness
+boot/time identify this invocation; unrelated DoA --session UUIDs are not capture IDs.
+
+Original recording20261121-2042-04.4385102.mp4 preserved with matching SHA256;
+3561frames/30fps,118.7s,1912x976. Retained118s frame shows this parent and terminal
+time/reason;105s shows Mayday arrived, Jackie listening, and software playback
+complete/audibility unverified. No recording audio was replayed. File basename
+is not treated as a calibrated video-to-host clock. Video cannot prove a complete
+microphone capture or actual servo execution. Mission/child history, native ledger,
+arrival and acoustic evidence, Runtime/relay journals, robot journals/audit, current
+process/device owners, sources and installed hashes were preserved before activation.
+Remote source/proc diagnostic processes contain the capture flags as code strings;
+raw scans retain them, but exact-argument filtering confirms no actual recorder.
+
+CORRELATED LIFECYCLE
+| Stage | Clock / original time | Evidence |
+|---|---|---|
+| Parent authorized | UTC: 2026-11-21T20:42:17.690697Z | Parent f1410a17; attempt52c85298f8d44c73807c900f0e181d05. |
+| Mayday arrival verified | PC: 119707.738607123 | Derived UTC 2026-11-21T20:43:27.284189+00:00; safe approach and genuine scoped STOP. |
+| Runtime acoustic request begins | PC: 119710.110964309 | Derived UTC 2026-11-21T20:43:29.656546+00:00; request aecca2be498d4c85a2ac6e0e0526bf60. |
+| Capture client call begins | PC: 119711.185278645 | Derived UTC 2026-11-21T20:43:30.730861+00:00; exact Popen/send/SSH-connect timestamps not retained. |
+| Remote sudo command/session entry | J / journal UTC: 5010.619950 / 20:43:30.409238Z | sudo PID78790; session opens J5010.626798 /20:43:30.416086Z. Remote Python-entry/device-open timestamps missing. |
+| ALSA RUNNING observed | J: 5011.300553283 | Original capture_started event, source_host=jackie, boote0bd81da-f22c-4b5d-997b-e3948cad9474. First hardware sample timestamp not retained. |
+| Readiness received on PC | PC: 119711.938788124 | Derived UTC 2026-11-21T20:43:31.484370+00:00; received genuine RUNNING event. 24s communicate timeout begins after callback, not at initial request. |
+| Playback client request | PC: 119712.292269952 | After readiness plus353.482ms, including required250ms quiet baseline and admission. |
+| Mayday playback invoked/completed | M / native UTC: 20191.221895350 → 20196.392983921 | Original UTC20:43:31.969678373Z→20:43:37.140765556Z; returncode0, waveform5.0288125s. Audibility/reception not established. |
+| Playback result received on PC | PC: 119718.878678764 | Software playback completed under authorization; this is not receiver capture success. |
+| Remote sudo session closes | J / journal UTC: 5027.375509 /20:43:47.164796Z | 16.074955717s after J RUNNING. Session closure only: no WAV, Python/arecord returncode, serialization/write/EOF timestamps retained. |
+| Capture timeout reported | PC: 119735.938788124 ≤ timeout ≤119735.941334059 | 24s communicate deadline after readiness; upper bound is first FAILED progress. Derived upper UTC 2026-11-21T20:43:55.486916+00:00. No exact exception-raise event; partial stdout/stderr were discarded. |
+| Acoustic response received by Runtime | PC: 119735.943376244 | Derived UTC 2026-11-21T20:43:55.488958+00:00; capture failed, no usable beacon. |
+| Parent invalidation/cancellation begins | PC / original UTC: 119736.835234827 /20:43:56.380817Z | follower_beacon_unverified; first control event has generic unclassified_reason. Fresh supervised Live Motion remains true, age0.161328094s. |
+| Last robot ownership acceptance238 | J: 5036.583239066 | Heartbeat deadline J5038.583239066. PC ACK received119736.854918822; receipt after cancellation marker grants no renewed permission. |
+| First ownership invalidation for this mission | J: 5036.680345639 | authority_revoked / stop_robot cleanup, heartbeat not expired, about1.903s remaining; no earlier native refusal retained. |
+| Renewal239 receives409 | PC: 119737.332117973 | Request started119737.190044397 after cancellation; ownership_expired_cancelled_or_conflicting follows cleanup. |
+| Parent attempt closes | UTC: 20:43:57.323689Z | FAILED/follower_beacon_unverified; both cleanup STOPs verified, cleanup_error=null. |
+
+CAPTURE READINESS / BEACON ASSOCIATION
+The installed source starts the verified read-only DoA device, launches arecord,
+and polls /proc/asound/<matched-card>/pcm0c/sub0/status until RUNNING. Only then
+is capture_started emitted on stderr and flushed. Thus --notify-start acknowledges
+observed ALSA RUNNING, not process startup alone. It does not independently time
+the first ADC sample or prove a full WAV. No first-sample or recording-end timestamp
+survived for this run. The ready event was received before playback dispatch;
+no cross-host monotonic subtraction is needed for that causal ordering.
+
+Device selection remains hw:CARD=C16K6Ch,DEV=0, USB2886:001e,6channels/16000Hz/
+S16_LE, expected Jackie serial100005504262500326 and reviewed firmware1.0.1.
+The source's identity checks necessarily preceded the readiness event. A final
+capture-provenance record confirming actual serial/frame/hash is absent; current
+or baseline capture metadata is not substituted for it. Ready boot e0bd81da...
+matches the retained Jackie boot. Current completed beacon evidence is absent:
+capture=null, beacon_analysis=null, no receive WAV, turns=[], bearing=null,
+motion_eligible=false. Mayday playback succeeded for the fixed5.0288125s asset,
+SHA856700936fd84b0c10c3b6f0fc3e960d7008620adfab9b75dd72ded4c233def9;
+software playback completion establishes neither reception nor audibility.
+The inherited progress stage microphone_readiness is not proof the operation
+stalled before readiness: the actual event proves it passed that stage.
+
+Remote session closure16.075s after its own RUNNING observation is retained, but
+PAM supplies neither arecord/Python exit code nor a completed WAV/hash or response
+write marker. It may reflect normal completion or error; both remain possible.
+Its UTC receipt appears earlier than the PC timeout, but no valid global clock
+mapping exists to treat that difference as exact transfer latency. The24s is the
+PC communicate budget following readiness, not24s of recording and not the5s SSH
+connection timeout. It expires before the pinned cancellation by about0.894s on
+PC's clock. No earlier acoustic permit failure is pinned. The parent refusal is
+therefore not an audio error created by earlier ownership cancellation.
+
+OWNERSHIP CORRECTION / AUTHORITY
+Corrected resident_admission.py SHA7b1fc030459760535ca48cff5da87fcd37b6bf8a4d88d968870aa9908589ac13
+was active: RuntimePID614751 started20:25:14Z after guarded correction activation,
+spans this mission, and the saved source/hash matches the corrected version.
+All239 recorded operation deadlines use request-start+2s.238 normal renewals
+validated; the sole409 is239 after cancellation. No reverify/ownership recovery
+occurred.60 renewals started during the capture wait and all validated, worst
+observed RPC0.809153849s. The Bridge's first invalidation for THIS mission is
+sequence7, authority_revoked from stop_robot, not heartbeat_expired. Last acceptance
+238 J5036583239066ns gave deadline5038583239066ns; cleanup begins5036680345639ns,
+heartbeat age97.108462ms, lease active and absolute deadline not expired.
+Final ACK receipt after the PC cancellation marker is not treated as new permission.
+Live Motion/supervision were still true/fresh at initiating parent cancellation,
+age0.161328094s. Subsequent authorization-required UI and409 reflect cleanup.
+The previously resolved STOPPING phase label is not reopened as a cause.
+
+REMOTE RESOURCE STATE
+Initial and final read-only checks: both ALSA capture substreams closed, no actual
+arecord/capture script with notify-start or doa-robot arguments, no process holding
+/dev/snd capture descriptors, no surviving /tmp/respeaker-input-* WAV. No process
+was killed/reset to manufacture this result. Original timeout cleanup's local SSH
+exit code and partial stdout/stderr cannot be recovered from its string exception.
+Remote session closure and current free device show this run is not presently
+blocking the next capture; they do not retrospectively prove its audio completed.
+No retained kernel/USB/arecord error localizes the recording, but unretained stderr
+cannot be assumed error-free. No new microphone driver/device connection opened.
+
+COMPARISON
+Successful d9dbf102:192000frames, local capture bounds12.125409067s,
+ready→completed on PC14.819896846s, BOTH_ARRIVED.
+Successful08bfff7b:192000frames,12.134440841s,PC13.252801020s,BOTH_ARRIVED.
+Successful5ee36234:192000frames,12.181492175s,PC13.985049796s,BOTH_ARRIVED.
+All contain their own Jackie serial/boot/WAV hash/associated beacon evidence.
+Their boot sessions differ from this run; no controlled timing equivalence claimed.
+Current prechange respeaker_input, respeaker_direction, audio_targets and
+cooperative_acoustic hashes match the earlier9e123927 investigation's preserved
+source exactly. That older case also reached readiness and remote session closure
+without successful PC capture completion, but its ownership failure/cancellation
+PRECEDED audio timeout. Here ownership stays healthy and timeout precedes cleanup.
+Shared SSH completion symptom is established; a common underlying network,
+USB/DoA, socket EOF or scheduling mechanism is not established. The current
+renewal correction did not introduce an evidenced capture-code regression.
+
+SMALLEST DIAGNOSTIC CORRECTION / VALIDATION
+Only /home/tkieg/robot_services/cognitive/respeaker_input.py changed.
+Before 2925def1010c13200820c26bb68a2f5b7b992efffd210a754cc7297fd0c082de
+After  7dc79b9cbd04a0985a04977c79d7edb429085f3cbcc2e2643ce4c5e45333648e
+Original wrapper reproduced loss of TimeoutExpired stdout/stderr/returncode in an
+actual LOCAL dummy-process pipe test. Candidate retains credential-free bounded
+client stage timestamps, readiness event, diagnostic session UUID, local exit,
+and partial stdout≤6MB/stderr≤2MB with counts/hash/truncation and usable_capture=false
+in the existing transaction directory. Partial bytes never become jackie-receive.wav
+or beacon success. Separate remote capture-session markers use existing nonblocking
+/dev/log, independent of SSH audio pipes: script entry, device/control acquisition,
+arecord PID, RUNNING, first observed PCM file frame (not ADC timestamp), recorder
+exit, direction join/close, WAV read/validation, serialization/write/flush and
+returning status. The session UUID also appears in the existing ready event,
+linking local artifact and remote journal without comparing clocks. Fixed phase
+markers/one first-frame observation and bounded24-event local list; no continuous
+new polling worker, independent recovery, service or audio owner is introduced.
+Diagnostics cannot grant authority; logging failures cannot turn capture into success.
+
+10 focused checks passed after the one expected before-failure: complete capture,
+actual local pipe timeout with retained partial bytes, next attempt after failure,
+cancellation callback/local child termination, concurrent installed ownership
+renewals during an injected1.3s capture wait, fake ALSA/USB success and timeout
+with device release, main/session/stream marker protocol, and hash/serial/truncated
+capture rejection. Timed native recording in these tests is SYNTHETIC; no live
+microphone, physical movement or playback. Historical24s behavior is exercised
+through the actual communicate argument with a shortened0.18s injected dummy-process
+timeout; this does not reproduce the historical transport cause. Initial candidate
+fixture lacked the sibling direction-source file; four fixture errors are retained,
+then fixed by copying that unchanged dependency. Production was not changed to
+accommodate a fixture. One installed-source timeout/next-success check passes.
+
+Exact WAV/timing validators and timeout expressions are unchanged; association,
+DoA/beam conventions, SSH authentication/strict host verification/multiplexing,
+12s recording/24s completion budget and all existing cleanup calls remain. Tests
+verify normal remote recorder cleanup in simulated ALSA/USB and local SSH cleanup
+using real dummy-process pipes. They do not certify every possible real SSH-orphan
+case; remote lifecycle markers and existing read-only owner checks are needed to
+prove such a future failure. No remote resource leak was demonstrated in this run,
+so no speculative process killer or cleanup redesign was added.
+
+DEPLOYMENT / EXACT ROLLBACK
+Guarded atomic one-file replacement with exact backup and automatic restore on
+activation failure. Voice relay only restarted: PID628→659498.
+RuntimePID614751 and visionPID259 unchanged; native controller identities/epochs,
+generations/last STOP identities unchanged through activation.607 protected source/
+config/dashboard files match hashes. No robot service/camera/controller restart.
+Activation PASS is for diagnostics/evidence retention, not a capture reliability fix.
+No dashboard reload is required; existing polling reconnects normally.
+
+Guarded rollback (IDLE/OFF/zero) restores only this prechange file and restarts
+voice relay only:
+    python3 /home/tkieg/mayday_acceptance_runs/beacon-capture-failure-f1410a17-20261121T205121Z/deployment/activate.py --rollback
+Backup: deployment/backup/respeaker_input.py. Candidate, full hashes and exact
+change: MANIFEST.json and correction.patch. Existing pulse restoration, successful
+baselines, renewal correction and prior rollback archives remain intact.
+
+FINAL STATE / REMAINING MEASUREMENT
+Runtime healthyIDLE, active_mission=null, queue0; Live Motion OFF/fresh=false/
+supervised=false. Both Bridges READY, native accepted-zero/inactive/no pending/
+no stream/no quarantine, unchanged identities; both capture devices closed and
+no capture process. continuous_walking=false on both; no motion profile, watchdog,
+camera/ownership policy, arrival criteria or dashboard change.
+
+The precise remaining measurement is the correlated new capture-session timeline:
+remote recorder exit + WAV frames/hash + control-close + metadata/stdout flush
+markers versus local partial-byte counts, readiness, communicate completion/timeout
+and SSH returncode. If a remote stage stalls, its last marker identifies it; if
+both streams flush and the command closes but local receipt remains incomplete,
+focus moves to the existing SSH/channel/host-delivery path. A packet/scheduling
+trace may then be needed; do not declare a network cause from session logs alone.
+No extra physical Find Marvin trial or playback was initiated/requested to collect
+that evidence. Historical complete recording and stall location remain UNKNOWN;
+physical reliability is not declared restored by diagnostic test counts.

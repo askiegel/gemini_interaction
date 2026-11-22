@@ -1,0 +1,176 @@
+{
+  "status": "DEPLOYED_STATIONARY_ACCEPTANCE_PASS",
+  "files": [
+    {
+      "path": "runtime/marvin_apriltag.py",
+      "destination": "/home/tkieg/robot_services/cognitive_deployed/marvin_apriltag.py",
+      "baseline_sha256": "f40476ca5887282c4eeab3d68d80469a80a313cd52062c54ba8d0d81e60daa28",
+      "candidate_sha256": "e007de671e93a607acd4ab30de881b0ea142958cfd7b06c298e1c5cb871b5cb0",
+      "backup": "/home/tkieg/mayday_acceptance_runs/operator-reference-arrival-20261107T230247Z/rollback/runtime/marvin_apriltag.py",
+      "mode": "0o644",
+      "uid": 1000,
+      "gid": 1000
+    },
+    {
+      "path": "runtime/runtime.py",
+      "destination": "/home/tkieg/robot_services/cognitive_deployed/runtime.py",
+      "baseline_sha256": "1c46e45ca66401bfbd8e5830407ab79ebe9c7ee6c0c51a7d9754e48a57be06a0",
+      "candidate_sha256": "38048b73ce9060a993e2360660f9640e8ac88d2e1358dddab1295fff6db25bff",
+      "backup": "/home/tkieg/mayday_acceptance_runs/operator-reference-arrival-20261107T230247Z/rollback/runtime/runtime.py",
+      "mode": "0o755",
+      "uid": 1000,
+      "gid": 1000
+    },
+    {
+      "path": "runtime/marvin_robot_context.py",
+      "destination": "/home/tkieg/robot_services/cognitive_deployed/marvin_robot_context.py",
+      "baseline_sha256": "ccc9d53a0412a8f06d71116bc006b6b9f00bce9f5d76ae5ec9c86ecee114569b",
+      "candidate_sha256": "e052810297d61879f50afdc6f75e4969692e8080ca7ea744564e005cb4b6e5e7",
+      "backup": "/home/tkieg/mayday_acceptance_runs/operator-reference-arrival-20261107T230247Z/rollback/runtime/marvin_robot_context.py",
+      "mode": "0o644",
+      "uid": 1000,
+      "gid": 1000
+    },
+    {
+      "path": "runtime/cooperative_find_marvin.py",
+      "destination": "/home/tkieg/robot_services/cognitive_deployed/cooperative_find_marvin.py",
+      "baseline_sha256": "0c23df14101cd3eb5b9611830bfab9bbe198f491775b61c8fa3c5cc7304bd297",
+      "candidate_sha256": "38c4d16836aff2637a8381c9a10d63b4d0e945d327adef10fe354d4614dcf1eb",
+      "backup": "/home/tkieg/mayday_acceptance_runs/operator-reference-arrival-20261107T230247Z/rollback/runtime/cooperative_find_marvin.py",
+      "mode": "0o644",
+      "uid": 1000,
+      "gid": 1000
+    },
+    {
+      "path": "relay/voice_relay/dual_robot_controls.js",
+      "destination": "/home/tkieg/robot_services/cognitive/voice_relay/dual_robot_controls.js",
+      "baseline_sha256": "e98b6d716ff67d5d0c0b32e9a09e7f47748b7cf0916f45a54238cc6ee2dd1ffd",
+      "candidate_sha256": "964dd38653cf9baff33945249a3dfee2ed2b20ad4d17171d1de43f22b992b700",
+      "backup": "/home/tkieg/mayday_acceptance_runs/operator-reference-arrival-20261107T230247Z/rollback/relay/voice_relay/dual_robot_controls.js",
+      "mode": "0o644",
+      "uid": 1000,
+      "gid": 1000
+    },
+    {
+      "path": "relay/voice_relay/index.html",
+      "destination": "/home/tkieg/robot_services/cognitive/voice_relay/index.html",
+      "baseline_sha256": "886d23aae7ec8a2e077ca5bfd540d573e5e472da9d562db84205f34e946ad238",
+      "candidate_sha256": "b59c7c4c5f7ea6a272cdc448181a595af8b263841c0b224ce6a86278cbc82619",
+      "backup": "/home/tkieg/mayday_acceptance_runs/operator-reference-arrival-20261107T230247Z/rollback/relay/voice_relay/index.html",
+      "mode": "0o644",
+      "uid": 1000,
+      "gid": 1000
+    },
+    {
+      "path": "runtime/config/cooperative_arrival.json",
+      "destination": "/home/tkieg/robot_services/cognitive_deployed/config/cooperative_arrival.json",
+      "baseline_sha256": null,
+      "candidate_sha256": "81c204774ba8bdc2ca10a8150823635ccb1755e931b6e2aeef433336ed23bff4",
+      "backup": null,
+      "mode": "0o644",
+      "uid": 1000,
+      "gid": 1000
+    }
+  ],
+  "protected_sha256": {
+    "/home/tkieg/robot_services/cognitive_deployed/stationary_nonmotion.py": "3d0f371cc08603e97bf070a116eeca6c2cc31ed88225a3755a569f321d926d08",
+    "/home/tkieg/robot_services/cognitive_deployed/robot_bridge/status_observation.py": "78e26a84e485e60b95eb539e00823d178a0d85ef79dec75656dbd2c018b84117",
+    "/home/tkieg/robot_services/cognitive_deployed/robot_bridge/client.py": "b0221c3833c81e8f814e96c8f358fa8f275a7ffe79e49c11b3653205a5f68d10",
+    "/home/tkieg/robot_services/cognitive_deployed/robot_bridge/http_response.py": "bcfd2ba9d6016c04dbd6d13941e2e1d71816624915414613c5645372378b4e2f",
+    "/home/tkieg/robot_services/cognitive_deployed/robot_bridge/forward_interlock.py": "ef94ff193c041c1b8ae7e6390d22c624e5b137adfe9d1a37c20848030772157e",
+    "/home/tkieg/robot_services/cognitive_deployed/cooperative_acoustics.py": "5c91c65b7051c8799ec6cbef034ed70bc34591edf58a25b189ef314770ac1c4f",
+    "/home/tkieg/robot_services/cognitive_deployed/cooperative_leader_vision.py": "4c8d0835abaec8a71fc4fa20ec7d7edf0292467d7a1ce1862fed0afb87dd9107",
+    "/home/tkieg/robot_services/cognitive_deployed/config/cooperative_homing.json": "9faed6a5fe0996b491ca1278e8e5cfec05fa993b6fb1dc33d51fefa0c54eb373",
+    "/home/tkieg/robot_services/cognitive_deployed/config/find_marvin_robots.json": "7081f09bc86f6f1a81c652ddd2c6ec7686abd5eb15b7e435f4431ae58a50097b",
+    "/home/tkieg/robot_services/cognitive_deployed/behavior_manager.py": "42b4f1aa57aa067321d2facd8c49d4373c1f69a84059bdfabb4038f5bb8af902",
+    "/home/tkieg/robot_services/cognitive_deployed/jackie_commissioning.py": "2be3c9cc99faac25a81943d60d5c85b8e00e04c231273c300df4dc0be16bd6f9",
+    "/home/tkieg/robot_services/cognitive/voice_relay/cooperative_acoustic.py": "5d44123d4983465ef6d70b27c928071e8b0095a399fd86c82d4862bc611e7154",
+    "/home/tkieg/robot_services/cognitive/voice_relay/server.py": "ffaa420dc59593cd9dd61ebe3f2d0d84801517a2d6a719a9f102ff0a076f4297",
+    "/home/tkieg/robot_services/cognitive/voice_relay/dual_robot_controls.css": "b30ea3b92030f48791b008baac4371b5f0c57e85fd1b3c3880d2bfd233dd30af",
+    "/home/tkieg/robot_services/cognitive/voice_relay/dual_robot_sensors.css": "c74b1550982dfd86708261e5223a669857966442241ce83b97784ceef6407117",
+    "/home/tkieg/robot_services/cognitive/voice_relay/dual_robot_sensors.js": "8d208e61537201523502d4621839f9c1b172b1e4a1123a7db04f6cf118d0c657",
+    "/home/tkieg/robot_services/cognitive/robot_spoken_exchange.py": "e3dfea29c615809a3d7d9b6d88e4a1b3d7be7fa4a3e145a7e072b86ab9bba56d",
+    "/home/tkieg/robot_services/cognitive/onboard_speech.py": "b5f278e423a6de36e25d589c44a17342cd0566836b24a1efba4cea12f6599f60",
+    "/home/tkieg/robot_services/cognitive/respeaker_input.py": "467c9035525940e94c9b72c1e4780d553bf0bdee39db9181806d9bc287d7af15",
+    "/home/tkieg/robot_services/cognitive/respeaker_direction.py": "ede94e0dad8ce88f9dbf20f5459ed15f18a4b54d7b8731852bcc9da891a9e54e"
+  },
+  "unchanged_control_AST": [
+    "runtime.py:_marvin_interruption_stationary",
+    "runtime.py:_execute_apriltag_motion",
+    "runtime.py:_marvin_bridge_ready_and_stopped",
+    "runtime.py:_marvin_stationary_arrival_deadline",
+    "marvin_robot_context.py:_CooperativeCompletion",
+    "cooperative_find_marvin.py:acquire",
+    "cooperative_find_marvin.py:compare_observation",
+    "cooperative_find_marvin.py:found",
+    "cooperative_find_marvin.py:join",
+    "cooperative_find_marvin.py:acoustic_status",
+    "cooperative_find_marvin.py:stop",
+    "cooperative_find_marvin.py:coordination_stop"
+  ],
+  "unchanged_dashboard_control_class": true,
+  "activation": [
+    "mayday-cognitive-runtime.service"
+  ],
+  "relay_restart_required": false,
+  "confirmation_observations": {
+    "cooperative_leader": 2,
+    "solo": 3
+  },
+  "minimum_normalized_tag_area": 0.07921425395868212,
+  "deployment": {
+    "utc": "2026-11-07T23:26:46.786318+00:00",
+    "installed": [
+      {
+        "path": "runtime/marvin_apriltag.py",
+        "sha256": "e007de671e93a607acd4ab30de881b0ea142958cfd7b06c298e1c5cb871b5cb0"
+      },
+      {
+        "path": "runtime/runtime.py",
+        "sha256": "38048b73ce9060a993e2360660f9640e8ac88d2e1358dddab1295fff6db25bff"
+      },
+      {
+        "path": "runtime/marvin_robot_context.py",
+        "sha256": "e052810297d61879f50afdc6f75e4969692e8080ca7ea744564e005cb4b6e5e7"
+      },
+      {
+        "path": "runtime/cooperative_find_marvin.py",
+        "sha256": "38c4d16836aff2637a8381c9a10d63b4d0e945d327adef10fe354d4614dcf1eb"
+      },
+      {
+        "path": "relay/voice_relay/dual_robot_controls.js",
+        "sha256": "964dd38653cf9baff33945249a3dfee2ed2b20ad4d17171d1de43f22b992b700"
+      },
+      {
+        "path": "relay/voice_relay/index.html",
+        "sha256": "b59c7c4c5f7ea6a272cdc448181a595af8b263841c0b224ce6a86278cbc82619"
+      },
+      {
+        "path": "runtime/config/cooperative_arrival.json",
+        "sha256": "81c204774ba8bdc2ca10a8150823635ccb1755e931b6e2aeef433336ed23bff4"
+      }
+    ],
+    "restarts": [
+      {
+        "service": "mayday-cognitive-runtime.service",
+        "attempted": true,
+        "utc": "2026-11-07T23:26:46.981897+00:00",
+        "returncode": 0,
+        "stderr": ""
+      }
+    ],
+    "activation_completed": true,
+    "post_acceptance_pass": true,
+    "all_robot_processes_unchanged": true
+  },
+  "tests": {
+    "python_arrival_and_native_handoff": 22,
+    "node_dashboard": 13,
+    "additional_existing_boot_binding_replay": 1,
+    "browser_widths": [
+      1914,
+      600,
+      390
+    ]
+  }
+}

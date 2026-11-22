@@ -1,0 +1,28 @@
+{
+  "mission_id": "mission-a9b9c3d8",
+  "completed_actions": 0,
+  "worker_session": "d3722b6d077f447fa0583bdda8b93919",
+  "worker_sequence": 1917,
+  "camera_stamp": 1792342868498859787,
+  "bbox": {
+    "x1": 315,
+    "y1": 94,
+    "x2": 498,
+    "y2": 331
+  },
+  "quality": 0.9914403557777405,
+  "horizontal_error": 86.5,
+  "refused_standoff": {
+    "ok": false,
+    "authority": "visual_tracking",
+    "arrived_at_marvin": false,
+    "producer_session": "d3722b6d077f447fa0583bdda8b93919",
+    "acquisition_sequence": 1917,
+    "motion_safety_only": true,
+    "target_bearing_degrees": -8.084626104776104,
+    "direct_path_blocked": false,
+    "route_to_marvin_obstructed": false,
+    "reason": "stale"
+  },
+  "limitations": "Original rejected age, receipt, native scan identity and raw geometry were not retained. Offline aging, native identities, geometry and future sensing below are synthetic, never historical reconstruction."
+}

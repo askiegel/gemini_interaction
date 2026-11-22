@@ -1,0 +1,50 @@
+{
+  "mayday": {
+    "returncode": 0,
+    "result": {
+      "host": "minipupperv2",
+      "controllers": [
+        {
+          "pid": 1381,
+          "exe": "/home/ubuntu/mayday_releases/champ-heartbeat-20261012T021323Z/champ_install/champ_base/lib/champ_base/quadruped_controller_node",
+          "uid": 1000,
+          "ros": {
+            "ROS_DOMAIN_ID": "42",
+            "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp",
+            "ROS_NAMESPACE": null,
+            "ROS_LOCALHOST_ONLY": "0"
+          }
+        }
+      ],
+      "units": {
+        "mayday-robot-bridge.service": "MainPID=233508\nLoadState=loaded\nActiveState=active\n",
+        "mayday-bringup.service": "MainPID=869\nLoadState=loaded\nActiveState=active\n"
+      }
+    },
+    "error": ""
+  },
+  "jackie": {
+    "returncode": 0,
+    "result": {
+      "host": "jackie",
+      "controllers": [
+        {
+          "pid": 114326,
+          "exe": "/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_base/lib/champ_base/quadruped_controller_node",
+          "uid": 1000,
+          "ros": {
+            "ROS_DOMAIN_ID": "43",
+            "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp",
+            "ROS_NAMESPACE": null,
+            "ROS_LOCALHOST_ONLY": "0"
+          }
+        }
+      ],
+      "units": {
+        "mayday-robot-bridge.service": "MainPID=116830\nLoadState=loaded\nActiveState=active\n",
+        "mayday-bringup.service": "MainPID=113846\nLoadState=loaded\nActiveState=active\n"
+      }
+    },
+    "error": ""
+  }
+}

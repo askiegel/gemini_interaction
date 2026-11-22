@@ -67,7 +67,7 @@ def test_find_marvin_http_defaults_missing_execute_to_false():
     )
     assert (
         "self.submit_find_marvin(\n"
-        "                execute=execute\n"
+        "                execute=execute, marvin_open_space_confirmed=execute\n"
         "            )"
         in SERVER
     )

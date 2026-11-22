@@ -1,0 +1,74 @@
+5. SAFETY COMPATIBILITY AND REMAINING GATES
+Command-level compatibility demonstrated, CONDITIONAL on a correct native caller:
+- Watchdog is evaluated before trajectory generation; inactive always produces
+  existing nominal zero targets; shaping never independently holds an old pose.
+- Scope/identity/sequence/deadline validation is the unchanged native gate.
+- Accepted boundedSTART state must be stored per generation. Heartbeats do not
+  reset its onset. Retired/new generations and controller restarts discard state.
+- Only explicitly selected ordinary bounded positive-forward commands can enter
+  shaping. Guided updates, reverse/strafe/turn, emergency and independent pose
+  paths remain excluded. The exact function has no operation/generation input
+  and cannot enforce those gates on its own. Calling it merely when active is
+  insufficient: even a guided positive-forward request fits its numeric arguments.
+- Command active/gait_zero status semantics must remain unchanged. An envelope
+  value0 during authorized startup is NOT stationary proof. Only the existing
+  inactive/gait-zero/current owner/accepted scopedSTOP contract proves native zero.
+
+The C++ composition implements this caller as a TEST SEAM to evaluate the exact
+function. It is not a native-controller patch or a deployable binary. The original
+prototype manually resets state and cannot be copied into production unchanged.
+Actual ROS callback interleaving, accepted-versus-refused dispatch integration,
+controller restart and packet/generation lifecycle still require the corresponding
+small native integration and focused integration checks before enabling it.
+
+Deadline interpretation: on each control invocation at/after native end, both
+versions produce zero immediately; no added gait target or cycle-completion tail
+is generated. A modeled callback delayed20ms beyond the end zeros on that first
+callback exactly as baseline. This does NOT establish a hard real-time physical
+stop at the mathematical end. Existing timer/scheduler/transport latency and
+servo/inertia settling remain. Native continues publishing nominal position
+holds; its trajectory message time_from_start is1/60s. This model does not execute
+the downstream servo interface or prove when a physical actuator settles.
+No new delay is introduced relative to the existing safety contract; absolute
+physical immobility beyond a deadline cannot be certified by this offline test.
+
+Existing limit discrepancy, independently extracted from EACH loaded URDF:
+All four modeled knees reach -2.372710rad in both baseline AND candidate;
+URDF lower bound is -2.18rad (difference.192710rad). Their full-pulse joint ranges
+are otherwise identical, so shaping introduces no enlarged range here. The URDF
+also lists1.5rad/s;5ms target differences imply nominal peak74.744rad/s baseline
+and16.704rad/s candidate. These are sampled TARGET differences, NOT measured servo
+velocities. The installed native publisher does not apply URDF position/velocity
+clamps in this path. Model metadata may differ from effective BSP calibration/
+mechanical limits, but that mapping has not been established in this validation.
+Do not declare the hardware unsafe from these target calculations alone; equally,
+do not treat finite IK or a successful past run as resolving a limit discrepancy.
+Do not silently widen limits/clamp trajectories or tune other gait parameters.
+Reconcile these existing target ranges with verified installed servo-coordinate
+calibration/effective limits using records/source before qualifying a new profile.
+No new torque, pose or electrical experiment is needed for this software review.
+
+6. DEPLOYMENT RECOMMENDATION / ROLLBACK
+Recommendation: RETAIN INACTIVE. Kinematic improvement PASS; scopedSTOP/expiry
+compatibility PASS in the explicit offline composition; production integration
+qualification and physical-comparison readiness BLOCKED by the items above.
+No production binary/configuration, speeds, pulses, camera/arrival/ownership/audio
+policy, dashboard, source file or service was changed. No restart or activation
+occurred. There is no new production rollback to perform.
+
+Before a future separately approved activation: make the smallest change inside
+the existing native controlLoop using the caller invariants above, default OFF;
+validate that actual integration against both current controllers. Preserve
+per-robot calibration; do not replace either Bridge or enable continuous walking.
+Archive the CURRENT executable/mapped libraries, source, launch parameters,
+configuration, modes/ownership and hashes before any activation. The installed
+paths/hashes are recorded in each *-installed.json. This task preserves provenance
+and the running baseline, not a newly deployed native rollback archive.
+
+If an eventual candidate trial regresses, use the established stopped maintenance
+procedure to restore that robot's exact pre-trial native binary/configuration or
+its verified disabled profile. Re-establish current controller identity, Bridge
+synchronization and accepted native/scoped zero before any future motion. Do not
+restore whole old Runtime/Bridge releases or force-clear readiness. No rollback
+commands were executed or speculative live binary replacement prepared here.
+

@@ -1,0 +1,294 @@
+{
+  "mission_id": "mission-744973e5",
+  "completed_actions": [
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 113.0
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 200.0
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 208.0
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 182.0
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 276.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 257.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 224.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 194.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 185.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 176.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 218.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 215.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 213.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 149.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 169.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 264.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 244.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 212.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 166.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 180.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 238.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 234.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 217.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 184.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 208.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 209.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 196.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 185.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 217.0
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 220.0
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 196.0
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 147.0
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 170.0
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 193.0
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 235.0
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 193.0
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 172.0
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 159.0
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 186.0
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 150.0
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 200.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 200.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 134.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 150.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 144.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 143.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 126.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 127.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 144.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 175.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 180.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 177.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 176.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 200.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 200.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 160.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 153.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 151.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 163.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 160.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 160.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 159.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 154.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 200.5
+    },
+    {
+      "state": "ALIGNING",
+      "horizontal_error": 200.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 160.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 160.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 139.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 148.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 141.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 149.5
+    },
+    {
+      "state": "ADVANCING",
+      "horizontal_error": 140.5
+    }
+  ],
+  "scope": "Retained action types/horizontal bearings only; offline replacement geometry/clock/sensing are synthetic."
+}

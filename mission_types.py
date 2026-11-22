@@ -5,6 +5,7 @@ from uuid import uuid4
 
 
 MISSION_ACTIVE = "ACTIVE"
+MISSION_PAUSED = "PAUSED_WAITING_FOR_RECOVERY"
 MISSION_QUEUED = "QUEUED"
 MISSION_COMPLETED = "COMPLETED"
 MISSION_CANCELLED = "CANCELLED"
@@ -27,6 +28,11 @@ class Mission:
     marvin_one_step_test: bool = False
     marvin_centering_test: bool = False
     marvin_guarded_approach_test: bool = False
+    marvin_open_space_confirmed: bool = False
+    marvin_target_mode: str = "gemini"
+    robot_id: Optional[str] = None
+    parent_mission_id: Optional[str] = None
+    pause_reason: Optional[str] = None
 
     def to_dict(self):
         return asdict(self)
@@ -46,6 +52,8 @@ def create_mission(
     marvin_one_step_test=False,
     marvin_centering_test=False,
     marvin_guarded_approach_test=False,
+    marvin_open_space_confirmed=False,
+    marvin_target_mode="gemini",
 ):
     started_at = now() if status == MISSION_ACTIVE else None
 
@@ -63,4 +71,6 @@ def create_mission(
         marvin_one_step_test=marvin_one_step_test,
         marvin_centering_test=marvin_centering_test,
         marvin_guarded_approach_test=marvin_guarded_approach_test,
+        marvin_open_space_confirmed=marvin_open_space_confirmed,
+        marvin_target_mode=marvin_target_mode,
     )

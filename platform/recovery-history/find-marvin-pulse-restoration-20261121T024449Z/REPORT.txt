@@ -1,0 +1,144 @@
+FIND MARVIN — BOUNDED-PULSE RESTORATION
+Result: DEPLOYED. Mayday and Jackie both use the preserved bounded-pulse path.
+This restores the pulse approach; physical repeatability remains unverified.
+No physical mission, nonzero movement, servo command or audio was initiated.
+
+EXACT CHANGE
+/home/tkieg/robot_services/cognitive_deployed/config/find_marvin_robots.json
+Mayday continuous_walking=false; Jackie continuous_walking=false.
+Only these two true-to-false selections changed (mode-selection.patch).
+Before SHA256 e6217f23bb315171a5fe7d744d31e31f210e189e9d5912a6fde5efb8241390d4
+After  SHA256 26aab91de295953f47e8d64e44d98db55fde42864bda2653795364c47fa82aac
+No Runtime source, Bridge, native controller or teleoperation code was changed.
+558 other preserved files are byte-identical. The only other
+changed snapshot file, world_model_state.json, is ordinary Runtime state:
+updated_at/recent_events are refreshed on startup, not a policy/config change.
+
+WHY THIS SELECTION IS COMPLETE
+FindMarvinExecutionContext selects guided_walking_enabled only when this existing
+configuration flag is exactly true. Runtime's cooperative leader ADVANCING branch
+and cooperative_leader_vision's follower advance branch both honor that flag.
+False selects their retained bounded action implementations, not a new motion
+subsystem. Alignment is already bounded in these paths. Ordinary teleoperation
+does not use this Find Marvin flag.
+
+Retained pulse parameters were not edited: forward .15 m/s with maximum1.0 s;
+Mayday strict AprilTag alignment .40 rad/s for .50 s; the existing Jackie
+cooperative visual-turn selection remains .40 rad/s for1.0 s. Existing audio/search
+turn profiles and all action/mission/reacquisition budgets remain unchanged.
+Jackie's effective cooperative forward profile uses1.0 s; do not substitute the
+older raw homing JSON default .25 s for its established effective override.
+
+Each bounded action finishes through genuine command-generation/controller/epoch
+scoped STOP evidence. A later action uses a fresh post-STOP observation and the
+same still-valid mission authority. Existing recovery, arrival STOP, cooperative
+parent finalization and operator-confirmed completion code remain byte-identical.
+No old full Runtime/Bridge files were restored. The earlier deployment warning
+that a flag alone is not a binary rollback is respected: this is a supported
+behavior selection within the current coherent Runtime/Bridge/native ABI.
+
+PRESERVED INDEPENDENT CORRECTIONS
+All current camera source-age/clock-proof, native500ms coverage/watchdog,
+ownership heartbeat/recovery, reboot readiness, scoped STOP/cancellation,
+refusal classification, request-bound nontransmission, actual native acceptance,
+consumed-frame accounting, arrival/finalization/operator-confirmation fixes are
+retained. Guided-walking.py's corrected permit-budget calculation is unchanged,
+with the entire continuous implementation available for later development.
+The prior Bridge normal-expiry correction is also unchanged on both robots.
+No camera-age increase, clock change, networking/NTP/dashboard/recognition change,
+arrival threshold change or native limit change was made. The proposed two-frame
+camera transaction remains inactive; this task adds no camera transaction/API.
+
+PRESERVATION
+Before staging/activation, saved the exact live Runtime/config archive and560
+file hashes, both current Bridge/config archives/manifests, service definitions,
+readiness/native loaded-library identities, pre-switch mode JSON and exact mode
+reapplication command. The current continuous-investigation report/manifests and
+9.3MB retained evidence are copied into this audit directory. Original118-file
+mission-1fba7886 and its preserved copy match every retained hash; all9 files in
+the original deployment rollback artifact manifest match. No historical evidence
+or rollback archives were overwritten. See PRESERVED_BASELINE_VERIFIED.json,
+PREDEPLOY_ARCHIVE_HASHES.json and final ARTIFACT_HASHES.json.
+
+FOCUSED VALIDATION
+Used the existing isolated net/IPC namespace with only loopback, private ROS
+42/43, native publish_joint_control=false, fake audio and retained successful
+mission1fba tag geometry plus matched follower JPEG/scan evidence. Clock/freshness
+inputs are explicit test fixtures; this is not a historical source-timing or
+physical-motion measurement. Current Bridge app/heartbeat/adapter/initial-STOP
+files match the actual physical installed app paths and hashes; actual native
+controller code executes only inside the isolated hardware-disabled harness.
+
+Staged success: PULSE_POSITIVE.xml. Six safety/recovery cases: actual cancellation,
+authority loss, missing native STOP on Mayday, missing native STOP on Jackie,
+expired leader evidence and expired follower evidence. Relevant positive cases
+are in PULSE_REFUSALS.xml and PULSE_FOLLOWER_FAULTS.xml. The first follower fault
+fixtures were overwritten by an existing retained fixture callback, so their
+assertions failed because no fault fired. These are retained as failed harness
+attempts, not production defects or qualifying fault coverage. The corrected
+publisher fault injections actually fire and pass; no production code was changed.
+Expiry cases prove transport_attempted=false, delivery_uncertain=false, no new
+native START at refusal, and success through the existing bounded reacquisition.
+Missing STOP prevents completion; cancellation/authority loss never produce
+BOTH_ARRIVED. All isolated native outputs finish zero.
+
+Final installed-source validation: INSTALLED_PULSE.xml,3 passed. Imported actual
+installed Runtime, guided_walking and robot_bridge.client, with the installed
+false/false JSON (not a forced context flag). Includes the cooperative bounded
+lifecycle plus existing action/STOP/preview-order and failed-STOP/no-next-action
+checks. The cooperative test demonstrated:
+- Mayday:1 alignment(.5s) +2 forward pulses(1s each), .15m/s forward.
+- Jackie:2 forward pulses(1s each), .15m/s forward.
+- Zero guided operation5 packets; no streaming /motion requests.
+- Every successful action completed with validated native operation3 scoped STOP;
+  native STOP between successive actions under unchanged controller/session/epoch.
+- Both robots acquired new evidence after their preceding STOP; conservative
+  capture-after-STOP gaps in this test were Mayday86.7/88.0ms and Jackie291.2ms.
+  These are fixture ordering measurements, not physical camera latency claims.
+- Verified Mayday safe approach, Jackie camera/LiDAR-qualified arrival and final
+  genuine STOP, and parent BOTH_ARRIVED. Acoustic/beacon responses are simulated;
+  no physical audio played. No operator-confirmation bypass was introduced.
+Detailed test-only mission IDs and native packets/states/receipts/camera frames:
+PULSE_VALIDATION_SUMMARY.json and its referenced PULSE_RESULT.json.
+
+ACTIVATION / MAINTENANCE
+Only mayday-cognitive-runtime.service was restarted for activation. First guarded
+activation restored continuous mode automatically because the broad source hash
+check included mutable world_model_state.json. It changed only startup metadata
+and recent_events. After explicitly excluding this preserved state file from
+executable/configuration hash checks, retry activated pulse successfully. Both
+attempt results are retained under activation-pulse-*/. Runtime was restored
+healthy throughout; it remains enabled and running. No Bridge/native/relay,
+networking, NTP or robot service restart occurred. No real owner/Live Motion was
+created and no robot command or audio endpoint was invoked by maintenance.
+
+FINAL STATE (verified 2026-11-21T03:00:27.977487+00:00)
+Runtime8770: active/enabled, IDLE, no active mission, queue0; PID182057.
+Dashboard8765: active/enabled and controls responding; relay PID628 unchanged.
+Live Motion OFF (fresh=false, supervised=false, live_motion=false).
+Both Bridges READY/ROS ready. Both native identities/libraries and service PIDs
+unchanged; both current native operation3 STOP accepted, inactive, gait-zero,
+axes zero, no pending command or active stream, fresh status, no quarantine.
+Mayday native PID45108; Jackie native PID18994. Native STOP identities did not
+change during activation. FINAL_STATIONARY.json and FINAL_STATUS.json retain
+full evidence; FINAL_VERSION_DIFF.json confirms only the intended config change
+and routine mutable Runtime state update.
+
+COMPATIBILITY / REMAINING ACCEPTANCE
+No remaining pulse/Runtime/Bridge/native compatibility issue was demonstrated.
+Current500ms completion coverage supports the1s actions with ordinary heartbeats
+and genuine STOP; the old250ms completion defect was not restored. The existing
+750ms source policy, ownership and all refusal guards remain active. The isolated
+positive test does not establish camera latency, gait translation, smoothness,
+beacon audibility, stopping distance, or physical repeatability. Those remain for
+the operator's next separately supervised physical pulse test. No repeat mission
+was requested or initiated here.
+
+MODE ROLLBACK / CONTINUOUS REAPPLICATION
+See REAPPLICATION.txt / ROLLBACK.txt. Exact later command:
+python3 /home/tkieg/mayday_acceptance_runs/find-marvin-pulse-restoration-20261121T024449Z/deploy_mode.py --continuous
+It requires IDLE/OFF/READY/zero, matching current versions and the exact pulse
+config hash; atomically restores the preserved true/true config and restarts only
+Runtime, automatically reverting on failure. It does not deploy new continuous
+code or restore old whole-file/binary snapshots. Continuous code/corrections stay
+preserved and inactive now.

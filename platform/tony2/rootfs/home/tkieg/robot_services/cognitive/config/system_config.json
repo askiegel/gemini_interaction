@@ -1,0 +1,31 @@
+{
+  "config_version": 1,
+  "robot": {
+    "id": "mayday",
+    "name": "Mayday",
+    "voice_aliases": [
+      "mayday",
+      "may day"
+    ],
+    "model": "Mini Pupper 2",
+    "role": "primary",
+    "hostname": "minipupperv2.local",
+    "platform_version": "1.1.0"
+  },
+  "network": {
+    "robot_ip": "192.168.68.142",
+    "robot_bridge_port": 8090,
+    "brain_ip": "127.0.0.1",
+    "ros_domain": 42
+  },
+  "vision": {
+    "server_url": "http://127.0.0.1:8000/detections/latest"
+  },
+  "speech": {
+    "provider": "browser"
+  },
+  "ui": {
+    "theme": "dark",
+    "camera_layout": "large"
+  }
+}

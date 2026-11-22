@@ -1,0 +1,496 @@
+{
+  "utc": "2026-10-31T02:11:20.509776+00:00",
+  "readiness": {
+    "ok": true,
+    "available": false,
+    "admission_ready": false,
+    "control_token": "9b66dc4fb3314ab0bfa204cb954a5737:jackie:0:0",
+    "reasons": [
+      "jackie: Jackie guarded motion admission is DISABLED or unverified",
+      "jackie: Jackie supervised Find Marvin commissioning at baseline speeds not verified"
+    ],
+    "robots": {
+      "jackie": {
+        "available": false,
+        "reasons": [
+          "Jackie guarded motion admission is DISABLED or unverified",
+          "Jackie supervised Find Marvin commissioning at baseline speeds not verified"
+        ],
+        "admission_snapshot": {
+          "ok": true,
+          "evaluation_timestamp": "2026-10-31T02:11:20.589482+00:00",
+          "runtime": {
+            "running": true,
+            "state": "IDLE",
+            "last_error": null,
+            "active_mission": null,
+            "queue": [],
+            "queue_count": 0
+          },
+          "lidar": {
+            "running": true,
+            "available": true,
+            "valid": true,
+            "reason": "fresh",
+            "age_seconds": 0.11055350899914629,
+            "acquisition_sequence": 1180,
+            "producer_session": "9d82130753e84f679954e683402bc70c",
+            "expected_session": "9d82130753e84f679954e683402bc70c",
+            "session_matches": true,
+            "worker_error": null,
+            "front_state": "CAUTION",
+            "local_motion_geometry_valid": true,
+            "required_sectors_valid": true
+          },
+          "forward_interlock": {
+            "configured": true,
+            "monitor_running": true,
+            "age_seconds": 0.11055350899914629,
+            "reason": "fresh_clear",
+            "front_state": "CAUTION",
+            "forward_permitted": true,
+            "producer_session": "9d82130753e84f679954e683402bc70c",
+            "session_matches": true,
+            "active_forward": false,
+            "pending_forward": false,
+            "monitor_reported_reason": "fresh_clear",
+            "monitor_reported_age_seconds": 0.06611871600034647,
+            "monitor_reported_forward_permitted": true,
+            "monitor_inhibited": false,
+            "last_stop_error": null
+          },
+          "bridge": {
+            "connected": true,
+            "status": "READY",
+            "ros_ready": true,
+            "linear_x": 0.0,
+            "angular_z": 0.0,
+            "streaming": false,
+            "error": null
+          },
+          "robot_binding_status": {
+            "robot_id": "jackie",
+            "motion_admission": "DISABLED"
+          },
+          "reasons": [],
+          "admission_ready": true,
+          "apriltag_admission": {
+            "admission_ready": true,
+            "reasons": []
+          }
+        },
+        "control_token": "9b66dc4fb3314ab0bfa204cb954a5737:jackie:0:0"
+      }
+    },
+    "state": {
+      "state": "IDLE",
+      "follower_homing_enabled": false
+    },
+    "mission_submitted": false
+  },
+  "runtime": {
+    "ok": true,
+    "service": "mini_pupper_cognitive_runtime",
+    "running": true,
+    "runtime_state": "IDLE",
+    "uptime_seconds": 107.17488121986389,
+    "active_mission": null,
+    "queue_count": 0,
+    "history_count": 0,
+    "last_result": null,
+    "last_error": null,
+    "queue": [],
+    "last_mission_result": {
+      "ok": true,
+      "completed": true,
+      "behavior": "FIND_OBJECT",
+      "target": "marvin",
+      "target_mode": "apriltag",
+      "lidar_mode": "display_only",
+      "mission_id": "mission-869a4e1c",
+      "mission_route": "marvin_v2_closed_loop",
+      "state": "SAFE_APPROACH_COMPLETE",
+      "reason": "find_marvin_apriltag_safe_approach_complete",
+      "arrived_at_marvin": false,
+      "safe_approach_complete": true,
+      "completion_conditional_on": "operator_accepted_apriltag_visual_size",
+      "marvin_found": true,
+      "target_identified": true,
+      "approach_complete": true,
+      "marvin_found_evidence": null,
+      "display_outcome": "MARVIN FOUND \u2014 APPROACH COMPLETE",
+      "mission_outcome": "safe_approach_complete",
+      "search_turns": 75,
+      "max_search_turns": null,
+      "actions_executed": 116,
+      "completed_bypass_forward_actions": 0,
+      "interrupted_bypass_forward_attempts": 0,
+      "completed_forward_actions": 27,
+      "interrupted_forward_attempts": 0,
+      "completed_strafe_actions": 0,
+      "interrupted_strafe_attempts": 0,
+      "consecutive_lidar_interruptions": 0,
+      "consecutive_lidar_currentness_failures": 0,
+      "max_consecutive_lidar_interruptions": 3,
+      "max_lidar_recovery_episodes": 26,
+      "local_avoidance_active": false,
+      "local_avoidance_actions": 0,
+      "last_detour_direction": null,
+      "left_clearance_m": null,
+      "right_clearance_m": null,
+      "direct_path_blocked": false,
+      "avoidance_reason": null,
+      "last_detour_improved_direct_path": null,
+      "route_to_marvin_obstructed": false,
+      "previous_action_type": null,
+      "progress_improved": null,
+      "selected_action_type": null,
+      "blocked_forward_lidar_sequence": null,
+      "avoidance_planning_lidar_sequence": null,
+      "avoidance_lidar_refresh_required": false,
+      "avoidance_lidar_refresh_wait_seconds": null,
+      "avoidance_lidar_refresh_result": null,
+      "local_bypass_active": false,
+      "local_bypass_side": null,
+      "local_bypass_target_x_m": null,
+      "local_bypass_target_y_m": null,
+      "local_bypass_actions": 0,
+      "local_bypass_reason": "find_marvin_apriltag_safe_approach_complete",
+      "bypass_target_x_m": null,
+      "bypass_target_y_m": null,
+      "bypass_distance_m": null,
+      "bypass_bearing_deg": null,
+      "route_to_bypass_obstructed": null,
+      "bypass_corridor_occupancy": null,
+      "bypass_corridor_overlap_m": null,
+      "bypass_forward_permitted": false,
+      "max_local_avoidance_actions": 6,
+      "reacquisition_attempts": 0,
+      "consecutive_reacquisition_failures": 0,
+      "max_consecutive_reacquisition_failures": 3,
+      "max_reacquisition_episodes": 26,
+      "max_reacquisition_attempts": 78,
+      "navigation_phase": "DIRECT",
+      "legacy_avoidance_counter_only": true,
+      "blocked_wait_active": false,
+      "blocked_wait_reason": null,
+      "blocked_wait_recheck_count": 0,
+      "blocked_wait_interval_seconds": 0.5,
+      "blocked_wait_initial_lidar_sequence": null,
+      "blocked_wait_latest_lidar_sequence": null,
+      "blocked_wait_route_obstructed": null,
+      "blocked_wait_geometry_changed": false,
+      "blocked_wait_camera_recheck_performed": false,
+      "blocked_wait_resume_reason": null,
+      "blocked_wait_total_seconds": 0.0,
+      "blocked_wait_max_rechecks": 12,
+      "blocked_wait_max_seconds": 30.0,
+      "completed_at": "2026-10-27T00:00:12.667400Z",
+      "mission_status": "COMPLETED",
+      "diagnostics_available": false
+    },
+    "tracking": {
+      "active": false,
+      "behavior": null,
+      "state": "IDLE",
+      "source": null,
+      "target_label": null,
+      "target_confidence": null,
+      "target_center_x": null,
+      "target_center_y": null,
+      "image_width": null,
+      "image_height": null,
+      "image_center_x": null,
+      "horizontal_error": null,
+      "center_tolerance_pixels": null,
+      "target_area": null,
+      "steering_direction": null,
+      "distance_state": null,
+      "vision_timestamp": null,
+      "detection_age_ms": null,
+      "tracking_mode": "UNLOCKED",
+      "locked_entity_id": null,
+      "locked_identity_id": null,
+      "identity_id": null,
+      "waiting_since": null,
+      "waiting_age_seconds": null,
+      "identity_reacquisition_pending": false,
+      "identity_lookup_attempted": false,
+      "identity_reacquired": false,
+      "identity_mismatch": false,
+      "reacquired_entity_id": null,
+      "last_entity_migration": null,
+      "identity_status": null,
+      "identity_match_score": null,
+      "identity_ambiguous": false,
+      "identity_best_score": null,
+      "identity_runner_up_score": null,
+      "identity_score_margin": null,
+      "identity_decision": null,
+      "bbox": null,
+      "marvin_tracker": null
+    },
+    "lidar_perception": {
+      "running": true,
+      "producer_session": "b26cb45386a64939b7a70d9823056917",
+      "session_matches": true,
+      "acquisition_sequence": 1114,
+      "available": true,
+      "valid": true,
+      "reason": "fresh",
+      "effective_age_seconds": 0.1783033659994544,
+      "local_motion_geometry_valid": true,
+      "required_sectors_valid": true,
+      "front_state": "CAUTION",
+      "last_error": null
+    },
+    "forward_interlock": {
+      "configured": true,
+      "monitor_running": true,
+      "bounded_active_lidar_owner": "robot_bridge",
+      "forward_permitted": true,
+      "inhibited": false,
+      "reason": "fresh_clear",
+      "producer_session": "b26cb45386a64939b7a70d9823056917",
+      "effective_age_seconds": 0.16986814299889375,
+      "front_state": "CAUTION",
+      "active_forward": false,
+      "pending_forward": false,
+      "last_stop_error": null,
+      "stop_pending": false
+    },
+    "navigation_shadow": {
+      "enabled": false
+    }
+  },
+  "controls": {
+    "ok": true,
+    "robots": {
+      "mayday": {
+        "robot_id": "mayday",
+        "online": true,
+        "native_zero": true,
+        "guarded_controller": {
+          "active": false,
+          "admission_quarantined": false,
+          "angular_z": 0.0,
+          "available": true,
+          "bridge_epoch": "",
+          "command_pending": false,
+          "controller_session": "65c08283-306f-4a03-80bd-4aa520cb7328",
+          "effective_age_seconds": 0.021703815,
+          "evaluated_ns": 3441321365191,
+          "gait_zero": true,
+          "generation": 0,
+          "last_operation": 0,
+          "last_request_accepted": false,
+          "last_request_generation": 0,
+          "last_request_issued_ns": 0,
+          "last_request_sequence": 0,
+          "linear_x": 0.0,
+          "linear_y": 0.0,
+          "protocol_version": 1,
+          "sequence": 0
+        },
+        "motion_admission": "NOT_REPORTED",
+        "find_marvin": {
+          "available": false,
+          "reasons": [
+            "native stationary ownership unverified"
+          ],
+          "target_mode": "apriltag",
+          "tag_id": 0,
+          "control_token": "9b66dc4fb3314ab0bfa204cb954a5737:mayday:0:0"
+        },
+        "listening": {
+          "available": true,
+          "reason": "Bounded reSpeaker/Gemini listening; explicit robot name required"
+        },
+        "mission_state": "IDLE",
+        "mission_id": null,
+        "last_stop": null,
+        "last_listen": null
+      },
+      "jackie": {
+        "robot_id": "jackie",
+        "online": true,
+        "native_zero": true,
+        "guarded_controller": {
+          "active": false,
+          "admission_quarantined": false,
+          "angular_z": 0.0,
+          "available": true,
+          "bridge_epoch": "e5e886c5-17dd-47d5-b6c7-0072b072134c",
+          "command_pending": false,
+          "controller_session": "4fb4f069-e80c-4afe-8d42-1970a28db8a1",
+          "effective_age_seconds": 0.013238441,
+          "evaluated_ns": 3738910939978,
+          "gait_zero": true,
+          "generation": 0,
+          "last_operation": 4,
+          "last_request_accepted": true,
+          "last_request_generation": 0,
+          "last_request_issued_ns": 3323937136324,
+          "last_request_sequence": 0,
+          "linear_x": 0.0,
+          "linear_y": 0.0,
+          "protocol_version": 1,
+          "sequence": 0
+        },
+        "motion_admission": "DISABLED",
+        "find_marvin": {
+          "available": false,
+          "reasons": [
+            "Jackie guarded motion admission is DISABLED or unverified",
+            "Jackie supervised Find Marvin commissioning at baseline speeds not verified"
+          ],
+          "target_mode": "apriltag",
+          "tag_id": 0,
+          "control_token": "9b66dc4fb3314ab0bfa204cb954a5737:jackie:0:0"
+        },
+        "listening": {
+          "available": true,
+          "reason": "Bounded reSpeaker/Gemini listening; explicit robot name required"
+        },
+        "mission_state": "IDLE",
+        "mission_id": null,
+        "last_stop": null,
+        "last_listen": null
+      }
+    },
+    "both": {
+      "find_marvin": {
+        "available": false,
+        "reasons": [
+          "mayday: native stationary ownership unverified",
+          "jackie: Jackie guarded motion admission is DISABLED or unverified",
+          "jackie: Jackie supervised Find Marvin commissioning at baseline speeds not verified",
+          "Verified leader arrival policy is not commissioned; SAFE_APPROACH_COMPLETE is not arrival",
+          "Authenticated acoustic beacon and calibrated peer-tag range/standoff are not commissioned; follower homing disabled"
+        ],
+        "control_token": "9b66dc4fb3314ab0bfa204cb954a5737:both:0:0:0"
+      },
+      "mission": {
+        "state": "IDLE",
+        "follower_homing_enabled": false
+      },
+      "listening": {
+        "available": true
+      }
+    },
+    "observed_at": 1793412680.7072117,
+    "mission_submitted": false,
+    "read_only": false
+  },
+  "sensors": {
+    "mayday": {
+      "camera_bytes": 44622,
+      "camera_headers": {
+        "x-robot-id": "mayday",
+        "x-ros-domain-id": "42",
+        "x-camera-session": "4820a092-4548-4302-b649-dfe88ff751bb",
+        "x-camera-publisher-gid": "010feb087a059bae00000000000012030000000000000000",
+        "x-frame-age-seconds": "0.042483337000248866",
+        "x-mayday-source-stamp-sec": "1793412680",
+        "x-mayday-source-stamp-nanosec": "740831269"
+      },
+      "status": {
+        "robot_id": "mayday",
+        "identity": {
+          "domain_id": 42,
+          "hostname": "minipupperv2",
+          "robot_id": "mayday",
+          "session": "4820a092-4548-4302-b649-dfe88ff751bb"
+        },
+        "isolation_verified": true,
+        "status": "LIVE",
+        "bridge_state": "READY",
+        "motion": {
+          "angular_z": 0.0,
+          "last_command_at": null,
+          "last_stop_at": null,
+          "linear_x": 0.0,
+          "linear_y": 0.0,
+          "streaming": false,
+          "watchdog_stop_count": 0
+        },
+        "mission_state": "UNKNOWN",
+        "mission_available": false,
+        "role": "UNASSIGNED",
+        "graph": {
+          "camera_publishers": [
+            "010feb087a059bae00000000000012030000000000000000"
+          ],
+          "cmd_vel_publishers": [
+            "010feb08dd05dea200000000000011030000000000000000"
+          ],
+          "cmd_vel_subscribers": [
+            "010feb0868050a8000000000000014040000000000000000"
+          ],
+          "domain_id": 42,
+          "fresh": true,
+          "lidar_publishers": [
+            "010feb087405e56900000000000012030000000000000000"
+          ]
+        },
+        "observed_at": 1793412680.8711507
+      },
+      "lidar": "LIVE"
+    },
+    "jackie": {
+      "camera_bytes": 44976,
+      "camera_headers": {
+        "x-robot-id": "jackie",
+        "x-ros-domain-id": "43",
+        "x-camera-session": "d9f1d787-fd30-412f-bda0-5ad929774663",
+        "x-camera-publisher-gid": "010f2a7d550648ca00000000000012030000000000000000",
+        "x-frame-age-seconds": "0.014334581999719376",
+        "x-mayday-source-stamp-sec": "1793412681",
+        "x-mayday-source-stamp-nanosec": "82702958"
+      },
+      "status": {
+        "robot_id": "jackie",
+        "identity": {
+          "domain_id": 43,
+          "hostname": "jackie",
+          "robot_id": "jackie",
+          "session": "d9f1d787-fd30-412f-bda0-5ad929774663"
+        },
+        "isolation_verified": true,
+        "status": "LIVE",
+        "bridge_state": "READY",
+        "motion": {
+          "angular_z": 0.0,
+          "last_command_at": null,
+          "last_stop_at": null,
+          "linear_x": 0.0,
+          "linear_y": 0.0,
+          "streaming": false,
+          "watchdog_stop_count": 0
+        },
+        "mission_state": "UNKNOWN",
+        "mission_available": false,
+        "role": "UNASSIGNED",
+        "graph": {
+          "camera_publishers": [
+            "010f2a7d550648ca00000000000012030000000000000000"
+          ],
+          "cmd_vel_publishers": [
+            "010f2a7dc604d20e00000000000011030000000000000000"
+          ],
+          "cmd_vel_subscribers": [
+            "010f2a7d4306606f00000000000014040000000000000000"
+          ],
+          "domain_id": 43,
+          "fresh": true,
+          "lidar_publishers": [
+            "010f2a7d4e06f29400000000000012030000000000000000"
+          ]
+        },
+        "observed_at": 1793412681.1164727
+      },
+      "lidar": "LIVE"
+    }
+  },
+  "protected_hashes_match": true
+}

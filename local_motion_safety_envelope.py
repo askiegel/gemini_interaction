@@ -7,6 +7,7 @@ World Model snapshot.
 """
 
 import math
+from marvin_motion_config import MAYDAY_COLLISION_RADIUS_M
 
 from voice_relay.lidar_sectors import finite_number, is_mayday_self_return
 
@@ -17,7 +18,7 @@ from voice_relay.lidar_sectors import finite_number, is_mayday_self_return
 MAYDAY_OPERATIONAL_FOOTPRINT_RADIUS_M = 0.22
 # Approved total base-frame radius for the directional translation swept tube.
 # It is deliberately not an additional margin beyond the operational footprint.
-LOCAL_LIDAR_PROTECTED_RADIUS_M = 0.45
+LOCAL_LIDAR_PROTECTED_RADIUS_M = MAYDAY_COLLISION_RADIUS_M
 
 # Authoritative Mini Pupper 2 base_link -> lidar_link transform.
 LIDAR_TO_BASE_X_M = -0.078701
@@ -178,19 +179,24 @@ def _required_sectors(linear_x, linear_y, angular_z):
 
 def evaluate_local_motion_safety(state, *, expected_session, linear_x=0.0,
                                  linear_y=0.0, angular_z=0.0, duration=0.0,
-                                 now=None):
+                                 now=None, lateral_swept_footprint=False,
+                                 decision_evidence=None, complete_swept_footprint=False):
     """Evaluate a bounded command's circular-footprint clearance.
 
     Pure result only. Translation vetoes a point only when the bounded path
     materially approaches it and enters the protected tube. A circular
     footprint is invariant under pure rotation, so rotation alone does not
     create a static-clearance veto. Combined commands use their translation
-    component without rotational enlargement.
+    component without rotational enlargement. The first-class strafe executor
+    explicitly requests lateral_swept_footprint: a complete configured swept capsule,
+    including its start and endpoint circles, with all-octant coverage. Existing
+    directional translation probes retain their established semantics.
     """
     # Delayed import avoids a construction-time cycle: lidar_perception
     # publishes geometry made by this pure module.
     from lidar_perception import read_lidar_state
-    validated = read_lidar_state(state, expected_session=expected_session, now=now)
+    validated = read_lidar_state(state, expected_session=expected_session, now=now,
+                                 decision_evidence=decision_evidence)
     result = {"permitted": False, "reason": None,
               "operational_footprint_radius_m": MAYDAY_OPERATIONAL_FOOTPRINT_RADIUS_M,
               "total_protected_radius_m": LOCAL_LIDAR_PROTECTED_RADIUS_M,
@@ -199,6 +205,13 @@ def evaluate_local_motion_safety(state, *, expected_session, linear_x=0.0,
     if not validated.get("available") or not validated.get("valid"):
         result["reason"] = validated.get("reason", "untrusted_lidar_state")
         return result
+    if lateral_swept_footprint and (linear_y == 0 or linear_x != 0 or angular_z != 0):
+        result["reason"] = "lateral_swept_footprint_requires_pure_strafe"
+        return result
+    if complete_swept_footprint and (angular_z != 0 or (linear_x == 0) == (linear_y == 0)):
+        result["reason"] = "complete_swept_footprint_requires_pure_translation"
+        return result
+    full_sweep = lateral_swept_footprint or complete_swept_footprint
     values = (linear_x, linear_y, angular_z, duration)
     if (not all(finite_number(value) for value in values)
             or duration <= 0):
@@ -219,7 +232,8 @@ def evaluate_local_motion_safety(state, *, expected_session, linear_x=0.0,
     if linear_x == linear_y == angular_z == 0:
         result["reason"] = "invalid_motion_geometry"
         return result
-    required = _required_sectors(linear_x, linear_y, angular_z)
+    required = (_required_sectors(0.0, 0.0, 1.0) if full_sweep
+                else _required_sectors(linear_x, linear_y, angular_z))
     result["required_sectors"] = required
     sectors = geometry.get("sectors")
     if not isinstance(sectors, dict) or any(
@@ -253,7 +267,9 @@ def evaluate_local_motion_safety(state, *, expected_session, linear_x=0.0,
         return result
     violates = [
         point for point in valid_points
-        if _translation_approaches_point(point, path_x, path_y)
+        if (_distance_to_segment(point["x_m"], point["y_m"], path_x, path_y)
+                <= LOCAL_LIDAR_PROTECTED_RADIUS_M if full_sweep
+            else _translation_approaches_point(point, path_x, path_y))
     ]
     reason = "translation_protected_region_violated"
     if violates:

@@ -1,0 +1,41 @@
+{
+  "verified": true,
+  "arrival_method": "stationary_apparent_size",
+  "reference": "/home/tkieg/mayday_acceptance_runs/apriltag-305mm-calibration-20261019T233835Z/live-decoded/reference-observations.json",
+  "reference_camera_distance_m": 0.305,
+  "reference_distance_basis": "operator_positioned_camera_to_marker_plane; measurement uncertainty not independently established",
+  "marker_length_m": 0.08,
+  "marker_size_definition": "outer_black_border",
+  "image_width": 640,
+  "image_height": 480,
+  "valid_reference_detections": 19,
+  "captured_reference_frames": 20,
+  "minimum_width_pixels": 135.0,
+  "minimum_height_pixels": 130.0,
+  "minimum_area_pixels_squared": 17500.0,
+  "threshold_basis": "Native ID 0 corner measurements at four pre-START collision-refusal positions: lower bounds 136.794 px width, 131.788 px height, 17919.103 px2 area; rounded downward to 5 px / 500 px2. Camera-size goal, not independently measured physical distance or stopping certification.",
+  "original_reference_thresholds": {
+    "minimum_width_pixels": 165.4,
+    "minimum_height_pixels": 164.6,
+    "minimum_area_pixels_squared": 27255.0
+  },
+  "reference_width_median_pixels": 165.57890041685653,
+  "reference_height_median_pixels": 164.74409693823154,
+  "reference_area_median_pixels_squared": 27278.76476468728,
+  "reference_top_edge_median_degrees": 0.8909116229710162,
+  "calibration_scope": "Same camera/lens/focus, 640x480 source and 80mm marker. 0.305 m is the historical calibration reference; active arrival uses observed stopped-approach apparent size, not a certified metric distance.",
+  "previous_arrival_policy": {
+    "minimum_width_pixels": 150.4,
+    "minimum_height_pixels": 149.7,
+    "minimum_area_pixels_squared": 22525.0,
+    "arrival_distance_tolerance_fraction": 0.1,
+    "nominal_earliest_camera_distance_m": 0.3355,
+    "threshold_basis": "Operator-approved perspective scaling of 305mm reference: linear /1.10, area /1.10^2, rounded upward; not independently measured metric distance"
+  },
+  "threshold_evidence_missions": [
+    "mission-b6b20657",
+    "mission-e5e24cc8",
+    "mission-9b479475",
+    "mission-8b633496"
+  ]
+}

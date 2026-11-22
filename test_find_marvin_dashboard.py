@@ -89,7 +89,8 @@ def test_dedicated_route_constructs_one_fixed_find_object_mission():
             "intent": {
                 "intent": "FIND_OBJECT",
                 "speech": "Find Marvin.",
-                    "target": "marvin",
+                "target": "marvin",
+                "marvin_open_space_confirmed": False,
             },
         },
         "timeout": 15.0,
@@ -241,8 +242,8 @@ def test_missing_or_malformed_preflight_fields_fail_closed():
 
 def test_route_and_browser_cannot_supply_arbitrary_mission_fields():
     assert 'path == "/dashboard/find-marvin"' in SERVER
-    assert 'allowed_fields = {"execute"}' in SERVER
-    assert "Find Marvin accepts only execution authorization." in SERVER
+    assert 'allowed_fields = {"execute", "marvin_open_space_confirmed", "marvin_target_mode"}' in SERVER
+    assert "Find Marvin accepts only execution, open-space authorization and target mode." in SERVER
     assert 'body: JSON.stringify({})' in HTML
     assert '"target": "marvin"' in SERVER
     assert '"target": "marvin"' not in HTML
@@ -274,7 +275,8 @@ def test_find_marvin_button_and_client_preflight_exist():
     assert "Marvin (teddy bear)" in HTML
     assert "function findMarvinPreflight(status)" in HTML
     assert "function findMarvinMissionPreflight(status)" in HTML
-    assert 'findMarvinReadiness(status, {requireClearFront: false})' in HTML
+    assert 'findMarvinReadiness(status, {requireClearFront: false,' in HTML
+    assert 'cameraOnly: document.getElementById("marvinTargetMode").value === "apriltag"' in HTML
     assert "const preflight = findMarvinMissionPreflight(status);" in HTML
     assert "const ordinary = findMarvinPreflight(status);" in HTML
     assert "&& !missions.active" in HTML

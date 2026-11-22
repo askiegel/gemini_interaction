@@ -97,12 +97,12 @@ def interrupted_runtime(tmp_path, monkeypatch, specs, *, interruptions=(True, Fa
 
 
 @pytest.mark.parametrize("fresh_distance,replanned_duration", [
-    (.7, .50), (.53, .30), (.51, .10),
+    (.60, .50), (.53, .50), (.51, .50),
 ])
 def test_interruption_stops_consumes_stamp_waits_reobserves_replans_and_arrives(
         tmp_path, monkeypatch, fresh_distance, replanned_duration):
     bundle, state, _ = interrupted_runtime(
-        tmp_path, monkeypatch, [(0, .8), (0, fresh_distance), (0, .5)])
+        tmp_path, monkeypatch, [(0, .60), (0, fresh_distance), (0, .5)])
     runtime, behavior, _, events, _ = bundle
     result = run(runtime)
     assert result["state"] == "ARRIVED"
@@ -144,7 +144,9 @@ def test_interruption_stops_consumes_stamp_waits_reobserves_replans_and_arrives(
     # The post-interruption command is recomputed from new range evidence,
     # including its standoff bound, rather than resuming the old 0.50 s step.
     assert motions(events)[1][2] <= replanned_duration + 1e-12
-    assert fresh_distance - .10 * motions(events)[1][2] >= .50
+    # Range no longer tapers a replacement command; the unchanged swept
+    # collision evaluator admitted this complete bounded step.
+    assert second["result"]["approach_result"]["forward_safety"]["permitted"]
 
 
 def test_fresh_lidar_never_returns_blocks_with_no_additional_motion(tmp_path, monkeypatch):
@@ -157,7 +159,7 @@ def test_fresh_lidar_never_returns_blocks_with_no_additional_motion(tmp_path, mo
 
 
 def test_newer_but_stale_acquisition_keeps_waiting_for_genuinely_fresh_scan(tmp_path, monkeypatch):
-    bundle, state, _ = interrupted_runtime(tmp_path, monkeypatch, [(0, .8), (0, .5)])
+    bundle, state, _ = interrupted_runtime(tmp_path, monkeypatch, [(0, .60), (0, .5)])
     def stale_publication():
         bundle[1].sequence += 1
         state["on_read"] = None
@@ -174,7 +176,7 @@ def test_newer_but_stale_acquisition_keeps_waiting_for_genuinely_fresh_scan(tmp_
 @pytest.mark.parametrize("fault,reason", [("session", "find_marvin_lidar_producer_session_changed"),
     ("invalid", "find_marvin_lidar_not_current"),
     ("age", "find_marvin_lidar_not_current"),
-    ("unsafe", "marvin_single_approach_translation_vetoed")])
+    ("unsafe", "find_marvin_new_lidar_evidence_timeout")])
 def test_returning_scan_session_invalid_or_unsafe_fails_closed(tmp_path, monkeypatch, fault, reason):
     bundle, state, _ = interrupted_runtime(tmp_path, monkeypatch, [(0, .8), (0, .7)])
     runtime, behavior, _, events, _ = bundle
@@ -194,6 +196,15 @@ def test_returning_scan_session_invalid_or_unsafe_fails_closed(tmp_path, monkeyp
         else:
             behavior.unsafe_forward = True
     state["on_publish"] = publish_fault
+    if fault == "unsafe":
+        original_stop = bundle[2].stop
+        def stop_and_publish():
+            stopped = original_stop()
+            # Unsafe geometry persists in genuinely new scans after STOP.
+            if behavior.unsafe_forward:
+                behavior.sequence += 1
+            return stopped
+        bundle[2].stop = stop_and_publish
     result = run(runtime)
     assert result["state"] == "BLOCKED" and result["reason"] == reason
     assert len(motions(events)) == 1
@@ -229,7 +240,7 @@ def test_three_consecutive_interruptions_exhaust_budget(tmp_path, monkeypatch):
 
 
 def test_successful_action_resets_failure_count(tmp_path, monkeypatch):
-    bundle, _, _ = interrupted_runtime(tmp_path, monkeypatch, [(0, .8)] * 5 + [(0, .5)],
+    bundle, _, _ = interrupted_runtime(tmp_path, monkeypatch, [(0, .60)] * 5 + [(0, .5)],
         interruptions=(True, False, True, False, True))
     result = run(bundle[0])
     assert result["state"] == "ARRIVED"
@@ -256,31 +267,32 @@ def test_recovery_cannot_reuse_or_age_out_action_camera(tmp_path, monkeypatch, c
 
 
 def test_recovery_keeps_all_existing_limits(tmp_path, monkeypatch):
-    bundle, _, _ = interrupted_runtime(tmp_path, monkeypatch, [(0, .8), (0, .5)])
+    bundle, _, _ = interrupted_runtime(tmp_path, monkeypatch, [(0, .60), (0, .5)])
     result = run(bundle[0])
     assert result["state"] == "ARRIVED"
     assert MAXIMUM_EFFECTIVE_AGE_SECONDS == .30
     assert bundle[0].MARVIN_MOTION_OBSERVATION_MAX_AGE_SECONDS == 1.
     assert bundle[0].MARVIN_NEW_LIDAR_TIMEOUT_SECONDS == .60
     arrival = result["final_observation"]["arrival"]
-    assert arrival["target_standoff_m"] == .50 and arrival["hard_safety_envelope_m"] == .45
+    assert "target_standoff_m" not in arrival
+    assert arrival["association_forward_probe"]["protected_radius_m"] == .45
     assert result["final_observation"]["opencv_tracker"]["threshold"] == .80
 
 
-def test_reobserve_can_change_plan_from_forward_to_alignment(tmp_path, monkeypatch):
-    bundle, _, _ = interrupted_runtime(tmp_path, monkeypatch, [(0, .8), (120, .8), (0, .5)])
+def test_reobserve_off_center_target_keeps_forward_preference(tmp_path, monkeypatch):
+    bundle, _, _ = interrupted_runtime(tmp_path, monkeypatch, [(0, .60), (120, .60), (0, .5)])
     bundle[2].on_motion = lambda: setattr(bundle[1], "sequence", bundle[1].sequence+1)
     result = run(bundle[0])
     assert result["state"] == "ARRIVED"
-    assert [h["state"] for h in result["history"]] == ["ADVANCING", "ALIGNING"]
-    assert result["completed_forward_actions"] == 0 and result["interrupted_forward_attempts"] == 1
-    assert motions(bundle[3])[1][0] == "turn"
+    assert [h["state"] for h in result["history"]] == ["ADVANCING", "ADVANCING"]
+    assert result["completed_forward_actions"] == 1 and result["interrupted_forward_attempts"] == 1
+    assert motions(bundle[3])[1][0] == "forward"
 
 
 def test_tracker_loss_after_interruption_can_semantically_recover(tmp_path, monkeypatch):
     from test_find_marvin_reacquisition import recovery_runtime
     bundle, _, _ = interrupted_runtime(tmp_path, monkeypatch,
-        [(0, .8), (0, .76), (0, .70), (0, .5)], factory=recovery_runtime)
+        [(0, .60), (0, .59), (0, .58), (0, .5)], factory=recovery_runtime)
     result = run(bundle[0])
     assert result["state"] == "ARRIVED"
     assert result["interrupted_forward_attempts"] == 1

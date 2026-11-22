@@ -1,0 +1,7 @@
+GEMINI_API_KEY=REPLACE_FROM_ENCRYPTED_RECOVERY
+MARVIN_CAMERA_LIDAR_CALIBRATION='{"fx_pixels":597.6149561338204,"cx_pixels":321.6103934690693,"image_width":640,"x_m":0.081299,"y_m":0.0,"yaw_degrees":0.0,"range_uncertainty_m":0.10}'
+MARVIN_APRILTAG_CALIBRATION_FILE=/home/tkieg/robot_services/cognitive_deployed/configs/marvin_apriltag_visual_reference_305mm.json
+MINI_PUPPER_HOST=192.168.50.173
+ROBOT_BRIDGE_URL=http://192.168.50.173:8090
+CAMERA_RELAY_URL=http://192.168.50.173:8091/camera/latest.jpg
+VISION_CAMERA_URL=http://192.168.50.173:8091/camera/latest.jpg

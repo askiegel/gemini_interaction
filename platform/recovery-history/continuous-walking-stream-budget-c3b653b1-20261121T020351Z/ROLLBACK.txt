@@ -1,0 +1,10 @@
+With Runtime IDLE/Live Motion OFF and both robots verified stationary:
+ python3 "/home/tkieg/mayday_acceptance_runs/continuous-walking-stream-budget-c3b653b1-20261121T020351Z/deploy_correction.py" --restore-before-fix
+
+This verifies the installed after hash, atomically restores the exact pre-fix guided_walking.py and restarts only Runtime. It verifies unchanged Bridge/native process/library/STOP identities. It keeps both Bridge heartbeat-expiry fixes and all previous baseline/entry recovery fixes installed. Backups/hashes: CORRECTION_MANIFEST.json, pre-fix/guided_walking.py, pre-fix-source.tar.gz.
+
+Undo layers in reverse order. Prior Bridge layer:
+ /home/tkieg/mayday_acceptance_runs/continuous-walking-physical-review-20261121T010818Z/ROLLBACK.txt
+Prior scheduling layer:
+ /home/tkieg/mayday_acceptance_runs/continuous-walking-continuity-4dc17bf4-20261121T004208Z/ROLLBACK.txt
+Do not mix arbitrary Runtime/Bridge/native versions or perform a partial ABI rollback. No rollback to the pulse implementation was performed.

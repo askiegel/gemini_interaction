@@ -62,12 +62,12 @@ def recovery_runtime(tmp_path, monkeypatch, specs, *, failures=(3,), mode="no_bb
 @pytest.mark.parametrize("mode", ["no_bbox", "invalid_bbox"])
 def test_tracker_loss_reacquires_new_episode_and_resumes_until_arrival(tmp_path, monkeypatch, error, mode):
     runtime, behavior, _, events, _ = recovery_runtime(tmp_path, monkeypatch,
-        [(error, .8), (0, .76), (0, .7), (0, .5)], mode=mode)
+        [(error, .60), (0, .59), (0, .58), (0, .5)], mode=mode)
     result = run(runtime)
     assert result["state"] == "ARRIVED"
     assert result["actions_executed"] == 2
     assert len(motions(events)) == 2
-    assert motions(events)[0][0] == ("turn" if error else "forward")
+    assert motions(events)[0][0] == "forward"
     assert motions(events)[1][0] == "forward"
     assert behavior.semantic_calls == 2
     assert len(behavior.created_trackers) == 2
@@ -82,8 +82,8 @@ def test_tracker_loss_reacquires_new_episode_and_resumes_until_arrival(tmp_path,
     assert recovery["source_floor"] < fresh["identity_source_frame_stamp_ns"] < fresh["source_frame_stamp_ns"]
     assert fresh["received_monotonic_seconds"] > behavior.identity_receipts[1] + 2.5
     assert fresh["opencv_tracker"]["source_frame_stamp_ns"] == resumed["source_frame_stamp_ns"]
-    assert fresh["arrival"]["hard_safety_envelope_m"] == .45
-    assert fresh["arrival"]["target_standoff_m"] == .50
+    assert fresh["arrival"]["association_forward_probe"]["protected_radius_m"] == .45
+    assert "target_distance_m" not in fresh["arrival"]
     assert runtime.MARVIN_MOTION_OBSERVATION_MAX_AGE_SECONDS == 1.0
     diagnostic = recovery["loss_observation"]["post_action_tracker_diagnostics"]
     assert diagnostic["fresh_frames_attempted"] == diagnostic["frames_attempted"] == 3
@@ -137,7 +137,7 @@ def test_stop_during_reacquisition_preempts_without_followup_motion(tmp_path, mo
 
 def test_retry_can_succeed_after_semantic_negative(tmp_path, monkeypatch):
     runtime, behavior, _, events, _ = recovery_runtime(tmp_path, monkeypatch,
-        [(0, .8), (0, .76), "absent", (0, .7), (0, .5)])
+        [(0, .60), (0, .59), "absent", (0, .58), (0, .5)])
     result = run(runtime)
     assert result["state"] == "ARRIVED"
     assert result["reacquisition_attempts"] == 2
@@ -284,7 +284,7 @@ def test_continuity_diagnostics_explain_frame_and_geometry_failures(monkeypatch,
 
 def test_cached_post_action_frame_waits_without_semantic_reacquisition(tmp_path, monkeypatch):
     runtime, behavior, robot, events, _ = recovery_runtime(tmp_path, monkeypatch,
-        [(0, .8), (0, .76), (0, .5)], failures=())
+        [(0, .60), (0, .59), (0, .5)], failures=())
     robot.on_motion = lambda: setattr(behavior, "refresh_mode", "cached_once")
     result = run(runtime)
     assert result["state"] == "ARRIVED"
@@ -316,7 +316,7 @@ def test_permanently_cached_camera_bounds_recovery_without_semantic_or_motion(tm
 @pytest.mark.parametrize("malformed", [dict(x1=1), dict(x1="bad", y1=0, x2=20, y2=30)])
 def test_malformed_tracker_box_does_not_escape_recovery_diagnostics(tmp_path, monkeypatch, malformed):
     runtime, behavior, _, events, _ = recovery_runtime(tmp_path, monkeypatch,
-        [(0, .8), (0, .76), (0, .5)], failures=())
+        [(0, .60), (0, .59), (0, .5)], failures=())
     factory = behavior.marvin_local_tracker_factory
     count = [0]
 

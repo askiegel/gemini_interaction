@@ -1,0 +1,42 @@
+{
+  "baseline_id": "bounded-pulse-performance-v1-20261122-ef3849f7",
+  "version": 1,
+  "created_utc": "2026-11-22T14:49:06.746361+00:00",
+  "qualifies": true,
+  "suitable_for_next_development": true,
+  "parent": "mission-ef3849f7",
+  "children": {
+    "jackie": "mission-7a31e28f",
+    "mayday": "mission-9866bb17"
+  },
+  "result": "BOTH_ARRIVED",
+  "start": "2026-11-22T14:25:15.561054+00:00",
+  "finish": "2026-11-22T14:27:33.344474+00:00",
+  "duration_s": 137.78342,
+  "report": "/home/tkieg/mayday_acceptance_runs/performance-baseline-ef3849f7-20261122T143623Z/REPORT.txt",
+  "configuration": "/home/tkieg/mayday_acceptance_runs/performance-baseline-ef3849f7-20261122T143623Z/CONFIGURATION_BASELINE.json",
+  "arrival_STOP": "/home/tkieg/mayday_acceptance_runs/performance-baseline-ef3849f7-20261122T143623Z/ARRIVAL_STOP_VERIFICATION.json",
+  "multi_frame": "/home/tkieg/mayday_acceptance_runs/performance-baseline-ef3849f7-20261122T143623Z/MULTIFRAME_VERIFICATION.json",
+  "ownership": "/home/tkieg/mayday_acceptance_runs/performance-baseline-ef3849f7-20261122T143623Z/OWNERSHIP_VERIFICATION.json",
+  "audio": "/home/tkieg/mayday_acceptance_runs/performance-baseline-ef3849f7-20261122T143623Z/AUDIO_CAPTURE_EVIDENCE.json",
+  "performance": "/home/tkieg/mayday_acceptance_runs/performance-baseline-ef3849f7-20261122T143623Z/TIMING_COMPARISON.json",
+  "recording": "/home/tkieg/mayday_acceptance_runs/performance-baseline-ef3849f7-20261122T143623Z/20261122-1424-53.0620360.mp4",
+  "references": [
+    "mission-ad6db4f9",
+    "mission-ee4a0e23",
+    "mission-08bfff7b",
+    "mission-57531778"
+  ],
+  "auxiliary_intervening_success": "mission-2c5961af",
+  "known_limitations": [
+    "Two reviewed successes do not establish universal reliability",
+    "Initial physical conditions/power source not controlled",
+    "More Jackie alignments and longer total duration",
+    "Persistence median/p95 did not match the earlier faster run",
+    "Historical audio stall and actuator-power causes not settled by success",
+    "Physical gait efficiency and effective knee/mechanical limits not verified"
+  ],
+  "rollback": "/home/tkieg/mayday_acceptance_runs/bounded-pulse-efficiency-20261122T015817Z/ROLLBACK.txt",
+  "production_changes": [],
+  "physical_actions_initiated": false
+}

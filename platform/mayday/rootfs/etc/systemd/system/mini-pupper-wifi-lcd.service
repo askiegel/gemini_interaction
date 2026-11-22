@@ -1,0 +1,18 @@
+[Unit]
+Description=Mini Pupper live Wi-Fi LCD and preferred-network scan
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/mini-pupper-wifi-lcd run
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=mini-pupper-wifi-lcd
+NoNewPrivileges=yes
+PrivateTmp=no
+ProtectHome=read-only
+ProtectSystem=strict
+ReadWritePaths=/run/mini-pupper-wifi-lcd /tmp
+
+[Install]
+WantedBy=multi-user.target

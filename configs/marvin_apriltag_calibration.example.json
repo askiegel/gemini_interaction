@@ -1,0 +1,15 @@
+{
+  "verified": false,
+  "reference": "REPLACE with retained operator-positioned stationary reference",
+  "marker_length_m": 0.08,
+  "marker_size_definition": "outer_black_border",
+  "marker_geometry_source": "Operator-confirmed 100 mm plate CAD: 10 mm white margins, 80 mm black border",
+  "image_width": 640,
+  "image_height": 480,
+  "arrival_method": "stationary_apparent_size",
+  "reference_camera_distance_m": 0.305,
+  "valid_reference_detections": 0,
+  "minimum_width_pixels": null,
+  "minimum_height_pixels": null,
+  "minimum_area_pixels_squared": null
+}

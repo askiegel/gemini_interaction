@@ -1,0 +1,49 @@
+{
+  "homing": {
+    "identity_method": "recorded_body_geometry_and_three_frame_template_continuity",
+    "references": [
+      "config/cooperative_leader_appearance.json"
+    ],
+    "observers": {
+      "mayday": {
+        "robot_id": "mayday",
+        "domain_id": 42,
+        "forward_raw_degrees": 272,
+        "clockwise_sign": 1,
+        "direction_reference": "/home/tkieg/robot_services/cognitive/respeaker_direction.py"
+      },
+      "jackie": {
+        "robot_id": "jackie",
+        "domain_id": 43,
+        "forward_raw_degrees": 273,
+        "clockwise_sign": 1,
+        "direction_reference": "/home/tkieg/robot_services/cognitive/jackie_audio_calibration.json"
+      }
+    },
+    "visual_approach": {
+      "basis": "relative_existing_body_reference_scale_not_metric_range",
+      "stop_reference_scale_ratio": 0.8,
+      "maximum_stationary_scale_spread": 0.2,
+      "forward_linear_x": 0.15,
+      "forward_seconds": 0.25,
+      "unknown_proximity_result": "LEADER_VISUALLY_LOCATED",
+      "supervised_environment": "operator-supervised 2 x 2 metre demonstration",
+      "metric_distance_required": false
+    },
+    "audio_orientation": {
+      "jackie": {
+        "supported_turn_sectors": [
+          "LEFT"
+        ],
+        "reference": "/home/tkieg/mayday_acceptance_runs/bounded-acoustic-transaction-20261108T040007Z/physical-test/REPORT.txt"
+      },
+      "mayday": {
+        "supported_turn_sectors": [],
+        "reference": "chirp_receiver_not_physically_validated"
+      },
+      "turn_angular_speed": 0.25,
+      "turn_seconds": 1.0,
+      "maximum_turns_per_cue": 1
+    }
+  }
+}

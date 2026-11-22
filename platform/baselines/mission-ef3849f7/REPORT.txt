@@ -1,0 +1,315 @@
+MAYDAY + JACKIE — REPEATABLE BOUNDED-PULSE PERFORMANCE BASELINE
+Baseline ID: bounded-pulse-performance-v1-20261122-ef3849f7
+Latest parent: mission-ef3849f7
+Comparison parent: mission-ad6db4f9
+Preservation started: 2026-11-22T14:36:23Z
+
+RESULT
+The latest success qualifies as the next development baseline. Retained parent,
+child, arrival, scoped native STOP, ownership and mission-associated beacon evidence
+confirm BOTH_ARRIVED. The copied dashboard recording corroborates that ordering
+and final result. These two independently reviewed post-optimization runs show
+repeatable completion with unchanged software/controller sessions and approximately
+one-second median follower gaps, not identical duration or universal reliability.
+
+This review made no production/configuration changes, service restarts, missions,
+nonzero or STOP commands, captures, playback, resets, firmware/calibration changes,
+GitHub writes or repository edits. Only existing evidence and read-only status
+interfaces were used. No new regression suite or physical trial was run.
+
+A. ACTUAL COMPLETION AND ARRIVAL PROOF
+Retained attempt cc664042c3e34e40af47022bfc1cb1a5:
+ authorized_at 2026-11-22T14:25:15.561054+00:00
+ finished_at   2026-11-22T14:27:33.344474+00:00
+ duration      137.783420 seconds
+ Parent ok=true, completed=true, state=BOTH_ARRIVED, reason=null,
+ arrived_at_marvin=true. Runtime/controls history and video identify the same parent.
+ The supplied 14:31:00.520600Z is not the retained attempt completion time.
+ The dashboard's numeric status timestamp advances after completion: the saved
+ final video frame shows ef3849f7 BOTH_ARRIVED with reporting value1795357667.776045
+ (14:27:47.776045Z). Do not use either later status value as mission duration.
+
+Mayday child mission-9866bb17:
+ SAFE_APPROACH_COMPLETE, completed=true, safe_approach_complete=true.
+ Two advancing native Marvin36h11 ID0 visual observations satisfy the installed
+ operator-reference apparent-area criterion: normalized area .132205991908 versus
+ minimum .079214253959. Source stamps1795357544884702437 and1795357545234256797
+ are retained. This is calibrated camera-scale arrival, not a measured metric
+ distance. The low-level safe-approach evidence intentionally has
+ arrived_at_marvin=false; the cooperative contract accepts its qualified safe
+ approach plus scoped STOP. Parent arrived_at_marvin=true is correctly finalized.
+ Native STOP operation3 accepted, generation47/sequence19,
+ evaluated_ns54373338041279, inactive/gait_zero and all velocity axes0, bound to
+ this child/parent, controller session and Bridge epoch.
+
+Jackie child mission-7a31e28f:
+ LEADER_REACHED, completed=true, sensor_verified=true.
+ Arrival source CAMERA_CONFIRMED_LIDAR_PROXIMITY,
+ qualification MAYDAY_REFLECTOR_AND_MARVIN_ID0.
+ Associated installed Mayday rear-reflector surface median .391000002623m,
+ <= installed .3949m boundary. Five contiguous native returns364–368,
+ .388–.393m, projected upright-surface association and the matching native JPEG
+ are retained; not an arbitrary nearest LiDAR object. Marvin36h11 ID0 decoded in
+ that SAME JPEG (source1795357651924517140, image SHA256
+ 5091af71926e4231c22c926666ab175cdd7c54998a1e1b475ba53955b5125e64).
+ At ORIGINAL qualification PC monotonic182159.904348827, camera source-age
+ bound .084144065s (<.750s) and scan effective age .198882973s satisfy the installed
+ predicates. Existing proximity_decision evaluated against that historical
+ evidence/time returns STOP_CAMERA_LIDAR; no current frame was substituted.
+ Native mission-scoped STOP operation3 accepted, generation230/sequence15,
+ evaluated_ns68850235819465, inactive/gait_zero and zero axes. Its native scope,
+ session, boot and Bridge binding match arrival evidence. Native STOP is not
+ independent mechanical/servo-stop certification; inner physical_stop_verified
+ remains false in the retained motion result and is not rewritten.
+
+Installed multi-frame semantics verified explicitly:
+ Navigation identity uses three advancing, same-source observations; the final
+ retained sequence has counts1/2/3, source stamps1795357651649740602,
+ 1795357651818645409,1795357651924517140, receipt gaps .119593190/.097114047s.
+ The existing three-frame navigation predicate passes at original qualification.
+ The CURRENT primary endpoint intentionally accepts one fresh associated
+ reflector/Marvin-ID0 camera-LiDAR pair in the verified STOP scope; it does not
+ require the legacy three-terminal-pair geometry. Terminal metadata's
+ three_frames=false/receipt_spacing_valid=false describes that one-row legacy
+ diagnostic, not a missing primary requirement. All three navigation rows and
+ source-age bounds are retained in MULTIFRAME_VERIFICATION.json.
+ The arrival metadata referenced as queued in the child is present on disk;
+ parent arrival_evidence status is retained and the native JPEG hash matches.
+
+Approximate PC-only clock pairing places Jackie qualification at
+ 14:27:32.021472Z, about1.323002s before recorded parent finalization. Original
+ PC UTC/monotonic pairs and their spread are retained. Robot-local monotonic
+ values are not subtracted from PC monotonic values; this is not a robot clock
+ conversion or a subsecond video-to-native-acceptance measurement.
+
+Initial Jackie search child mission-cd57e5dc:
+ First handoff check returned cooperative_initial_stop_zero_or_request_no_longer_current.
+ Existing child-drain/final-verification path obtained a genuine scoped STOP
+ (generation186/sequence1) with child_drained=true before homing.
+ The complete separate initial-search child result is not retained; the parent
+ handoff is retained. No extra nonzero initial-child segment appears in this
+ mission window. This recovered handoff is separate from the43 approach actions.
+
+B. PERFORMANCE COMPARISON
+Original authorized_at -> finished_at; F=forward,A=visual alignment,S=search.
+                               ad6db4f9              ef3849f7
+ Total seconds                  95.941981             137.783420
+ Mayday F/A/S                   4/4/0                 6/6/0
+ Jackie F/A/S                   11/11/3               17/23/3
+ Jackie completed/attempted     25/25                 43/43
+ Mayday native actions          8                     12
+ Jackie native actions          25                    43
+ Jackie gap median/p95 (s)      1.019687/1.268608     1.005996/1.349862
+ Jackie maximum gap (s)         1.344595              1.774591
+ Jackie summed gaps (s)         24.259258             43.544338
+ Mayday gap median/p95 (s)      1.528170/2.708016     1.275921/2.282813
+ Publication median/p95 (ms)    171.388/198.154       257.105/290.552
+ Publication maximum (ms)       331.127               391.328
+ Publication sum/samples (s)    3.881722/24           10.248139/42
+ Camera/action median/p95 (s)   .324303/.642034       .322745/.514816
+ Camera/action aggregate (s)    8.961626              13.628427
+ Tracking median/p95 (s)        .034864/.137605       .043334/.154687
+ Status/identity median/p95(s)  .412565/.615385       .403109/.648889
+ Scoped STOP median/p95 (s)     .077161/.144771       .075320/.150988
+
+Gaps use next native fixed-bound start minus preceding native deadline IN THE
+SAME ROBOT CLOCK. They are not exact measured body-stationary intervals. Every
+latest completed action retains native bounded completion/scoped STOP evidence;
+manager segments corroborate12 Mayday/43 Jackie. Initial native START acceptance
+instant is not retained for every action. Native bound start, accepted native
+response evidence, PC ACK receipt and manager publication envelopes remain
+separate. A later ACK is not counted as a later or missing execution.
+previous_action_publish_s includes bookkeeping/snapshot publication/synchronous
+persistence; it is NOT a separately instrumented disk/fsync latency.
+
+The latest total is41.841439s (43.6%) longer. Jackie required18 additional
+one-second bounded actions (6 forward,12 alignment) and19.285079s more summed
+gaps. Mayday used4 more actions,3s more native bounds and4.009126s more gaps.
+Other setup/arrival/audio phases vary, so those differences do not constitute a
+controlled equal-distance counterfactual. The follower median cadence remains
+within .014s of the reference; p95 and maximum rose modestly. Persistence is
+about50% slower at median and47% slower at p95 than ad6: the171/198ms result did
+NOT repeat. The optimized implementation is still active, and its actual
+publication cost is well below57531778's696/773ms. Latest publication median
+257ms is close to08bfff7b's271ms; no claim that every optimization benefit is
+uniform across workloads. Camera median stayed similar and p95 improved.
+Raw status and camera totals overlap (latest11.495712s); do not add them as
+independent critical-path costs. Mayday fine-stage camera/persistence timers
+were not retained, so equivalent Mayday micro-stage statistics are unavailable.
+
+Recovery: latest Mayday reacquisition_attempts=0, tracker-loss/lidar-recovery/
+blocked-wait histories empty. Jackie bounded camera-reacquisition history is
+empty; final acquisition consumed3 reads (.280478s aggregate camera GET time)
+and achieved target_streak3. No failed approach dispatch or uncertain execution
+is recorded among the43 completed follower actions. All pulses intentionally end
+with native STOP and fresh observation; those expected pauses remain. The initial
+STOP handoff recovery above is reported separately.
+
+C. OWNERSHIP AND AUDIO
+Latest340/340 ownership renewals validated (reference229/229).
+Latest max PC request/response duration .303697946s vs .255900931s; median .083467s,
+p95 .163564s. Max PC dispatch spacing .500341s. These PC round-trip measures are
+not substituted for robot acceptance time. First Jackie invalidation is normal
+ownership_release/authority_revoked AFTER successful work, not heartbeat/lease
+expiry. Last accepted sequence340; robot's audit shows1.967548110s heartbeat
+budget remaining at release. Native cleanup then returns ownership toIDLE.
+Preflight Live Motion and supervision were fresh/true; later final OFF is cleanup,
+not evidence of revoked mission-time authorization.
+
+Capture session fbb6d1c5dde54f33984339b2bfdefc78, request
+ db7665ea2c7b4fe29c56b640feb8898f, receiverJackie/reSpeaker serial100005504262500326.
+Readable hash-verified WAV:12.000s,192000frames,6channels,16kHz,16-bit.
+SHA2563a49abbf42d8a5c5a775fd1520dd7c9aaf69188abdedd6793c0b8e4892b0f6ce.
+Recorded mission beacon reception VERIFIED_BEACON,3 chirps, bound to this
+parent/request/WAV hash; not inferred from playback. Bearing UNKNOWN and
+motion_eligible=false are preserved: beacon reception did not authorize directional
+motion; normal visual search/approach followed. Software playback completed;
+operator-confirmed audibility remains unavailable/unverified.
+
+Capture stage durations (same-domain differences), reference -> latest:
+ Remote script entry -> PCM running: .159299 -> .216367s
+ Remote arecord lifetime:            12.018580 ->12.026605s
+ Requested/readable WAV duration:    12.000 ->12.000s
+ Remote exit -> validated:           .219345 ->.228856s
+ Metadata serialization:             .020382 ->.019693s
+ Remote stdout write -> flushed:     .974766 ->.434065s
+ Remote script lifecycle:            13.381301 ->12.891237s
+ PC SSH launch -> readiness receipt: .648089 ->.864845s
+ PC readiness -> result receipt:     15.334185 ->14.581797s
+ Complete caller duration:           16.002228 ->15.477338s
+All19 remote lifecycle markers, recording exit0, direction/device closure,
+serialization, transfer flush, remote returning0 and local SSH exit0 survive.
+First-file-frame marker is a first observed on-disk PCM frame, not an ADC sample
+timestamp. Remote event time and PC receipt are retained separately. No audio
+was played or newly captured by this review. The non-authorizing transport
+sidecar's diagnostic usable_capture=false is not the mission's beacon verdict;
+the complete WAV, mission reception predicate and hash binding establish capture.
+
+D. CONFIGURATION / SESSION STABILITY
+No intervening Runtime restart or robot boot/controller/Bridge session change
+was found between ad6 and ef. All512 protected installed source/config hashes
+match the reference; preserved remote source files and startup parameter files
+match byte-for-byte. Runtime journal rows during this mission identifyPID805014,
+which also served ad6. Runtime start remains2026-11-22T02:11:31Z, relay and vision
+PIDs/start times unchanged. WSL bootc55469e9-10af-4f43-81e2-5d33215bce9a matches
+the earlier mission's retained authorization-host identity.
+
+Mayday boot2e2b5e50-f56b-442e-9406-429a06d2565f, nativePID1367, BridgePID1455,
+ controller_session ec7af56e-fe1a-4933-b006-6640eeb7facc,
+ Bridge epoch b2700301-a456-4f6b-8b9a-d1526ab7b83b.
+Jackie boote0bd81da-f22c-4b5d-997b-e3948cad9474, nativePID1481, BridgePID1158,
+ controller_session7b41fce0-99e9-4faf-bfbc-d77bf056b875,
+ Bridge epoch88056717-4fe7-44b7-a783-8532aa5994ce.
+Native libraries unchanged:
+ Mayday bb0753fa4bb6100a5685626acdd2edab3e7e850b243853ed29604b47b70e00dc
+ Jackie 07381d87e9ab81232b1d89ddb658d35cf992dce6ef055385e24b79236c87aa04
+Persistence world/model.py unchanged/active:
+ 75ff082f61fae89ddb5cc17b119d452e22ba539a8c278fd238b6f15f65c98f0d
+Effective config fingerprints:
+ find_marvin_robots.json 26aab91de295953f47e8d64e44d98db55fde42864bda2653795364c47fa82aac
+ cooperative_arrival.json 81c204774ba8bdc2ca10a8150823635ccb1755e931b6e2aeef433336ed23bff4
+ cooperative_homing.json 132ccfb70f937591bbd1d237f9172610cd2f27261a79fea0c2fa018148a28e3f
+ cooperative_camera_lidar.json da9425357b7b6de6fa7015439fbaa04110d39bf34d4af94a6edcb301f2ce6b6d
+Full fingerprints/values/native parameters are in CONFIGURATION_BASELINE.json.
+
+Both continuous_walking=false; forward .15m/s for1s; search .80rad/s for1s;
+fine alignment .40rad/s (Mayday .5s,Jackie1s). Current native500ms protections,
+2s ownership heartbeat, strict camera<750ms, arrival criteria and paired dashboard
+are unchanged. Native libraries still match the earlier inactive-smoothing review;
+the50ms gait-smoothing candidate remains inactive.
+Same software/session evidence does not establish equal initial geometry, floor,
+lighting, system load, power source or wiring. Latest and reference power-entry
+conditions are not independently documented here. Current hashes alone cannot
+reconstruct an unlogged temporary source edit; preserved deployment provenance,
+stable identities/processes/startup parameters and mission payloads support the
+configuration comparison without assuming controlled physical conditions.
+
+E. RECORDING / PHYSICAL EVIDENCE
+Preserved original-name MP4,162186886bytes, source/copy hash equality recorded.
+173.966667s,5219frames,30fps,1912x910. Container creation14:24:56Z is approximate
+correlation only. Examined whole-clip keyframes, half-second Mayday/Jackie
+sequences and terminal sequence, with original frames retained. Reference ad6
+contact sheet/report were compared. This is sampled frame review, not continuous
+external motion capture or frame-perfect native timing.
+
+Approximate clip order: initialLiveMotionOFF -> operator enables/starts ->
+Mayday camera approach/alternating clear and blurred views -> Mayday arrived and
+stationary duringJackie listening -> Jackie rotates/acquires and approaches ->
+near156.5s dashboard BOTH_ARRIVED -> final stable views and LiDAR display.
+Manager bookkeeping UTC envelopes:
+ Mayday14:25:19.441234–14:25:43.235562
+ Jackie14:26:04.734009–14:27:31.286063.
+The wait between Mayday and Jackie includes required arrival/STOP, coordinated
+12s capture/playback and its return/qualification; it is not all a persistence
+stall. Dashboard/source buffering prevents exact subsecond video/acceptance claims.
+The completed banner explicitly identifies mission-ef3849f7 and both STOP/arrival
+results. Final authorization-required wording follows normal cleanup; it is not
+a failure or disagreement with BOTH_ARRIVED. Operator scrolling/sticky banner
+crop the sensor views; page movement is not robot motion.
+
+No visible terminal-result disagreement or obvious continued approach after
+completion was found in the examined material. Camera viewpoint bob/tilt and
+transient blur still occur within pulses, then clearer settled views. There is
+no external view of Jackie's body/feet and no calibrated floor displacement or
+fresh physical joint/IMU analysis proving reduced rocking/backward excursion.
+Accepted commands and camera-centroid movement are not physical travel distance.
+No new physical gait-efficiency improvement is claimed.
+
+F. REMAINING INEFFICIENCIES / REPEATABILITY CLAIM
+The latest Jackie used23 alignments (19+.40rad/s,4-.40rad/s), including runs4–6,
+27–29 and31–34, versus11 alignments in ad6. This is a larger correction burden,
+not evidence that all23 were unnecessary. Initial viewpoints and path geometry
+were not equalized; a causal overshoot/gait/recognition diagnosis is not established
+by counts or this dashboard view. Normal STOP/observation waiting remains roughly
+1s per action, so more corrections materially increase duration. No threshold,
+rotation, gait or action-budget change is justified by this baseline review.
+
+Earlier successes08bfff7b/ee4a0e23/57531778 remain preserved; their total durations
+124.703/168.666/266.517s and Jackie gap median/p95
+1.232/2.511,1.424/4.175,1.626/3.895s are archived in reference/TIMING_COMPARISON.json.
+Latest1.006/1.350s remains below those older measured gaps, while exact software,
+sessions and operating conditions differ. Earlier successfulee4a0e23 remains a
+protected reference; this new baseline does not overwrite it or ad6.
+
+An intervening retained parentmission-2c5961af (02:49:15.481461–02:52:20.660355Z)
+also reports BOTH_ARRIVED and is copied. It is auxiliary successful-result
+context, not another fully video-reviewed/independently qualified performance
+measurement in this report. No denominator of all operator trials or controlled
+repeatability rate is claimed from retained successes.
+
+Historical risks remain: an earlier capture stall was not causally fixed merely
+because these captures succeeded; camera availability/freshness and ownership
+transport still have legitimate refusal paths. Earlier ownership-expiration
+correction is retained, not disabled by current success. Prior adapter-associated
+actuator loss remains unresolved and is not diagnosed from these successes.
+Knee effective-limit/mechanical-clearance questions still block gait smoothing.
+Two reviewed successes support repeatable observed completion, not universal
+reliability, equal physical speed or safety certification of unmeasured hardware.
+
+G. BASELINE / ROLLBACK
+Named versioned baseline bounded-pulse-performance-v1-20261122-ef3849f7 is stored
+in this NEW evidence directory. Prior baselines/reports are not replaced.
+BASELINE_MANIFEST.json and LATEST_SUCCESS_REFERENCE.json link the parent, children,
+recording, exact configuration, original evidence, comparison, known limitations
+and earlier references. ARTIFACT_HASHES.json fingerprints every retained artifact.
+
+Existing exact rollback reference (NOT executed):
+ /home/tkieg/mayday_acceptance_runs/bounded-pulse-efficiency-20261122T015817Z/ROLLBACK.txt
+A copy is retained as EXISTING_ROLLBACK_REFERENCE.txt. It concerns the existing
+persistence optimization only, with its guarded activation procedure. Do not
+restore historical mission/WorldModel data over newer evidence. Continuous and
+inactive smoothing candidate archives remain intact; no rollback is needed here.
+
+H. FINAL STATE
+Fresh concurrent read-only readiness snapshot PASS under existing .5s status
+currentness and identity rules. Runtime running/IDLE, no active mission, queue0,
+last_error=null; LiveMotionOFF, supervisionOFF; audio exchangeIDLE.
+Both BridgesREADY, verified native sessions, inactive commands, no streams,
+no pending/quarantined admissions, gait_zero=true, all velocity axes0.
+Mayday latest native operation3 accepted; Jackie current latest operation4 is
+normal post-mission emergency-zero cleanup, generation230, accepted and zero.
+It does not replace her earlier genuine scoped operation3 arrival STOP certificate.
+No live authority was created and no cleanup/movement command was needed.
+All512 protected hashes and local service identities are unchanged at closeout.
+Suitable next development baseline: YES, with the measured performance envelope
+and explicit physical/intermittent-failure limitations above.
