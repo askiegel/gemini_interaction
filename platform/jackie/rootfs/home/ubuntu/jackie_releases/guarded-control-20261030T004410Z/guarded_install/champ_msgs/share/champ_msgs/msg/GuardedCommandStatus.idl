@@ -1,0 +1,47 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from champ_msgs/msg/GuardedCommandStatus.msg
+// generated code does not contain a copyright notice
+
+#include "geometry_msgs/msg/Twist.idl"
+
+module champ_msgs {
+  module msg {
+    struct GuardedCommandStatus {
+      uint32 protocol_version;
+
+      string<64> controller_session;
+
+      string<64> host_boot_id;
+
+      string<64> bridge_epoch;
+
+      int64 evaluated_ns;
+
+      uint64 generation;
+
+      uint64 sequence;
+
+      boolean synchronized;
+
+      boolean active;
+
+      boolean gait_zero;
+
+      int64 deadline_ns;
+
+      string<96> reason;
+
+      uint8 last_operation;
+
+      uint64 last_request_generation;
+
+      uint64 last_request_sequence;
+
+      int64 last_request_issued_ns;
+
+      boolean last_request_accepted;
+
+      geometry_msgs::msg::Twist velocity;
+    };
+  };
+};

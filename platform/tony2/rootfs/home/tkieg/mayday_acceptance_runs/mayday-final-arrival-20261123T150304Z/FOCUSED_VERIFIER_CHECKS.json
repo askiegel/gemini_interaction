@@ -1,0 +1,98 @@
+{
+  "hardware_disabled": true,
+  "network_used": false,
+  "new_arrival_claim": false,
+  "fixtures": [
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/improved-success-ad6db4f9-20261122T024448Z/arrival-evidence/75be787c5fe8409a94d0ae6c2d95597d/metadata.json",
+      "sha256": "60c516f6e615d36a5a647c578294b785bd3496e381c1ce83b28b97690719ea1f"
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/performance-baseline-ef3849f7-20261122T143623Z/arrival-evidence/4ed3282ffec945dba3c57ab2470f278e/metadata.json",
+      "sha256": "a099c97a6b17f02fed9a7fc431864b95fd0a6bbda7540283454143fa96eefee5"
+    }
+  ],
+  "checks": [
+    {
+      "name": "unchanged positive retained mission-ad6db4f9",
+      "actual": "STOP_CAMERA_LIDAR",
+      "expected": "STOP_CAMERA_LIDAR",
+      "passed": true
+    },
+    {
+      "name": "unchanged positive retained mission-ef3849f7",
+      "actual": "STOP_CAMERA_LIDAR",
+      "expected": "STOP_CAMERA_LIDAR",
+      "passed": true
+    },
+    {
+      "name": "missing native ID0",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "wrong marker ID",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "wrong same-image hash",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "stale camera and scan",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "wrong robot provenance",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "noncontiguous falsely associated raw returns",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "missing scoped STOP",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "wrong native STOP generation scope",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "outside reviewed range boundary",
+      "actual": "APPROACH",
+      "expected": "APPROACH",
+      "passed": true
+    },
+    {
+      "name": "genuine STOP failure cannot create native scope",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "Mayday missing reviewed policy remains unavailable",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    }
+  ],
+  "passed": 13,
+  "failed": 0,
+  "scope_note": "Two retained actual Jackie arrivals and negative mutations; not a validation of unmeasured Mayday calibration or endpoint."
+}

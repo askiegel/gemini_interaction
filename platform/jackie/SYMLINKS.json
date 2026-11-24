@@ -625,6 +625,21 @@
     "mode": 511
   },
   {
+    "path": "rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_base/lib/champ_base/message_relay_node",
+    "target": "/home/ubuntu/ros2_ws/install/champ_base/lib/champ_base/message_relay_node",
+    "mode": 511
+  },
+  {
+    "path": "rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_base/lib/champ_base/state_estimation_node",
+    "target": "/home/ubuntu/ros2_ws/install/champ_base/lib/champ_base/state_estimation_node",
+    "mode": 511
+  },
+  {
+    "path": "rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_base/share/champ_base",
+    "target": "/home/ubuntu/ros2_ws/install/champ_base/share/champ_base",
+    "mode": 511
+  },
+  {
     "path": "rootfs/home/ubuntu/ros2_ws/install/champ/include/champ/LICENSE",
     "target": "/home/ubuntu/ros2_ws/src/champ/champ/champ/include/champ/LICENSE",
     "mode": 511

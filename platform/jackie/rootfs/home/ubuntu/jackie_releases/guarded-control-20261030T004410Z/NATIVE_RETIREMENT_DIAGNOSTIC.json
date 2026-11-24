@@ -1,0 +1,31 @@
+{
+  "patch_sha256": "582533b51ec190cbb7aeb974f780741bcc872179403730080bfb58d659b21424",
+  "compiled_source": "/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/native-retirement-diagnostic-source-20261104T020014Z",
+  "files": [
+    {
+      "path": "/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_base/lib/libquadruped_controller.so",
+      "sha256": "33dedfe1162a98b6a5115cd0b4b9f423687b4008da2aea990f62f95f33857c1d",
+      "mode": "0o644"
+    },
+    {
+      "path": "/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_base/lib/champ_base/quadruped_controller_node",
+      "sha256": "9953e912ab417bdd219596e799ee073fae9d1f76ef8d39f2ede73154bc06a25f",
+      "mode": "0o755"
+    },
+    {
+      "path": "/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/native-retirement-diagnostic-source-20261104T020014Z/champ_base/include/command_watchdog.h",
+      "sha256": "265731099ba4f0e74f72fc4f6b3b7f4dbff5560c3790133828f5945291589239"
+    },
+    {
+      "path": "/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/native-retirement-diagnostic-source-20261104T020014Z/champ_base/include/quadruped_controller.h",
+      "sha256": "2d9970f30bedb5f53bddbd5e1f2f0f5244cae91cd131aa9c7dba9b2e5cdd5950"
+    },
+    {
+      "path": "/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/native-retirement-diagnostic-source-20261104T020014Z/champ_base/src/quadruped_controller.cpp",
+      "sha256": "a81373c42b0affee8e8e63b4b99c3ae0cf6f438bc5f766212896d999224dd031"
+    }
+  ],
+  "backup": "/home/ubuntu/jackie_backups/jackie-retirement-diagnostic-install-20261104T020014Z",
+  "diagnostic_only": true,
+  "source_baseline": "84e7e2bfc79c763d796ac1e2aee99b1489f838fd"
+}

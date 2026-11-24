@@ -1,0 +1,69 @@
+ M .env.example
+ M AGENTS.md
+ M arithmetic_service.py
+M  behavior_manager.py
+ M config/__init__.py
+ M conversation_manager.py
+ M conversation_service.py
+ M deploy/systemd/mayday-cognitive-runtime.service
+ M docs/OPERATIONS.md
+ M docs/STARTUP.md
+D  marvin_navigation_certificates.py
+D  marvin_navigation_instrumentation.py
+D  marvin_navigation_issuers.py
+D  marvin_navigation_phases.py
+D  marvin_navigation_policy.py
+D  marvin_navigation_shadow.py
+D  marvin_navigation_shadow_runtime.py
+ M microphone.py
+ M provider_factory.py
+ M providers/gemini.py
+ M requirements.txt
+MM runtime.py
+M  runtime_reporting.py
+D  test_marvin_shadow_production_slice.py
+ M voice_relay/index.html
+ M voice_relay/operator_console.css
+ M voice_relay/operator_console.js
+ M voice_relay/server.py
+ M world_query_service.py
+?? beacon_signal.py
+?? docs/OLLAMA.md
+?? jackie_audio_calibration.json
+?? jackie_direction.py
+?? marvin_jit_replan.py
+?? onboard_speech.py
+?? onboard_voice.py
+?? onboard_voice_control.py
+?? providers/ollama.py
+?? respeaker_direction.py
+?? respeaker_input.py
+?? robot_spoken_exchange.py
+?? speech_transcription.py
+?? stationary_voice.py
+?? test_dashboard_admission_hold.py
+?? test_fixtures/marvin_031fe9af_jit_replan.json
+?? test_jackie_matched_overlay.js
+?? test_jackie_overlay.js
+?? test_marvin_jit_replan.py
+?? test_ollama_provider.py
+?? test_ollama_relay.py
+?? test_onboard_audio.py
+?? test_onboard_transcription.py
+?? test_onboard_voice_relay.py
+?? test_respeaker_input.py
+?? test_shared_tracking_renderer.js
+?? voice_relay/audio_targets.py
+?? voice_relay/cooperative_acoustic.py
+?? voice_relay/dual_robot_controls.css
+?? voice_relay/dual_robot_controls.js
+?? voice_relay/dual_robot_controls.py
+?? voice_relay/dual_robot_sensors.css
+?? voice_relay/dual_robot_sensors.js
+?? voice_relay/marvin_tracking.js
+?? voice_relay/passive_camera_display.py
+?? voice_relay/robot_sensors.py
+?? voice_relay/sensor_sources.json
+?? voice_relay/sound_direction.css
+?? voice_relay/sound_direction.js
+?? voice_relay/spoken_exchange.js

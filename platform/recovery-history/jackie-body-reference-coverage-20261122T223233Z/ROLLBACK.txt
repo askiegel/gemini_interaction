@@ -1,0 +1,1 @@
+PYTHONDONTWRITEBYTECODE=1 /home/tkieg/robot_services/cognitive_deployed/.venv/bin/python3 /home/tkieg/mayday_acceptance_runs/jackie-body-reference-coverage-20261122T223233Z/deployment/activate.py --rollback

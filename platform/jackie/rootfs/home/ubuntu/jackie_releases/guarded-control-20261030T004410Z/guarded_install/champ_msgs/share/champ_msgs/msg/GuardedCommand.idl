@@ -1,0 +1,40 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from champ_msgs/msg/GuardedCommand.msg
+// generated code does not contain a copyright notice
+
+#include "geometry_msgs/msg/Twist.idl"
+
+module champ_msgs {
+  module msg {
+    module GuardedCommand_Constants {
+      const uint8 SYNC = 0;
+      const uint8 START = 1;
+      const uint8 HEARTBEAT = 2;
+      const uint8 STOP = 3;
+      const uint8 EMERGENCY = 4;
+    };
+    @verbatim (language="comment", text=
+      "Same-host CLOCK_MONOTONIC nanoseconds; paired offline protocol v1.")
+    struct GuardedCommand {
+      uint8 operation;
+
+      string<64> controller_session;
+
+      string<64> host_boot_id;
+
+      string<64> bridge_epoch;
+
+      uint64 generation;
+
+      uint64 sequence;
+
+      int64 issued_ns;
+
+      int64 start_ns;
+
+      int64 deadline_ns;
+
+      geometry_msgs::msg::Twist velocity;
+    };
+  };
+};

@@ -1,4 +1,4 @@
-"""Bounded read-only Runtime idle permission for zero-only Bridge recovery."""
+"""Bounded read-only Runtime permission for existing zero-only Bridge recovery."""
 import ipaddress
 import json
 import os
@@ -33,11 +33,18 @@ def idle_permit(robot, session, epoch, *, clock=time.monotonic):
                 return lambda:False
             body=json.loads(raw)
         if not isinstance(body,dict):return lambda:False
+        cooperative = body.get('cooperative_stop_recovery')
+        paused = (body.get('runtime_idle')is False and isinstance(cooperative,dict)
+            and all(isinstance(cooperative.get(k),str)and cooperative[k]
+                for k in ('parent_mission_id','child_mission_id','attempt_id')))
         accepted=(body.get('ok')is True and body.get('service')=='mini_pupper_cognitive_runtime'
             and body.get('scope')==scope and body.get('motion_authority_created')is False
-            and body.get('mission_authority_created')is False and body.get('runtime_idle')is True)
+            and body.get('mission_authority_created')is False
+            and (body.get('runtime_idle')is True or paused))
         # Entire outbound/return transport AND residence count. No comparison
         # between robot and Runtime monotonic clock epochs.
-        return lambda:bool(accepted and 0<=clock()-started<.25)
+        def current():return bool(accepted and 0<=clock()-started<.25)
+        current.cooperative_scope = body.get('cooperative_stop_recovery') if accepted else None
+        return current
     except (OSError,ValueError,TypeError):
         return lambda:False

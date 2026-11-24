@@ -1,7 +1,7 @@
 {
   "host": "TONY2/WSL",
   "boot_id": "c55469e9-10af-4f43-81e2-5d33215bce9a",
-  "captured_utc_ns": 1795360081101300034,
+  "captured_utc_ns": 1795482782592935638,
   "roots": [
     "/home/tkieg/robot_services/cognitive_deployed",
     "/home/tkieg/robot_services/cognitive",
@@ -10,6 +10,7 @@
     "/home/tkieg/ros2_ws/install",
     "/home/tkieg/.config/mayday",
     "/home/tkieg/.ssh",
+    "/home/tkieg/robot_services/cognitive_deployed/AGENTS.md",
     "/etc/systemd/system",
     "/etc/wsl.conf",
     "/etc/resolv.conf",
@@ -195,13 +196,13 @@
       "mtime_ns": 1788624678422023404
     },
     {
-      "path": "/home/tkieg/.config/mayday/navigation-shadow.env",
-      "sha256": "d116ebdd26d5d5fefc10ef914adc2555d6867b3bb37681320b3d54cb048d034a",
-      "bytes": 79,
-      "mode": 384,
+      "path": "/home/tkieg/robot_services/cognitive_deployed/AGENTS.md",
+      "sha256": "18947f13b374dab1b960bda9bfd5849fecfc566ad81508dd1b33b15b2939b4f6",
+      "bytes": 3519,
+      "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1792709358078100603
+      "mtime_ns": 1791596861205445663
     },
     {
       "path": "/home/tkieg/ros2_ws/install/setup.zsh",
@@ -607,15 +608,6 @@
       "uid": 1000,
       "gid": 1000,
       "mtime_ns": 1787882329605460060
-    },
-    {
-      "path": "/home/tkieg/ros2_ws/src/mini_pupper_ros/mini_pupper_music/audio/robot1.wav",
-      "sha256": "f95fbdae5de6b6a895cf5b7e198d8594c78dcc742855e0e3d615aabc3261c13d",
-      "bytes": 4769358,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1787882329621292997
     },
     {
       "path": "/home/tkieg/ros2_ws/install/mini_pupper_music/share/mini_pupper_music/package.dsv",
@@ -9241,12 +9233,12 @@
     },
     {
       "path": "/home/tkieg/robot_services/cognitive/voice_relay/dual_robot_controls.js",
-      "sha256": "92b4f3b0bfe766b99b29bdf89b167f880b5941e51987732c46a3ab2e6390469c",
-      "bytes": 57286,
+      "sha256": "8b3fd75566f32a050b4f6408594687503c874197f0f87cd5e43c7ee43f42209b",
+      "bytes": 57472,
       "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795270734855613134
+      "mtime_ns": 1795476327235542803
     },
     {
       "path": "/home/tkieg/robot_services/cognitive/voice_relay/marvin_tracking.js",
@@ -12346,12 +12338,12 @@
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/stationary_nonmotion.py",
-      "sha256": "847632a79ad627bfed1d22adbf755dfd8d1cf4529f279fb01f881ff94e075aa5",
-      "bytes": 11964,
+      "sha256": "a7e4900cc26b2a3d0fc7024985d0754dd04b5a94553c3237f40c43ab901bf63b",
+      "bytes": 12338,
       "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795148009392132561
+      "mtime_ns": 1795480367422173002
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/test_tony2_mapping_runtime.py",
@@ -12805,12 +12797,12 @@
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/cooperative_arrival_evidence.py",
-      "sha256": "71407b00f96fd8d12588e26e29d60aa0ab2609ae978b22e687a1461236f6a94a",
-      "bytes": 17605,
+      "sha256": "05c733c465273a1fbd8835dc2b6ad6b57b7d6d85863440ff92a44552d3ebcf89",
+      "bytes": 22224,
       "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795132256771919064
+      "mtime_ns": 1795384026398860890
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/test_cooperative_failure_evidence.py",
@@ -13705,12 +13697,12 @@
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/runtime.py",
-      "sha256": "5a1f1765ef8ccaeafd5850a4da15ebc2c0180e198b358c2913a9ed74d3be47f7",
-      "bytes": 535736,
+      "sha256": "218282d8464200fb7e0250fd50d97bc0e023b04aff2eac3e3e1c0cf9b1db0243",
+      "bytes": 537521,
       "mode": 493,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795270734843353099
+      "mtime_ns": 1795480367414428823
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/test_planning_path_dashboard.py",
@@ -13858,12 +13850,12 @@
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/config/cooperative_homing.json",
-      "sha256": "132ccfb70f937591bbd1d237f9172610cd2f27261a79fea0c2fa018148a28e3f",
-      "bytes": 1609,
+      "sha256": "6f8a938a862a72e1728256fb28a30153f3433af865c7a8dea1484c98a8e47b39",
+      "bytes": 1608,
       "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1794114488018513281
+      "mtime_ns": 1795380197252990942
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/config/robot_fleet.json",
@@ -13911,6 +13903,15 @@
       "mtime_ns": 1795229835720707485
     },
     {
+      "path": "/home/tkieg/robot_services/cognitive_deployed/config/cooperative_reference_images/jackie-native_flank_104fe05a_action5.jpg",
+      "sha256": "a782dc37b675735be91660dfd8a24737710e014161594272de3a90722202f836",
+      "bytes": 94103,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795387637266991034
+    },
+    {
       "path": "/home/tkieg/robot_services/cognitive_deployed/config/camera_lidar_housing.jpg",
       "sha256": "5dd192c41342c5fb6d19acf478b56fa50623ac6d236d2ee68ff6cbb99c6c3062",
       "bytes": 84781,
@@ -13939,12 +13940,12 @@
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/config/cooperative_leader_appearance.json",
-      "sha256": "51b5e414099230e243787948425f47edf8704452c55b94e9fb01f8458eb1b431",
-      "bytes": 1224375,
+      "sha256": "37eab9ed53891d730de571e5d9464cc8dafb6e0ac9aa18a1623fdb4ba2984131",
+      "bytes": 2339956,
       "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1794264526635980950
+      "mtime_ns": 1795387637278559275
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/config/cooperative_arrival.json",
@@ -13954,6 +13955,15 @@
       "uid": 1000,
       "gid": 1000,
       "mtime_ns": 1794094006977529058
+    },
+    {
+      "path": "/home/tkieg/robot_services/cognitive_deployed/config/cooperative_camera_lidar_mayday.json",
+      "sha256": "29914c1da5c439f0030058675b5cb4e417291b5e2859b1ef61fec5618df32d77",
+      "bytes": 12037,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795464398368631013
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/config/settings.py",
@@ -14092,12 +14102,12 @@
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/cooperative_find_marvin.py",
-      "sha256": "1564753b489cbc06c618891220a0f3b261c35fe8983e38e6689db77fcb61b6e3",
-      "bytes": 144662,
+      "sha256": "5eed8f91abfee67167a701f442f42117559486bd2276ba48ec65529268077b2b",
+      "bytes": 148352,
       "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795048326590024674
+      "mtime_ns": 1795480367313055850
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/semantic_vision.py",
@@ -14191,12 +14201,12 @@
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/robot_bridge/http_response.py",
-      "sha256": "51104270bb06ae745e64ceb336e115f8140a09cfee79ce88f04a5be8ba831196",
-      "bytes": 32539,
+      "sha256": "1061af527393fd5d50183103195453d9fa62d07d75b9f882316e42e951ac589b",
+      "bytes": 34135,
       "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795219707656435867
+      "mtime_ns": 1795480367350522050
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/robot_bridge/status_observation.py",
@@ -14803,12 +14813,12 @@
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/lidar_perception.py",
-      "sha256": "a1101ba8290388cf8f702ae872f34ae718d637018c39459875a442959e2e4da9",
-      "bytes": 23484,
+      "sha256": "b301f3b5ea974e45ae8ef34948b3bbd7696928992bad55be015a15c67cf1ff9a",
+      "bytes": 23673,
       "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1794721660411397139
+      "mtime_ns": 1795380197333283244
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/robot_addressing.py",
@@ -15001,12 +15011,12 @@
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/cooperative_leader_vision.py",
-      "sha256": "8306288aad90b156333a446b0a920d01ffdc46159580fe36617c4457484524b7",
-      "bytes": 192232,
+      "sha256": "91662704b310d9f723d6206b1687631652bc2aec026f00b5e5728d798cab27e0",
+      "bytes": 213905,
       "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795305431233021682
+      "mtime_ns": 1795480367334631846
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/test_apriltag_two_speed_native.py",
@@ -15675,15 +15685,6 @@
       "mtime_ns": 1791596861233355890
     },
     {
-      "path": "/home/tkieg/robot_services/cognitive_deployed/AGENTS.md",
-      "sha256": "18947f13b374dab1b960bda9bfd5849fecfc566ad81508dd1b33b15b2939b4f6",
-      "bytes": 3519,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1791596861205445663
-    },
-    {
       "path": "/home/tkieg/robot_services/cognitive_deployed/test_persistent_map_refresh_dashboard.py",
       "sha256": "cbf9ec92b3b14555129575cc8995e2a046f25fb1ef11e902357da60ec0d83b41",
       "bytes": 7551,
@@ -15781,15 +15782,6 @@
       "uid": 1000,
       "gid": 1000,
       "mtime_ns": 1791596861229368715
-    },
-    {
-      "path": "/home/tkieg/robot_services/cognitive_deployed/test_fixtures/marvin_proximity_retained.json.gz",
-      "sha256": "a8e0968d3fc11d0c85b4782d2f21715ea38199d72b5f13bc0096f5bb3e7c9075",
-      "bytes": 104845,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1792348858509739516
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/test_fixtures/marvin_jit_veto_blocked_wait.json",
@@ -16296,15 +16288,6 @@
       "mtime_ns": 1793671585526824756
     },
     {
-      "path": "/home/tkieg/robot_services/cognitive_deployed/test_fixtures/marvin_744973e5_stale_copy.json.gz",
-      "sha256": "08fc941ca1a6c8d8d85de2e7f8da0b6b0e584193d6ab87450c2ec6168780ed39",
-      "bytes": 20598,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1792378985302364149
-    },
-    {
       "path": "/home/tkieg/robot_services/cognitive_deployed/test_fixtures/marvin_a9b9c3d8_approach_refusal.json",
       "sha256": "c9c46b1d02de3e5ea9495b245c31f1d5977ae36f4a17d3b68fcd759fe459c763",
       "bytes": 935,
@@ -16323,15 +16306,6 @@
       "mtime_ns": 1791596861221549339
     },
     {
-      "path": "/home/tkieg/robot_services/cognitive_deployed/test_fixtures/marvin_930a9281_sparse_range.json.gz",
-      "sha256": "c2458e778086524882f0aa382a097633bd1a6bfffbd1ba7a39f541a1991a99ac",
-      "bytes": 515759,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1791939428256426516
-    },
-    {
       "path": "/home/tkieg/robot_services/cognitive_deployed/test_fixtures/marvin_v1_size_near0.jpg",
       "sha256": "5fb093920fda6c7f0dfe2a7b0a4c0e76eec768c37c1af5430ecad830abae18d7",
       "bytes": 96556,
@@ -16339,15 +16313,6 @@
       "uid": 1000,
       "gid": 1000,
       "mtime_ns": 1792378985302364149
-    },
-    {
-      "path": "/home/tkieg/robot_services/cognitive_deployed/test_fixtures/marvin_3a7a7c88_proximity.json.gz",
-      "sha256": "6cff980f5e1cdbc8e19701202318f0a9467c5067ece9b2cb17ff515867b96157",
-      "bytes": 58155,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1792354372074506478
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/test_fixtures/cooperative_719dafb0_evidence.json",
@@ -16459,12 +16424,12 @@
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/marvin_robot_context.py",
-      "sha256": "4c63a7e404c003ad69832343032fc22afab3ac71bd4619d016cdf057935eba1c",
-      "bytes": 55459,
+      "sha256": "e1e85ddb39bcae687002cb0686e2d3d5370f955d0677998781bf23d1090680e7",
+      "bytes": 57845,
       "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795274288962405438
+      "mtime_ns": 1795480367343317400
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/marvin_lidar_standoff.py",
@@ -17647,12 +17612,12 @@
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/cooperative_camera_lidar.py",
-      "sha256": "85fa6bbea30622c1a974237c2d55b582f25fb09f6c7d5445d15c0e6ccaaa8fce",
-      "bytes": 51352,
+      "sha256": "027c3e154da7c3fd1f50ae7b25a15e97640a77ef3dbe4efdb62af5fa30573c2d",
+      "bytes": 53375,
       "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795148009389384718
+      "mtime_ns": 1795464398379155956
     },
     {
       "path": "/home/tkieg/robot_services/cognitive_deployed/test_stationary_refusal_diagnostics.py",
@@ -17700,6 +17665,672 @@
       "mtime_ns": 1794367155078653393
     },
     {
+      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/foreground_board_NATIVE_OVERLAY.png",
+      "sha256": "4adfad9006cdd97e90855c41a56bd63df7d1a6bfa31b8f1d45856f466a5e9309",
+      "bytes": 321433,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794617919091419591
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/baseline_NATIVE_OVERLAY.png",
+      "sha256": "e673e2d2ebc2eeca22a45a3ab0c1b351d88be2e3a16f38fd6f05cecfe7a43796",
+      "bytes": 383397,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794617919083419359
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/REPROJECTED_EVIDENCE.json",
+      "sha256": "1425b51cb8df9bee15edb769c708c5e469900f2ee339af85fffdc1cba63886c4",
+      "bytes": 2377246,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794617919058187852
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/MANIFEST.json",
+      "sha256": "080d14a263cc64d79256851c884b45c1c3cd9e0109cff65ed0fad521ebd5ef8a",
+      "bytes": 2607,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794618010357513888
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/INPUT_INTEGRITY.json",
+      "sha256": "cde870b3fd99bea546d9961ffe2b5cf14fb5b5a0da0690f3509bfdd0768d64b7",
+      "bytes": 53200,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794617918880099615
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/INACTIVE_STOPPING_RANGE_PROPOSAL.json",
+      "sha256": "1286d5ff7827b2c01f2f85cdcabc9f88b87266499d6f45ae04d1545c70a76664",
+      "bytes": 2642,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794617919059327354
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/REVIEW_SCOPE.json",
+      "sha256": "9e33c23cf8ac0fadceee1049402d34c069d974a12e0b7e84130cbd52edcac7fb",
+      "bytes": 538,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794617666944258666
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/THREE_PHASE_COMPARISON.png",
+      "sha256": "d78afa17cd55b7d65a5dc75846f5074ab83d100f0117670e21b89aea8fc6b38b",
+      "bytes": 1127601,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794617919135420869
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/FRAME_TABLE.csv",
+      "sha256": "078a1aa3a82757baf97008198b750e9dc181cdf9e457cc561764ecf6bcf32ca8",
+      "bytes": 5334,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794617919059418662
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/ASSOCIATION_FINDINGS.json",
+      "sha256": "59b7903f5969c629bba45fe2beb9d7ad7134ab99a7db293932e29b7b6c9b5f18",
+      "bytes": 3847,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794617919059227676
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/behind_Mayday_board_NATIVE_OVERLAY.png",
+      "sha256": "f92fbcd4c61c07f3da2a611e04d7febaa029cf96e2a130ff5b411946be0d400f",
+      "bytes": 411155,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794617919103419940
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/NEAR_FIELD_PROJECTION_SENSITIVITY.png",
+      "sha256": "603ef00566df7b03603b803d2630c2e64d36ba8c14fdbbb88b03d61c33ced567",
+      "bytes": 410181,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794617919147421218
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/REPORT.txt",
+      "sha256": "9d691b334b1babdbb6d54430c8a414f0a5273a7e8137d6904fe01824e3fb158a",
+      "bytes": 11163,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794618010354124319
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/VALIDATION_RESULTS.json",
+      "sha256": "de7bbf1e7b8477f07248d1966c6163a069b3d9a2c22d60ae3d2ac058f148acd3",
+      "bytes": 4067,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794617919148196601
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/STATIONARY_SUMMARY.json",
+      "sha256": "8bc1a26199afe06121ec71e9787b1e589c16e4612f5c7497d24e9f242cb45f75",
+      "bytes": 678,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446225435341033
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/CURRENT_NATIVE_ANNOTATED.jpg",
+      "sha256": "eab9c6b6d6515f88218e64f8884b961e1088562b579c1cc68c4e9788e4ef50a9",
+      "bytes": 109805,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446225454905925
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/ALL_THREE_NATIVE_EVIDENCE.jpg",
+      "sha256": "da52ac5db9ab95fb9a2da4f66964e2eb13aa2b57cc70cdff6be916cf06393fef",
+      "bytes": 121294,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446489135445339
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/STATIONARY_ANALYSIS.json",
+      "sha256": "630834bd1a8343916aa814995fd4d02e1107ebce17d1ae19332f62499810e0a2",
+      "bytes": 301990,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446225435071947
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/FINAL_RESULT.json",
+      "sha256": "124f352c4e4214fa56cda1c2fc9b46c0415a83ad08fb047bd2528fa64388d6b3",
+      "bytes": 1086,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446488960785317
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/PRODUCTION_UNCHANGED.json",
+      "sha256": "9769a65f9316ed5d724107cead2c5f235734042848324c6e7da9853db46db814",
+      "bytes": 171,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446639235365740
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/FOCUSED_VERIFIER_CHECKS.json",
+      "sha256": "67a387647e11f7b37ce6027945edbc965d2b617bb05b7c1fea9042a75c541538",
+      "bytes": 2567,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446414674578786
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/REFLECTOR_COMPATIBLE_RUNS.json",
+      "sha256": "3ef535220ebf559083fd9da325443e80a712278eeb95e891f7bac7b7cc43d8ae",
+      "bytes": 25211,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446488961253266
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/PRESERVED_SHA256.json",
+      "sha256": "543359acb6971b97b70f9a7b90e91e15d14b3cbebe4a4dff455ba79f87e11b5e",
+      "bytes": 4348,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446659263761358
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/analysis-output.txt",
+      "sha256": "a11b9436e6310404ec475a150e4fa289ebc4af3e154e5736f102128c9f815f05",
+      "bytes": 12832,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446225454905925
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/RANGE_AGREEMENT_AUDIT.json",
+      "sha256": "0a7be78bdf064fe4b1a76c307b8ff9d347e2abe8569a0f98e649909b59f5c29b",
+      "bytes": 16308,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446382476403534
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/SCOPE.json",
+      "sha256": "ceb69709cd6404acdd09a31b34430ff32ec76b8769bacd40e4d0fd120aa64a3e",
+      "bytes": 508,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446382326633384
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/PAIR_FRESHNESS_CHECKS.json",
+      "sha256": "e395a822c14195d27ffbf2b7cd4578b3f4071b9e9919f4f5e9a92bf9c508fe13",
+      "bytes": 2252,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446488960622108
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/IMAGE_BEARING_RUN_AUDIT.json",
+      "sha256": "23cf067153a52c1dc51b2a4712b43675f02826c709137f5cd22dc99122ca8e81",
+      "bytes": 43241,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446350768312402
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/REPORT.txt",
+      "sha256": "af5257b19405b9f9613de4920277e3e32691f56c8ef5cfb84621039b3b2e3dbf",
+      "bytes": 15242,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446624483245637
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/installed-source/config/cooperative_camera_lidar.json",
+      "sha256": "da9425357b7b6de6fa7015439fbaa04110d39bf34d4af94a6edcb301f2ce6b6d",
+      "bytes": 9320,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794682284427805867
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446193457322205.jpg",
+      "sha256": "1b30caebddf089edabfac6d6f9561cc677a89fe7b34f5ae2a0bceb758a542d6a",
+      "bytes": 106693,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446193527306726
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446195557820796.jpg",
+      "sha256": "705fb3297ccd39e5a0b7c50cdea41fd74c6da9e3088a4ff4b7ec42869a2a4c13",
+      "bytes": 105492,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446195647016788
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446194117613619.jpg",
+      "sha256": "f6bfda9b717753e7030e3f974eb2b3e5400c83f8969a646322e3be69b0be3806",
+      "bytes": 107623,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446194243402848
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446192746482200.jpg",
+      "sha256": "5121405c6e4d1f0f4d2eb826d75cd93af4af784cf3d9184e49f1b108558489d5",
+      "bytes": 106435,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446192874683839
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/snapshots.json",
+      "sha256": "cce33a05e50fe0fa85f2cca7138dc9354fb78bf9cf476c8bd20b710205be17ec",
+      "bytes": 215424,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446196614289810
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446195862033281.jpg",
+      "sha256": "f253f0b4e17c2532412b565056b96ff20d284c15d06b55f29005707a45bd2137",
+      "bytes": 106997,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446196023116831
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446195125395025.jpg",
+      "sha256": "cb11ba709db630e2d35bbbb335c46760747a19af132c715fabbb6966cee72c79",
+      "bytes": 107180,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446195296851656
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446193123205467.jpg",
+      "sha256": "17286fa964a535b44a40ee839ae1bc05ad12a9eb23fe2b6eee0db48e89b31f7c",
+      "bytes": 106055,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446193200370818
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446194433724207.jpg",
+      "sha256": "c1035eea0797b02ad19e99383bb770d36b728aca76d8c52b01568ba6137682de",
+      "bytes": 107025,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446194557106115
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446193660204149.jpg",
+      "sha256": "8f82628cf29810ffc2ad27f9726e6b41d812bbc435bb1957eb89a7583a96c1bb",
+      "bytes": 105879,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446193863512343
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446196133492606.jpg",
+      "sha256": "5984e27d24635efdfd0cc05755a8ccbf48bfe0f161e4d99cf02c2a704b8e482e",
+      "bytes": 107134,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446196360250087
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446194754256578.jpg",
+      "sha256": "c63c1be4306de4de9c2426ce3d9ff689a5bdf1757035a3b3762f51e6a9142c58",
+      "bytes": 107318,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446194879449844
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446192447272792.jpg",
+      "sha256": "bed8e376ad3ddf81f2b20056144f87f8e0b15940a73663c3e268e0d0dbe929bb",
+      "bytes": 106779,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446192525558922
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/safety/final.json",
+      "sha256": "429dac7c3fe25d830d55d8f218f4c3d605b4dd726363853ce35c22cbe64f0b7a",
+      "bytes": 2860949,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446639776690125
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/safety/expected-identities.json",
+      "sha256": "d1aaa1d9b62ec96ee9c0419b756fa257c60e82c0193cf4fc4cb03cf00254540c",
+      "bytes": 290,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795393601612473677
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/safety/before-capture.json",
+      "sha256": "a20d1ced42996ca62b5577c7a9d7d883c1c643cfbacfaf78a924d534b0412e28",
+      "bytes": 2860950,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795446184645020759
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/STATIONARY_SUMMARY.json",
+      "sha256": "1c89c195f2ef883f19c35a4eedbc3f4fe2d19e1d902e527b3115125738715423",
+      "bytes": 676,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445500324762218
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/CURRENT_NATIVE_ANNOTATED.jpg",
+      "sha256": "1b0884b2c7b66d4aec9cad20312122ff615f888ed2889c2047775e8b3bf22e0a",
+      "bytes": 107360,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445500369472138
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/STATIONARY_ANALYSIS.json",
+      "sha256": "9f1254d024dd26dfceae0ccbb67823c1f0178f96c70aded2a605ce54bf2412e9",
+      "bytes": 293320,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445500324263695
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/PRODUCTION_UNCHANGED.json",
+      "sha256": "9769a65f9316ed5d724107cead2c5f235734042848324c6e7da9853db46db814",
+      "bytes": 171,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445804183702646
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/CURRENT_EVIDENCE.jpg",
+      "sha256": "027f19eb391ffff3f5450f1fcdf972f0524c32cb3360bb291ad89de8e8e67ce0",
+      "bytes": 119041,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445688191797755
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/POSITION_RESULT.json",
+      "sha256": "28d20b3105057c9a4183b62d21eeba1e19f7d1dd726d8df340bcc655a410eec3",
+      "bytes": 1317,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445775095007482
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/PRESERVED_SHA256.json",
+      "sha256": "690ac872ad1f8bd98764424f3bf9d20a425ecc2783b6b9a2d82fc1f77d97294d",
+      "bytes": 3346,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445815035581074
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/RANGE_AGREEMENT_AUDIT.json",
+      "sha256": "1daefb8259501d923bd5465bffe88c35f38b7dbc6a8c59d32fbc33744b4716f5",
+      "bytes": 19500,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445578708145587
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/SCOPE.json",
+      "sha256": "f8c1805c51ce74e49a929a039fdf71b241ab1fceb9831f88150efc1499455868",
+      "bytes": 1037,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445522471884700
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/PAIR_FRESHNESS_CHECKS.json",
+      "sha256": "7761d5e816b7cec74497d065e30cf2949cda53f77136ff173901b41d045d8e68",
+      "bytes": 5102,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445655938119123
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/REPORT.txt",
+      "sha256": "d9c48a9b31701080af28d357e8b9cc4831c317b7b589fbc63371d760b4b4a6b7",
+      "bytes": 11891,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445775095245002
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445482980572904.jpg",
+      "sha256": "2ac48b8b7adfd0cf849dea0f4272b2277b81835e0175aa16483a737b14322ec3",
+      "bytes": 103069,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445483212071852
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445482351555435.jpg",
+      "sha256": "b354443e17a55834e3d07746a367f13967d3a1a139a404c2f2647e9ba4bef29e",
+      "bytes": 102825,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445482509050723
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445484764260383.jpg",
+      "sha256": "e221d7fc545546fdf0b6e090361c3ba5b73556168a5a5a6f5b48cc594f38a0f6",
+      "bytes": 104230,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445484909312283
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/snapshots.json",
+      "sha256": "2a7c9a57a8f0da34539ac09a8427edc5f25bbdc0efd68520eac9267548a943b1",
+      "bytes": 214051,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445485835994463
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445483397437014.jpg",
+      "sha256": "e73c587dee6364bb362df4c582c6c063ec53b225cbbbab7e7a9484236a35f9f5",
+      "bytes": 103109,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445483566929714
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445485436354659.jpg",
+      "sha256": "a6cf0e41f0158ee38504baac48eb7812d33c1a25672d1ea731c77f86c1cc9c10",
+      "bytes": 101946,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445485582264108
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445484029667495.jpg",
+      "sha256": "22beaa8446f008e2aa0e38b02e928b6a396ade07929f200e4e018dea1dfd7ee4",
+      "bytes": 102726,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445484244342421
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445482691806187.jpg",
+      "sha256": "35384f7ab0c0225322635936df3a01b17684cae8640b516b4b4b9d29269eaa32",
+      "bytes": 103623,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445482841789488
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445485041191360.jpg",
+      "sha256": "260b4f76009f997461d224d8192576b524f59055d2667c736a06e431786d9b37",
+      "bytes": 103533,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445485271448360
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445483727208602.jpg",
+      "sha256": "150ff3cd973ef855bd25f0a2c4baa45c5dd5f8177458559ca47466ceb1d7d3da",
+      "bytes": 102773,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445483923419936
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445484438317408.jpg",
+      "sha256": "dce76dd63cb547ae6508e4bf20086b127cede790673d38c6d5c8ac0001278125",
+      "bytes": 103448,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445484581092554
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445481979609441.jpg",
+      "sha256": "3a86836a7eb56d6f526402cfdd7f43657c2707be646f7bbfda48b2079c40d618",
+      "bytes": 104022,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445482182739929
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445481587044051.jpg",
+      "sha256": "cef2033e80f6c30525fd8db6f5d0ffc1366bb52ce28e0f501ffe505a64c920b1",
+      "bytes": 103688,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445481796872258
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/safety/final.json",
+      "sha256": "4869990bc9a683ba33e880df41bd888c2ce8d0483c713108e61e32316046f49e",
+      "bytes": 2860949,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445804883216285
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/safety/expected-identities.json",
+      "sha256": "d1aaa1d9b62ec96ee9c0419b756fa257c60e82c0193cf4fc4cb03cf00254540c",
+      "bytes": 290,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795393601612473677
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/safety/before-capture.json",
+      "sha256": "2f28b8bdd673b4f47bafcae57439d570e85de104193fb2bf74c7631311768659",
+      "bytes": 2860952,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795445472930492623
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/mayday-specific-mapping-20261123T195923Z/FROZEN_MAPPING_REPLAY.json",
+      "sha256": "2420805e722b9ec5a83500cbad9555578d49604d7252bf009fb104c81e8c5cf5",
+      "bytes": 150565,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795464101445438974
+    },
+    {
       "path": "/home/tkieg/mayday_acceptance_runs/operator-reference-arrival-20261107T230247Z/operator-reference.png",
       "sha256": "889451439a2605405c80e2a51c60549a3fcd7103ed3ec7ddf2706587431d1f1c",
       "bytes": 330719,
@@ -17743,6 +18374,24 @@
       "uid": 1000,
       "gid": 1000,
       "mtime_ns": 1794263637848693322
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/visual-sweep-84bd62a5-20261122T170143Z/references/jackie-oblique-display-20261122.jpg",
+      "sha256": "3030e6455fd934d843aea519dcc1c84f164e840c03ad76cf96f1a19e0daa4e30",
+      "bytes": 109866,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795367764235999659
+    },
+    {
+      "path": "/home/tkieg/mayday_acceptance_runs/read-only-104fe05a-20261122T220948Z/evidence/follower-native-evidence/tracking/6cb9524cb49a43c0963be9a183702b46/1795384957837521482-a782dc37b675735b.jpg",
+      "sha256": "a782dc37b675735be91660dfd8a24737710e014161594272de3a90722202f836",
+      "bytes": 94103,
+      "mode": 384,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795384959268857081
     },
     {
       "path": "/home/tkieg/mayday_acceptance_runs/jackie-readiness-20261031/reference-frame-13.jpg",
@@ -18148,132 +18797,6 @@
       "uid": 1000,
       "gid": 1000,
       "mtime_ns": 1793382618652356957
-    },
-    {
-      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/foreground_board_NATIVE_OVERLAY.png",
-      "sha256": "4adfad9006cdd97e90855c41a56bd63df7d1a6bfa31b8f1d45856f466a5e9309",
-      "bytes": 321433,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1794617919091419591
-    },
-    {
-      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/baseline_NATIVE_OVERLAY.png",
-      "sha256": "e673e2d2ebc2eeca22a45a3ab0c1b351d88be2e3a16f38fd6f05cecfe7a43796",
-      "bytes": 383397,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1794617919083419359
-    },
-    {
-      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/REPROJECTED_EVIDENCE.json",
-      "sha256": "1425b51cb8df9bee15edb769c708c5e469900f2ee339af85fffdc1cba63886c4",
-      "bytes": 2377246,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1794617919058187852
-    },
-    {
-      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/MANIFEST.json",
-      "sha256": "080d14a263cc64d79256851c884b45c1c3cd9e0109cff65ed0fad521ebd5ef8a",
-      "bytes": 2607,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1794618010357513888
-    },
-    {
-      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/INPUT_INTEGRITY.json",
-      "sha256": "cde870b3fd99bea546d9961ffe2b5cf14fb5b5a0da0690f3509bfdd0768d64b7",
-      "bytes": 53200,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1794617918880099615
-    },
-    {
-      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/INACTIVE_STOPPING_RANGE_PROPOSAL.json",
-      "sha256": "1286d5ff7827b2c01f2f85cdcabc9f88b87266499d6f45ae04d1545c70a76664",
-      "bytes": 2642,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1794617919059327354
-    },
-    {
-      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/REVIEW_SCOPE.json",
-      "sha256": "9e33c23cf8ac0fadceee1049402d34c069d974a12e0b7e84130cbd52edcac7fb",
-      "bytes": 538,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1794617666944258666
-    },
-    {
-      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/THREE_PHASE_COMPARISON.png",
-      "sha256": "d78afa17cd55b7d65a5dc75846f5074ab83d100f0117670e21b89aea8fc6b38b",
-      "bytes": 1127601,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1794617919135420869
-    },
-    {
-      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/FRAME_TABLE.csv",
-      "sha256": "078a1aa3a82757baf97008198b750e9dc181cdf9e457cc561764ecf6bcf32ca8",
-      "bytes": 5334,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1794617919059418662
-    },
-    {
-      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/ASSOCIATION_FINDINGS.json",
-      "sha256": "59b7903f5969c629bba45fe2beb9d7ad7134ab99a7db293932e29b7b6c9b5f18",
-      "bytes": 3847,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1794617919059227676
-    },
-    {
-      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/behind_Mayday_board_NATIVE_OVERLAY.png",
-      "sha256": "f92fbcd4c61c07f3da2a611e04d7febaa029cf96e2a130ff5b411946be0d400f",
-      "bytes": 411155,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1794617919103419940
-    },
-    {
-      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/NEAR_FIELD_PROJECTION_SENSITIVITY.png",
-      "sha256": "603ef00566df7b03603b803d2630c2e64d36ba8c14fdbbb88b03d61c33ced567",
-      "bytes": 410181,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1794617919147421218
-    },
-    {
-      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/REPORT.txt",
-      "sha256": "9d691b334b1babdbb6d54430c8a414f0a5273a7e8137d6904fe01824e3fb158a",
-      "bytes": 11163,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1794618010354124319
-    },
-    {
-      "path": "/home/tkieg/mayday_acceptance_runs/coordinated-view-visibility-ni16x38w/target-associated-reference/calibration-recovery/jackie-operator-session-smsd_mq8/surface-attribution-review-bxteene3/VALIDATION_RESULTS.json",
-      "sha256": "de7bbf1e7b8477f07248d1966c6163a069b3d9a2c22d60ae3d2ac058f148acd3",
-      "bytes": 4067,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1794617919148196601
     },
     {
       "path": "/home/tkieg/mayday_acceptance_runs/bounded-acoustic-transaction-20261108T040007Z/physical-test/REPORT.txt",
@@ -18793,7 +19316,6 @@
     "/home/tkieg/robot_services/cognitive/diagnostics/__pycache__",
     "/home/tkieg/robot_services/cognitive/:memory:.lock",
     "/home/tkieg/robot_services/cognitive/world/__pycache__",
-    "/home/tkieg/robot_services/cognitive/.world_model_state.json.8qi4qvb7.tmp",
     "/home/tkieg/robot_services/cognitive/test_entity_registry_state.json",
     "/home/tkieg/robot_services/cognitive/.world_model_state.json.xrcojt2g.tmp",
     "/home/tkieg/robot_services/cognitive/test_vision_adapter_identity_state.json.lock",
@@ -18840,5 +19362,5 @@
       "error": null
     }
   },
-  "private_material": "Separate encrypted recovery; original complete manifest retained there."
+  "private_material": "Exact private configuration retained in AES256 encrypted recovery; keys are never public."
 }

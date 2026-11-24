@@ -127,6 +127,10 @@ def _record(proof, verification):
         _require(proof.get('action')=='guided_episode_scoped_STOP','nonmotion.guided_stop_kind')
         checked=guided_stop_response(200,raw,dict(episode_id=proof.get('episode_id'),
             parent_mission_id=parent,child_mission_id=child))
+    elif proof.get('certificate_kind') == 'stationary_recovery_stop_v1':
+        from robot_bridge.http_response import stationary_recovery_response
+        _require(proof.get('action') == 'verified_stationary_recovery_stop', 'nonmotion.recovery_stop_kind')
+        checked = dict(ok=stationary_recovery_response(raw, robot=robot, evidence_seconds=0.), evidence_valid=True)
     else:
         _require(proof.get('action') == 'verified_bounded_completion_stop', 'nonmotion.stop_kind')
         checked = completed_response(200, raw, {k: raw.get(k) for k in ('linear_x', 'linear_y', 'angular_z', 'duration')})

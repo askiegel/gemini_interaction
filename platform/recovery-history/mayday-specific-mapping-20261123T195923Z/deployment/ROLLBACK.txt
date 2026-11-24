@@ -1,0 +1,2 @@
+/home/tkieg/robot_services/cognitive_deployed/.venv/bin/python3 -B /home/tkieg/mayday_acceptance_runs/mayday-specific-mapping-20261123T195923Z/deployment/activate.py --rollback
+Restores exact43afa8d loader and Mayday policy, including394.9mm upper boundary and original copied transform. Preserves all other deployed changes. Requires healthyIDLE/noqueue,LiveMotionOFF,current unchanged native identity/zero and exact installed hashes. Restarts only Runtime.

@@ -1,0 +1,10 @@
+{
+  "mayday": {
+    "controller_session": "6abdd0db-6795-4a83-a88c-30ca7945f05a",
+    "bridge_epoch": "219e4f67-147d-4137-8385-53a0b4bbdf08"
+  },
+  "jackie": {
+    "controller_session": "87dd9930-a148-4f9a-a51e-83485fdc62a0",
+    "bridge_epoch": "ede23cb0-973d-4d1e-a8ad-d4c6b463d405"
+  }
+}

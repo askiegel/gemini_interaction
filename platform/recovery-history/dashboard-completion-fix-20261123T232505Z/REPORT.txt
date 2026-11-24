@@ -1,0 +1,53 @@
+BOTH FIND MARVIN — DASHBOARD COMPLETION CORRECTION
+Deployment PASS. Commit aa3527ca61b07b1cc6f67b97ba3b88a7eed8cdb0.
+
+A. Exact defect corrected
+The dashboard's arrivalVerified() recognized the single-image multisensor endpoint only for Jackie following Mayday. It also independently imposed 0.3949 m on every tagged endpoint, contrary to Runtime's qualified Mayday policy. The combination rejected mission-d2d6fba7's genuine 0.417 m arrival, producing WAITING, RUNNING/BOTH_ARRIVED and Joint arrival incomplete from an authoritative completed result.
+The validator now recognizes either follower using the expected leader-specific qualification. It retains the positive range and Runtime camera_lidar.at_boundary===true policy proof, without recomputing an endpoint against a Jackie-specific distance. All existing child/parent identity, sensor qualification, same-image Marvin ID 0, source timestamp, matching image hash, and scoped native STOP/certificate checks remain. A shared follower label names the actual arriving robot.
+No Runtime, Mission Manager or robot completion mechanism was changed.
+
+B. Modified files
+ONLY production file deployed:
+/home/tkieg/robot_services/cognitive/voice_relay/dual_robot_controls.js
+Production diff: 6 insertions and 4 deletions across the arrival validator and follower label.
+Development-only tests:
+/home/tkieg/mayday_acceptance_runs/dashboard-completion-fix-20261123T232505Z/worktree/test_dashboard_arrival_completion.js
+/home/tkieg/mayday_acceptance_runs/dashboard-completion-fix-20261123T232505Z/worktree/test_fixtures/dashboard_arrival/mission-d2d6fba7.json
+/home/tkieg/mayday_acceptance_runs/dashboard-completion-fix-20261123T232505Z/worktree/test_fixtures/dashboard_arrival/mission-ad6db4f9.json
+/home/tkieg/mayday_acceptance_runs/dashboard-completion-fix-20261123T232505Z/worktree/test_fixtures/dashboard_arrival/mission-ef3849f7.json
+/home/tkieg/mayday_acceptance_runs/dashboard-completion-fix-20261123T232505Z/worktree/test_fixtures/dashboard_arrival/PROVENANCE.json
+Fixtures contain exact retained field values used by presentation; unrelated diagnostics were omitted. Provenance records the original retained source files and hashes. Full live retained results were separately checked after deployment.
+
+C. Before/after mission-d2d6fba7
+Before: RUNNING · BOTH_ARRIVED; Mayday WAITING; Joint arrival incomplete.
+After: COMPLETED — BOTH ARRIVED; MAYDAY ARRIVED — SENSOR VERIFIED — STOP VERIFIED; JACKIE ARRIVED — STOP VERIFIED; BOTH ROBOTS ARRIVED — MISSION COMPLETE.
+The authoritative mission remains the original successful mission completed 2026-11-23T22:29:31.889495Z. No mission was rerun or result rewritten.
+
+D. Jackie-follower successful references
+mission-ad6db4f9: correct before and after. Jackie ARRIVED — SENSOR VERIFIED — STOP VERIFIED; parent COMPLETED — BOTH ARRIVED; joint MISSION COMPLETE.
+mission-ef3849f7: same correct unchanged presentation.
+Both retained native STOP, same-image tag and multisensor endpoint proofs pass the shared dashboard validator.
+
+E. Focused validation
+87 focused offline dashboard checks passed on the candidate, then passed against the JavaScript fetched from the actual installed HTTP endpoint.
+Coverage: three authentic successful mission results; missing/unverified STOP ACK; active/nonzero native command; incorrect child scope and certificate sequence; unverified sensor identity; incorrect leader qualification; visual proximity without sensor proof; range without Runtime boundary proof; outside-policy proof; invalid range; absent/wrong/mismatched-image or mismatched-observation tag; unsafe source timestamp representation; incomplete child and leader-not-reached results; genuine nonterminal/partial/failed/stopped states; running parent with completed child evidence; missing leader STOP.
+Controls.refresh()/render() exercised with a fake DOM and GET-only fake transport: running to completed transition, repeated terminal polls and retained result after page reload, for both role directions. Live Motion remained false and no command endpoint was available to these tests.
+Installed verification: HTTP served bytes exactly match the committed tested candidate; Cache-Control remains no-store. Three fresh local status responses for the original mission render the same correct terminal result using the actual served code. No browser automation or physical trial was performed.
+Evidence: test-results/focused.json, installed-focused.json, BEFORE_AFTER.json, LIVE_RETAINED_PRESENTATION.json.
+
+F. Deployment and exact rollback
+Commit: aa3527ca61b07b1cc6f67b97ba3b88a7eed8cdb0
+Development worktree: /home/tkieg/mayday_acceptance_runs/dashboard-completion-fix-20261123T232505Z/worktree
+A separate parent commit records the exact pre-change served JavaScript; the correction commit contains this feature and its focused tests only. Existing dirty deployed checkouts and their Git indexes were preserved.
+Installed before SHA256: 92b4f3b0bfe766b99b29bdf89b167f880b5941e51987732c46a3ab2e6390469c
+Installed after SHA256: 8b3fd75566f32a050b4f6408594687503c874197f0f87cd5e43c7ee43f42209b
+Exact backup: /home/tkieg/mayday_acceptance_runs/dashboard-completion-fix-20261123T232505Z/before/dual_robot_controls.js
+Rollback command:
+python3 /home/tkieg/mayday_acceptance_runs/dashboard-completion-fix-20261123T232505Z/rollback.py
+The rollback checks the current deployed hash and backup integrity before atomically restoring only the prior JavaScript. It refuses to overwrite a subsequent change. No service restart is required. Rollback was prepared, not executed.
+Reload the dashboard once to replace the JavaScript already loaded in an open tab. Subsequent normal status polls preserve the authoritative completed presentation; no local fabricated completion or new persistence layer was added.
+
+Preservation and final state
+All 514 monitored deployed robotics/policy/calibration files are unchanged. Git tags, including the protected November 22 baseline, are unchanged; the WD backup was not written. Robot navigation, mapping, arrival boundaries, tracking, AprilTag processing, motion budgets, native STOP, watchdogs and ownership are unchanged.
+No robot SSH, autonomous movement, mission, audio playback, service restart or production STOP command was used. Only local read-only status/static-asset GETs were used for installed verification.
+Runtime remains running and IDLE, no active mission or queued action; both robots report native_zero; Live Motion is OFF.

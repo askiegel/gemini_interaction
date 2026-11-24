@@ -11,7 +11,11 @@ import time
 from runtime import CognitiveRuntime
 from robot_bridge.client import RobotBridgeClient
 from marvin_apriltag import load_calibration
-from robot_bridge.http_response import _controller_fields, completed_response
+from robot_bridge.http_response import (
+    _controller_fields, completed_response,
+    certified_pre_start_collision_refusal, certified_pre_start_stale_refusal,
+    certified_pre_start_cache_busy_refusal,
+)
 
 
 class _CooperativeCompletion:
@@ -27,6 +31,7 @@ class _CooperativeCompletion:
         self.inflight = False
         self.retired = False
         self.response = None
+        self.recovery_stop = None
         self.operator_arrival_pending = False
         self.operator_arrival_receipt = None
         self.last_verified_stop = None
@@ -153,10 +158,19 @@ class _CooperativeCompletion:
                 no_transport = (isinstance(response, dict)
                     and response.get('transport_attempted') is False
                     and response.get('delivery_uncertain') is False
-                    and response.get('forwarded') is False)
+                    and (response.get('forwarded') is False
+                        or any(validate(response) is not None for validate in (
+                            certified_pre_start_collision_refusal,
+                            certified_pre_start_stale_refusal,
+                            certified_pre_start_cache_busy_refusal))))
+                # A certified pre-START veto can omit `forwarded`. It cannot
+                # replace this child's actual STOP with a nonexistent bounded
+                # completion. stop_proof still revalidates the retained receipt;
+                # the refusal earns no movement credit or retry authority.
                 if not no_transport:
                     self.transported=True
                     self.response = copy.deepcopy(response)
+                    self.recovery_stop = None
                 self.inflight = False
                 self.condition.notify_all()
 
@@ -348,6 +362,16 @@ class _CooperativeCompletion:
             with self.condition:
                 self.stop_inflight=False;self.condition.notify_all()
 
+    def stopped_heartbeat_failure(self):
+        from robot_bridge.http_response import stopped_heartbeat_failure
+        with self.condition:
+            if self.retired or self.inflight or self.stop_inflight:
+                return None
+            certificate = stopped_heartbeat_failure(self.response)
+            if certificate is None or any(certificate.get(k) != v for k, v in (self.binding or {}).items()):
+                return None
+            return certificate
+
     def _bounded_stop_proof(self, *, retire=False):
         response = bridge = None
         verification = {}
@@ -387,7 +411,15 @@ class _CooperativeCompletion:
                     timeout=self.context.robot_client.timeout):
                 return failed('cooperative_bounded_request_not_drained')
             response = copy.deepcopy(self.response)
-        if (not isinstance(response, dict) or response.get('ok') is not True
+            recovery = copy.deepcopy(getattr(self, 'recovery_stop', None))
+        if recovery is not None:
+            from robot_bridge.http_response import stationary_recovery_response
+            if not stationary_recovery_response(recovery, robot=self.context.robot_id, evidence_seconds=0.):
+                return failed('cooperative_stationary_recovery_STOP_invalid')
+            # The failed movement stays unchanged in self.response. Only the
+            # separate real operation-3 recovery receipt can supply STOP here.
+            response = recovery
+        elif (not isinstance(response, dict) or response.get('ok') is not True
                 or response.get('evidence_valid') is not True
                 or response.get('delivery_uncertain') is not False
                 or response.get('controller_gait_zero') is not True
@@ -398,12 +430,15 @@ class _CooperativeCompletion:
         except (ValueError, TypeError):
             return failed('cooperative_native_stop_certificate_invalid')
         if (certificate['last_operation'] != 3
-                or type(response.get('deadline_ns')) is not int
-                or certificate['last_request_issued_ns'] < response['deadline_ns']
                 or certificate['generation'] != certificate['last_request_generation']
-                or certificate['sequence'] != certificate['last_request_sequence']
+                or certificate['sequence'] != certificate['last_request_sequence']):
+            return failed('cooperative_native_stop_identity_mismatch')
+        if recovery is None and (type(response.get('deadline_ns')) is not int
+                or certificate['last_request_issued_ns'] < response['deadline_ns']
                 or any(certificate[key] != response.get(key)
                     for key in ('controller_session', 'bridge_epoch', 'generation'))):
+            return failed('cooperative_native_stop_identity_mismatch')
+        if recovery is not None and any(certificate.get(key) != value for key, value in (self.binding or {}).items()):
             return failed('cooperative_native_stop_identity_mismatch')
         bridge = self.context._marvin_bridge_ready_and_stopped()
         from cooperative_find_marvin import transient_observation_failure
@@ -438,10 +473,12 @@ class _CooperativeCompletion:
         # Retain the actual acknowledged bounded response. No fabricated native
         # STOP result, new packet or claim of physical stopping is introduced.
         proof = dict(ok=True, robot_id=self.context.robot_id, native_operation='STOP',
-            action='verified_bounded_completion_stop', stop_result=response,
+            action='verified_stationary_recovery_stop' if recovery is not None else 'verified_bounded_completion_stop', stop_result=response,
             stop_certificate=certificate, bridge_after_stop=bridge,
             child_mission_id=self.mission.mission_id,
             parent_mission_id=self.mission.parent_mission_id)
+        if recovery is not None:
+            proof['certificate_kind'] = 'stationary_recovery_stop_v1'
         self._retain_nonmotion_stop(proof, nonmotion_received)
         return proof
 
@@ -694,12 +731,13 @@ class FindMarvinExecutionContext(CognitiveRuntime):
                     search_speed=homing_search_turn_speed(self,mission,fleet.job)
                     axes=tuple(kwargs.get(k,0.)for k in ('linear_x','linear_y','angular_z'))
                     if (args or axes not in ((FIND_MARVIN_FORWARD_SPEED_MPS,0.,0.),(0.,0.,turn_speed),(0.,0.,-turn_speed),(0.,0.,search_speed),(0.,0.,-search_speed))
-                            or kwargs.get('duration')!=((FIND_MARVIN_FORWARD_MAX_SECONDS if follower_demo else .25)if axes[0] else 1.) or kwargs.get('streaming')is not False
+                            or kwargs.get('duration')!=(FIND_MARVIN_FORWARD_MAX_SECONDS if axes[0] else 1.) or kwargs.get('streaming')is not False
                             or kwargs.get('native_collision_authority')is not True
                             or not callable(kwargs.get('dispatch_guard'))
                             or any(kwargs.get(k)for k in ('supervised_apriltag_demo','supervised_apriltag_search','supervised_apriltag_alignment'))):
                         return dict(ok=False,transport_attempted=False,error='leader_homing_bounded_scope_invalid')
                     if follower_demo:
+                        # Both robots use the proven supervised follower command contract.
                         kwargs['supervised_cooperative_follower']=True
                 if getattr(mission,'cooperative_target_kind',None)=='yellow_leader':
                     run=fleet.job;approval=run.angular_approval if run is not None else None
@@ -770,7 +808,8 @@ class FindMarvinExecutionContext(CognitiveRuntime):
             self._marvin_native_collision_protected = False
         follower_demo=bool(cooperative and fleet.job.coordination_mode=='leader_follower'
             and getattr(mission,'cooperative_target_kind',None)=='leader_homing'
-            and self.robot_id==fleet.job.follower=='jackie' and fleet.job.leader=='mayday'
+            and self.robot_id==fleet.job.follower
+            and {fleet.job.leader,fleet.job.follower}=={'mayday','jackie'}
             and fleet.job.parent.target=='marvin' and fleet.job.parent.robot_id=='both')
         if follower_demo:
             self._marvin_native_collision_protected=False

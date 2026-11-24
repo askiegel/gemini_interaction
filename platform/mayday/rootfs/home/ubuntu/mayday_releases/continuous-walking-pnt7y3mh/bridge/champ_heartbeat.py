@@ -407,9 +407,13 @@ class HeartbeatCommands:
         # persistent switch: all unmarked commands retain collision protection.
         search = motion_context == 'find_marvin_apriltag_search_supervised'
         alignment = motion_context == 'find_marvin_apriltag_alignment_supervised'
-        demo = search or alignment or motion_context == 'find_marvin_apriltag_supervised'
+        follower = motion_context == 'find_marvin_cooperative_follower_supervised'
+        demo = follower or search or alignment or motion_context == 'find_marvin_apriltag_supervised'
         if motion_context is not None and (not demo or not 0 < duration <= 1.
-                or y != 0 or not ((x == 0 and abs(yaw) == .40 and duration <= .50) if alignment else
+                or y != 0 or not (((x == .15 and yaw == 0 and duration == 1.)
+                    or (x == 0 and abs(yaw) == .40)
+                    or (x == 0 and abs(yaw) == .80 and duration == 1.)) if follower else
+                    (x == 0 and abs(yaw) == .40 and duration <= .50) if alignment else
                     (x == 0 and yaw in (.80, .60)) if search else
                     ((x == .15 and yaw == 0) or (x == 0 and abs(yaw) == .25)))):
             return self._result('refused', 'unsupported_demo_command', False, False)

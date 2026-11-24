@@ -1,0 +1,417 @@
+diff --git a/cooperative_find_marvin.py b/cooperative_find_marvin.py
+index 5e70809..5d719b6 100644
+--- a/cooperative_find_marvin.py
++++ b/cooperative_find_marvin.py
+@@ -132,6 +132,7 @@ class CooperativeRun:
+         self.recovery_history = []
+         self.recovery_generation = 0
+         self.recovery_observations = None
++        self.bounded_failure_recovery = None
+         self.ownership_verification = None
+         self.operator_arrival_view_gate = threading.Lock()
+         self.operator_arrival_views = {}
+@@ -256,6 +257,47 @@ class CooperativeRun:
+             ticket['done'].set()
+             self._ownership_recovery_evidence(ticket,'worker_finished')
+ 
++    def _recover_stopped_action(self, robot, completion, deadline):
++        """Use the existing zero-only recovery, without replacing failed motion."""
++        certificate = completion.stopped_heartbeat_failure()
++        if (certificate is None or robot != self.follower or not self.current(robot, 'join')
++                or not self.fleet.cooperative_authorization_current(self.parent) or not self.ownership_confirmed()):
++            raise RuntimeError('cooperative_recovery_failed_action_not_stationary_or_authorized')
++        context = self.fleet.context(robot)
++        interlock = context.forward_interlock
++        ticket = dict(robot_id=robot, completion=completion, certificate=certificate)
++        with self.lock:
++            self.bounded_failure_recovery = ticket
++        try:
++            fence = interlock.recovery_fence()
++            started = time.monotonic()
++            remaining = min(context.robot_client.timeout, deadline-started)
++            if remaining <= 0:
++                raise RuntimeError('cooperative_recovery_acquisition_deadline')
++            response = context.robot_client._request('POST', '/safety/recover',
++                dict(robot_id=robot, verify_stop=True), timeout=remaining)
++            received = time.monotonic()
++            recovered = (response.get('stop_certificate') or {}) if isinstance(response, dict) else {}
++            if (not self.current(robot, 'join') or not self.fleet.cooperative_authorization_current(self.parent)
++                    or not self.ownership_confirmed()
++                    or any(recovered.get(k) != certificate[k] for k in ('controller_session', 'bridge_epoch'))
++                    or recovered.get('generation', -1) < certificate['generation']
++                    or not interlock.accept_stationary_recovery(response, robot=robot, expected_generation=fence,
++                        request_seconds=received-started, received_monotonic=received, request_timeout=remaining)):
++                raise RuntimeError('cooperative_recovery_failed_action_STOP_unverified')
++            with completion.condition:
++                if completion.stopped_heartbeat_failure() != certificate:
++                    raise RuntimeError('cooperative_recovery_failed_action_changed')
++                completion.recovery_stop = copy.deepcopy(response)
++            proof = completion.stop_proof()
++            if proof.get('ok') is not True:
++                raise RuntimeError('cooperative_recovery_failed_action_STOP_unverified')
++            return proof
++        finally:
++            with self.lock:
++                if self.bounded_failure_recovery is ticket:
++                    self.bounded_failure_recovery = None
++
+     def recover(self, robot, reason, *, deadline=None, source_floor=None, ownership_ticket=None):
+         """Suspend existing worker stacks; no mission, action or lease is recreated."""
+         with self.lock:
+@@ -303,6 +345,12 @@ class CooperativeRun:
+             if ticket is not None and not ticket['verified']:
+                 recovery_deadline=min(recovery_deadline,ticket['deadline'])
+             contexts={r:self.fleet.context(r) for r in IDS}
++            failed_action = reason == 'bounded_action_native_failure'
++            if failed_action:
++                completion = getattr(contexts[robot], '_cooperative_completion', None)
++                if completion is None:
++                    raise RuntimeError('cooperative_recovery_failed_action_missing')
++                self._recover_stopped_action(robot, completion, recovery_deadline)
+             expected_stops={}
+             from robot_bridge.http_response import completed_response
+             for r,c in contexts.items():
+@@ -337,8 +385,14 @@ class CooperativeRun:
+                     checked=completed_response(response.get('http_status'),response,
+                         {k:response.get(k) for k in ('linear_x','linear_y','angular_z','duration')})
+                     if checked.get('ok')is not True:
+-                        raise RuntimeError('cooperative_recovery_native_completion_invalid:'+r)
+-                    expected_stops[r]=checked['stop_certificate']
++                        if getattr(completion, 'recovery_stop', None) is None:
++                            raise RuntimeError('cooperative_recovery_native_completion_invalid:'+r)
++                        stopped = completion.stop_proof()
++                        if stopped.get('ok') is not True:
++                            raise RuntimeError('cooperative_recovery_native_completion_invalid:'+r)
++                        expected_stops[r] = stopped['stop_certificate']
++                    else:
++                        expected_stops[r]=checked['stop_certificate']
+             observations={r:StatusObservations(native_baseline=expected_stops.get(r)) for r in IDS}
+             camera=LeaderCamera(robot)
+             floor=source_floor
+@@ -433,6 +487,8 @@ class CooperativeRun:
+                     raise RuntimeError('cooperative_ownership_verification_deadline')
+                 self.recovery_event.clear()
+                 auth=self.fleet.cooperative_authorization_current(self.parent)
++                if failed_action and (not auth or not self.ownership_confirmed()):
++                    raise RuntimeError('cooperative_recovery_failed_action_authority_lost')
+                 try:
+                     captured,frame=collect()
+                 except Exception as exc:
+diff --git a/cooperative_leader_vision.py b/cooperative_leader_vision.py
+index cb10e1f..9cdf828 100644
+--- a/cooperative_leader_vision.py
++++ b/cooperative_leader_vision.py
+@@ -1602,9 +1602,11 @@ def visual_search_current(run, mission, plan, snapshots, frame, *, now=None):
+         maximum=FOLLOWER_VISUAL_SEARCH_MAX_TURNS
+         speed=homing_search_turn_speed(context,mission,run)
+         done=plan.get('completed_turns')
++        uncertain=plan.get('uncertain_turns',0)
+         if (type(done)is not int or not 0<=done<maximum
++                or type(uncertain)is not int or not 0<=uncertain<maximum or done+uncertain>=maximum
+                 or type(plan.get('remaining_turns'))is not int
+-                or plan['remaining_turns']!=maximum-done or plan.get('maximum_turns')!=maximum
++                or plan['remaining_turns']!=maximum-done-uncertain or plan.get('maximum_turns')!=maximum
+                 or plan.get('angular_z')not in(-speed,speed)or plan.get('return_sweep_turns',0)!=0
+                 or plan.get('turn_direction')!=('LEFT'if plan['angular_z']>0 else'RIGHT')
+                 or not finite(plan.get('commanded_radians'))
+@@ -1826,6 +1828,7 @@ def visual_search_progress(plan, coverage):
+     if not plan or not plan.get('directional_visual_sweep'):return None
+     measured=coverage.snapshot()if coverage is not None else{}
+     return dict(turn_direction=plan['turn_direction'],completed_turns=plan['completed_turns'],
++        uncertain_turns=plan.get('uncertain_turns',0),
+         initial_direction=plan.get('initial_direction'),search_direction_basis=plan.get('search_direction_basis'),
+         maximum_turns=plan['maximum_turns'],remaining_turns=plan['remaining_turns'],
+         commanded_radians=plan['commanded_radians'],commanded_limit_radians=plan['maximum_turns']*abs(plan['angular_z']),
+@@ -2573,7 +2576,10 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
+                 robot+stage+failure for robot in IDS
+                 for stage in ('.identity.status_observation.','.final_status.')
+                 for failure in ('source_sample_expired','native_not_advancing'))))
+-        if search_plan is not None:
++        completion = getattr(context, '_cooperative_completion', None)
++        stopped_failure = bool(not completed and supervised_proximity_scope(run, mission)
++            and completion is not None and completion.stopped_heartbeat_failure() is not None)
++        if search_plan is not None and not stopped_failure:
+             certificate=stop.get('stop_certificate')or{}
+             keys=('controller_session','bridge_epoch','generation','sequence','last_operation','last_request_issued_ns')
+             if (not(completed or reacquire or native_reacquire) or certificate.get('last_operation')!=3
+@@ -2608,6 +2614,8 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
+         if native_reacquire:
+             actions-=1
+             run.angular_result['continuation']='REACQUIRE_FRESH_NATIVE'
++        if stopped_failure:
++            run.angular_result['continuation']='STOP_GATED_NATIVE_FAILURE_RECOVERY'
+         operator_fenced=bool(isinstance(raw,dict) and raw.get('error')=='operator_arrival_dispatch_fenced'
+             and raw.get('forwarded')is False and raw.get('transport_attempted')is False
+             and raw.get('delivery_uncertain')is False and stop.get('ok')is True)
+@@ -2621,6 +2629,24 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
+         if cycle is not None:
+             cycle['previous_action_publish_s'] = time.monotonic() - last_received
+         checkpoint(run)
++        if stopped_failure:
++            run.recover(run.follower, 'bounded_action_native_failure', deadline=deadline, source_floor=frame_floor)
++            stationary_stop = context._marvin_cooperative_final_stop()
++            if stationary_stop.get('ok') is not True:
++                return False
++            if search_plan is not None:
++                certificate = stationary_stop['stop_certificate']
++                keys = ('controller_session','bridge_epoch','generation','sequence','last_operation','last_request_issued_ns')
++                search_plan['stationary_commands'][run.follower] = {k:certificate[k] for k in keys}
++                if camera_search:
++                    # An uncertain turn still consumes an attempt. It earns
++                    # neither completed coverage nor a replacement action.
++                    search_plan['remaining_turns'] -= 1
++                    search_plan['uncertain_turns'] = search_plan.get('uncertain_turns', 0) + 1
++            run.angular_result['recovery_stop'] = copy.deepcopy(stationary_stop)
++            run.fleet.publish(run)
++            last = None; last_frame = None; arrivals.clear()
++            return True  # Observation continuation, not successful action credit.
+         if native_reacquire:
+             raise _FollowerObservationPause(guard_diagnostics['failed_predicate'])
+         return completed or reacquire
+diff --git a/marvin_robot_context.py b/marvin_robot_context.py
+index 370f78f..76bfdc6 100644
+--- a/marvin_robot_context.py
++++ b/marvin_robot_context.py
+@@ -31,6 +31,7 @@ class _CooperativeCompletion:
+         self.inflight = False
+         self.retired = False
+         self.response = None
++        self.recovery_stop = None
+         self.operator_arrival_pending = False
+         self.operator_arrival_receipt = None
+         self.last_verified_stop = None
+@@ -169,6 +170,7 @@ class _CooperativeCompletion:
+                 if not no_transport:
+                     self.transported=True
+                     self.response = copy.deepcopy(response)
++                    self.recovery_stop = None
+                 self.inflight = False
+                 self.condition.notify_all()
+ 
+@@ -360,6 +362,16 @@ class _CooperativeCompletion:
+             with self.condition:
+                 self.stop_inflight=False;self.condition.notify_all()
+ 
++    def stopped_heartbeat_failure(self):
++        from robot_bridge.http_response import stopped_heartbeat_failure
++        with self.condition:
++            if self.retired or self.inflight or self.stop_inflight:
++                return None
++            certificate = stopped_heartbeat_failure(self.response)
++            if certificate is None or any(certificate.get(k) != v for k, v in (self.binding or {}).items()):
++                return None
++            return certificate
++
+     def _bounded_stop_proof(self, *, retire=False):
+         response = bridge = None
+         verification = {}
+@@ -399,7 +411,15 @@ class _CooperativeCompletion:
+                     timeout=self.context.robot_client.timeout):
+                 return failed('cooperative_bounded_request_not_drained')
+             response = copy.deepcopy(self.response)
+-        if (not isinstance(response, dict) or response.get('ok') is not True
++            recovery = copy.deepcopy(getattr(self, 'recovery_stop', None))
++        if recovery is not None:
++            from robot_bridge.http_response import stationary_recovery_response
++            if not stationary_recovery_response(recovery, robot=self.context.robot_id, evidence_seconds=0.):
++                return failed('cooperative_stationary_recovery_STOP_invalid')
++            # The failed movement stays unchanged in self.response. Only the
++            # separate real operation-3 recovery receipt can supply STOP here.
++            response = recovery
++        elif (not isinstance(response, dict) or response.get('ok') is not True
+                 or response.get('evidence_valid') is not True
+                 or response.get('delivery_uncertain') is not False
+                 or response.get('controller_gait_zero') is not True
+@@ -410,13 +430,16 @@ class _CooperativeCompletion:
+         except (ValueError, TypeError):
+             return failed('cooperative_native_stop_certificate_invalid')
+         if (certificate['last_operation'] != 3
+-                or type(response.get('deadline_ns')) is not int
+-                or certificate['last_request_issued_ns'] < response['deadline_ns']
+                 or certificate['generation'] != certificate['last_request_generation']
+-                or certificate['sequence'] != certificate['last_request_sequence']
++                or certificate['sequence'] != certificate['last_request_sequence']):
++            return failed('cooperative_native_stop_identity_mismatch')
++        if recovery is None and (type(response.get('deadline_ns')) is not int
++                or certificate['last_request_issued_ns'] < response['deadline_ns']
+                 or any(certificate[key] != response.get(key)
+                     for key in ('controller_session', 'bridge_epoch', 'generation'))):
+             return failed('cooperative_native_stop_identity_mismatch')
++        if recovery is not None and any(certificate.get(key) != value for key, value in (self.binding or {}).items()):
++            return failed('cooperative_native_stop_identity_mismatch')
+         bridge = self.context._marvin_bridge_ready_and_stopped()
+         from cooperative_find_marvin import transient_observation_failure
+         if transient_observation_failure(bridge):
+@@ -450,10 +473,12 @@ class _CooperativeCompletion:
+         # Retain the actual acknowledged bounded response. No fabricated native
+         # STOP result, new packet or claim of physical stopping is introduced.
+         proof = dict(ok=True, robot_id=self.context.robot_id, native_operation='STOP',
+-            action='verified_bounded_completion_stop', stop_result=response,
++            action='verified_stationary_recovery_stop' if recovery is not None else 'verified_bounded_completion_stop', stop_result=response,
+             stop_certificate=certificate, bridge_after_stop=bridge,
+             child_mission_id=self.mission.mission_id,
+             parent_mission_id=self.mission.parent_mission_id)
++        if recovery is not None:
++            proof['certificate_kind'] = 'stationary_recovery_stop_v1'
+         self._retain_nonmotion_stop(proof, nonmotion_received)
+         return proof
+ 
+diff --git a/platform/jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/bridge/app.py b/platform/jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/bridge/app.py
+index d89dd77..eba5b0f 100644
+--- a/platform/jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/bridge/app.py
++++ b/platform/jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/bridge/app.py
+@@ -1665,7 +1665,13 @@ def recover_stationary_failure():
+         live=manager._status()
+         if not live or live.get('controller_session')!=native.get('controller_session'):return False
+         with _JACKIE_TRIAL.lock:
+-            if not _JACKIE_TRIAL.resident or _JACKIE_TRIAL.owner is not None or not motion_admission_disabled():return False
++            scope = getattr(permit, 'cooperative_scope', None)
++            if scope is not None:
++                owner = _JACKIE_TRIAL.owner
++                if (not _JACKIE_TRIAL.resident or not _JACKIE_TRIAL.owner_current(manager)
++                        or owner is None or owner['mission_id'] != scope.get('parent_mission_id')
++                        or owner['attempt_id'] != scope.get('attempt_id')):return False
++            elif not _JACKIE_TRIAL.resident or _JACKIE_TRIAL.owner is not None or not motion_admission_disabled():return False
+         with motion_lock:
+             return bool(local_motion_active is False and motion_state.get('streaming')is False
+                 and all(motion_state.get(k)==0 for k in ('linear_x','linear_y','angular_z')))
+diff --git a/platform/jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/bridge/stationary_recovery.py b/platform/jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/bridge/stationary_recovery.py
+index 94df18e..7d57bdc 100644
+--- a/platform/jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/bridge/stationary_recovery.py
++++ b/platform/jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/bridge/stationary_recovery.py
+@@ -1,4 +1,4 @@
+-"""Bounded read-only Runtime idle permission for zero-only Bridge recovery."""
++"""Bounded read-only Runtime permission for existing zero-only Bridge recovery."""
+ import ipaddress
+ import json
+ import os
+@@ -33,11 +33,18 @@ def idle_permit(robot, session, epoch, *, clock=time.monotonic):
+                 return lambda:False
+             body=json.loads(raw)
+         if not isinstance(body,dict):return lambda:False
++        cooperative = body.get('cooperative_stop_recovery')
++        paused = (body.get('runtime_idle')is False and isinstance(cooperative,dict)
++            and all(isinstance(cooperative.get(k),str)and cooperative[k]
++                for k in ('parent_mission_id','child_mission_id','attempt_id')))
+         accepted=(body.get('ok')is True and body.get('service')=='mini_pupper_cognitive_runtime'
+             and body.get('scope')==scope and body.get('motion_authority_created')is False
+-            and body.get('mission_authority_created')is False and body.get('runtime_idle')is True)
++            and body.get('mission_authority_created')is False
++            and (body.get('runtime_idle')is True or paused))
+         # Entire outbound/return transport AND residence count. No comparison
+         # between robot and Runtime monotonic clock epochs.
+-        return lambda:bool(accepted and 0<=clock()-started<.25)
++        def current():return bool(accepted and 0<=clock()-started<.25)
++        current.cooperative_scope = body.get('cooperative_stop_recovery') if accepted else None
++        return current
+     except (OSError,ValueError,TypeError):
+         return lambda:False
+diff --git a/platform/mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/stationary_recovery.py b/platform/mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/stationary_recovery.py
+index 94df18e..7d57bdc 100644
+--- a/platform/mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/stationary_recovery.py
++++ b/platform/mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/stationary_recovery.py
+@@ -1,4 +1,4 @@
+-"""Bounded read-only Runtime idle permission for zero-only Bridge recovery."""
++"""Bounded read-only Runtime permission for existing zero-only Bridge recovery."""
+ import ipaddress
+ import json
+ import os
+@@ -33,11 +33,18 @@ def idle_permit(robot, session, epoch, *, clock=time.monotonic):
+                 return lambda:False
+             body=json.loads(raw)
+         if not isinstance(body,dict):return lambda:False
++        cooperative = body.get('cooperative_stop_recovery')
++        paused = (body.get('runtime_idle')is False and isinstance(cooperative,dict)
++            and all(isinstance(cooperative.get(k),str)and cooperative[k]
++                for k in ('parent_mission_id','child_mission_id','attempt_id')))
+         accepted=(body.get('ok')is True and body.get('service')=='mini_pupper_cognitive_runtime'
+             and body.get('scope')==scope and body.get('motion_authority_created')is False
+-            and body.get('mission_authority_created')is False and body.get('runtime_idle')is True)
++            and body.get('mission_authority_created')is False
++            and (body.get('runtime_idle')is True or paused))
+         # Entire outbound/return transport AND residence count. No comparison
+         # between robot and Runtime monotonic clock epochs.
+-        return lambda:bool(accepted and 0<=clock()-started<.25)
++        def current():return bool(accepted and 0<=clock()-started<.25)
++        current.cooperative_scope = body.get('cooperative_stop_recovery') if accepted else None
++        return current
+     except (OSError,ValueError,TypeError):
+         return lambda:False
+diff --git a/robot_bridge/http_response.py b/robot_bridge/http_response.py
+index 329df9e..4d96815 100644
+--- a/robot_bridge/http_response.py
++++ b/robot_bridge/http_response.py
+@@ -442,6 +442,31 @@ def initial_child_stop_response(status, body, expected):
+     return dict(body,evidence_valid=True,http_status=status)
+ 
+ 
++def stopped_heartbeat_failure(body):
++    """A failed action's genuine STOP only; never completion or retry credit."""
++    try:
++        raw = body.get('transport_result', body)
++        if (raw.get('ok') is not False or raw.get('state') not in ('uncertain', 'interrupted')
++                or raw.get('evidence_valid') is not True or raw.get('transport_attempted') is not True
++                or raw.get('completed_progress_credit') is not False
++                or raw.get('reason') not in ('invalid_command_or_deadline', 'controller_ack_timeout')
++                or raw.get('controller_gait_zero') is not True or raw.get('stop_reason') != 'scoped_gait_zero'):
++            return None
++        c = _controller_fields(raw['stop_certificate'], stopped=True)
++        start, end, generation = (raw[k] for k in ('start_ns', 'deadline_ns', 'generation'))
++        if (type(start) is not int or type(end) is not int or not 0 <= start < end
++                or not 0 < end-start <= 2_000_000_000 or type(generation) is not int or generation <= 0
++                or c['last_operation'] != 3 or c['last_request_accepted'] is not True
++                or c['generation'] != generation or c['last_request_generation'] != generation
++                or c['sequence'] != c['last_request_sequence']
++                or c['last_request_issued_ns'] < start or c['evaluated_ns'] < c['last_request_issued_ns']
++                or any(c[k] != raw[k] for k in ('controller_session', 'bridge_epoch'))):
++            return None
++        return c
++    except (AttributeError, KeyError, TypeError, ValueError):
++        return None
++
++
+ def stationary_recovery_response(body, *, robot, evidence_seconds):
+     """Current operation-3 proof; evidence_seconds is post-receipt residence.
+ 
+diff --git a/runtime.py b/runtime.py
+index b85f7a8..e6edf95 100755
+--- a/runtime.py
++++ b/runtime.py
+@@ -8260,6 +8260,22 @@ class CognitiveRuntime:
+             return dict(ok=False,reason='recovery_scope_invalid')
+         with self._state_lock:
+             fleet=getattr(self,'_find_marvin_fleet',None)
++            run = getattr(fleet, 'job', None)
++            ticket = getattr(run, 'bounded_failure_recovery', None)
++            if ticket is not None and scope['robot_id'] == ticket['robot_id']:
++                completion = ticket['completion']
++                certificate = completion.stopped_heartbeat_failure()
++                if (certificate == ticket['certificate'] and run.pause_requested is not None
++                        and run.follower == scope['robot_id'] and run.current(scope['robot_id'], 'join')
++                        and run.children.get((scope['robot_id'], 'join')) is completion.mission
++                        and fleet.cooperative_authorization_current(run.parent) and run.ownership_confirmed()
++                        and all(scope[k] == certificate[k] for k in ('controller_session', 'bridge_epoch'))):
++                    return dict(ok=True, service='mini_pupper_cognitive_runtime', scope=scope,
++                        runtime_idle=False, motion_authority_created=False, mission_authority_created=False,
++                        cooperative_stop_recovery=dict(parent_mission_id=run.parent.mission_id,
++                            child_mission_id=completion.mission.mission_id,
++                            attempt_id=fleet.commissioning.attempt['attempt_id']),
++                        reason='paused_cooperative_stopped_action')
+             idle=(self.running and self.mission_manager.get_active_mission()is None
+                 and not self.mission_manager.get_queue() and self._behavior_execution_generation is None
+                 and self.world_model.robot_state.get('runtime_state')=='IDLE'
+diff --git a/stationary_nonmotion.py b/stationary_nonmotion.py
+index 8043b46..172ae1a 100644
+--- a/stationary_nonmotion.py
++++ b/stationary_nonmotion.py
+@@ -127,6 +127,10 @@ def _record(proof, verification):
+         _require(proof.get('action')=='guided_episode_scoped_STOP','nonmotion.guided_stop_kind')
+         checked=guided_stop_response(200,raw,dict(episode_id=proof.get('episode_id'),
+             parent_mission_id=parent,child_mission_id=child))
++    elif proof.get('certificate_kind') == 'stationary_recovery_stop_v1':
++        from robot_bridge.http_response import stationary_recovery_response
++        _require(proof.get('action') == 'verified_stationary_recovery_stop', 'nonmotion.recovery_stop_kind')
++        checked = dict(ok=stationary_recovery_response(raw, robot=robot, evidence_seconds=0.), evidence_valid=True)
+     else:
+         _require(proof.get('action') == 'verified_bounded_completion_stop', 'nonmotion.stop_kind')
+         checked = completed_response(200, raw, {k: raw.get(k) for k in ('linear_x', 'linear_y', 'angular_z', 'duration')})

@@ -1,0 +1,35 @@
+{
+  "operator_ready": true,
+  "camera_angle_unchanged": true,
+  "approved_physical_reference_m": 0.395,
+  "agreement_tolerance_fraction": 0.1,
+  "agreement_interval_m": [
+    0.3555,
+    0.4345
+  ],
+  "new_reference_replaces_previous_380mm": true,
+  "pairs": 12,
+  "source_pair_timing_pass": 12,
+  "conservative_pair_ready_camera_and_scan_age_pass": 12,
+  "native_ID0_decodes": 12,
+  "same_image_qualified_body_and_ID0": 10,
+  "unassociated_count_and_span_candidates": 8,
+  "scans_with_count_and_span_candidates": 7,
+  "candidate_median_range_m": [
+    0.382999986410141,
+    0.40400001406669617
+  ],
+  "candidate_range_difference_percent": [
+    -3.0379781240149435,
+    2.2784845738471264
+  ],
+  "candidate_median_of_run_medians_m": 0.3985000029206276,
+  "camera_associated_reflector_range_verified": false,
+  "full_adjusted_camera_lidar_transform_validated": false,
+  "native_STOP_state_verified_before_capture": true,
+  "new_mission_scope_or_completion_created": false,
+  "meets_complete_multisensor_arrival_requirements": false,
+  "arrival_policy_deployed": false,
+  "deployable_arrival_threshold_m": null,
+  "remaining_blocker": "Camera-associated reflector proof unavailable: reflector not visibly established in current cropped-right view, adjusted full registration unvalidated, Mayday policy remainsNone."
+}

@@ -27,6 +27,7 @@ MAX_AGE = MAX_SOURCE_AGE_SECONDS
 # Existing inter-observation continuity, independent of camera source age.
 MAX_OBSERVATION_INTERVAL_SECONDS = .5
 JACKIE_COOPERATIVE_TURN_SPEED_RADPS = .40
+MAYDAY_COOPERATIVE_FOLLOWER_SEARCH_SPEED_RADPS = .40
 SUPERVISED_COOPERATIVE_FOLLOWER_MOVEMENT_ALLOWANCE = 64
 FOLLOWER_VISUAL_SEARCH_MAX_TURNS = 25  # Existing step budget, independent of speed.
 STATIONARY_CAMERA_REACQUISITION_READS = 3  # Additional GETs per stale acquisition.
@@ -165,6 +166,75 @@ class LeaderCamera:
         return value
 
 
+class FollowerDestinationTag:
+    """ID0 image guidance in the shared follower; never leader identity/range.
+
+    Reuses the native decoder, its two advancing decode observations, the
+    follower's existing image-centering band and stationary observation loop.
+    No metric bearing, free corridor or arrival is inferred from a tag image.
+    """
+    def __init__(self, robot, detector):
+        self.robot, self.detector = robot, detector
+        self.clear()
+
+    def clear(self):
+        self.support = []
+        self.last = None
+
+    def observe(self, frame, body):
+        now = time.monotonic()
+        self.last = None
+        if not frame_current(frame, self.robot, now):
+            self.clear()
+            return dict(qualified=False, reason='destination_camera_not_current')
+        tag = self.detector.detect(frame['frame'])
+        now = time.monotonic()
+        # Decode is local CPU work. Neither receipt nor source clock is renewed.
+        if not frame_current(frame, self.robot, now):
+            self.clear()
+            return dict(qualified=False, reason='destination_camera_expired_during_decode', tag=tag)
+        if (tag.get('valid') is not True or tag.get('family') != '36h11'
+                or type(tag.get('marker_id')) is not int or tag['marker_id'] != 0
+                or tag.get('decode_completed') is not True
+                or tag.get('reason') != 'apriltag_id0_decoded'
+                or tag.get('source_frame_stamp_ns') != frame['source_frame_stamp_ns']
+                or tag.get('received_monotonic_seconds') != frame['received_monotonic_seconds']
+                or (tag.get('image_width'), tag.get('image_height')) != (frame['frame'].width, frame['frame'].height)
+                or not finite(tag.get('center_x')) or not finite(tag.get('center_y'))):
+            self.clear()
+            return dict(qualified=False, reason=tag.get('reason', 'destination_decode_invalid'), tag=tag)
+        prior = self.support[-1] if self.support else None
+        if prior is not None:
+            same = all(frame.get(k) == prior['frame'].get(k) for k in
+                ('robot_id', 'source_session', 'publisher_gid'))
+            advancing = frame['source_frame_stamp_ns'] > prior['frame']['source_frame_stamp_ns']
+            gap = frame['received_monotonic_seconds'] - prior['frame']['received_monotonic_seconds']
+            if not same or not advancing or not 0 < gap < MAX_OBSERVATION_INTERVAL_SECONDS:
+                self.clear()
+        self.support = (self.support + [dict(frame=frame, tag=tag)])[-2:]
+        error = tag['center_x'] - frame['frame'].width / 2
+        decision = 'TURN_LEFT' if error < -.1 * frame['frame'].width else 'TURN_RIGHT' if error > .1 * frame['frame'].width else 'ALIGNED'
+        qualified = len(self.support) == 2 and all(frame_current(v['frame'],self.robot,now)for v in self.support)
+        body_decision = body.get('decision') if body.get('acquired') else None
+        result = dict(qualified=qualified, reason='destination_tag_qualified' if qualified else 'destination_tag_acquiring',
+            tag=tag, decision=decision, horizontal_error_pixels=error,
+            bearing_basis='existing_native_image_centering', metric_bearing_valid=False,
+            source_frame_stamp_ns=frame['source_frame_stamp_ns'],
+            support_source_stamps=[v['frame']['source_frame_stamp_ns'] for v in self.support],
+            body_decision=body_decision,
+            image_alignment_agreement=(body_decision == decision) if body_decision else None,
+            leader_destination_association_verified=False, forward_authorized=False,
+            range_association_available=isinstance(body.get('camera_lidar'), dict))
+        self.last = result
+        return result
+
+    def current(self, frame, *, now=None):
+        now = time.monotonic() if now is None else now
+        return bool(self.last and self.last.get('qualified') is True and len(self.support) == 2
+            and self.support[-1]['frame'] is frame
+            and all(frame_current(v['frame'], self.robot, now) for v in self.support))
+
+
 class LeaderAppearance:
     """Local recorded-view geometry AND yellow body features, never colour alone.
 
@@ -200,6 +270,7 @@ class LeaderAppearance:
         self.orb = cv2.ORB_create(nfeatures=1000,edgeThreshold=5,fastThreshold=7)
 
     def detect(self, frame):
+        self.diagnostic=dict(profiles=[],reason=None)
         cv,np = self.cv,self.np
         image = cv.imdecode(np.frombuffer(frame.data,dtype=np.uint8),cv.IMREAD_COLOR)
         if image is None or image.shape[:2] != (frame.height,frame.width):
@@ -208,6 +279,7 @@ class LeaderAppearance:
         yellow = cv.inRange(hsv,np.array([18,65,15]),np.array([48,255,255]))
         points,desc = self.orb.detectAndCompute(cv.cvtColor(image,cv.COLOR_BGR2GRAY),None)
         if desc is None or cv.countNonZero(yellow) < 40:
+            self.diagnostic['reason']='descriptor_or_yellow_support_unavailable'
             return []
         detections=[]
         for p in self.profiles:
@@ -215,19 +287,26 @@ class LeaderAppearance:
             refdesc=np.array(p['descriptors'],np.uint8)
             pairs=cv.BFMatcher(cv.NORM_HAMMING).knnMatch(desc,refdesc,k=2)
             matches=[a for a,b in pairs if a.distance < .72*b.distance]
+            diagnostic=dict(reference_sha256=p['reference_sha256'],ratio_matches=len(matches),attempts=[])
+            self.diagnostic['profiles'].append(diagnostic)
             for _ in range(3):  # Bounded multiple-instance rejection, not first-box wins.
+                attempt=dict(remaining_matches=len(matches));diagnostic['attempts'].append(attempt)
                 if len(matches)<12:
+                    attempt['rejection']='fewer_than_12_ratio_matches'
                     break
                 source=np.array([reference[m.trainIdx] for m in matches],np.float32)
                 dest=np.array([points[m.queryIdx].pt for m in matches],np.float32)
                 transform,mask=cv.findHomography(source,dest,cv.RANSAC,3.0,maxIters=500,confidence=.99)
                 if transform is None or mask is None:
+                    attempt['rejection']='homography_unavailable'
                     break
                 selected=[i for i,m in enumerate(mask.ravel()) if m]
                 inliers=[matches[i] for i in selected]
                 selected_set=set(selected)
                 matches=[m for i,m in enumerate(matches) if i not in selected_set]
+                attempt['inliers']=len(inliers)
                 if len(inliers)<12:
+                    attempt['rejection']='fewer_than_12_homography_inliers'
                     break
                 ref=source[selected];scene=dest[selected]
                 yellow_inliers=sum(bool(p['yellow_features'][m.trainIdx]) and
@@ -236,15 +315,20 @@ class LeaderAppearance:
                 span=np.ptp(ref,axis=0)/np.array([p['width'],p['height']])
                 corners=np.array([[0,0],[p['width'],0],[p['width'],p['height']],[0,p['height']]],np.float32).reshape(-1,1,2)
                 polygon=cv.perspectiveTransform(corners,transform).reshape(-1,2)
+                attempt.update(yellow_inliers=int(yellow_inliers),body_inliers=int(body_inliers),
+                    spatial_span=[float(v)for v in span],polygon=polygon.tolist())
                 if (not np.isfinite(polygon).all() or not cv.isContourConvex(polygon.astype(np.float32))
                         or yellow_inliers<3 or body_inliers<6 or min(span)<.35
                         or not (np.min(polygon[:,0])>=0 and np.max(polygon[:,0])<=frame.width
                                 and np.min(polygon[:,1])>=0 and np.max(polygon[:,1])<=frame.height)):
+                    attempt['rejection']='body_feature_or_polygon_geometry_rejected'
                     continue
                 x1,y1=np.min(polygon,axis=0);x2,y2=np.max(polygon,axis=0)
                 ratio=(x2-x1)/(y2-y1)
                 if not .45<ratio<3 or (x2-x1)*(y2-y1)<400:
+                    attempt['rejection']='body_aspect_or_area_rejected'
                     continue
+                attempt['rejection']=None
                 candidate=dict(bbox=dict(x1=float(x1),y1=float(y1),x2=float(x2),y2=float(y2)),
                     appearance='yellow_minipupper_recorded_view',leader_id=self.leader,
                     quality=dict(inliers=len(inliers),yellow_inliers=int(yellow_inliers),body_inliers=int(body_inliers),
@@ -265,7 +349,7 @@ class LeaderAppearance:
         return detections
 
 
-def mayday_navigation_identity(value, visual, detector, *, clock=time.monotonic, require_acquired=True):
+def mayday_navigation_identity(value, visual, detector, *, clock=time.monotonic, require_acquired=True, diagnostics=None):
     """Corroborate an ROI-truncated navigation candidate with existing identity.
 
     Colour persistence supplies tracking, not object identity. Reuse the
@@ -273,31 +357,40 @@ def mayday_navigation_identity(value, visual, detector, *, clock=time.monotonic,
     this very JPEG. This is not part of the independent endpoint predicate. Candidate-only
     disambiguation may omit acquisition; it grants no lock or motion authority.
     """
-    if (not isinstance(value,dict) or not frame_current(value,'jackie',clock())
-            or (require_acquired and visual.get('acquired')is not True) or visual.get('leader_id')!='mayday'
+    def refused(reason):
+        if diagnostics is not None:diagnostics['rejection']=reason
+        return None
+    leader=getattr(detector,'leader',None)
+    follower=next((robot for robot in IDS if robot!=leader),None)
+    if (leader not in IDS or not isinstance(value,dict) or not frame_current(value,follower,clock())
+            or (require_acquired and visual.get('acquired')is not True) or visual.get('leader_id')!=leader
             or any(visual.get(k)!=value.get(k)for k in
-                ('source_frame_stamp_ns','source_session','publisher_gid'))):return None
+                ('source_frame_stamp_ns','source_session','publisher_gid'))):return refused('source_scope_freshness_or_identity_invalid')
     try:
         bodies=detector.detect(value['frame'])
-        if len(bodies)!=1:return None
+        if diagnostics is not None:
+            diagnostics.update(body_candidates=bodies[:16],body_candidate_count=len(bodies),
+                detector=getattr(detector,'diagnostic',None))
+        if len(bodies)!=1:return refused('body_candidate_missing'if not bodies else'body_candidates_ambiguous')
         body=bodies[0];box=body['bbox'];center=visual['centroid']
-        if (body.get('leader_id')!='mayday' or body.get('role_identity_confirmed')is not True
+        if (body.get('leader_id')!=leader or body.get('role_identity_confirmed')is not True
                 or not all(finite(box[k])for k in ('x1','y1','x2','y2'))
                 or not all(finite(center[k])for k in ('x','y'))
                 or not box['x1']<=center['x']<box['x2']
                 or not box['y1']<=center['y']<box['y2']
-                or not frame_current(value,'jackie',clock())):return None
-    except Exception:return None
-    return dict(leader_id='mayday',identity_basis='existing_recorded_body_geometry',
+                or not frame_current(value,follower,clock())):return refused('body_identity_geometry_centroid_or_freshness_rejected')
+    except Exception as exc:return refused('body_detector_exception:'+type(exc).__name__)
+    if diagnostics is not None:diagnostics['rejection']=None
+    return dict(leader_id=leader,identity_basis='existing_recorded_body_geometry',
         source_frame_stamp_ns=value['source_frame_stamp_ns'],source_session=value['source_session'],
         publisher_gid=value['publisher_gid'],source_image_sha256=hashlib.sha256(value['frame'].data).hexdigest(),
         body_bbox=copy.deepcopy(box),quality=copy.deepcopy(body['quality']))
 
 
 def mayday_navigation_identity_current(value, proof, *, now=None):
-    return bool(isinstance(value,dict) and isinstance(proof,dict) and proof.get('leader_id')=='mayday'
+    return bool(isinstance(value,dict) and isinstance(proof,dict) and proof.get('leader_id')in IDS
         and proof.get('identity_basis')=='existing_recorded_body_geometry'
-        and frame_current(value,'jackie',time.monotonic()if now is None else now)
+        and frame_current(value,next(robot for robot in IDS if robot!=proof['leader_id']),time.monotonic()if now is None else now)
         and all(proof.get(k)==value.get(k)for k in
             ('source_frame_stamp_ns','source_session','publisher_gid'))
         and proof.get('source_image_sha256')==hashlib.sha256(value['frame'].data).hexdigest())
@@ -377,7 +470,9 @@ class LeaderTrack:
 
 
 class JackieLowerHalfYellow:
-    """Nearby lower-half yellow regions are Mayday under the demo policy.
+    """Shared supervised follower detector; legacy class/policy names retained.
+
+    Nearby lower-half yellow regions identify the other robot in the scoped demo.
 
     Only lower native pixels are segmented or retained as support. Closing
     connects two-pixel panel gaps. Nearby qualifying panels form one target;
@@ -391,16 +486,17 @@ class JackieLowerHalfYellow:
     MERGE_GAP_FRACTION=.05  # Image-space proximity:24px at640x480, no metric range.
     POLICY='jackie_cooperative_lower_half_yellow'
 
-    def __init__(self, *, profile_path=PROFILE):
+    def __init__(self, *, profile_path=PROFILE, leader='mayday'):
+        if leader not in IDS:raise ValueError('unknown_visual_leader')
         import cv2
         import numpy as np
-        self.cv,self.np=cv2,np
+        self.cv,self.np,self.leader=cv2,np,leader
         self.reference_scale=None;self.reference_sha=None
         # Reuse the original proximity view, measuring its eligible yellow
         # extent rather than applying a whole-body box to a yellow-only patch.
         try:
             p=next(p for p in json.loads(Path(profile_path).read_text())['profiles']
-                if p['leader_id']=='mayday'and 'proximity_reference_sha256'not in p)
+                if p['leader_id']==self.leader and 'proximity_reference_sha256'not in p)
             data=Path(p['source_path']).read_bytes()
             if hashlib.sha256(data).hexdigest()==p['reference_sha256']:
                 image=cv2.imdecode(np.frombuffer(data,np.uint8),cv2.IMREAD_COLOR)
@@ -482,15 +578,15 @@ class JackieLowerHalfYellow:
         for row in rows:
             members=np.unique(labels[mid:][(self.labels==row['component'])&(self.mask>0)])
             row['roi_truncated']=any(label and stats[label,cv.CC_STAT_TOP]<mid for label in members)
-        return [dict(row,leader_id='mayday',appearance='persistent_lower_half_yellow',
+        return [dict(row,leader_id=self.leader,appearance='persistent_lower_half_yellow',
             quality=dict(source=self.POLICY,reference_sha256=self.reference_sha,
                 reference_scale_fractions=self.reference_scale,descriptor_required=False),
             individual_identity_authenticated=False)for row in rows]
 
 
 class JackieLowerHalfYellowTrack(LeaderTrack):
-    def __init__(self, *, detector=None, clock=time.monotonic, navigation_identity_detector=None):
-        super().__init__('jackie','mayday',detector=detector or JackieLowerHalfYellow(),clock=clock)
+    def __init__(self, *, detector=None, clock=time.monotonic, navigation_identity_detector=None, follower='jackie', leader='mayday'):
+        super().__init__(follower,leader,detector=detector or JackieLowerHalfYellow(leader=leader),clock=clock)
         self.navigation_identity_detector=navigation_identity_detector
         self.support=None;self.area=None
         self.aligned_observations = []
@@ -504,14 +600,17 @@ class JackieLowerHalfYellowTrack(LeaderTrack):
 
     def observe(self, value, *, max_age_seconds=MAX_AGE):
         had_lock=bool(self.last and self.last[1].get('acquired'))
-        def lost(reason):return dict(self.clear(reason),loss_requires_stop=had_lock)
+        self.diagnostic=dict(candidates=[],corroboration=[],rejection=None)
+        def lost(reason):
+            self.diagnostic['rejection']=reason
+            return dict(self.clear(reason),loss_requires_stop=had_lock)
         now=self.clock()
-        if not frame_current(value,'jackie',now,max_age_seconds=max_age_seconds):return lost('CAMERA_STALE_OR_IDENTITY_INVALID')
+        if not frame_current(value,self.follower,now,max_age_seconds=max_age_seconds):return lost('CAMERA_STALE_OR_IDENTITY_INVALID')
         identity=(value['source_session'],value['publisher_gid']);stamp=value['source_frame_stamp_ns']
         if self.identity is not None and identity!=self.identity or self.last_stamp is not None and stamp<=self.last_stamp:
             return lost('CAMERA_REPEATED_OR_CHANGED')
         self.identity,self.last_stamp=identity,stamp
-        if self.last and not frame_current(self.last[0],'jackie',now):self.clear('CONTINUITY_EXPIRED')
+        if self.last and not frame_current(self.last[0],self.follower,now):self.clear('CONTINUITY_EXPIRED')
         interval_reset=None
         if self.last:
             interval=value['received_monotonic_seconds']-self.last[0]['received_monotonic_seconds']
@@ -523,6 +622,7 @@ class JackieLowerHalfYellowTrack(LeaderTrack):
                 interval_reset=interval
         try:rows=self.detector.detect(value['frame'])
         except Exception:return lost('CAMERA_DECODE_OR_DETECTION_FAILED')
+        self.diagnostic.update(candidate_count=len(rows),candidates=[dict(row)for row in rows[:16]])
         if (len(rows)>1 and self.navigation_identity_detector is not None
                 and sum(row.get('roi_truncated')is False for row in rows)==1):
             # The existing ROI-fragment refusal must also apply before an
@@ -530,13 +630,18 @@ class JackieLowerHalfYellowTrack(LeaderTrack):
             # AMBIGUOUS. Corroborated clipped bodies retain their ambiguity.
             # This selects candidates only; the unchanged three-frame lock
             # and alignment checks still supply all navigation authority.
-            rows=[row for row in rows if row.get('roi_truncated')is not True
-                or mayday_navigation_identity(value,dict(row,**{k:value[k]for k in
+            def corroborated(row):
+                if row.get('roi_truncated')is not True:return True
+                diagnostic=dict(candidate_bbox=row.get('bbox'))
+                self.diagnostic['corroboration'].append(diagnostic)
+                return mayday_navigation_identity(value,dict(row,**{k:value[k]for k in
                     ('source_frame_stamp_ns','source_session','publisher_gid')}),
-                    self.navigation_identity_detector,clock=self.clock,require_acquired=False) is not None]
-        if not frame_current(value,'jackie',self.clock(),max_age_seconds=max_age_seconds):return lost('CAMERA_EXPIRED_DURING_DETECTION')
+                    self.navigation_identity_detector,clock=self.clock,require_acquired=False,
+                    diagnostics=diagnostic) is not None
+            rows=[row for row in rows if corroborated(row)]
+        if not frame_current(value,self.follower,self.clock(),max_age_seconds=max_age_seconds):return lost('CAMERA_EXPIRED_DURING_DETECTION')
         if len(rows)!=1:return lost('AMBIGUOUS'if rows else'LOST')
-        if not frame_current(value,'jackie',self.clock()):
+        if not frame_current(value,self.follower,self.clock()):
             return dict(lost('ACQUIRING'),reason='strict_visual_refresh_required')
         row=rows[0];support=(self.detector.labels==row['component'])&(self.detector.mask>0)
         stable=False
@@ -548,7 +653,7 @@ class JackieLowerHalfYellowTrack(LeaderTrack):
         acquired=self.count>=3;error=row['centroid']['x']-value['frame'].width/2
         decision='TURN_LEFT'if error<-.1*value['frame'].width else'TURN_RIGHT'if error>.1*value['frame'].width else'ALIGNED'
         result=dict(row,state='TRACKING'if acquired else'ACQUIRING',acquired=acquired,
-            follower_id='jackie',role_identity_confirmed=acquired,identity_basis='operator_scoped_persistent_lower_half_yellow_target',
+            follower_id=self.follower,role_identity_confirmed=acquired,identity_basis='operator_scoped_persistent_lower_half_yellow_target',
             perception_policy=JackieLowerHalfYellow.POLICY,persistent_frames=self.count,
             visual_streak_source_stamp_ns=self.visual_streak_source_stamp_ns,
             horizontal_error_pixels=error,decision=decision,steering_permitted=False,
@@ -571,10 +676,12 @@ class JackieLowerHalfYellowTrack(LeaderTrack):
 
 
 def homing_leader_track(context, mission, run):
-    scoped=bool(context.robot_id==mission.robot_id==run.follower=='jackie'and run.leader=='mayday'
+    scoped=bool(context.robot_id==mission.robot_id==run.follower and {run.follower,run.leader}==set(IDS)
         and run.parent.robot_id=='both'and run.parent.mission_type=='FIND_MARVIN_FLEET'and run.parent.target=='marvin'
         and run.phase=='FOLLOWER_HOMING'and getattr(mission,'cooperative_target_kind',None)=='leader_homing'
-        and mission.parent_mission_id==run.parent.mission_id and run.children.get(('jackie','join'))is mission)
+        and mission.parent_mission_id==run.parent.mission_id and run.children.get((run.follower,'join'))is mission)
+    if scoped and run.follower=='mayday':
+        return JackieLowerHalfYellowTrack(follower=run.follower,leader=run.leader)
     return (JackieLowerHalfYellowTrack()if supervised_proximity_scope(run,mission)else JackieRearArrivalTrack())if scoped else LeaderTrack(run.follower,run.leader,detector=LeaderAppearance(run.leader))
 
 
@@ -771,24 +878,29 @@ def homing_profile(follower, leader, path=HOMING_PROFILE, *, primary_arrival=Fal
             or observer.get('clockwise_sign')!=1):
         raise ValueError('existing_microphone_binding_invalid')
     policy=value.get('visual_approach')or{}
-    required=dict(maximum_stationary_scale_spread=.20,forward_linear_x=.15,forward_seconds=.25)
+    required=dict(maximum_stationary_scale_spread=.20,forward_linear_x=.15,forward_seconds=FIND_MARVIN_FORWARD_MAX_SECONDS)
     if (follower,leader)!=('jackie','mayday'):required['stop_reference_scale_ratio']=.80
     if any(policy.get(k)!=v for k,v in required.items()):
         raise ValueError('homing_visual_policy_invalid')
     result=dict(value,observer=observer,follower_id=follower,leader_id=leader)
-    if follower=='jackie' and leader=='mayday':
-        result['visual_approach']=dict(policy,basis='operator_approved_visible_yellow_geometry',
-            forward_seconds=FIND_MARVIN_FORWARD_MAX_SECONDS)
+    result['visual_approach']=dict(policy,forward_seconds=FIND_MARVIN_FORWARD_MAX_SECONDS)
+    if primary_arrival:
+        # One navigation/terminal sequence for either authorized follower.
+        # Missing validated observer/target geometry is unavailable arrival,
+        # never a generic body-size substitute or an approach prerequisite.
+        result['primary_arrival']='CAMERA_CONFIRMED_LIDAR_PROXIMITY'
+        result['primary_arrival_evidence']=leader.upper()+'_REFLECTOR_AND_MARVIN_ID0'
+        result['visual_approach']['basis']='camera_identified_leader_guarded_following'
         result['visual_approach'].pop('stop_reference_scale_ratio',None)
-        if primary_arrival:
-            result['primary_arrival']='CAMERA_CONFIRMED_LIDAR_PROXIMITY'
-            result['primary_arrival_evidence']='MAYDAY_REFLECTOR_AND_MARVIN_ID0'
-            result['visual_approach']['basis']='camera_identified_leader_guarded_following'
-        else:
-            result['approved_stopping_view']=approved_stopping_view()
-            result['approved_rear_stopping_view']=approved_rear_stopping_view()
         from cooperative_camera_lidar import load_policy
-        camera_lidar=load_policy(primary_arrival=primary_arrival)
+        result['camera_lidar_arrival']=load_policy(primary_arrival=True,follower=follower,leader=leader)
+    elif follower=='jackie' and leader=='mayday':
+        result['visual_approach']['basis']='operator_approved_visible_yellow_geometry'
+        result['visual_approach'].pop('stop_reference_scale_ratio',None)
+        result['approved_stopping_view']=approved_stopping_view()
+        result['approved_rear_stopping_view']=approved_rear_stopping_view()
+        from cooperative_camera_lidar import load_policy
+        camera_lidar=load_policy()
         if camera_lidar is not None:result['camera_lidar_arrival']=camera_lidar
     return result
 
@@ -936,7 +1048,7 @@ def qualified_arrival_view(frames, profile, *, terminal_scope=None, now=None):
         from cooperative_camera_lidar import proximity_decision
         return 'camera_lidar'if proximity_decision(frames,profile['camera_lidar_arrival'],scope=terminal_scope,now=now)=='STOP_CAMERA_LIDAR'else None
     if len(frames)!=3:return None
-    if approved_view_decision(frames,profile)=='STOP_VISUAL_PROXIMITY':return 'side'
+    if profile.get('approved_stopping_view') and approved_view_decision(frames,profile)=='STOP_VISUAL_PROXIMITY':return 'side'
     if rear_view_decision(frames,profile)=='STOP_VISUAL_PROXIMITY':return 'rear'
     if profile.get('camera_lidar_arrival'):
         from cooperative_camera_lidar import decision,terminal_decision
@@ -989,7 +1101,17 @@ def approved_view_decision(frames, profile):
 
 def visual_scale_cue(visual, profile):
     """A recorded-view apparent-size cue, explicitly not metres or depth."""
-    box=visual.get('bbox')or{};quality=visual.get('quality')or{}
+    geometry=visual
+    if (visual.get('follower_id')=='mayday'
+            and visual.get('perception_policy')==JackieLowerHalfYellow.POLICY):
+        body=visual.get('arrival_body_geometry')or{}
+        if (body.get('leader_id')!=profile['leader_id']
+                or body.get('identity_basis')!='existing_recorded_body_geometry'
+                or not body.get('source_image_sha256')
+                or any(body.get(k)!=visual.get(k)for k in
+                    ('source_frame_stamp_ns','source_session','publisher_gid'))):return None
+        geometry=dict(bbox=body.get('body_bbox'),quality=body.get('quality'))
+    box=geometry.get('bbox')or{};quality=geometry.get('quality')or{}
     size=quality.get('reference_scale_fractions')
     width,height=visual.get('image_width'),visual.get('image_height')
     if (visual.get('leader_id')!=profile['leader_id']
@@ -1015,9 +1137,9 @@ def visual_approach_decision(frames, profile):
     if profile.get('primary_arrival'):
         from cooperative_camera_lidar import proximity_decision,proximity_identity_current
         if len(frames)!=3:return 'WAIT_FOR_VISUAL_CONSENSUS'
-        if not proximity_identity_current(frames):return 'INVALID_VISUAL_EVIDENCE'
+        if not proximity_identity_current(frames,follower=profile['follower_id'],leader=profile['leader_id']):return 'INVALID_VISUAL_EVIDENCE'
         proof=frames[-1].get('camera_lidar')or{}
-        if proximity_decision(frames,profile['camera_lidar_arrival'],scope=proof.get('scope'))=='STOP_CAMERA_LIDAR':return 'STOP_VISUAL_PROXIMITY'
+        if proximity_decision(frames,profile.get('camera_lidar_arrival'),scope=proof.get('scope'))=='STOP_CAMERA_LIDAR':return 'STOP_VISUAL_PROXIMITY'
         return 'APPROACH'if all(r.get('decision')=='ALIGNED'and abs(r.get('horizontal_error_pixels',float('inf')))<=64 for r in frames)else'INVALID_VISUAL_EVIDENCE'
     if len(frames)!=3:return 'WAIT_FOR_VISUAL_CONSENSUS'
     stamps=[v.get('source_frame_stamp_ns')for v in frames]
@@ -1060,6 +1182,49 @@ def visual_approach_decision(frames, profile):
     return 'LOCATED_STOP'  # Never advance through uncertain threshold evidence.
 
 
+def forward_approach_decision(frames, profile, *, shared_tracking=False, proximity_hold=False):
+    """Navigation geometry is not a proximity/arrival certificate.
+
+    Reuse Jackie's existing three-frame support predicate for either observer.
+    The legacy whole-body cue remains an independent conservative endpoint.
+    """
+    if not (shared_tracking and profile.get('follower_id')=='mayday'
+            and profile.get('leader_id')=='jackie' and not profile.get('primary_arrival')):
+        return visual_approach_decision(frames,profile)
+    if len(frames)!=3:return 'WAIT_FOR_VISUAL_CONSENSUS'
+    from cooperative_camera_lidar import proximity_identity_current
+    if not proximity_identity_current(frames,follower='mayday',leader='jackie'):
+        return 'INVALID_VISUAL_EVIDENCE'
+    try:
+        # These are the unchanged shared detector's eligible-pixel bounds,
+        # not new size/distance thresholds or a cached identity-only permit.
+        for row in frames:
+            w,h=row['image_width'],row['image_height'];box=row['bbox'];center=row['centroid'];area=row['area_pixels']
+            if (not all(type(n)is int and n>0 for n in (w,h,area))
+                    or row['roi_y_min']!=(h+1)//2
+                    or not all(finite(box.get(k))for k in ('x1','x2','y1','y2'))
+                    or not 0<=box['x1']<box['x2']<=w
+                    or not row['roi_y_min']<=box['y1']<box['y2']<=h
+                    or box['x2']-box['x1']<max(3,.02*w)or box['y2']-box['y1']<max(3,.02*h)
+                    or not JackieLowerHalfYellow.MIN_AREA_FRACTION*w*h<=area<=JackieLowerHalfYellow.MAX_AREA_FRACTION*w*h
+                    or area>(box['x2']-box['x1'])*(box['y2']-box['y1'])
+                    or row.get('area_fraction')!=area/(w*h)
+                    or not all(finite(center.get(k))for k in ('x','y'))
+                    or not box['x1']<=center['x']<box['x2']or not box['y1']<=center['y']<box['y2']
+                    or row.get('decision')!='ALIGNED'
+                    or row.get('horizontal_error_pixels')!=center['x']-w/2
+                    or abs(row['horizontal_error_pixels'])>.1*w):return 'INVALID_VISUAL_EVIDENCE'
+        arrival=visual_approach_decision(frames,profile)
+        if arrival=='STOP_VISUAL_PROXIMITY':return arrival
+        # An existing close cue is still a reason to hold. Collect the full
+        # original arrival window; yellow geometry alone cannot finish it.
+        cues=[visual_scale_cue(row,profile)for row in frames]
+        if (proximity_hold and arrival!='APPROACH')or any(cue is not None and cue['relative_scale']>=profile['visual_approach']['stop_reference_scale_ratio']for cue in cues):
+            return 'WAIT_FOR_VISUAL_CONSENSUS'
+        return 'APPROACH'
+    except (KeyError,TypeError,ValueError,OverflowError):return 'INVALID_VISUAL_EVIDENCE'
+
+
 def supervised_search_freshness_scope(context, mission, run):
     """Eligibility only, never motion authority; all existing guards still run."""
     return bool(run is not None and mission is not None
@@ -1073,8 +1238,8 @@ def supervised_search_freshness_scope(context, mission, run):
 
 
 def supervised_proximity_scope(run, child):
-    """One arrival policy for the existing supervised Jackie follower only."""
-    return bool(run.follower=='jackie'and run.leader=='mayday'
+    """Shared supervised follower sequence; geometry availability is independent."""
+    return bool({run.follower,run.leader}==set(IDS)
         and run.parent.robot_id=='both'and run.parent.mission_type=='FIND_MARVIN_FLEET'
         and run.parent.target=='marvin'and run.phase=='FOLLOWER_HOMING'
         and getattr(child,'cooperative_target_kind',None)=='leader_homing'
@@ -1086,7 +1251,7 @@ def supervised_proximity_scope(run, child):
 def homing_movement_limits(run, child):
     """Finite action policy only; every existing motion/STOP guard still applies."""
     parent=run.parent
-    if (run.follower=='jackie' and run.leader=='mayday'
+    if ({run.follower,run.leader}==set(IDS)
             and getattr(parent,'robot_id',None)=='both' and getattr(parent,'mission_type',None)=='FIND_MARVIN_FLEET'
             and getattr(parent,'target',None)=='marvin'
             and getattr(child,'cooperative_target_kind',None)=='leader_homing'
@@ -1102,15 +1267,16 @@ def homing_movement_limits(run, child):
 def homing_turn_speed(context, mission, run):
     """Command policy only; native identity/STOP/authority guards still apply."""
     return (JACKIE_COOPERATIVE_TURN_SPEED_RADPS
-        if context.robot_id=='jackie' and supervised_search_freshness_scope(context,mission,run)
-            and run.leader=='mayday' else .25)
+        if context.robot_id==run.follower and supervised_search_freshness_scope(context,mission,run)
+            else .25)
 
 
 def homing_search_turn_speed(context, mission, run):
-    """Search profile parity; fine visual alignment keeps its existing policy."""
-    if (context.robot_id=='jackie' and run.leader=='mayday'
+    """Role-scoped follower search; alignment and leader policy are unchanged."""
+    if (context.robot_id==run.follower
             and supervised_search_freshness_scope(context,mission,run)):
-        return context.behavior_manager.MARVIN_APRILTAG_SEARCH_TURN_SPEED
+        return (MAYDAY_COOPERATIVE_FOLLOWER_SEARCH_SPEED_RADPS if run.follower=='mayday'
+            else context.behavior_manager.MARVIN_APRILTAG_SEARCH_TURN_SPEED)
     return homing_turn_speed(context,mission,run)
 
 
@@ -1436,9 +1602,11 @@ def visual_search_current(run, mission, plan, snapshots, frame, *, now=None):
         maximum=FOLLOWER_VISUAL_SEARCH_MAX_TURNS
         speed=homing_search_turn_speed(context,mission,run)
         done=plan.get('completed_turns')
+        uncertain=plan.get('uncertain_turns',0)
         if (type(done)is not int or not 0<=done<maximum
+                or type(uncertain)is not int or not 0<=uncertain<maximum or done+uncertain>=maximum
                 or type(plan.get('remaining_turns'))is not int
-                or plan['remaining_turns']!=maximum-done or plan.get('maximum_turns')!=maximum
+                or plan['remaining_turns']!=maximum-done-uncertain or plan.get('maximum_turns')!=maximum
                 or plan.get('angular_z')not in(-speed,speed)or plan.get('return_sweep_turns',0)!=0
                 or plan.get('turn_direction')!=('LEFT'if plan['angular_z']>0 else'RIGHT')
                 or not finite(plan.get('commanded_radians'))
@@ -1462,7 +1630,7 @@ def guarded_approach_completed(result, run, child):
         from robot_bridge.http_response import _controller_fields
         stop=_controller_fields(proof.get('stop_certificate'),stopped=True)
         binding=run.native_bindings[run.follower]
-        seconds=FIND_MARVIN_FORWARD_MAX_SECONDS if (run.follower,run.leader)==('jackie','mayday') else .25
+        seconds=FIND_MARVIN_FORWARD_MAX_SECONDS
         return bool(type(count)is int and 0<count<=homing_movement_limits(run,child)[1]
             and proof.get('ok')is True and proof.get('native_operation')=='STOP'
             and proof.get('robot_id')==run.follower
@@ -1499,7 +1667,7 @@ def _retain_sensor_arrival(result, run, child, evaluated):
     if (not supervised_proximity_scope(run, child) or result.get('state') != 'LEADER_REACHED'
             or result.get('arrival_source') != 'CAMERA_CONFIRMED_LIDAR_PROXIMITY'
             or result.get('arrival_view') != 'camera_lidar'
-            or result.get('arrival_qualification')!='MAYDAY_REFLECTOR_AND_MARVIN_ID0'
+            or result.get('arrival_qualification')!=run.leader.upper()+'_REFLECTOR_AND_MARVIN_ID0'
             or result.get('sensor_verified')is not True
             or result.get('sensor_qualified_monotonic_seconds')!=evaluated
             or not run.current(run.leader) or not run.current(run.follower, 'join')
@@ -1550,7 +1718,7 @@ def homing_terminal_valid(result, run, child):
         fingerprint=hashlib.sha256(json.dumps(profile,sort_keys=True,allow_nan=False).encode()).hexdigest()
         if result.get('homing_policy_sha256')!=fingerprint:return False
         if not partial and profile.get('primary_arrival') and (
-                result.get('arrival_qualification')!='MAYDAY_REFLECTOR_AND_MARVIN_ID0'
+                result.get('arrival_qualification')!=run.leader.upper()+'_REFLECTOR_AND_MARVIN_ID0'
                 or result.get('sensor_verified')is not True
                 or not finite(result.get('sensor_qualified_monotonic_seconds'))):return False
         if partial:
@@ -1660,6 +1828,7 @@ def visual_search_progress(plan, coverage):
     if not plan or not plan.get('directional_visual_sweep'):return None
     measured=coverage.snapshot()if coverage is not None else{}
     return dict(turn_direction=plan['turn_direction'],completed_turns=plan['completed_turns'],
+        uncertain_turns=plan.get('uncertain_turns',0),
         initial_direction=plan.get('initial_direction'),search_direction_basis=plan.get('search_direction_basis'),
         maximum_turns=plan['maximum_turns'],remaining_turns=plan['remaining_turns'],
         commanded_radians=plan['commanded_radians'],commanded_limit_radians=plan['maximum_turns']*abs(plan['angular_z']),
@@ -1678,7 +1847,7 @@ def camera_reacquisition_stop_current(context, mission, run, proof, native):
         cert=_controller_fields(proof.get('stop_certificate'),stopped=True)
         keys=('controller_session','bridge_epoch','generation','sequence','last_operation',
             'last_request_generation','last_request_sequence','last_request_issued_ns')
-        return bool(context.robot_id==run.follower=='jackie' and run.leader=='mayday'
+        return bool(context.robot_id==run.follower and {run.follower,run.leader}==set(IDS)
             and supervised_search_freshness_scope(context,mission,run)
             and proof.get('ok')is True and proof.get('native_operation')=='STOP'
             and proof.get('robot_id')==run.follower and proof.get('child_mission_id')==mission.mission_id
@@ -1701,6 +1870,9 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
     from collections import deque
     from cooperative_arrival_evidence import retain as retain_arrival_evidence
     native_arrival_frames=deque(maxlen=3)
+    tracking_snapshots=deque(maxlen=3)
+    from cooperative_arrival_evidence import prepare_association_writer,native_outcome
+    prepare_association_writer()
     terminal_native_frames=deque(maxlen=3)
     def retain_evaluation(decision, proof=None, *, evaluated=None):
         # Retain final/held/refused evaluations, never start diagnostic work
@@ -1719,6 +1891,31 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
     recovery_generation=run.recovery_generation
     cycle = None
     action_timing = []
+    def tracking_snapshot():
+        try:
+            tracking_snapshots.append(dict(frame=last_frame,raw=dict(last),effective=dict(last),
+                tracker=getattr(track,'diagnostic',None),body_corroboration={},
+                evaluated_monotonic=time.monotonic(),recorded_wall_time_ns=time.time_ns(),freshness_limit_seconds=camera_limit,
+                follower_state=run.robot_states.get(run.follower)))
+        except Exception:pass
+    retained_tracking_snapshot=None;retained_tracking_reference=None
+    def retain_tracking(decision, next_action=None, outcome=None, stop=None):
+        nonlocal retained_tracking_snapshot,retained_tracking_reference
+        # Called after native return/STOP or while stationary, never within heartbeat/dispatch.
+        try:
+            if not tracking_snapshots:return None
+            if decision.startswith('REFUSED:') and tracking_snapshots[-1]is retained_tracking_snapshot:
+                return retained_tracking_reference  # Do not evict the same failed pulse's queued images.
+            from cooperative_arrival_evidence import retain_association
+            reference=retain_association(dict(kind='follower_tracking',parent_mission_id=run.parent.mission_id,
+                follower_mission_id=mission.mission_id,robot_id=run.follower,leader_id=run.leader,
+                snapshots=tuple(tracking_snapshots),profile=profile,
+                evaluated_monotonic=time.monotonic(),decision=decision,next_action=next_action,
+                native_outcome=native_outcome(outcome),stop_reference=native_outcome(stop)))
+            if isinstance(reference,dict)and reference.get('status')=='queued':
+                retained_tracking_snapshot=tracking_snapshots[-1];retained_tracking_reference=reference
+            return reference
+        except Exception:return None
     def new_cycle(started):
         return dict(started_monotonic=started, camera_reads=0, camera_fetch_s=0.,
                     camera_validation_s=0., tracker_s=0., consensus_s=0.,
@@ -1765,6 +1962,7 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
         try:record_association(last,forced_reset_reason='REFUSED:'+reason)
         except Exception:pass
         run.homing_ready=False
+        evidence['tracking_evidence']=retain_tracking('REFUSED:'+reason,outcome=run.angular_result,stop=stationary_stop)
         if native_arrival_frames:
             retain_evaluation('REFUSED:'+reason)
         evidence.setdefault('arrival_evidence',getattr(run,'arrival_evidence',None))
@@ -1786,11 +1984,13 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
             else profile or homing_profile(run.follower,run.leader))
         reader=reader or LeaderCamera(run.follower)
         track=track or homing_leader_track(context,mission,run)
-        range_adapter=None;tag_detector=None
-        if profile.get('primary_arrival'):
+        range_adapter=None;tag_detector=None;destination_tag=None
+        if profile.get('primary_arrival') or supervised_proximity_scope(run,mission):
             from marvin_apriltag import AprilTagDetector
             tag_detector=AprilTagDetector(calibration=getattr(context.behavior_manager,'marvin_apriltag_calibration',{}))
-        if profile.get('camera_lidar_arrival') and run.follower=='jackie' and run.leader=='mayday':
+            if supervised_proximity_scope(run,mission):
+                destination_tag=FollowerDestinationTag(run.follower,tag_detector)
+        if profile.get('camera_lidar_arrival'):
             from cooperative_camera_lidar import HousingRange
             range_adapter=HousingRange(profile['camera_lidar_arrival'],proximity_only=profile.get('primary_arrival')=='CAMERA_CONFIRMED_LIDAR_PROXIMITY')
             from cooperative_arrival_evidence import prepare_association_writer
@@ -1802,13 +2002,15 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
     run.operator_arrival_deadline=deadline
     arrivals=[];last=None;actions=0;audio_uses=0;frame_floor=None;last_received=None
     completed_forward_actions=0;last_completed_approach=None
+    body_proximity_hold=False
     native_snapshots={};native_observations=None;search_plan=None;last_frame=None;first_pre_transport_refusal=None
     terminal_window=[];terminal_hold_scope=None;terminal_alignment_used=False
     test=getattr(mission,'cooperative_orientation_only',False)is True
     test_camera_reads=0
-    three_observation_approach = isinstance(track, JackieLowerHalfYellowTrack) and bool(profile.get('approved_stopping_view')or profile.get('primary_arrival'))
-    navigation_identity_detector=(LeaderAppearance('mayday')if not test and three_observation_approach
-        and profile.get('primary_arrival')else None)
+    three_observation_approach = isinstance(track, JackieLowerHalfYellowTrack)
+    navigation_identity_detector=(LeaderAppearance(run.leader)if not test
+        and isinstance(track,JackieLowerHalfYellowTrack)
+        and (profile.get('primary_arrival')or run.follower=='mayday')else None)
     if isinstance(track,JackieLowerHalfYellowTrack):track.navigation_identity_detector=navigation_identity_detector
     def current(diagnostics=None, *, supervised_search=False, stationary_retry=None):
         checkpoint(run)
@@ -1831,6 +2033,16 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
             return homing_native_current(context, mission, run, lease, timing=cycle, **options)
         finally:
             cycle['status_identity_authority_s'] += time.monotonic() - started
+    def approach_decision():
+        nonlocal body_proximity_hold
+        shared=isinstance(track,JackieLowerHalfYellowTrack)and supervised_search_freshness_scope(context,mission,run)
+        if shared and run.follower=='mayday' and not profile.get('primary_arrival'):
+            cues=[visual_scale_cue(row,profile)for row in arrivals]
+            if any(cue is not None and cue['relative_scale']>=profile['visual_approach']['stop_reference_scale_ratio']for cue in cues):
+                body_proximity_hold=True
+            elif body_proximity_hold and visual_approach_decision(arrivals,profile)=='APPROACH':
+                body_proximity_hold=False  # Original three fresh, consistent far cues.
+        return forward_approach_decision(arrivals,profile,shared_tracking=shared,proximity_hold=body_proximity_hold)
     association_pending=None;terminal_diagnostic={};identity_window=[];proximity_missing_reads=0
     sensor_qualified_at=None
     def attach_range(frame,row):
@@ -2138,14 +2350,15 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
                 completion_limitation='approved_arrival_unverified',
                 reason='Motion limit reached; approved arrival unverified.')
         return result
-    def motion(x,z,*,camera_search=False):
+    def motion(x,z,*,camera_search=False,destination_alignment=False):
         nonlocal actions,dispatch_attempts,frame_floor,last_received,search_plan,first_pre_transport_refusal
         nonlocal last,last_frame
         nonlocal completed_forward_actions,last_completed_approach,stationary_stop
         nonlocal cycle
+        selected_follower_state=run.robot_states.get(run.follower)
         scoped_search=bool(camera_search and not x and abs(z)==search_turn_speed
             and supervised_search_freshness_scope(context,mission,run))
-        visual_alignment=bool(not x and not camera_search and last and last.get('acquired'))
+        visual_alignment=bool(not x and not camera_search and (destination_alignment or last and last.get('acquired')))
         camera_limit=SUPERVISED_COOPERATIVE_SEARCH_CAMERA_SECONDS if scoped_search else MAX_AGE
         guard_diagnostics={}
         guard_finished = None
@@ -2158,6 +2371,17 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
             guard.decision.update(reason='follower_visual_or_audio_scope_not_current',
                 evaluation_monotonic_seconds=time.monotonic())
             identity_now=time.monotonic()
+            if destination_alignment:
+                # Same native ownership/Live Motion/STOP gates as body turns.
+                # Landmark bearing can authorize only this bounded zero-forward
+                # alignment; it never substitutes for the leader/forward guard.
+                if not frame_current(last_frame,run.follower,identity_now):
+                    guard.decision['reason']='follower_camera_expired_before_dispatch'
+                    return False
+                return bool(not x and abs(z)==turn_speed and destination_tag is not None
+                    and destination_tag.current(last_frame,now=identity_now)
+                    and destination_tag.last['decision']==('TURN_LEFT'if z>0 else'TURN_RIGHT')
+                    and camera_reacquisition_stop_current(context,mission,run,stationary_stop,native_snapshots.get(run.follower)or{}))
             # Expired camera evidence keeps the existing refusal/reacquisition
             # path below, rather than becoming an identity failure.
             if (navigation_identity_detector is not None and not camera_search
@@ -2183,7 +2407,7 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
                             source_receipt_monotonic_seconds=received,source_age_seconds=age+now-received)
                     return False
                 if not last or not last.get('acquired'):return False
-                return visual_approach_decision(arrivals,profile)=='APPROACH'
+                return approach_decision()=='APPROACH'
             if last and last.get('acquired'):
                 now=time.monotonic()
                 if not track.current():
@@ -2242,7 +2466,7 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
                 streaming=False,native_collision_authority=True,dispatch_guard=measured_guard if cycle is not None else guard)
         finally:
             client_returned = time.monotonic()
-            if not x and not camera_search and not(last and last.get('acquired')):
+            if not x and not camera_search and not destination_alignment and not(last and last.get('acquired')):
                 ((run.acoustic_result or{}).get('bearing')or{})['consumed_for_orientation']=True
             stop=context._marvin_cooperative_final_stop()
         stationary_stop=stop if stop.get('ok')is True else None
@@ -2258,12 +2482,13 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
             # The existing publication below includes this waiting state AND
             # the completed native/STOP result. Avoid persisting it twice.
         actions+=1
-        frame_floor=track.last_stamp
+        frame_floor=last_frame['source_frame_stamp_ns']if destination_alignment else track.last_stamp
         last_received=time.monotonic()
         track.clear('POST_MOTION_REFRESH_REQUIRED')
+        if destination_tag is not None:destination_tag.clear()
         completed=bool(isinstance(raw,dict)and raw.get('ok')is True and raw.get('state')=='completed'
             and raw.get('evidence_valid')is True and stop.get('ok')is True)
-        run.angular_result=dict(kind='forward'if x else'camera_search_turn'if camera_search else'visual_turn'if last and last.get('acquired')else'audio_turn',
+        run.angular_result=dict(kind='forward'if x else'camera_search_turn'if camera_search else'destination_tag_turn'if destination_alignment else'visual_turn'if last and last.get('acquired')else'audio_turn',
             action_number=dispatch_attempts,linear_x=x,angular_z=z,duration=duration,
             started_monotonic=started,completed_monotonic=last_received,
             completed=completed,native_result={k:(raw or{}).get(k)for k in
@@ -2271,6 +2496,14 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
                  'dispatch_guard_rejection','controller_session','bridge_epoch','generation','sequence',
                  'ownership_admission_refusal','native_dispatch_excluded')},
             stop_verified=stop.get('ok')is True,stop_certificate=copy.deepcopy(stop.get('stop_certificate')))
+        try:
+            run.angular_result['native_failure_evidence']=dict(response=native_outcome(raw),
+                scoped_stop=native_outcome(stop),
+                existing_native_status=native_outcome(native_snapshots.get(run.follower)or{}))
+            run.angular_result['tracking_evidence']=retain_tracking(run.angular_result['kind'],
+                dict(kind=run.angular_result['kind'],follower_state=selected_follower_state,action_number=dispatch_attempts,linear_x=x,angular_z=z,
+                    duration=duration,prepared_monotonic=started),outcome=raw,stop=stop)
+        except Exception:pass
         if cycle is not None:
             response = raw or {}
             native_start, native_deadline = response.get('start_ns'), response.get('deadline_ns')
@@ -2343,7 +2576,10 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
                 robot+stage+failure for robot in IDS
                 for stage in ('.identity.status_observation.','.final_status.')
                 for failure in ('source_sample_expired','native_not_advancing'))))
-        if search_plan is not None:
+        completion = getattr(context, '_cooperative_completion', None)
+        stopped_failure = bool(not completed and supervised_proximity_scope(run, mission)
+            and completion is not None and completion.stopped_heartbeat_failure() is not None)
+        if search_plan is not None and not stopped_failure:
             certificate=stop.get('stop_certificate')or{}
             keys=('controller_session','bridge_epoch','generation','sequence','last_operation','last_request_issued_ns')
             if (not(completed or reacquire or native_reacquire) or certificate.get('last_operation')!=3
@@ -2378,6 +2614,8 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
         if native_reacquire:
             actions-=1
             run.angular_result['continuation']='REACQUIRE_FRESH_NATIVE'
+        if stopped_failure:
+            run.angular_result['continuation']='STOP_GATED_NATIVE_FAILURE_RECOVERY'
         operator_fenced=bool(isinstance(raw,dict) and raw.get('error')=='operator_arrival_dispatch_fenced'
             and raw.get('forwarded')is False and raw.get('transport_attempted')is False
             and raw.get('delivery_uncertain')is False and stop.get('ok')is True)
@@ -2391,6 +2629,24 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
         if cycle is not None:
             cycle['previous_action_publish_s'] = time.monotonic() - last_received
         checkpoint(run)
+        if stopped_failure:
+            run.recover(run.follower, 'bounded_action_native_failure', deadline=deadline, source_floor=frame_floor)
+            stationary_stop = context._marvin_cooperative_final_stop()
+            if stationary_stop.get('ok') is not True:
+                return False
+            if search_plan is not None:
+                certificate = stationary_stop['stop_certificate']
+                keys = ('controller_session','bridge_epoch','generation','sequence','last_operation','last_request_issued_ns')
+                search_plan['stationary_commands'][run.follower] = {k:certificate[k] for k in keys}
+                if camera_search:
+                    # An uncertain turn still consumes an attempt. It earns
+                    # neither completed coverage nor a replacement action.
+                    search_plan['remaining_turns'] -= 1
+                    search_plan['uncertain_turns'] = search_plan.get('uncertain_turns', 0) + 1
+            run.angular_result['recovery_stop'] = copy.deepcopy(stationary_stop)
+            run.fleet.publish(run)
+            last = None; last_frame = None; arrivals.clear()
+            return True  # Observation continuation, not successful action credit.
         if native_reacquire:
             raise _FollowerObservationPause(guard_diagnostics['failed_predicate'])
         return completed or reacquire
@@ -2475,6 +2731,7 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
                 run.observation_boundary(run.follower,deadline=deadline)
                 if recovery_generation!=run.recovery_generation:
                     recovery_generation=run.recovery_generation
+                    if destination_tag is not None:destination_tag.clear()
                     native_observations=run.recovery_observations
                     track.clear('PAUSE_REQUIRES_FRESH_VISUAL_LOCK')
                     terminal_window=[];terminal_native_frames.clear()
@@ -2520,7 +2777,7 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
                     recoverable=(status_retry is None and stationary_stop is not None
                         and (run.angular_result or{}).get('completed') is True
                         and supervised_search_freshness_scope(context,mission,run)
-                        and loop_guard.get('failed_predicate')=='mayday.identity.bridge.service_and_robot_identity'
+                        and loop_guard.get('failed_predicate')==run.leader+'.identity.bridge.service_and_robot_identity'
                         and leader_read.get('bridge',{}).get('reason')=='bridge_motion_state_missing'
                         and rejected.get('response_timed_out') is True
                         and rejected.get('observation',{}).get('failed_predicate')=='request_deadline_exceeded'
@@ -2595,6 +2852,7 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
                     tracking_started = time.monotonic()
                     native_arrival_frames.append(frame)
                     last=attach_range(frame,(track.observe(frame,max_age_seconds=camera_limit)if searching else track.observe(frame)));last_frame=frame
+                    tracking_snapshot()
                     if cycle is not None:
                         cycle['camera_validation_s'] += tracking_started - validation_started
                         cycle['tracker_s'] += time.monotonic() - tracking_started
@@ -2697,7 +2955,9 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
                     return finished('STOP_VISUAL_PROXIMITY',proof)
                 if (not test and navigation_identity_detector is not None
                         and last.get('acquired') and last.get('roi_truncated')is True):
-                    identity=mayday_navigation_identity(last_frame,last,navigation_identity_detector)
+                    body_diagnostic={}
+                    identity=mayday_navigation_identity(last_frame,last,navigation_identity_detector,diagnostics=body_diagnostic)
+                    if tracking_snapshots:tracking_snapshots[-1]['body_corroboration']=body_diagnostic
                     if not frame_current(last_frame,run.follower,time.monotonic()):
                         # Disambiguation may age a positive image. It cannot
                         # turn that expired positive into a search negative.
@@ -2716,9 +2976,49 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
                     else:
                         last=dict(last,navigation_identity=identity)
                     run.visual_result=copy.deepcopy(last)
+                if (run.follower=='mayday' and isinstance(track,JackieLowerHalfYellowTrack)
+                        and navigation_identity_detector is not None and last.get('acquired')
+                        and not profile.get('primary_arrival')):
+                    # Navigation uses the same yellow-support lock as Jackie.
+                    # Keep this whole-body evidence for ARRIVAL only;
+                    # a yellow patch must never redefine its size reference.
+                    body=last.get('navigation_identity')or mayday_navigation_identity(
+                        last_frame,last,navigation_identity_detector)
+                    last=dict(last,arrival_body_geometry=body)
+                    if track.aligned_observations and track.aligned_observations[-1]['source_frame_stamp_ns']==last['source_frame_stamp_ns']:
+                        track.aligned_observations[-1]=copy.deepcopy(last)
+                    run.visual_result=copy.deepcopy(last)
+                if destination_tag is not None:
+                    guidance=destination_tag.observe(last_frame,last)
+                    if not frame_current(last_frame,run.follower,time.monotonic()):
+                        raise _FollowerObservationPause('leader_camera_stale')
+                    last=dict(last,destination_navigation=guidance)
+                    run.visual_result=copy.deepcopy(last)
+                if tracking_snapshots:
+                    tracking_snapshots[-1].update(effective=dict(last),evaluated_monotonic=time.monotonic(),
+                        follower_state=run.robot_states.get(run.follower))
                 if test:
                     if last.get('acquired')or test_camera_reads>=6:break
                     time.sleep(.05);continue
+                if not last.get('acquired') and last.get('state')!='ACQUIRING':
+                    guidance=(last.get('destination_navigation')or{})
+                    if destination_tag is not None and destination_tag.last is not None:
+                        if not camera_reacquisition_stop_current(context,mission,run,stationary_stop,native_snapshots.get(run.follower)or{}):
+                            return failed('follower_destination_reacquisition_STOP_scope_lost')
+                        if destination_tag.current(last_frame) and guidance.get('decision')in('TURN_LEFT','TURN_RIGHT'):
+                            arrivals=[]
+                            run.robot_states[run.follower]='FOLLOWER_FOUND'
+                            if not motion(0.,turn_speed if guidance['decision']=='TURN_LEFT'else-turn_speed,destination_alignment=True):
+                                return failed('follower_destination_turn_or_stop_failed')
+                            continue
+                        # Reuse the stationary consensus loop until the existing
+                        # mission deadline. A centered landmark is not a search
+                        # negative; observe for the leader without rotating away
+                        # or inventing forward clearance from that landmark.
+                        arrivals=[]
+                        run.robot_states[run.follower]='FOLLOWER_WAITING'
+                        time.sleep(.02)
+                        continue
                 if not last.get('acquired'):
                     arrivals=[]
                     if last.get('state')=='ACQUIRING':
@@ -2788,7 +3088,7 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
                     arrivals = copy.deepcopy(track.aligned_observations)
                 else:
                     arrivals = (arrivals + [copy.deepcopy(last)])[-3:]
-                decision=visual_approach_decision(arrivals,profile)
+                decision=approach_decision()
                 retain_evaluation(decision)
                 if cycle is not None:
                     cycle['consensus_s'] += time.monotonic() - comparison_started
@@ -2796,13 +3096,21 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
                 if decision=='INVALID_VISUAL_EVIDENCE':return failed('follower_visual_evidence_invalid')
                 run.visual_result=dict(last,visual_approach_decision=decision,
                     metric_distance_required=False)
+                if decision=='LOCATED_STOP' and (
+                        profile.get('approved_stopping_view')or profile.get('primary_arrival')
+                        or isinstance(track,JackieLowerHalfYellowTrack)
+                            and supervised_search_freshness_scope(context,mission,run)):
+                    # Unknown proximity is not completion for either authorized
+                    # cooperative follower. Reuse genuine STOP-gated recovery;
+                    # forward still requires fresh qualified arrival geometry.
+                    raise _FollowerObservationPause('follower_visual_geometry_requires_reacquisition')
                 if profile.get('approved_stopping_view')or profile.get('primary_arrival'):
-                    if decision=='LOCATED_STOP':
-                        # Uncertain size still refuses forward travel. Keep the
-                        # same mission stopped while fresh geometry is acquired.
-                        raise _FollowerObservationPause('follower_visual_geometry_requires_reacquisition')
                     if decision=='APPROACH' and actions>=forward_cutoff:
                         return reassess_motion_limit()
+                if (decision=='APPROACH'and actions>=forward_cutoff
+                        and run.follower=='mayday'and isinstance(track,JackieLowerHalfYellowTrack)
+                        and supervised_search_freshness_scope(context,mission,run)):
+                    return failed('follower_homing_budget_exhausted',arrival_unverified=True)
                 if decision=='APPROACH' and actions<forward_cutoff:
                     if getattr(context,'guided_walking_enabled',False):
                         from guided_walking import follower_walk
@@ -2848,6 +3156,7 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
                 if changed_source and type(reader)is LeaderCamera:
                     reader=LeaderCamera(run.follower)
                 track.clear('PAUSE_REQUIRES_FRESH_VISUAL_LOCK')
+                if destination_tag is not None:destination_tag.clear()
                 terminal_hold_scope=None;sensor_qualified_at=None
                 terminal_window=[];terminal_native_frames.clear()
                 arrivals=[];last=None;last_frame=None;camera_retry=None

@@ -1,0 +1,16 @@
+4c193cde504d1fe6e60ec8d0c4c8d72a1d4e7017 refs/tags/mayday-find-marvin-v2-live-validated
+61d8d09b5293bf34e34284278f92c2dc201f1723 refs/tags/mayday/find-marvin-v1-success-20261016
+a902cf8222b624359601824e418045c04cb83250 refs/tags/mayday/rollback-apriltag-frame-reuse-20261022T001403Z
+48aa0e90f660990680b2a8a70c96ab0d2f5e6592 refs/tags/mayday/rollback-post-stop-freshness-20261025T010831Z
+647b6a93c4cc0b926234c0e3d2c6e0b7fa96eafb refs/tags/mayday/solo-apriltag-search-success-20261023
+f577f8fdb0448ccd154c889bf6dc7963f4897706 refs/tags/mayday/voice-find-marvin-fast-search-success-20261025
+099ac15cdbcb92814627a7f0fbaf8b255f5eaa58 refs/tags/mayday/voice-find-marvin-search040-success-20261024
+450c4a1aa5778e6dcc5fedf3e2ffdc48942a7319 refs/tags/mayday/voice-find-marvin-search080-060-success-20261026
+cd8746e7cd7be520d3d6159c4cb7c0747be33a55 refs/tags/mayday/voice-find-marvin-success-20261024
+4bf606ab8d609e7b62a604233b8ea63f513dc1c3 refs/tags/v0.9-alpha1
+3112c7aecebec7b562061f7b845efd066684fe62 refs/tags/v1.0-alpha1
+bf59af4284ef1c8ef677aa635e20ee2dc9f00405 refs/tags/v1.0.0
+c9c8c25e89cedbb6022ac4730f8d9bc6089dd607 refs/tags/v2.0-alpha
+4daffe532b1f22e3b7ca8bc4244136e9f1e4d6ff refs/tags/v2.1-alpha
+f23335b50deddab1a02b60874c1ab7be5b344b61 refs/tags/v2.3-alpha
+caf770fbbfd0485ec90599b37cb7fcc15e8d754d refs/tags/v2.7-alpha

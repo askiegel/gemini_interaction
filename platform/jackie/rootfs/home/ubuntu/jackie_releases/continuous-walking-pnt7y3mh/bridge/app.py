@@ -1665,7 +1665,13 @@ def recover_stationary_failure():
         live=manager._status()
         if not live or live.get('controller_session')!=native.get('controller_session'):return False
         with _JACKIE_TRIAL.lock:
-            if not _JACKIE_TRIAL.resident or _JACKIE_TRIAL.owner is not None or not motion_admission_disabled():return False
+            scope = getattr(permit, 'cooperative_scope', None)
+            if scope is not None:
+                owner = _JACKIE_TRIAL.owner
+                if (not _JACKIE_TRIAL.resident or not _JACKIE_TRIAL.owner_current(manager)
+                        or owner is None or owner['mission_id'] != scope.get('parent_mission_id')
+                        or owner['attempt_id'] != scope.get('attempt_id')):return False
+            elif not _JACKIE_TRIAL.resident or _JACKIE_TRIAL.owner is not None or not motion_admission_disabled():return False
         with motion_lock:
             return bool(local_motion_active is False and motion_state.get('streaming')is False
                 and all(motion_state.get(k)==0 for k in ('linear_x','linear_y','angular_z')))

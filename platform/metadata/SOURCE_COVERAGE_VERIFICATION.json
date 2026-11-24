@@ -1,0 +1,161 @@
+{
+  "hosts": [
+    {
+      "host": "tony2",
+      "installed_files_preserved": 2153,
+      "captured_files": 2245,
+      "source_errors": 0
+    },
+    {
+      "host": "mayday",
+      "installed_files_preserved": 2371,
+      "captured_files": 2373,
+      "source_errors": 0
+    },
+    {
+      "host": "jackie",
+      "installed_files_preserved": 2594,
+      "captured_files": 2596,
+      "source_errors": 0
+    }
+  ],
+  "all_required_installed_files_preserved": true,
+  "config_dependencies": {
+    "missing": [],
+    "package_inventory_status": {
+      "/home/tkieg/robot_services/cognitive/.venv": 0,
+      "/home/tkieg/robot_services/cognitive_deployed/.venv": 0,
+      "/home/tkieg/vision_server/.venv": 0
+    }
+  },
+  "native_fresh_source_verification": [
+    {
+      "robot": "mayday",
+      "files": 97,
+      "all_match": true,
+      "boot_unchanged": true,
+      "units": "MainPID=3381407\nExecMainStartTimestampMonotonic=118865228447\nActiveState=active\n\nMainPID=0\nExecMainStartTimestampMonotonic=0\nActiveState=inactive\n"
+    },
+    {
+      "robot": "jackie",
+      "files": 82,
+      "all_match": true,
+      "boot_unchanged": true,
+      "units": "MainPID=1893427\nExecMainStartTimestampMonotonic=119575955018\nActiveState=active\n\nMainPID=0\nExecMainStartTimestampMonotonic=0\nActiveState=inactive\n"
+    }
+  ],
+  "local_fresh_source_verification": {
+    "files": 2245,
+    "changed": [],
+    "missing": []
+  },
+  "production_git_unchanged": {
+    "cognitive": {
+      "unchanged": true,
+      "HEAD": "636f1b17e9afbed93c768624cb1a812107f59ca2"
+    },
+    "cognitive_deployed": {
+      "unchanged": true,
+      "HEAD": "f124151ea67f55d04ee7c011658860be8a7628d6"
+    }
+  },
+  "deployment_fingerprints": [
+    {
+      "revision": "11c9e16",
+      "host": "tony2",
+      "path": "/home/tkieg/robot_services/cognitive_deployed/cooperative_find_marvin.py",
+      "expected": "5eed8f91abfee67167a701f442f42117559486bd2276ba48ec65529268077b2b",
+      "actual": "5eed8f91abfee67167a701f442f42117559486bd2276ba48ec65529268077b2b",
+      "matches": true
+    },
+    {
+      "revision": "11c9e16",
+      "host": "tony2",
+      "path": "/home/tkieg/robot_services/cognitive_deployed/cooperative_leader_vision.py",
+      "expected": "91662704b310d9f723d6206b1687631652bc2aec026f00b5e5728d798cab27e0",
+      "actual": "91662704b310d9f723d6206b1687631652bc2aec026f00b5e5728d798cab27e0",
+      "matches": true
+    },
+    {
+      "revision": "11c9e16",
+      "host": "tony2",
+      "path": "/home/tkieg/robot_services/cognitive_deployed/marvin_robot_context.py",
+      "expected": "e1e85ddb39bcae687002cb0686e2d3d5370f955d0677998781bf23d1090680e7",
+      "actual": "e1e85ddb39bcae687002cb0686e2d3d5370f955d0677998781bf23d1090680e7",
+      "matches": true
+    },
+    {
+      "revision": "11c9e16",
+      "host": "jackie",
+      "path": "/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/bridge/app.py",
+      "expected": "bd687afd0a862a14bbe73ec58c2c2f8f4f79c9bc35a244f2af98fce2aac96278",
+      "actual": "bd687afd0a862a14bbe73ec58c2c2f8f4f79c9bc35a244f2af98fce2aac96278",
+      "matches": true
+    },
+    {
+      "revision": "11c9e16",
+      "host": "jackie",
+      "path": "/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/bridge/stationary_recovery.py",
+      "expected": "257ec35be72c0652f5f0e44f71cc37fcc6cec12a85723f0aceed70e7f08dd9c3",
+      "actual": "257ec35be72c0652f5f0e44f71cc37fcc6cec12a85723f0aceed70e7f08dd9c3",
+      "matches": true
+    },
+    {
+      "revision": "11c9e16",
+      "host": "mayday",
+      "path": "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/stationary_recovery.py",
+      "expected": "257ec35be72c0652f5f0e44f71cc37fcc6cec12a85723f0aceed70e7f08dd9c3",
+      "actual": "257ec35be72c0652f5f0e44f71cc37fcc6cec12a85723f0aceed70e7f08dd9c3",
+      "matches": true
+    },
+    {
+      "revision": "11c9e16",
+      "host": "tony2",
+      "path": "/home/tkieg/robot_services/cognitive_deployed/robot_bridge/http_response.py",
+      "expected": "1061af527393fd5d50183103195453d9fa62d07d75b9f882316e42e951ac589b",
+      "actual": "1061af527393fd5d50183103195453d9fa62d07d75b9f882316e42e951ac589b",
+      "matches": true
+    },
+    {
+      "revision": "11c9e16",
+      "host": "tony2",
+      "path": "/home/tkieg/robot_services/cognitive_deployed/runtime.py",
+      "expected": "218282d8464200fb7e0250fd50d97bc0e023b04aff2eac3e3e1c0cf9b1db0243",
+      "actual": "218282d8464200fb7e0250fd50d97bc0e023b04aff2eac3e3e1c0cf9b1db0243",
+      "matches": true
+    },
+    {
+      "revision": "11c9e16",
+      "host": "tony2",
+      "path": "/home/tkieg/robot_services/cognitive_deployed/stationary_nonmotion.py",
+      "expected": "a7e4900cc26b2a3d0fc7024985d0754dd04b5a94553c3237f40c43ab901bf63b",
+      "actual": "a7e4900cc26b2a3d0fc7024985d0754dd04b5a94553c3237f40c43ab901bf63b",
+      "matches": true
+    },
+    {
+      "revision": "aa3527c",
+      "host": "tony2",
+      "path": "/home/tkieg/robot_services/cognitive/voice_relay/dual_robot_controls.js",
+      "expected": "8b3fd75566f32a050b4f6408594687503c874197f0f87cd5e43c7ee43f42209b",
+      "actual": "8b3fd75566f32a050b4f6408594687503c874197f0f87cd5e43c7ee43f42209b",
+      "matches": true
+    },
+    {
+      "revision": "b99b7e6",
+      "host": "tony2",
+      "path": "/home/tkieg/robot_services/cognitive_deployed/config/cooperative_camera_lidar_mayday.json",
+      "expected": "29914c1da5c439f0030058675b5cb4e417291b5e2859b1ef61fec5618df32d77",
+      "actual": "29914c1da5c439f0030058675b5cb4e417291b5e2859b1ef61fec5618df32d77",
+      "matches": true
+    },
+    {
+      "revision": "b99b7e6",
+      "host": "tony2",
+      "path": "/home/tkieg/robot_services/cognitive_deployed/cooperative_camera_lidar.py",
+      "expected": "027c3e154da7c3fd1f50ae7b25a15e97640a77ef3dbe4efdb62af5fa30573c2d",
+      "actual": "027c3e154da7c3fd1f50ae7b25a15e97640a77ef3dbe4efdb62af5fa30573c2d",
+      "matches": true
+    }
+  ],
+  "protected_previous_baseline_modified": false
+}

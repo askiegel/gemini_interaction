@@ -1,0 +1,86 @@
+[
+  {
+    "pair": 1,
+    "conservative_scan_age_at_pair_ready": 0.15304030902916566,
+    "camera_age_at_pair_ready": 0.09062997595174238,
+    "fresh": true,
+    "source_gap_pass": true
+  },
+  {
+    "pair": 2,
+    "conservative_scan_age_at_pair_ready": 0.1988433650112711,
+    "camera_age_at_pair_ready": 0.09477591805625707,
+    "fresh": true,
+    "source_gap_pass": true
+  },
+  {
+    "pair": 3,
+    "conservative_scan_age_at_pair_ready": 0.11268669902347028,
+    "camera_age_at_pair_ready": 0.08539086405653507,
+    "fresh": true,
+    "source_gap_pass": true
+  },
+  {
+    "pair": 4,
+    "conservative_scan_age_at_pair_ready": 0.15869456995278597,
+    "camera_age_at_pair_ready": 0.07237615995109081,
+    "fresh": true,
+    "source_gap_pass": true
+  },
+  {
+    "pair": 5,
+    "conservative_scan_age_at_pair_ready": 0.2006062070140615,
+    "camera_age_at_pair_ready": 0.11495997908059508,
+    "fresh": true,
+    "source_gap_pass": true
+  },
+  {
+    "pair": 6,
+    "conservative_scan_age_at_pair_ready": 0.2139833960100077,
+    "camera_age_at_pair_ready": 0.13666638603899628,
+    "fresh": true,
+    "source_gap_pass": true
+  },
+  {
+    "pair": 7,
+    "conservative_scan_age_at_pair_ready": 0.07940241601318121,
+    "camera_age_at_pair_ready": 0.1041203189524822,
+    "fresh": true,
+    "source_gap_pass": true
+  },
+  {
+    "pair": 8,
+    "conservative_scan_age_at_pair_ready": 0.11731537099694833,
+    "camera_age_at_pair_ready": 0.10219923895783722,
+    "fresh": true,
+    "source_gap_pass": true
+  },
+  {
+    "pair": 9,
+    "conservative_scan_age_at_pair_ready": 0.2724819639697671,
+    "camera_age_at_pair_ready": 0.160071938065812,
+    "fresh": true,
+    "source_gap_pass": true
+  },
+  {
+    "pair": 10,
+    "conservative_scan_age_at_pair_ready": 0.2150953440577723,
+    "camera_age_at_pair_ready": 0.09103324403986335,
+    "fresh": true,
+    "source_gap_pass": true
+  },
+  {
+    "pair": 11,
+    "conservative_scan_age_at_pair_ready": 0.21869318396784365,
+    "camera_age_at_pair_ready": 0.16975742299109697,
+    "fresh": true,
+    "source_gap_pass": true
+  },
+  {
+    "pair": 12,
+    "conservative_scan_age_at_pair_ready": 0.1805361490114592,
+    "camera_age_at_pair_ready": 0.20749407401308417,
+    "fresh": true,
+    "source_gap_pass": true
+  }
+]

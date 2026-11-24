@@ -1,1 +1,0 @@
-PASS: real caller resets on normal/scoped/emergency/ownership-cancellation equivalent, fixed and watchdog expiry; heartbeats preserve onset; new generations fresh; refused dispatch cannot select; guided and other bounded profiles excluded; restart begins empty

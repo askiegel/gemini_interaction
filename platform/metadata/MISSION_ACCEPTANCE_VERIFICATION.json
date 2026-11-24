@@ -1,0 +1,72 @@
+[
+  {
+    "mission_id": "mission-ad6db4f9",
+    "state": "BOTH_ARRIVED",
+    "leader": "mayday",
+    "follower": "jackie",
+    "leader_verified": true,
+    "follower_verified": true,
+    "lifecycle": "COMPLETED — BOTH ARRIVED",
+    "joint": "BOTH ROBOTS ARRIVED — MISSION COMPLETE"
+  },
+  {
+    "mission_id": "mission-ef3849f7",
+    "state": "BOTH_ARRIVED",
+    "leader": "mayday",
+    "follower": "jackie",
+    "leader_verified": true,
+    "follower_verified": true,
+    "lifecycle": "COMPLETED — BOTH ARRIVED",
+    "joint": "BOTH ROBOTS ARRIVED — MISSION COMPLETE"
+  },
+  {
+    "mission_id": "mission-d2d6fba7",
+    "state": "BOTH_ARRIVED",
+    "leader": "jackie",
+    "follower": "mayday",
+    "leader_verified": true,
+    "follower_verified": true,
+    "lifecycle": "COMPLETED — BOTH ARRIVED",
+    "joint": "BOTH ROBOTS ARRIVED — MISSION COMPLETE"
+  },
+  {
+    "mission_id": "mission-9eba1664",
+    "state": "BOTH_ARRIVED",
+    "leader": "jackie",
+    "follower": "mayday",
+    "leader_verified": true,
+    "follower_verified": true,
+    "lifecycle": "COMPLETED — BOTH ARRIVED",
+    "joint": "BOTH ROBOTS ARRIVED — MISSION COMPLETE"
+  },
+  {
+    "mission_id": "mission-e4455f77",
+    "state": "BOTH_ARRIVED",
+    "leader": "mayday",
+    "follower": "jackie",
+    "leader_verified": true,
+    "follower_verified": true,
+    "lifecycle": "COMPLETED — BOTH ARRIVED",
+    "joint": "BOTH ROBOTS ARRIVED — MISSION COMPLETE"
+  },
+  {
+    "mission_id": "mission-83fea9b1",
+    "state": "BOTH_ARRIVED",
+    "leader": "jackie",
+    "follower": "mayday",
+    "leader_verified": true,
+    "follower_verified": true,
+    "lifecycle": "COMPLETED — BOTH ARRIVED",
+    "joint": "BOTH ROBOTS ARRIVED — MISSION COMPLETE"
+  },
+  {
+    "mission_id": "mission-cbb2881d",
+    "state": "BOTH_ARRIVED",
+    "leader": "mayday",
+    "follower": "jackie",
+    "leader_verified": true,
+    "follower_verified": true,
+    "lifecycle": "COMPLETED — BOTH ARRIVED",
+    "joint": "BOTH ROBOTS ARRIVED — MISSION COMPLETE"
+  }
+]

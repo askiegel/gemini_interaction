@@ -442,6 +442,31 @@ def initial_child_stop_response(status, body, expected):
     return dict(body,evidence_valid=True,http_status=status)
 
 
+def stopped_heartbeat_failure(body):
+    """A failed action's genuine STOP only; never completion or retry credit."""
+    try:
+        raw = body.get('transport_result', body)
+        if (raw.get('ok') is not False or raw.get('state') not in ('uncertain', 'interrupted')
+                or raw.get('evidence_valid') is not True or raw.get('transport_attempted') is not True
+                or raw.get('completed_progress_credit') is not False
+                or raw.get('reason') not in ('invalid_command_or_deadline', 'controller_ack_timeout')
+                or raw.get('controller_gait_zero') is not True or raw.get('stop_reason') != 'scoped_gait_zero'):
+            return None
+        c = _controller_fields(raw['stop_certificate'], stopped=True)
+        start, end, generation = (raw[k] for k in ('start_ns', 'deadline_ns', 'generation'))
+        if (type(start) is not int or type(end) is not int or not 0 <= start < end
+                or not 0 < end-start <= 2_000_000_000 or type(generation) is not int or generation <= 0
+                or c['last_operation'] != 3 or c['last_request_accepted'] is not True
+                or c['generation'] != generation or c['last_request_generation'] != generation
+                or c['sequence'] != c['last_request_sequence']
+                or c['last_request_issued_ns'] < start or c['evaluated_ns'] < c['last_request_issued_ns']
+                or any(c[k] != raw[k] for k in ('controller_session', 'bridge_epoch'))):
+            return None
+        return c
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None
+
+
 def stationary_recovery_response(body, *, robot, evidence_seconds):
     """Current operation-3 proof; evidence_seconds is post-receipt residence.
 

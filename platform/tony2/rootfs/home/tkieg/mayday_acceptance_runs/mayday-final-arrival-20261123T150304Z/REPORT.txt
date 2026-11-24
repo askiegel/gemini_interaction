@@ -1,0 +1,131 @@
+MAYDAY FINAL STATIONARY MULTISENSOR ARRIVAL — VALIDATION REPORT
+Read-only sensor capture and focused hardware-disabled checks. No motion or production changes.
+Evidence directory: /home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z
+
+DECISION
+The operator has now provided a scene with ALL THREE REFERENCES visible in Mayday's native camera:Jackie body,black reflector cylinder,and MarvinID 0. Body tracking is qualified and aligned after the first two observations;ID 0decodes in all12images. Source timing/freshness and current native STOPstate pass. The near reflector-consistent raw cluster also agrees with the approved physical reference within10%.
+
+The unresolved requirement is precise:there is still NO independently validated current Mayday camera K/D plus T_camera_optical_from_lidar enabling the shared full surface-projection check. The saved horizontal model supports the correct image column;it does not supply vertical projection/upright-edge residuals. The existing full association cannot be declared passed by co-visibility,similar range or by fitting a transform to these same images and calling that fit a validation.
+
+Therefore the physical scene is suitable for the intended evidence,and sensor/range results are positive,but the existing arrival verifier is NOT yet demonstrated to qualify Mayday at this position. Arrival policy remains inactive/unconfigured;no threshold or configuration was deployed.
+
+A. NATIVE CAMERA EVIDENCE / CAPTURE
+Twelve bounded original Mayday640x480JPEG/native scan pairs captured after the operator's explicit stationary-ready instruction. Source stamps advance in all12streams,with original JPEG hashes and raw scan payloads retained. Camera angle unchanged;no agent-triggered robot,scene,camera,service or audio movement/change.
+
+ALL_THREE_NATIVE_EVIDENCE.jpg annotates the THIRD original frame:qualified yellow body(red),visible black cylinder(orange manual review outline),native decodedID 0(green). The orange outline is NOT a calibrated projection or a new detector. Original JPEGbytes are unmodified.
+
+-Jackie body:10qualified observations after2ACQUIRINGframes;all10qualified observations reportALIGNED. Final yellow bbox[247,283,347,445],centroid(300.114,342.902),persistent_frames12,roi_truncatedfalse,role_identity_confirmedtrue. Shared yellow/three-frame mechanism unchanged.
+-MarvinID 0:12/12decoded;tag width67.805..68.016px. First center(191.530,217.733),width67.977px,height66.562px. This is Mayday's own native JPEG,not Jackie's camera or a dashboard overlay.
+-Cylinder:clearly visible above/right of Jackie electronics,in the manually reviewed region roughlyx401..468,y66..285. Operator-provided20 mmdiameter/75 mmheight and110..185mmfloor span remain the physical reference. No new dimensions are invented.
+
+The current scene resolves the previous reflector-cropping and tag-visibility problems. It does not by itself validate a metric sensor transform.
+
+B. LIDAR ASSOCIATION / EXACT GAP
+The near foreground structure repeats near raw bearing262.410..265.491degrees. In10scans it forms a complete4..5return run. In scan6missing/invalidsamples split the corresponding structure into two2-return fragments;these are not bridged. Scan12contains no compatible return in that bearing corridor;the absence is retained rather than replaced with an earlier scan.
+
+Complete compatible runs span15.80..24.13mm. They pass the unchanged primary helper's3..32return-count and20 mmcylinder-span checks,using native beam-cell allowance. Full edge samples remain in run medians;no nearest-only selection,trimming or extra tolerance.
+
+Near-range runs are distinct from broader background structures around1.03..1.06m,which also can fall in a similar approximate image column but fail the20 mmspan check. Raw indices,full untrimmed ranges,span/cell checks and descriptive circle fits are inIMAGE_BEARING_RUN_AUDIT.jsonandREFLECTOR_COMPATIBLE_RUNS.json.
+
+Saved existing Mayday horizontal projection places the near-run median columns atx419.3..428.2,inside the visible cylinder region. That is strong supporting correspondence. The old model is explicitly partial/historical,however,and cannot provide a valid2Dprojection or uncertainty at the upright surfaces after the camera-angle adjustment.
+
+Thus the actual physical reflector is visible and the raw cluster is strongly consistent with it,but POSITIVE ASSOCIATION UNDER THE FULL EXISTING VERIFIER IS STILL UNVALIDATED. Existing camera_confirmed_reflector_runs requires actual K/D/T,same known physical surface projection,proper assembly context and continuous upright edges at two adjacent sample levels. No projection matrix was invented to force these checks to pass.
+
+The diagnostic replay's model={} reports target_reflector_geometry_unavailable because no configured Mayday/Jackie model exists;that is not evidence that the measured20x75 mmdimensions are unknown or that LiDAR cannot detect the cylinder. The documented dimensions can populate a reviewed model;the missing numerical registration remains the substantive input gap.
+
+C. MAYDAY CALIBRATION STATUS
+Saved640x480Mayday upstream camera candidate exists:
+K=[[683.48073,0,320.78383],[0,682.74892,235.04889],[0,0,1]],
+D=[0.093322,-0.264576,0.001291,0.005263,0].
+Zero liveCameraInfo does not invalidate this file. Its lens-specific applicability has not passed the independent calibration validation that Jackie's robot-specific model passed.
+
+The separate saved horizontal model(fx597.6149561338204,cx321.6103934690693,camera basex0.081299m,y0,yaw0)provides the useful column comparison above. It omits the current full optical-frame pose/vertical geometry. Its historical100mmuncertainty field is NOT used to relax acceptance.
+
+Installed base/LiDARgeometry plus retained nominal60mmbase height predicts scan plane128.457mm,inside the cylinder's110..185mmspan. That supports intersection but is not a new surveyed floor height. Nominal scan-relative cylinder interval would be-18.457..+56.543mm;the old targetMaydaydefault+-37.5mmmust not silently become a validated Jackie scan-relative geometry.
+
+Current full T_camera_optical_from_lidar remains absent/unvalidated. The visible-cylinder observations in this and the earlier positive batch occupy essentially the same raw bearing and only modestly different range. The intermediate batch had its cylinder outside the frame. Repeated scans validate return stability;they are not independent diverse geometric correspondences validating all camera intrinsic/distortion/extrinsic parameters. No actual held-out Mayday2Dsurface-projection residuals are available.
+
+This report does not require remeasuring the completed diameter,height,gap or range. The precise technical evidence missing is a reviewed current Mayday registration with independent projection validation,reusing the existing calibration method;an unsupported3Dmatrix cannot be extracted from numerical range agreement alone. No calibration values or ROS transforms were modified.
+
+D. RANGE / APPROVED REFERENCE / STABILITY
+Current operator physical sensor-to-reflector reference:approximately395 mm. Approved stationary agreement±10%=>355.5..434.5 mm. This is one agreement band,not an additional tolerance stacked with the separately described±4cm.
+
+Complete reflector-compatible run medians412..419mm;median-of-run-medians417 mm;observed median peak-to-peak7mm. Differences from395 mm are+4.30%..+6.08%;median417 mmis+5.57%. ALL10complete candidate runs meet stationary numerical agreement.
+
+This is a RAW REFLECTOR-CONSISTENT SURFACE-RANGE RESULT. It does not become an authoritative associated leader range until the full projection/association checks pass. The observed7mmvariation is repeatability in this batch,not full metrology uncertainty,absolute bias or proof of a stopping margin. The operator reference is approximate. The earlier230mmcamera-lens measurement belongs to an earlier arrangement and is not silently used as a new current distance.
+
+Pair | Body | NativeID 0 | Complete candidate median(mm) | Difference from395 mm | Returns
+1 | acquiring | yes | 416.0 | +5.32% | 5
+2 | acquiring | yes | 419.0 | +6.08% | 5
+3 | yes | yes | 412.0 | +4.30% | 5
+4 | yes | yes | 419.0 | +6.08% | 5
+5 | yes | yes | 417.0 | +5.57% | 4
+6 | yes | yes | no complete compatible run | — | split2+2
+7 | yes | yes | 417.0 | +5.57% | 4
+8 | yes | yes | 419.0 | +6.08% | 5
+9 | yes | yes | 417.0 | +5.57% | 5
+10 | yes | yes | 419.0 | +6.08% | 5
+11 | yes | yes | 417.0 | +5.57% | 5
+12 | yes | yes | no compatible return | — | 0
+
+Eight observations simultaneously have qualified body,decodedID 0,and count/span-compatible complete raw runs. None is labelled a complete sensor-qualified arrival because the full3Dassociation proof is absent.
+
+E. FRESHNESS / SAME-IMAGE / NATIVE STOP
+All12camera/scan source gaps0.878..103.121msare within their actual corresponding native scan periods. All12conservative pair-ready freshness checks pass:maximumscanage272.5msbelow existing300ms;maximumcameraage207.5msbelow existing750ms. Original reported camera-age bounds51.0..205.2msalso pass. The conservative scan-age calculation includes full GETduration and waiting for its sibling camera result. No freshness,source-gap or advancing-observation rule was changed.
+
+All12native images are associated withMayday/domain42/verifiedhostname/session/publisher metadata. The same original JPEGis fed to both body and tag decoders,and its SHA256is retained. Body+nativeID 0same-image qualification is established in10frames. Range+tag same-image ARRIVALproof is not fabricated because calibrated range association is not yet available.
+
+Existing pre-capture stationary checkPASS:RuntimeIDLE,noactive/queuedmission,LiveMotionOFF,audioIDLE,bothcontrollersREADYatgaitzero,zero commanded velocities,no active/pending command. Mayday's native accepted last_operation3STOP,generation184,sequence18,controller_session6abdd0db-6795-4a83-a88c-30ca7945f05aandBridgeepoch219e4f67-147d-4137-8385-53a0b4bbdf08are preserved.
+
+These are genuine current native STOP-state observations. No STOP,emergencySTOP,motion command,new mission or acknowledgement was generated by this evaluation. There is no new active parent/child mission to complete;no historical STOPis relabelled as a newly completed cooperative arrival.
+
+F. EXISTING VERIFIER / FOCUSED OFFLINE CHECKS
+The same shared arrival sequence remains installed for both roles. load_policy('mayday','jackie')currently returnsNone;HousingRange is not constructed. Once a reviewed Mayday model exists,the same existing camera_confirmed_reflector_runs,HousingRange(proximity_only=True),proximity_decision,native_scope,terminal_checkandparentcompletionlogicare the intended path. No new algorithm or safety gate is introduced.
+
+13focused hardware-disabled checks PASS;0FAIL. They execute the actual installed verifier against the retained real Jackie arrival proofs fromad6db4f9andef3849f7and controlled negative mutations:
+-2unchanged genuine historical Jackie arrivals=>STOP_CAMERA_LIDAR.
+-MissingID 0,wrongtagID,wrongJPEGhash,staleobservations,wrongrobotprovenance=>unqualified.
+-Noncontiguous falsely associated return indices=>unqualified.
+-MissingSTOPscopeorwrongnative STOPgeneration=>unqualified.
+-Ranges beyond the reviewed Jackie boundary=>APPROACH,notarrival.
+-FailedSTOPcannot produce a native scope.
+-Missing Mayday reviewed policy remainsNone.
+
+These checks demonstrate preservation of the working verifier and refusal behaviour. They do NOT count as positive Mayday registration or arrival validation. FOCUSED_VERIFIER_CHECKS.jsonrecords exact inputs/results and original fixture hashes. No mocked positive Mayday sensor proof was created. No broad regression campaign ran.
+
+Current position assessment:
+Visiblebody/reflector/tag:PASS.
+Qualified/aligned Jackie identity:PASS10frames.
+NativeMaydayID 0:same-imagePASS12decoded/10withqualifiedbody.
+Advancing/timed/freshsensorpairs:PASS12.
+NativeMaydaySTOPstate:PASS.
+395 mm±10%rangeagreement:PASSforthe10completecandidates.
+Calibrated full camera-associated reflector proof:NOT VALIDATED.
+Complete existing sensor-qualified Maydayarrival:NOT YET QUALIFIED.
+
+G. EXACT POLICY INPUTS / DEPLOYMENT READINESS
+Known input data:Maydayobserver/domain42;Jackieleader;native640x480;reflector20 mmdiameter/75 mmheight;floor span110..185mm;approximate accepted physical reference395 mm;stationary agreement10%;current source sessions/GIDs and raw scans;currentbody/tag/STOPevidence.
+
+Not yet validated:the lens-specific applicableK/D,current4x4T_camera_optical_from_lidarand its projection error/coverage;physical cylinder vertical sample coordinates relative to the CURRENTscan plane;positive full shared-association proof;and an operational stopping boundary justified by that proof rather than by raw agreement alone.
+
+434.5 mmis the AGREEMENTupperedge,not automatically a deployable stopping threshold.417 mmis a raw candidate median,not a replacement physical reference. Jackie's394.9 mmthreshold is not copied. No deployable Mayday threshold is proposed from unvalidated association.
+
+After independent registration/surface proof is available,the minimal existing-mechanism integration is:
+1.Populate a separately reviewed Mayday/Jackieobserver-target policy with its actualK/D/T,reflector_geometry,source binding,reference evidence and approved endpoint;keep Jackie's policy unchanged.
+2.Parameterize only the existing load_policy role-specific file selection/reviewed-value checks so it can return that policy instead ofNone. Reuse all existing shared processing/STOP/ownership/freshness and parent completion paths.
+3.Replay actual held-out Mayday positive/negative surface/tag/range/STOPfixtures and the retained Jackie positives,then report the evidence before any activation. Preserve separate commit,exact file backups and rollback for a later authorized deployment.
+
+No production change is authorized or performed by this report. The exact remaining blocker is numerical registration/positive camera-associated reflector proof,not another physical positioning request,missing tag,range disagreement,native STOPfaultor a need to change navigation.
+
+PRESERVATION
+Original nativeJPEGs/scans,source identities,operator-ready context,analysis scripts and derived results are isolated here. Existing navigation,camera angle,motion speeds/durations,budgets,yellowtracker,ROI/bodycorroboration,AprilTagnavigation,native STOP/watchdogs,ownershipandJackiearrivalpolicyunchanged. ProtectedGitHub/WD baseline and developmentrollbackartifactsuntouched. Final safety and protected-source checks retained separately.
+
+Artifacts:
+ALL_THREE_NATIVE_EVIDENCE.jpg—review image of all three references with native tag/body outputs.
+STATIONARY_ANALYSIS.json—12native image/body/tag decisions.
+IMAGE_BEARING_RUN_AUDIT.json,REFLECTOR_COMPATIBLE_RUNS.json—raw run geometry and diagnostic horizontal projections.
+RANGE_AGREEMENT_AUDIT.json—like-reference numerical range comparisons.
+PAIR_FRESHNESS_CHECKS.json—original-source and conservative receipt-time ages.
+FOCUSED_VERIFIER_CHECKS.json—13focused existing-code tests;not a positiveMaydaycalibrationclaim.
+FINAL_RESULT.json—explicit arrival/policy flags.
+evidence/stationary-pairs/—original12JPEGs and raw scans.

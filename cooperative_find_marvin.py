@@ -132,6 +132,7 @@ class CooperativeRun:
         self.recovery_history = []
         self.recovery_generation = 0
         self.recovery_observations = None
+        self.bounded_failure_recovery = None
         self.ownership_verification = None
         self.operator_arrival_view_gate = threading.Lock()
         self.operator_arrival_views = {}
@@ -256,6 +257,47 @@ class CooperativeRun:
             ticket['done'].set()
             self._ownership_recovery_evidence(ticket,'worker_finished')
 
+    def _recover_stopped_action(self, robot, completion, deadline):
+        """Use the existing zero-only recovery, without replacing failed motion."""
+        certificate = completion.stopped_heartbeat_failure()
+        if (certificate is None or robot != self.follower or not self.current(robot, 'join')
+                or not self.fleet.cooperative_authorization_current(self.parent) or not self.ownership_confirmed()):
+            raise RuntimeError('cooperative_recovery_failed_action_not_stationary_or_authorized')
+        context = self.fleet.context(robot)
+        interlock = context.forward_interlock
+        ticket = dict(robot_id=robot, completion=completion, certificate=certificate)
+        with self.lock:
+            self.bounded_failure_recovery = ticket
+        try:
+            fence = interlock.recovery_fence()
+            started = time.monotonic()
+            remaining = min(context.robot_client.timeout, deadline-started)
+            if remaining <= 0:
+                raise RuntimeError('cooperative_recovery_acquisition_deadline')
+            response = context.robot_client._request('POST', '/safety/recover',
+                dict(robot_id=robot, verify_stop=True), timeout=remaining)
+            received = time.monotonic()
+            recovered = (response.get('stop_certificate') or {}) if isinstance(response, dict) else {}
+            if (not self.current(robot, 'join') or not self.fleet.cooperative_authorization_current(self.parent)
+                    or not self.ownership_confirmed()
+                    or any(recovered.get(k) != certificate[k] for k in ('controller_session', 'bridge_epoch'))
+                    or recovered.get('generation', -1) < certificate['generation']
+                    or not interlock.accept_stationary_recovery(response, robot=robot, expected_generation=fence,
+                        request_seconds=received-started, received_monotonic=received, request_timeout=remaining)):
+                raise RuntimeError('cooperative_recovery_failed_action_STOP_unverified')
+            with completion.condition:
+                if completion.stopped_heartbeat_failure() != certificate:
+                    raise RuntimeError('cooperative_recovery_failed_action_changed')
+                completion.recovery_stop = copy.deepcopy(response)
+            proof = completion.stop_proof()
+            if proof.get('ok') is not True:
+                raise RuntimeError('cooperative_recovery_failed_action_STOP_unverified')
+            return proof
+        finally:
+            with self.lock:
+                if self.bounded_failure_recovery is ticket:
+                    self.bounded_failure_recovery = None
+
     def recover(self, robot, reason, *, deadline=None, source_floor=None, ownership_ticket=None):
         """Suspend existing worker stacks; no mission, action or lease is recreated."""
         with self.lock:
@@ -303,6 +345,12 @@ class CooperativeRun:
             if ticket is not None and not ticket['verified']:
                 recovery_deadline=min(recovery_deadline,ticket['deadline'])
             contexts={r:self.fleet.context(r) for r in IDS}
+            failed_action = reason == 'bounded_action_native_failure'
+            if failed_action:
+                completion = getattr(contexts[robot], '_cooperative_completion', None)
+                if completion is None:
+                    raise RuntimeError('cooperative_recovery_failed_action_missing')
+                self._recover_stopped_action(robot, completion, recovery_deadline)
             expected_stops={}
             from robot_bridge.http_response import completed_response
             for r,c in contexts.items():
@@ -337,8 +385,14 @@ class CooperativeRun:
                     checked=completed_response(response.get('http_status'),response,
                         {k:response.get(k) for k in ('linear_x','linear_y','angular_z','duration')})
                     if checked.get('ok')is not True:
-                        raise RuntimeError('cooperative_recovery_native_completion_invalid:'+r)
-                    expected_stops[r]=checked['stop_certificate']
+                        if getattr(completion, 'recovery_stop', None) is None:
+                            raise RuntimeError('cooperative_recovery_native_completion_invalid:'+r)
+                        stopped = completion.stop_proof()
+                        if stopped.get('ok') is not True:
+                            raise RuntimeError('cooperative_recovery_native_completion_invalid:'+r)
+                        expected_stops[r] = stopped['stop_certificate']
+                    else:
+                        expected_stops[r]=checked['stop_certificate']
             observations={r:StatusObservations(native_baseline=expected_stops.get(r)) for r in IDS}
             camera=LeaderCamera(robot)
             floor=source_floor
@@ -433,6 +487,8 @@ class CooperativeRun:
                     raise RuntimeError('cooperative_ownership_verification_deadline')
                 self.recovery_event.clear()
                 auth=self.fleet.cooperative_authorization_current(self.parent)
+                if failed_action and (not auth or not self.ownership_confirmed()):
+                    raise RuntimeError('cooperative_recovery_failed_action_authority_lost')
                 try:
                     captured,frame=collect()
                 except Exception as exc:
@@ -2184,7 +2240,7 @@ class FindMarvinFleet:
                         results=copy.deepcopy(self.job.results), reason=self.job.reason, acoustic=copy.deepcopy(self.job.acoustic_result),
                         leader_visual=copy.deepcopy(self.job.visual_result), angular_turn=copy.deepcopy(self.job.angular_result),
                         arrival_evidence=copy.deepcopy(getattr(self.job,'arrival_evidence',None)))
-                child=self.job.children.get(('jackie','join'))
+                child=self.job.children.get((self.job.follower,'join'))
                 result['follower_mission_id']=child.mission_id if child is not None else None
                 result.update(capabilities)
                 if self.job.pause_info is not None:

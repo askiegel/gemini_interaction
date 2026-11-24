@@ -1,0 +1,609 @@
+{
+  "physical_reference_m": 0.395,
+  "operator_tolerance_fraction": 0.1,
+  "agreement_interval_m": [
+    0.35550000000000004,
+    0.43450000000000005
+  ],
+  "is_an_arrival_policy": false,
+  "pairs": [
+    {
+      "pair": 1,
+      "candidates": [
+        {
+          "raw_indices": [
+            331,
+            332,
+            333,
+            334,
+            335,
+            336,
+            337,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344
+          ],
+          "ranges_m": [
+            0.3230000138282776,
+            0.3199999928474426,
+            0.32100000977516174,
+            0.32199999690055847,
+            0.32899999618530273,
+            0.335999995470047,
+            0.4000000059604645,
+            0.40799999237060547,
+            0.40299999713897705,
+            0.3840000033378601,
+            0.382999986410141,
+            0.3889999985694885,
+            0.4009999930858612,
+            0.4000000059604645
+          ],
+          "median_m": 0.38349999487400055,
+          "agreement_percentage_difference": -2.9113937027846752,
+          "within_operator_stationary_interval": true,
+          "angular_interval_deg": [
+            238.7975976588395,
+            248.17635527081808
+          ],
+          "count": 14,
+          "point_span_m": 0.09686652179563035,
+          "current_count_check_pass": true,
+          "current_20mm_span_check_pass": false,
+          "current_20mm_span_allowed_m": [
+            0.010342533523444672,
+            0.02965746647655533
+          ],
+          "legacy_horizontal_projected_x_interval": [
+            740.7108497242136,
+            1179.1043602245704
+          ],
+          "legacy_projection_is_validated": false,
+          "reflector_association_verified": false,
+          "note": "Numerical interval used only to list scene returns for operator agreement assessment; it does not select reflector identity. Entire untrimmed contiguous run retained."
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "candidates": [
+        {
+          "raw_indices": [
+            341,
+            342,
+            343,
+            344
+          ],
+          "ranges_m": [
+            0.38600000739097595,
+            0.38499999046325684,
+            0.3959999978542328,
+            0.40299999713897705
+          ],
+          "median_m": 0.39100000262260437,
+          "agreement_percentage_difference": -1.0126575638976323,
+          "within_operator_stationary_interval": true,
+          "angular_interval_deg": [
+            245.52000537653237,
+            247.68000542383325
+          ],
+          "count": 4,
+          "point_span_m": 0.02258442148310238,
+          "current_count_check_pass": true,
+          "current_20mm_span_check_pass": true,
+          "current_20mm_span_allowed_m": [
+            0.010173356530128833,
+            0.02982664346987117
+          ],
+          "legacy_horizontal_projected_x_interval": [
+            750.0271523911929,
+            819.7368989051396
+          ],
+          "legacy_projection_is_validated": false,
+          "reflector_association_verified": false,
+          "note": "Numerical interval used only to list scene returns for operator agreement assessment; it does not select reflector identity. Entire untrimmed contiguous run retained."
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "candidates": [
+        {
+          "raw_indices": [
+            337,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343
+          ],
+          "ranges_m": [
+            0.4099999964237213,
+            0.4050000011920929,
+            0.39399999380111694,
+            0.38600000739097595,
+            0.3919999897480011,
+            0.40299999713897705,
+            0.4099999964237213
+          ],
+          "median_m": 0.40299999713897705,
+          "agreement_percentage_difference": 2.0253157313865904,
+          "within_operator_stationary_interval": true,
+          "angular_interval_deg": [
+            243.1262550182142,
+            247.45491237758895
+          ],
+          "count": 7,
+          "point_span_m": 0.030967856177754452,
+          "current_count_check_pass": true,
+          "current_20mm_span_check_pass": false,
+          "current_20mm_span_allowed_m": [
+            0.009851475842391412,
+            0.03014852415760859
+          ],
+          "legacy_horizontal_projected_x_interval": [
+            749.8789054889401,
+            858.5514297841129
+          ],
+          "legacy_projection_is_validated": false,
+          "reflector_association_verified": false,
+          "note": "Numerical interval used only to list scene returns for operator agreement assessment; it does not select reflector identity. Entire untrimmed contiguous run retained."
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "candidates": [
+        {
+          "raw_indices": [
+            337,
+            338,
+            339,
+            340,
+            341,
+            342
+          ],
+          "ranges_m": [
+            0.4059999883174896,
+            0.4059999883174896,
+            0.4009999930858612,
+            0.3840000033378601,
+            0.38499999046325684,
+            0.39500001072883606
+          ],
+          "median_m": 0.39800000190734863,
+          "agreement_percentage_difference": 0.759494153759143,
+          "within_operator_stationary_interval": true,
+          "angular_interval_deg": [
+            243.1262550182142,
+            246.73346948435983
+          ],
+          "count": 6,
+          "point_span_m": 0.028938492517292157,
+          "current_count_check_pass": true,
+          "current_20mm_span_check_pass": true,
+          "current_20mm_span_allowed_m": [
+            0.009977387933598227,
+            0.030022612066401774
+          ],
+          "legacy_horizontal_projected_x_interval": [
+            779.7644318092334,
+            862.6832690925123
+          ],
+          "legacy_projection_is_validated": false,
+          "reflector_association_verified": false,
+          "note": "Numerical interval used only to list scene returns for operator agreement assessment; it does not select reflector identity. Entire untrimmed contiguous run retained."
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "candidates": [
+        {
+          "raw_indices": [
+            337,
+            338,
+            339,
+            340,
+            341,
+            342
+          ],
+          "ranges_m": [
+            0.40799999237060547,
+            0.4059999883174896,
+            0.4000000059604645,
+            0.3840000033378601,
+            0.382999986410141,
+            0.3889999985694885
+          ],
+          "median_m": 0.3945000022649765,
+          "agreement_percentage_difference": -0.12658170506924463,
+          "within_operator_stationary_interval": true,
+          "angular_interval_deg": [
+            243.61446482717312,
+            247.2289227622944
+          ],
+          "count": 6,
+          "point_span_m": 0.031983010976781544,
+          "current_count_check_pass": true,
+          "current_20mm_span_check_pass": false,
+          "current_20mm_span_allowed_m": [
+            0.01004557860497974,
+            0.02995442139502026
+          ],
+          "legacy_horizontal_projected_x_interval": [
+            773.0007062991115,
+            847.4744631462007
+          ],
+          "legacy_projection_is_validated": false,
+          "reflector_association_verified": false,
+          "note": "Numerical interval used only to list scene returns for operator agreement assessment; it does not select reflector identity. Entire untrimmed contiguous run retained."
+        }
+      ]
+    },
+    {
+      "pair": 6,
+      "candidates": [
+        {
+          "raw_indices": [
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344
+          ],
+          "ranges_m": [
+            0.4099999964237213,
+            0.40400001406669617,
+            0.39399999380111694,
+            0.3889999985694885,
+            0.39399999380111694,
+            0.4020000100135803,
+            0.40299999713897705
+          ],
+          "median_m": 0.4020000100135803,
+          "agreement_percentage_difference": 1.7721544338177986,
+          "within_operator_stationary_interval": true,
+          "angular_interval_deg": [
+            243.84769791144333,
+            248.17635527081808
+          ],
+          "count": 7,
+          "point_span_m": 0.031490233382128786,
+          "current_count_check_pass": true,
+          "current_20mm_span_check_pass": false,
+          "current_20mm_span_allowed_m": [
+            0.00987665796043467,
+            0.03012334203956533
+          ],
+          "legacy_horizontal_projected_x_interval": [
+            738.3724174509975,
+            839.3320759214513
+          ],
+          "legacy_projection_is_validated": false,
+          "reflector_association_verified": false,
+          "note": "Numerical interval used only to list scene returns for operator agreement assessment; it does not select reflector identity. Entire untrimmed contiguous run retained."
+        }
+      ]
+    },
+    {
+      "pair": 7,
+      "candidates": [
+        {
+          "raw_indices": [
+            340,
+            341,
+            342,
+            343,
+            344
+          ],
+          "ranges_m": [
+            0.3840000033378601,
+            0.38199999928474426,
+            0.4020000100135803,
+            0.40299999713897705,
+            0.4020000100135803
+          ],
+          "median_m": 0.4020000100135803,
+          "agreement_percentage_difference": 1.7721544338177986,
+          "within_operator_stationary_interval": true,
+          "angular_interval_deg": [
+            245.29058369790158,
+            248.17635527081808
+          ],
+          "count": 5,
+          "point_span_m": 0.026749044391411108,
+          "current_count_check_pass": true,
+          "current_20mm_span_check_pass": true,
+          "current_20mm_span_allowed_m": [
+            0.00987665796043467,
+            0.03012334203956533
+          ],
+          "legacy_horizontal_projected_x_interval": [
+            739.145098730879,
+            828.0281172574017
+          ],
+          "legacy_projection_is_validated": false,
+          "reflector_association_verified": false,
+          "note": "Numerical interval used only to list scene returns for operator agreement assessment; it does not select reflector identity. Entire untrimmed contiguous run retained."
+        }
+      ]
+    },
+    {
+      "pair": 8,
+      "candidates": [
+        {
+          "raw_indices": [
+            340,
+            341,
+            342,
+            343,
+            344
+          ],
+          "ranges_m": [
+            0.38499999046325684,
+            0.38499999046325684,
+            0.3959999978542328,
+            0.40400001406669617,
+            0.4090000092983246
+          ],
+          "median_m": 0.3959999978542328,
+          "agreement_percentage_difference": 0.2531640137298153,
+          "within_operator_stationary_interval": true,
+          "angular_interval_deg": [
+            245.29058369790158,
+            248.17635527081808
+          ],
+          "count": 5,
+          "point_span_m": 0.031230861295286044,
+          "current_count_check_pass": true,
+          "current_20mm_span_check_pass": false,
+          "current_20mm_span_allowed_m": [
+            0.010027752920180004,
+            0.02997224707982
+          ],
+          "legacy_horizontal_projected_x_interval": [
+            733.8733972720488,
+            826.92015833797
+          ],
+          "legacy_projection_is_validated": false,
+          "reflector_association_verified": false,
+          "note": "Numerical interval used only to list scene returns for operator agreement assessment; it does not select reflector identity. Entire untrimmed contiguous run retained."
+        }
+      ]
+    },
+    {
+      "pair": 9,
+      "candidates": [
+        {
+          "raw_indices": [
+            340
+          ],
+          "ranges_m": [
+            0.38199999928474426
+          ],
+          "median_m": 0.38199999928474426,
+          "agreement_percentage_difference": -3.2911394215837353,
+          "within_operator_stationary_interval": true,
+          "angular_interval_deg": [
+            245.29058369790158,
+            245.29058369790158
+          ],
+          "count": 1,
+          "point_span_m": 0.0,
+          "current_count_check_pass": false,
+          "current_20mm_span_check_pass": false,
+          "current_20mm_span_allowed_m": [
+            0.01038030707575719,
+            0.02961969292424281
+          ],
+          "legacy_horizontal_projected_x_interval": [
+            830.2763589335063,
+            830.2763589335063
+          ],
+          "legacy_projection_is_validated": false,
+          "reflector_association_verified": false,
+          "note": "Numerical interval used only to list scene returns for operator agreement assessment; it does not select reflector identity. Entire untrimmed contiguous run retained."
+        },
+        {
+          "raw_indices": [
+            342,
+            343,
+            344
+          ],
+          "ranges_m": [
+            0.3930000066757202,
+            0.40299999713897705,
+            0.40299999713897705
+          ],
+          "median_m": 0.40299999713897705,
+          "agreement_percentage_difference": 2.0253157313865904,
+          "within_operator_stationary_interval": true,
+          "angular_interval_deg": [
+            246.73346948435983,
+            248.17635527081808
+          ],
+          "count": 3,
+          "point_span_m": 0.014157567165445419,
+          "current_count_check_pass": true,
+          "current_20mm_span_check_pass": true,
+          "current_20mm_span_allowed_m": [
+            0.009851475842391412,
+            0.03014852415760859
+          ],
+          "legacy_horizontal_projected_x_interval": [
+            738.3724174509975,
+            781.6031970111807
+          ],
+          "legacy_projection_is_validated": false,
+          "reflector_association_verified": false,
+          "note": "Numerical interval used only to list scene returns for operator agreement assessment; it does not select reflector identity. Entire untrimmed contiguous run retained."
+        }
+      ]
+    },
+    {
+      "pair": 10,
+      "candidates": [
+        {
+          "raw_indices": [
+            340,
+            341,
+            342,
+            343,
+            344
+          ],
+          "ranges_m": [
+            0.38499999046325684,
+            0.3840000033378601,
+            0.39800000190734863,
+            0.40299999713897705,
+            0.3970000147819519
+          ],
+          "median_m": 0.3970000147819519,
+          "agreement_percentage_difference": 0.506332856190351,
+          "within_operator_stationary_interval": true,
+          "angular_interval_deg": [
+            245.29058369790158,
+            248.17635527081808
+          ],
+          "count": 5,
+          "point_span_m": 0.02335312538856948,
+          "current_count_check_pass": true,
+          "current_20mm_span_check_pass": true,
+          "current_20mm_span_allowed_m": [
+            0.010002570051641485,
+            0.029997429948358516
+          ],
+          "legacy_horizontal_projected_x_interval": [
+            743.1117377238754,
+            826.92015833797
+          ],
+          "legacy_projection_is_validated": false,
+          "reflector_association_verified": false,
+          "note": "Numerical interval used only to list scene returns for operator agreement assessment; it does not select reflector identity. Entire untrimmed contiguous run retained."
+        }
+      ]
+    },
+    {
+      "pair": 11,
+      "candidates": [
+        {
+          "raw_indices": [
+            337,
+            338,
+            339
+          ],
+          "ranges_m": [
+            0.4090000092983246,
+            0.40400001406669617,
+            0.3930000066757202
+          ],
+          "median_m": 0.40400001406669617,
+          "agreement_percentage_difference": 2.2784845738471264,
+          "within_operator_stationary_interval": true,
+          "angular_interval_deg": [
+            243.1262550182142,
+            244.56914080467246
+          ],
+          "count": 3,
+          "point_span_m": 0.018919099454957695,
+          "current_count_check_pass": true,
+          "current_20mm_span_check_pass": true,
+          "current_20mm_span_allowed_m": [
+            0.009826292973852893,
+            0.030173707026147106
+          ],
+          "legacy_horizontal_projected_x_interval": [
+            837.5108879868003,
+            859.5708791547445
+          ],
+          "legacy_projection_is_validated": false,
+          "reflector_association_verified": false,
+          "note": "Numerical interval used only to list scene returns for operator agreement assessment; it does not select reflector identity. Entire untrimmed contiguous run retained."
+        },
+        {
+          "raw_indices": [
+            341,
+            342,
+            343,
+            344
+          ],
+          "ranges_m": [
+            0.3869999945163727,
+            0.39399999380111694,
+            0.40400001406669617,
+            0.4099999964237213
+          ],
+          "median_m": 0.39900000393390656,
+          "agreement_percentage_difference": 1.0126592237738068,
+          "within_operator_stationary_interval": true,
+          "angular_interval_deg": [
+            246.0120265911307,
+            248.17635527081808
+          ],
+          "count": 4,
+          "point_span_m": 0.027484238390137163,
+          "current_count_check_pass": true,
+          "current_20mm_span_check_pass": true,
+          "current_20mm_span_allowed_m": [
+            0.009952205440307338,
+            0.030047794559692663
+          ],
+          "legacy_horizontal_projected_x_interval": [
+            733.1456581082721,
+            805.8082296374386
+          ],
+          "legacy_projection_is_validated": false,
+          "reflector_association_verified": false,
+          "note": "Numerical interval used only to list scene returns for operator agreement assessment; it does not select reflector identity. Entire untrimmed contiguous run retained."
+        }
+      ]
+    },
+    {
+      "pair": 12,
+      "candidates": [
+        {
+          "raw_indices": [
+            339,
+            340,
+            341
+          ],
+          "ranges_m": [
+            0.382999986410141,
+            0.38199999928474426,
+            0.3880000114440918
+          ],
+          "median_m": 0.382999986410141,
+          "agreement_percentage_difference": -3.0379781240149435,
+          "within_operator_stationary_interval": true,
+          "angular_interval_deg": [
+            245.06024800122162,
+            246.50603117527012
+          ],
+          "count": 3,
+          "point_span_m": 0.010936960632830174,
+          "current_count_check_pass": true,
+          "current_20mm_span_check_pass": true,
+          "current_20mm_span_allowed_m": [
+            0.01033575858777111,
+            0.02966424141222889
+          ],
+          "legacy_horizontal_projected_x_interval": [
+            792.115141896074,
+            835.3577169063365
+          ],
+          "legacy_projection_is_validated": false,
+          "reflector_association_verified": false,
+          "note": "Numerical interval used only to list scene returns for operator agreement assessment; it does not select reflector identity. Entire untrimmed contiguous run retained."
+        }
+      ]
+    }
+  ]
+}

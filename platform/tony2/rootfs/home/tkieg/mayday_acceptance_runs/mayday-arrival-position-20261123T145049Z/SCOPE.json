@@ -1,0 +1,28 @@
+{
+  "stationary_capture_ready": true,
+  "operator_readiness_pending": false,
+  "stationary_range_agreement_tolerance_fraction": 0.1,
+  "tolerance_scope": "stationary like-for-like physical range agreement only; not target identity or motion authorization",
+  "previous_reference_m": 0.38,
+  "reference_reproduced_at_new_position": false,
+  "conditional_previous_reference_interval_m": [
+    0.342,
+    0.418
+  ],
+  "production_changes_authorized": false,
+  "autonomous_motion_authorized": false,
+  "operator_ready_statement": "Ready\u2014both robots stationary; camera angle unchanged",
+  "current_physical_reference_m": 0.395,
+  "current_physical_reference_description": "operator: it has changed to about395mm but can be plus or minus4cm",
+  "operator_stated_absolute_allowance_m": 0.04,
+  "stationary_agreement_interval_m": [
+    0.3555,
+    0.4345
+  ],
+  "operator_absolute_interval_m": [
+    0.355,
+    0.435
+  ],
+  "range_tolerance_is_arrival_threshold": false,
+  "reference_confirmation_utc": "2026-11-23T14:52:02.471804+00:00"
+}

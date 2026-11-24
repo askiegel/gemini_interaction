@@ -1,0 +1,5 @@
+Exact guarded rollback while Runtime IDLE and Live Motion OFF:
+
+/home/tkieg/robot_services/cognitive_deployed/.venv/bin/python3 -B /home/tkieg/mayday_acceptance_runs/symmetric-recognition-20261122T174824Z/deployment/activate.py --rollback
+
+Checks exact deployed/backup/protected hashes, native identities/zero, inactive ownership, Runtime IDLE, Live Motion OFF and audio IDLE. Restores exactly one pre-task file, preserves metadata, restarts only Runtime, verifies healthy IDLE and unchanged peer service PIDs. Refuses to overwrite later changes. No robot motion, mission, native Bridge restart or audio endpoint is called.

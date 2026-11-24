@@ -1,32 +1,33 @@
 
 
-InterfaceAlias     : Ethernet
-IPv4Address        : {192.168.50.117}
-IPv4DefaultGateway : {MSFT_NetRoute (InstanceID = ":8:8:8:9:55?:55;C?8;@B8?:8;55;")}
-DNSServer          : {MSFT_DNSClientServerAddress (Name = "20", CreationClassName = "", SystemCreationClassName = "", 
-                     SystemName = "23"), MSFT_DNSClientServerAddress (Name = "20", CreationClassName = "", 
-                     SystemCreationClassName = "", SystemName = "2")}
+InterfaceAlias       : Ethernet
+InterfaceIndex       : 20
+InterfaceDescription : Realtek PCIe 2.5GbE Family Controller
+NetProfile.Name      : Mayday-Jackie-ROS
+IPv4Address          : 192.168.50.117
+IPv6DefaultGateway   : 
+IPv4DefaultGateway   : 192.168.50.1
+DNSServer            : 192.168.50.1
 
-InterfaceAlias     : Wi-Fi
-IPv4Address        : {192.168.68.125}
-IPv4DefaultGateway : {MSFT_NetRoute (InstanceID = ":8:8:8:9:55;?55;C?8;@B8@B8;55;")}
-DNSServer          : {MSFT_DNSClientServerAddress (Name = "14", CreationClassName = "", SystemCreationClassName = "", 
-                     SystemName = "23"), MSFT_DNSClientServerAddress (Name = "14", CreationClassName = "", 
-                     SystemCreationClassName = "", SystemName = "2")}
+InterfaceAlias       : Wi-Fi
+InterfaceIndex       : 14
+InterfaceDescription : Intel(R) Wi-Fi 7 BE200 320MHz
+NetProfile.Name      : NETGEAR94
+IPv4Address          : 192.168.68.125
+IPv6DefaultGateway   : fe80::76fe:ceff:fe11:558
+IPv4DefaultGateway   : 192.168.68.1
+DNSServer            : 208.59.247.45
+                       208.59.247.46
 
-InterfaceAlias     : Ethernet 2
-IPv4Address        : {169.254.177.189}
-IPv4DefaultGateway : 
-DNSServer          : {MSFT_DNSClientServerAddress (Name = "19", CreationClassName = "", SystemCreationClassName = "", 
-                     SystemName = "23"), MSFT_DNSClientServerAddress (Name = "19", CreationClassName = "", 
-                     SystemCreationClassName = "", SystemName = "2")}
+InterfaceAlias       : Ethernet 2
+InterfaceIndex       : 19
+InterfaceDescription : Realtek USB GbE Family Controller
+NetAdapter.Status    : Disconnected
 
-InterfaceAlias     : Bluetooth Network Connection
-IPv4Address        : {169.254.29.203}
-IPv4DefaultGateway : 
-DNSServer          : {MSFT_DNSClientServerAddress (Name = "10", CreationClassName = "", SystemCreationClassName = "", 
-                     SystemName = "23"), MSFT_DNSClientServerAddress (Name = "10", CreationClassName = "", 
-                     SystemCreationClassName = "", SystemName = "2")}
+InterfaceAlias       : Bluetooth Network Connection
+InterfaceIndex       : 10
+InterfaceDescription : Bluetooth Device (Personal Area Network)
+NetAdapter.Status    : Disconnected
 
 
 
@@ -36,15 +37,15 @@ ifIndex DestinationPrefix  NextHop      RouteMetric ifMetric PolicyStore
 12      255.255.255.255/32 0.0.0.0              256 25       ActiveStore
 5       255.255.255.255/32 0.0.0.0              256 25       ActiveStore
 14      255.255.255.255/32 0.0.0.0              256 35       ActiveStore
-10      255.255.255.255/32 0.0.0.0              256 65       ActiveStore
 19      255.255.255.255/32 0.0.0.0              256 5        ActiveStore
+10      255.255.255.255/32 0.0.0.0              256 65       ActiveStore
 20      255.255.255.255/32 0.0.0.0              256 25       ActiveStore
 1       255.255.255.255/32 0.0.0.0              256 75       ActiveStore
 12      224.0.0.0/4        0.0.0.0              256 25       ActiveStore
 5       224.0.0.0/4        0.0.0.0              256 25       ActiveStore
 14      224.0.0.0/4        0.0.0.0              256 35       ActiveStore
-10      224.0.0.0/4        0.0.0.0              256 65       ActiveStore
 19      224.0.0.0/4        0.0.0.0              256 5        ActiveStore
+10      224.0.0.0/4        0.0.0.0              256 65       ActiveStore
 20      224.0.0.0/4        0.0.0.0              256 25       ActiveStore
 1       224.0.0.0/4        0.0.0.0              256 75       ActiveStore
 14      192.168.68.255/32  0.0.0.0              256 35       ActiveStore
@@ -58,6 +59,5 @@ ifIndex DestinationPrefix  NextHop      RouteMetric ifMetric PolicyStore
 1       127.0.0.0/8        0.0.0.0              256 75       ActiveStore
 14      0.0.0.0/0          192.168.68.1           0 35       ActiveStore
 20      0.0.0.0/0          192.168.50.1           0 25       ActiveStore
-
 
 

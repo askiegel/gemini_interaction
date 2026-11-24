@@ -395,8 +395,12 @@ class CognitiveRuntime:
             if lidar_worker_factory is None:
                 # Same existing GET/timeout, with passive diagnostic timestamps.
                 worker_options["fetch"] = self._fetch_lidar_with_imu_clock
-                if getattr(self, 'robot_id', None) == 'jackie':
-                    worker_options['source_verifier'] = self._verify_jackie_lidar_source
+                robot=getattr(self,'robot_id',None)
+                from cooperative_camera_lidar import load_policy
+                if robot=='jackie' or (robot=='mayday' and load_policy(primary_arrival=True,
+                        follower=robot,leader='jackie') is not None):
+                    worker_options['source_verifier'] = self._verify_robot_lidar_source
+                    worker_options['source_robot'] = robot
             self.lidar_worker = factory(self.world_model, **worker_options)
             try:
                 self.lidar_worker.diagnostic_sample_callback = lambda sample: self._retain_marvin_diagnostic("record_lidar", sample)
@@ -421,7 +425,7 @@ class CognitiveRuntime:
             except Exception:
                 pass
 
-    def _verify_jackie_lidar_source(self):
+    def _verify_robot_lidar_source(self):
         """One bounded read on a new scan source, never motion/renewal authority.
 
         Scan intake already owns its robot-specific route. Verify that route's
@@ -430,8 +434,9 @@ class CognitiveRuntime:
         """
         from lidar_perception import REQUEST_TIMEOUT_SECONDS
         from robot_bridge.status_observation import validate
-        if (getattr(self, 'robot_id', None) != 'jackie'
-                or self.robot_config.get('domain_id') != 43
+        robot=getattr(self,'robot_id',None);domain=42 if robot=='mayday'else 43
+        if (robot not in ('mayday','jackie')
+                or self.robot_config.get('domain_id') != domain
                 or self.robot_config.get('bridge_url', '').rstrip('/') != self.robot_client.base_url.rstrip('/')):
             raise ValueError('lidar_source_robot_route_mismatch')
         client = RobotBridgeClient(base_url=self.robot_client.base_url, timeout=REQUEST_TIMEOUT_SECONDS)
@@ -439,7 +444,8 @@ class CognitiveRuntime:
         received = time.monotonic()
         native = status.get('guarded_controller') or {}
         if (not validate(status, now=received)[0]
-                or status.get('robot_id') != 'jackie'
+                or ('robot_id'in status and status['robot_id']!=robot)
+                or robot=='jackie'and status.get('robot_id')!=robot
                 or status.get('service') != 'mini_pupper_robot_bridge'
                 or status.get('controller') != '/quadruped_controller_node'
                 or status.get('status') != 'READY' or status.get('ros_ready') is not True
@@ -448,7 +454,7 @@ class CognitiveRuntime:
                 or any(native.get(k) != 0 for k in ('linear_x', 'linear_y', 'angular_z'))
                 or status.get('motion', {}).get('streaming') is not False):
             raise ValueError('lidar_source_stationary_identity_unverified')
-        return dict(robot_id='jackie', domain_id=43,
+        return dict(robot_id=robot, domain_id=domain,
             controller_session=native['controller_session'], bridge_epoch=native['bridge_epoch'],
             boot_id=(status.get('ownership_admission') or {}).get('boot_id'),
             verified_monotonic=received, native_evaluated_ns=native['evaluated_ns'])
@@ -8254,6 +8260,22 @@ class CognitiveRuntime:
             return dict(ok=False,reason='recovery_scope_invalid')
         with self._state_lock:
             fleet=getattr(self,'_find_marvin_fleet',None)
+            run = getattr(fleet, 'job', None)
+            ticket = getattr(run, 'bounded_failure_recovery', None)
+            if ticket is not None and scope['robot_id'] == ticket['robot_id']:
+                completion = ticket['completion']
+                certificate = completion.stopped_heartbeat_failure()
+                if (certificate == ticket['certificate'] and run.pause_requested is not None
+                        and run.follower == scope['robot_id'] and run.current(scope['robot_id'], 'join')
+                        and run.children.get((scope['robot_id'], 'join')) is completion.mission
+                        and fleet.cooperative_authorization_current(run.parent) and run.ownership_confirmed()
+                        and all(scope[k] == certificate[k] for k in ('controller_session', 'bridge_epoch'))):
+                    return dict(ok=True, service='mini_pupper_cognitive_runtime', scope=scope,
+                        runtime_idle=False, motion_authority_created=False, mission_authority_created=False,
+                        cooperative_stop_recovery=dict(parent_mission_id=run.parent.mission_id,
+                            child_mission_id=completion.mission.mission_id,
+                            attempt_id=fleet.commissioning.attempt['attempt_id']),
+                        reason='paused_cooperative_stopped_action')
             idle=(self.running and self.mission_manager.get_active_mission()is None
                 and not self.mission_manager.get_queue() and self._behavior_execution_generation is None
                 and self.world_model.robot_state.get('runtime_state')=='IDLE'

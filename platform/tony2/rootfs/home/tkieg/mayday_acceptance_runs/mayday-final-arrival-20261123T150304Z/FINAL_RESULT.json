@@ -1,0 +1,33 @@
+{
+  "pairs": 12,
+  "qualified_body": 10,
+  "aligned_qualified_body": 10,
+  "ID0_decodes": 12,
+  "same_image_body_ID0": 10,
+  "all_reference_types_visibly_present": true,
+  "fresh_pairs": 12,
+  "spatial_compatible_runs": 10,
+  "spatial_compatible_scan_count": 10,
+  "candidate_ranges_m": [
+    0.41200000047683716,
+    0.4189999997615814
+  ],
+  "candidate_range_median_m": 0.4169999957084656,
+  "candidate_median_peak_to_peak_m": 0.006999999284744263,
+  "candidate_difference_percent": [
+    4.303797589072693,
+    6.075949306729469
+  ],
+  "physical_reference_m": 0.395,
+  "agreement_band_m": [
+    0.3555,
+    0.4345
+  ],
+  "full_3D_projection_validated": false,
+  "positive_existing_adapter_reflector_association_verified": false,
+  "sensor_qualified_arrival": false,
+  "deployable_stopping_threshold_m": null,
+  "focus_checks_path": "FOCUSED_VERIFIER_CHECKS.json",
+  "policy_deployed": false,
+  "remaining_blocker": "Independently validated Mayday K/D and adjusted full camera-to-LiDAR T; existing positive upright-surface projection proof; reviewed Mayday endpoint/policy binding."
+}

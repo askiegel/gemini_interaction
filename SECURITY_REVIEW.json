@@ -1,12 +1,75 @@
 {
-  "status": "PASS",
-  "scope": "Entire proposed published tree; exact known private values plus credential formats/filename review. Existing remote tip checked; no claim of purging historical remote commits.",
+  "reviewed_files": 7029,
+  "reviewed_bytes": 329812125,
   "known_private_values_checked": 2,
-  "high_confidence_secret_findings": 0,
-  "forbidden_private_or_recording_files": 0,
-  "classified_placeholder_or_test_assignments": 9,
-  "existing_remote_tip_high_confidence_findings": 0,
-  "history_rewritten": false,
-  "private_recovery": "AES-256 encrypted WD archive; key never published",
-  "compiled_binaries_and_recordings": "WD only"
+  "high_confidence_findings": [],
+  "forbidden_files": [],
+  "generic_literal_candidates": [
+    {
+      "path": "docs/OPERATIONS.md",
+      "line": 109,
+      "placeholder_or_test": true,
+      "literal_length": 19,
+      "line_sha256": "f3df7efaa9ddb9d931730144c4f557bcb9dac59edf7518041c40c775c480fbcf"
+    },
+    {
+      "path": "docs/STARTUP.md",
+      "line": 234,
+      "placeholder_or_test": true,
+      "literal_length": 19,
+      "line_sha256": "f3df7efaa9ddb9d931730144c4f557bcb9dac59edf7518041c40c775c480fbcf"
+    },
+    {
+      "path": "gemini_interaction.py",
+      "line": 46,
+      "placeholder_or_test": true,
+      "literal_length": 13,
+      "line_sha256": "1f49b4fed07b6b0ad2e99842fbd3f882ebc265bdc1b482a3f1a5f5441d518e1c"
+    },
+    {
+      "path": "platform/tony2/rootfs/home/tkieg/robot_services/cognitive/docs/OPERATIONS.md",
+      "line": 215,
+      "placeholder_or_test": true,
+      "literal_length": 19,
+      "line_sha256": "f3df7efaa9ddb9d931730144c4f557bcb9dac59edf7518041c40c775c480fbcf"
+    },
+    {
+      "path": "platform/tony2/rootfs/home/tkieg/robot_services/cognitive/docs/STARTUP.md",
+      "line": 267,
+      "placeholder_or_test": true,
+      "literal_length": 19,
+      "line_sha256": "f3df7efaa9ddb9d931730144c4f557bcb9dac59edf7518041c40c775c480fbcf"
+    },
+    {
+      "path": "platform/tony2/rootfs/home/tkieg/robot_services/cognitive/gemini_interaction.py",
+      "line": 46,
+      "placeholder_or_test": true,
+      "literal_length": 13,
+      "line_sha256": "1f49b4fed07b6b0ad2e99842fbd3f882ebc265bdc1b482a3f1a5f5441d518e1c"
+    },
+    {
+      "path": "platform/tony2/rootfs/home/tkieg/robot_services/cognitive/test_ollama_provider.py",
+      "line": 103,
+      "placeholder_or_test": true,
+      "literal_length": 18,
+      "line_sha256": "ccfdbab7fa40e506b47436ac16a28a080a0cc4b5c7731e4c61ac5aa07b23788c"
+    },
+    {
+      "path": "platform/tony2/rootfs/home/tkieg/robot_services/cognitive/test_semantic_vision.py",
+      "line": 360,
+      "placeholder_or_test": true,
+      "literal_length": 13,
+      "line_sha256": "1e11815eebe8ff94acf22d69518c7163950ab5ff4696a6c9c0950fd26b26937a"
+    },
+    {
+      "path": "test_semantic_vision.py",
+      "line": 360,
+      "placeholder_or_test": true,
+      "literal_length": 13,
+      "line_sha256": "1e11815eebe8ff94acf22d69518c7163950ab5ff4696a6c9c0950fd26b26937a"
+    }
+  ],
+  "existing_remote_tip_high_confidence_findings": [],
+  "scope": "Entire proposed published tree; exact known private values plus credential formats/filename review. Existing remote tip checked; no claim of purging historical remote commits.",
+  "generic_literal_review": "All nine assignments are existing test/placeholder literals; no unclassified credential literals."
 }

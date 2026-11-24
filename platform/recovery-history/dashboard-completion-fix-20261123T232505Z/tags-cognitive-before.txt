@@ -1,0 +1,11 @@
+4c193cde504d1fe6e60ec8d0c4c8d72a1d4e7017 refs/tags/mayday-find-marvin-v2-live-validated
+7b84c84caafb0cc41474955a4bc2e3c88180537a refs/tags/mayday/voice-find-marvin-fast-search-success-20261025
+ebd07ed6ffbed9a9b9283cd60e9514cfcff2b4dc refs/tags/mayday/voice-find-marvin-search040-success-20261024
+528228580ff0246a84e6dbf39514ddb4b3ed45e5 refs/tags/mayday/voice-find-marvin-success-20261024
+4bf606ab8d609e7b62a604233b8ea63f513dc1c3 refs/tags/v0.9-alpha1
+3112c7aecebec7b562061f7b845efd066684fe62 refs/tags/v1.0-alpha1
+bf59af4284ef1c8ef677aa635e20ee2dc9f00405 refs/tags/v1.0.0
+c9c8c25e89cedbb6022ac4730f8d9bc6089dd607 refs/tags/v2.0-alpha
+4daffe532b1f22e3b7ca8bc4244136e9f1e4d6ff refs/tags/v2.1-alpha
+f23335b50deddab1a02b60874c1ab7be5b344b61 refs/tags/v2.3-alpha
+caf770fbbfd0485ec90599b37cb7fcc15e8d754d refs/tags/v2.7-alpha

@@ -12,9 +12,10 @@ import time
 from pathlib import Path
 
 CONFIG = Path(__file__).with_name('config')/'cooperative_camera_lidar.json'
+MAYDAY_CONFIG = CONFIG.with_name('cooperative_camera_lidar_mayday.json')
 
 
-def camera_confirmed_reflector_runs(value, row, scan, model):
+def camera_confirmed_reflector_runs(value, row, scan, model, *, leader='mayday'):
     """Candidate geometric association, independent of stopping distance.
 
     Existing yellow identity selects the robot. Complete raw runs must agree
@@ -26,9 +27,15 @@ def camera_confirmed_reflector_runs(value, row, scan, model):
     gray=cv2.imdecode(np.frombuffer(value['frame'].data,np.uint8),cv2.IMREAD_GRAYSCALE)
     if gray is None or gray.shape!=(480,640):return [],dict(reason='native_image_invalid')
     box=row.get('bbox')or{};centroid=row.get('centroid')or{}
-    if (row.get('leader_id')!='mayday' or row.get('perception_policy')!='jackie_cooperative_lower_half_yellow'
+    assembly=model.get('reflector_geometry')
+    if assembly is None and leader=='mayday':
+        assembly=dict(diameter_m=.020,vertical_levels_m=(-.0375,-.030,-.0225,-.015,-.0075,0.,.0075,.015,.0225,.030,.0375),image_side='RIGHT')
+    if not assembly:return [],dict(reason='target_reflector_geometry_unavailable')
+    diameter=assembly['diameter_m'];radius=diameter/2
+    side=assembly['image_side']
+    if (row.get('leader_id')!=leader or row.get('perception_policy')!='jackie_cooperative_lower_half_yellow'
             or row.get('state')not in('ACQUIRING','TRACKING') or not all(k in box for k in('x1','x2','y1','y2'))):
-        return [],dict(reason='Mayday_visual_identity_unavailable')
+        return [],dict(reason=leader.title()+'_visual_identity_unavailable')
     K=np.array(model['camera_matrix']);D=np.array(model['distortion_coefficients']);T=np.array(model['T_camera_optical_from_lidar'])
     def project(x,y,z=0.):
         q=T[:3,:3]@np.array([x,y,z])+T[:3,3]
@@ -55,22 +62,23 @@ def camera_confirmed_reflector_runs(value, row, scan, model):
             median=statistics.median(q['range_m']for q in part);angle=statistics.median(q['raw_angle_rad']for q in part)
             xy=np.array([[q['range_m']*math.cos(q['raw_angle_rad']),q['range_m']*math.sin(q['raw_angle_rad'])]for q in part])
             cell=median*abs(math.sin(scan['angle_increment']));span=max(np.linalg.norm(a-b)for a in xy for b in xy)
-            if max(0.,.020-2*cell)<=span<=.020+2*cell:
-                cx=(median+.010)*math.cos(angle);cy=(median+.010)*math.sin(angle)
+            if max(0.,diameter-2*cell)<=span<=diameter+2*cell:
+                cx=(median+radius)*math.cos(angle);cy=(median+radius)*math.sin(angle)
                 middle=project(cx,cy);uvs=[q['native_pixel']for q in part]
                 mx=statistics.median(p[0]for p in uvs);my=statistics.median(p[1]for p in uvs)
                 width=box['x2']-box['x1'];height=box['y2']-box['y1']
                 # Assembly context only, never a pixel-size arrival reference.
-                context=(centroid.get('x',640)<mx<box['x2']+2*max(width,height)
+                context=((centroid.get('x',640)<mx<box['x2']+2*max(width,height) if side=='RIGHT'
+                    else box['x1']-2*max(width,height)<mx<centroid.get('x',0) if side=='LEFT' else False)
                     and box['y1']-2*height<my<centroid.get('y',0))
                 levels=[];width_refusals=0;previous_level=None;continuous_surface=False
                 if context and middle is not None:
-                    for level_index,z in enumerate((-.0375,-.030,-.0225,-.015,-.0075,0.,.0075,.015,.0225,.030,.0375)):
-                        circle=[project(cx+.010*math.cos(a),cy+.010*math.sin(a),z)for a in np.linspace(0,2*math.pi,32)]
+                    for level_index,z in enumerate(assembly['vertical_levels_m']):
+                        circle=[project(cx+radius*math.cos(a),cy+radius*math.sin(a),z)for a in np.linspace(0,2*math.pi,32)]
                         if any(p is None for p in circle):continue
                         edges=(min(p[0]for p in circle),max(p[0]for p in circle));y=int(round(statistics.median(p[1]for p in circle)))
-                        a=project((median+.010)*math.cos(angle-scan['angle_increment']/2),(median+.010)*math.sin(angle-scan['angle_increment']/2),z)
-                        b=project((median+.010)*math.cos(angle+scan['angle_increment']/2),(median+.010)*math.sin(angle+scan['angle_increment']/2),z)
+                        a=project((median+radius)*math.cos(angle-scan['angle_increment']/2),(median+radius)*math.sin(angle-scan['angle_increment']/2),z)
+                        b=project((median+radius)*math.cos(angle+scan['angle_increment']/2),(median+radius)*math.sin(angle+scan['angle_increment']/2),z)
                         if a is None or b is None or not 0<=y<480:continue
                         allowance=abs(a[0]-b[0])+1.;padding=max(edges[1]-edges[0],2*allowance)
                         l=max(0,int(edges[0]-padding));r=min(640,int(edges[1]+padding)+1);x=int(round((edges[0]+edges[1])/2))
@@ -103,7 +111,7 @@ def camera_confirmed_reflector_runs(value, row, scan, model):
                 if len({p['y']for p in levels})>=2 and continuous_surface:
                     accepted.append(dict(selected_returns=part,median_range_m=median,
                         image_center=[mx,my],native_point_span_m=float(span),upright_edge_levels=levels,
-                        association_basis='yellow_identified_Mayday_rear_assembly_complete20mm_run_and_projected_upright_surface_edges'))
+                        association_basis=('yellow_identified_Mayday_rear_assembly_complete20mm_run_and_projected_upright_surface_edges' if leader=='mayday' else 'yellow_identified_'+leader+'_reflector_complete_run_and_projected_upright_surface_edges')))
                     continue
                 if len({p['y']for p in levels})>=2 and not continuous_surface:
                     why='camera_reflector_surface_not_continuous'
@@ -112,17 +120,27 @@ def camera_confirmed_reflector_runs(value, row, scan, model):
     return accepted,dict(reason='associated'if accepted else'reflector_region_unassociated',candidate_rejections=rejected)
 
 
-def load_policy(*, primary_arrival=False):
-    if not CONFIG.exists():
+def load_policy(*, primary_arrival=False, follower='jackie', leader='mayday'):
+    # Mayday's supervised primary-arrival policy is an operator-directed copy
+    # of Jackie's deployed numerical policy. Provenance is stored in that file.
+    # Keep the legacy non-primary path restricted to Jackie.
+    if (follower,leader)==('jackie','mayday'):
+        config=CONFIG
+    elif primary_arrival and (follower,leader)==('mayday','jackie'):
+        config=MAYDAY_CONFIG
+    else:return None
+    if not config.exists():
         return None
-    raw=CONFIG.read_bytes();p=json.loads(raw)
+    raw=config.read_bytes();p=json.loads(raw)
     if p.get('enabled') is not True:
         return None
     if primary_arrival:
         goal=p['reflector_arrival']['components']['image_right_pole']
-        if ((p['robot_id'],p['leader_id'])!=('jackie','mayday')or goal.get('reference_validated')is not True
-                or goal.get('reference_m')!=.359 or goal.get('empirical_tolerance_m')!=.0359
-                or goal.get('upper_boundary_m')!=.3949):
+        # Role-specific endpoint configuration; association and STOP rules stay shared.
+        endpoint=(.395,.0395,.4345)if follower=='mayday'else(.359,.0359,.3949)
+        if ((p['robot_id'],p['leader_id'])!=(follower,leader)or goal.get('reference_validated')is not True
+                or (goal.get('reference_m'),goal.get('empirical_tolerance_m'),
+                    goal.get('upper_boundary_m'))!=endpoint):
             raise ValueError('supervised_reflector_endpoint_policy_not_reviewed')
     else:
         if (p['robot_id'],p['leader_id'],p['reference_m'],p['additional_acceptance_tolerance_m']) != ('jackie','mayday',.342,.005):
@@ -143,7 +161,7 @@ def native_scope(proof,run,mission):
     from robot_bridge.http_response import _controller_fields
     try:
         c=_controller_fields(proof['stop_certificate'],stopped=True)
-        if (proof['robot_id']!='jackie' or proof['child_mission_id']!=mission.mission_id
+        if (proof['robot_id']!=run.follower or proof['child_mission_id']!=mission.mission_id
                 or proof['parent_mission_id']!=run.parent.mission_id or c['last_operation']!=3
                 or c['last_request_accepted']is not True
                 or c['generation']!=c['last_request_generation']
@@ -164,10 +182,12 @@ def live_source_binding(value, observation, scope, policy):
     source = observation.get('source_verification') or {}
     native = observation.get('native') or {}
     historical = policy['model']['camera_binding']
-    if (source.get('robot_id') != 'jackie' or source.get('domain_id') != 43
-            or historical.get('robot_id') != 'jackie' or historical.get('domain_id') != 43
-            or value.get('robot_id') != 'jackie' or value.get('domain_id') != 43
-            or value.get('hostname') != 'jackie'
+    follower=policy['robot_id'];domain=42 if follower=='mayday'else 43
+    host='minipupperv2'if follower=='mayday'else'jackie'
+    if (source.get('robot_id') != follower or source.get('domain_id') != domain
+            or historical.get('robot_id') != follower or historical.get('domain_id') != domain
+            or value.get('robot_id') != follower or value.get('domain_id') != domain
+            or value.get('hostname') != host
             or value.get('lidar_publishers_count') != 1
             or any(type(value.get(k)) is not str or not value[k]
                 for k in ('source_session', 'publisher_gid', 'lidar_publisher_gid'))
@@ -176,7 +196,7 @@ def live_source_binding(value, observation, scope, policy):
             or any(source.get(k) != scope.get(k) for k in ('controller_session', 'bridge_epoch'))
             or not source.get('controller_session') or not source.get('bridge_epoch')):
         return None
-    return dict(robot_id='jackie', domain_id=43, camera_session=value['source_session'],
+    return dict(robot_id=follower, domain_id=domain, camera_session=value['source_session'],
         camera_publisher_gid=value['publisher_gid'], lidar_publisher_gid=value['lidar_publisher_gid'],
         scan_producer_session=native['producer_session'], controller_session=source['controller_session'],
         bridge_epoch=source['bridge_epoch'], policy_sha256=policy['policy_sha256'])
@@ -187,6 +207,7 @@ class HousingRange:
         from semantic_vision import JpegFrame
         self.p=policy;self.clock=clock;self.hold=False;self.last_stamp=None;self.last_scan=None;self.last_reason='not_observed';self.diagnostics={}
         self.proximity_only=proximity_only
+        self.follower=policy['robot_id'];self.leader=policy['leader_id']
         self.live_binding = None
         data=(CONFIG.parent/policy['reference_image']).read_bytes()if not proximity_only else None
         self.seed=JpegFrame(data,640,480,'reference-not-live',1,0.)if data else None
@@ -210,9 +231,9 @@ class HousingRange:
         if self.reflector is not None:self.reflector.diagnostics={}
         try:
             self.last_reason='STOP_scope_or_observation_not_current'
-            if not scope or not observation or not frame_current(value,'jackie',now):return None
+            if not scope or not observation or not frame_current(value,self.follower,now):return None
             if (row.get('perception_policy')!=JackieLowerHalfYellow.POLICY
-                    or row.get('leader_id')!='mayday' or row.get('state')not in ('ACQUIRING','TRACKING')):return None
+                    or row.get('leader_id')!=self.leader or row.get('state')not in ('ACQUIRING','TRACKING')):return None
             self.last_reason='camera_binding_mismatch'
             binding=p['model']['camera_binding']
             live = live_source_binding(value, observation, scope, p) if self.proximity_only else None
@@ -240,12 +261,12 @@ class HousingRange:
                 if ((self.last_stamp is not None and value['source_frame_stamp_ns']<=self.last_stamp)
                         or(self.last_scan is not None and native['source_stamp_ns']<=self.last_scan)):
                     self.last_reason='camera_or_scan_not_advancing';return None
-                runs,diagnostic=camera_confirmed_reflector_runs(value,row,scan,p['model'])
+                runs,diagnostic=camera_confirmed_reflector_runs(value,row,scan,p['model'],leader=self.leader)
                 self.diagnostics.update(diagnostic)
                 self.last_reason=diagnostic['reason']
                 if not runs:return None
                 evaluated=self.clock()
-                if not frame_current(value,'jackie',evaluated):
+                if not frame_current(value,self.follower,evaluated):
                     self.last_reason='camera_expired_during_reflector_association';return None
                 if not 0<=age+evaluated-received<=MAXIMUM_EFFECTIVE_AGE_SECONDS:
                     self.last_reason='scan_expired_during_reflector_association';return None
@@ -264,8 +285,8 @@ class HousingRange:
                     scan_receipt_monotonic=received,scan_age_at_receipt=age,scan_time_seconds=scan['scan_time'],
                     association_evaluated_monotonic=evaluated,scan_effective_age_at_association=age+evaluated-received,
                     camera_effective_age_at_association=value['source_age_at_receipt_bound_seconds']+evaluated-value['received_monotonic_seconds'],
-                    association_basis='camera_identified_Mayday_installed_rear_reflector_geometry',
-                    metric_reference='lidar_sensor_to_Mayday_installed_rear_reflector_surface',
+                    association_basis=('camera_identified_Mayday_installed_rear_reflector_geometry'if self.leader=='mayday'else'camera_identified_'+self.leader+'_installed_reflector_geometry'),
+                    metric_reference=('lidar_sensor_to_Mayday_installed_rear_reflector_surface'if self.leader=='mayday'else'lidar_sensor_to_'+self.leader+'_installed_reflector_surface'),
                     **(dict(live_source_binding=copy.deepcopy(live),
                         source_verification=copy.deepcopy(observation['source_verification'])) if live else {}))
                 self.last_stamp=result['camera_stamp_ns'];self.last_scan=result['scan_stamp_ns']
@@ -275,7 +296,7 @@ class HousingRange:
             if self.reflector is not None:
                 candidate=self.reflector.observe(value,row,scan,p['model'])
                 if candidate is not None:
-                    if not frame_current(value,'jackie',self.clock()):
+                    if not frame_current(value,self.follower,self.clock()):
                         self.last_reason='reflector_camera_expired_during_association';return None
                     evaluated=self.clock()
                     if not 0<=age+evaluated-received<=MAXIMUM_EFFECTIVE_AGE_SECONDS:
@@ -324,7 +345,7 @@ class HousingRange:
             if any(b['raw_index']-a['raw_index']>2 for a,b in zip(selected,selected[1:])):return None
             ranges=[q['range_m']for q in selected];median=statistics.median(ranges)
             if min(ranges)<=0 or max(ranges)/min(ranges)-1>p['maximum_consistency_spread']:return None
-            if not frame_current(value,'jackie',self.clock()):return None
+            if not frame_current(value,self.follower,self.clock()):return None
             result=dict(policy_sha256=p['policy_sha256'],scope=copy.deepcopy(scope),
                 image_sha256=hashlib.sha256(value['frame'].data).hexdigest(),
                 camera_stamp_ns=value['source_frame_stamp_ns'],camera_session=value['source_session'],
@@ -347,8 +368,9 @@ class HousingRange:
             return None
 
 
-def proximity_identity_current(frames, *, now=None):
-    from cooperative_leader_vision import MAX_AGE,MAX_OBSERVATION_INTERVAL_SECONDS,JackieLowerHalfYellow
+def proximity_identity_current(frames, *, now=None, follower='jackie', leader='mayday'):
+    from cooperative_leader_vision import MAX_AGE,MAX_OBSERVATION_INTERVAL_SECONDS,JackieLowerHalfYellow,IDS
+    if {follower,leader}!=set(IDS):return False
     now=time.monotonic()if now is None else now
     try:
         if len(frames)!=3:return False
@@ -361,7 +383,7 @@ def proximity_identity_current(frames, *, now=None):
                 or counts!=list(range(counts[0],counts[0]+3))
                 or last.get('acquired')is not True or last.get('role_identity_confirmed')is not True
                 or last.get('state')!='TRACKING'
-                or any(r.get('leader_id')!='mayday'or r.get('follower_id')!='jackie'
+                or any(r.get('leader_id')!=leader or r.get('follower_id')!=follower
                     or r.get('perception_policy')!=JackieLowerHalfYellow.POLICY
                     or r.get('visual_streak_source_stamp_ns')!=last.get('visual_streak_source_stamp_ns')for r in frames)
                 or not all(0<=r['source_age_at_receipt_bound_seconds']<MAX_AGE for r in frames)
@@ -382,13 +404,16 @@ def proximity_decision(frames,policy,*,scope=None,now=None):
     from cooperative_leader_vision import MAX_AGE,JackieLowerHalfYellow
     from lidar_perception import MAXIMUM_EFFECTIVE_AGE_SECONDS
     now=time.monotonic()if now is None else now
+    if policy is None:return None
+    follower=policy['robot_id'];domain=42 if follower=='mayday'else 43
+    host='minipupperv2'if follower=='mayday'else'jackie'
     try:
         if any((r.get('camera_lidar')or{}).get('arrival_eligible')is False for r in frames):return 'INVALID_VISUAL_EVIDENCE'
         if not 1<=len(frames)<=3:return None
         last=frames[-1];proof=last.get('camera_lidar')or{}
         tag=last.get('marvin_apriltag')or{}
         received=last.get('received_monotonic_seconds');age=last.get('source_age_at_receipt_bound_seconds')
-        if (last.get('robot_id')!='jackie' or last.get('domain_id')!=43 or last.get('hostname')!='jackie'
+        if (last.get('robot_id')!=follower or last.get('domain_id')!=domain or last.get('hostname')!=host
                 or not all(isinstance(last.get(k),str)and last[k]for k in ('source_session','publisher_gid'))
                 or type(last.get('source_frame_stamp_ns'))is not int
                 or not all(type(v)in(int,float)and math.isfinite(v)for v in (received,age))

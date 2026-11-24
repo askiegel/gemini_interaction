@@ -1,0 +1,284 @@
+BOTH FIND MARVIN — VERIFIED FOLLOWER PARITY
+Task root: /home/tkieg/mayday_acceptance_runs/verified-follower-parity-20261122T202053Z
+Deployment: PASS, activated2026-11-22T20:43:41.463836UTC
+Development commit: a5cf8077a49c5bd6a55e51bfa4f2f5b3d47462cc (local; not pushed)
+Pre-change installed-state commit: f7d1e44 (isolated worktree only)
+
+Outcome
+Both authorized BothFindMarvin followers now use Jackie's existing supervised
+motion profile, shared yellow tracker, primary follower state sequence and
+scopedSTOP-gated stationary camera recovery. Mayday no longer executes the
+legacy250ms/slow-turn/32-action follower profile in this scope.
+
+Mayday's SENSOR ARRIVAL REMAINS DISABLED: no validated Mayday-observer/Jackie-
+target sensor model or endpoint is installed. The shared sensor-arrival sequence
+is selected, but its policy is unavailable. Forward approach remains eligible
+from qualified fresh yellow tracking, as it does for Jackie. Generic ORB body
+size cannot substitute for Mayday's missing sensor endpoint in this scope.
+No physical BOTH_ARRIVED result is claimed for Mayday.
+
+No physical mission, bounded movement or audio playback was initiated. Runtime
+IDLE, no active/queuedmission, LiveMotionOFF, audioIDLE. Existing zero-only
+maintenance recovery performed genuine nativeSYNC/operation3STOP after Mayday
+Bridge activation. It did not create ownership, mission or motion authority.
+
+A. Exact files and decision paths modified
+Seven installed Runtime/config files under
+ /home/tkieg/robot_services/cognitive_deployed/:
+
+1. config/cooperative_homing.json
+   Shared follower forward_seconds now1.0. Forward speed remains.15m/s.
+   Robot microphone/camera identities, orientation configuration and unrelated
+   motion/calibration values unchanged.
+2. cooperative_leader_vision.py
+   homing_profile validates/shared-selects the1s profile. Both registered
+   follower roles now select the SAME existing primary follower sequence.
+   homing_turn_speed/search_turn_speed use the proven.40/.80 policy for either
+   authorized follower; homing_movement_limits supplies64/64 in that scope.
+   guarded_approach_completed validates the same1s native duration for both.
+   camera_reacquisition_stop_current accepts either role with exactly the
+   existing genuine scopedSTOP/native-command continuity requirements.
+   The existing primary visual_approach_decision uses the existing parameterized
+   proximity_identity_current predicate for the actual observer/leader pair.
+   Both share search-cue freezing, alignment, approach, stopped reacquisition,
+   terminal precedence and final stopped budget reassessment.
+   Primary profiles do not use Mayday's legacy body-scale close/arrival adapter;
+   it cannot replace missing sensor-qualified arrival. No new recovery state,
+   detector, recognition threshold or perception subsystem was introduced.
+   Range-adapter initialization and sensor-arrival receipt/terminal identity
+   labels are observer/target-aware. The existing bounded leader-status timeout
+   case selects run.leader instead of literalMayday.
+3. marvin_robot_context.py
+   owned_motion enforces the same1s bounded forward shape and existing scoped
+   supervised_cooperative_follower context for both. The contradictoryMayday
+   .25s restriction and old demo-context selection are removed from this path.
+   Actual ownership/LiveMotion/dispatch guard and native completion fences remain.
+4. cooperative_camera_lidar.py
+   Reuses HousingRange/camera_confirmed_reflector_runs and proximity_decision.
+   Native STOP scope, live observer/source binding, camera currentness and target
+   identity are parameterized by policy robot/leader. Explicit target cylinder
+   geometry can supply diameter/vertical samples/image-side assembly context;
+   Jackie's existing Mayday geometry/default numerical behavior is preserved.
+   Missing geometry remains unavailable. load_policy returnsNone for the
+   unvalidatedMayday/Jackie pair. No reverse endpoint number was assigned.
+5. lidar_perception.py
+   Existing two-advancing-sample source registration accepts an explicitly
+   selected observer identity/domain, instead of literalJackie/domain43.
+   Native source/session/progression/freshness checks are retained.
+6. runtime.py
+   Reuses the existing stationary scan-source verifier with the actual robot/
+   domain and trusted route. Jackie's verifier remains enabled as before.
+   Mayday's ordinary/leader LiDAR producer remains unchanged while her validated
+   primary sensor policy is absent; the existing verifier is available when a
+   separately reviewed sensor policy is installed. No new ordinary-motion gate.
+7. cooperative_find_marvin.py
+   Live follower_mission_id is selected from the actual follower's join child,
+   rather than literalJackie. This corrects role-related state reporting without
+   changing the dashboard layout or parent mission architecture.
+
+One installed Mayday Bridge file:
+ /home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/champ_heartbeat.py
+   Reuses Jackie's existing find_marvin_cooperative_follower_supervised native
+   command contract verbatim:1s.15forward,.40alignment,.80search, bounded<=1s.
+   The previous Mayday module did not recognize that context. It now does;
+   unmarked/ordinary commands retain the existing LiDAR collision veto.
+   No change to native controller/ABI, STOP logic, heartbeat timing, ACK validity,
+   watchdogs, ownership, admission quarantine or gait behavior.
+
+No Jackie Bridge source/service changed. DEVELOPMENT.patch and DEPLOYED.diff
+show the exact changes. DEPLOYMENT_MANIFEST.json pins source/backup hashes and
+original local metadata. Six focused acceptance-test/README files are committed
+under worktree/acceptance_tests/follower_parity/; no tests installed into Runtime.
+
+B. Evidence of one follower operating profile
+                               Jackie FOLLOWER        Mayday FOLLOWER
+Forward                        .15m/s x1.0s           .15m/s x1.0s
+Visual alignment               +/- .40rad/s x1.0s     +/- .40rad/s x1.0s
+Camera search                  +/- .80rad/s x1.0s     +/- .80rad/s x1.0s
+Total action ceiling/cutoff     64/64                  64/64
+Visual search allowance         25turns                25turns
+continuous_walking              false                  false
+Camera source-age limit         <.750s                 <.750s
+
+The registered BothFindMarvin follower branch is the scope of these changes.
+Legacy non-demo/orientation/other scopes do not receive expanded motion authority.
+Any remaining generic.25angular helpers/legacy budgets outside that scope are
+not the installed supervisedMayday follower configuration.
+
+Before-code reproduction:6targetedprofile/STOP tests,3PASS/3FAIL. Failures were
+Mayday's1s profile,64-action/.40/.80settings and scopedSTOPcamera-recovery
+eligibility. Jackie's corresponding checks passed. The exact same checks pass
+with the candidate and installed code.
+
+Actual isolated loop tests for BOTHroles produced:
+ SEARCH .80/1s -> ALIGN .40/1s -> FORWARD .15/1s -> target loss ->
+ SEARCH .80/1s -> FORWARD .15/1s.
+Each completed native command had a matching real operation3STOP in the CPU
+watchdog replay, with fresh replacement camera observations before the next
+motion. Positive tracking cannot carry an old permit into another pulse.
+
+Admission and completion tests explicitly reject250ms forward requests in BOTH
+owned follower wrappers without a POST/nativeSTART. Actual1s completion/STOP
+receipts qualify; changing their recorded duration to.25 invalidates completion.
+No endpoint tests let either observer invent arrival from missing sensor evidence.
+Both complete64bounded actions and return the existing stopped partial motion-
+limit outcome when no endpoint qualifies; no fabricatedBOTH_ARRIVED.
+
+C. Camera recovery and state transitions
+Both use the same existing LeaderCamera, JackieLowerHalfYellowTrack and
+run_homing_child paths for SEARCH/LOST, three-frame acquisition, centering,
+forward admission, post-STOP reset and reacquisition. No second follower loop.
+The primary-profile selection now freezes the same once-consumed visual search
+cue before visual motion, including initially positive target observations.
+
+The scoped stale-camera helper no longer excludesMayday. Its exact native
+controller/session/epoch/generation/sequence/request continuity, parent/child
+scope and realSTOP requirements remain. Same existing allowance:3additional
+stationary reads; no expanded source-age limit, command retry or old-lock reuse.
+Both stale-first integration cases recover with one fresh additional read before
+rebuilding the three-frame lock and continuing. Wrong STOP generation or false
+STOP proof remains ineligible. Genuine authority/STOP faults remain refusals.
+
+D. ROI/body corroboration remains intact
+AST comparisons verify the unchanged detector, shared tracker,
+mayday_navigation_identity and mayday_navigation_identity_current implementations
+and the original clear-to-LOST ROI rejection block. No ORB match/inlier threshold,
+HSV range, support continuity, ambiguity rule, centroid or alignment threshold
+changed; no new reference images/models/tags were introduced.
+
+Invalid ROI-crossing synthetic candidates earn raw colour streak3 but are then
+rejected and searched equally in both roles, with zero forward commands. This
+preserves the intended safeguard and does not assert that the unknownaction11
+candidate was invalid. The missing exact native candidate evidence in d1eb355c
+remains missing. This deployment is verified behavioral parity, not a speculative
+removal of the action11 veto; physical reference coverage must still be assessed.
+
+E. Existing reflector/AprilTag pipeline status
+Jackie FOLLOWER -> Mayday LEADER:
+ Fully preserved calibrated primary sensor path. The generated primary profile
+ fingerprint equals mission-ef3849f7's successful profile fingerprint. Retained
+ actual native image and full raw scan from that mission reproduce the same
+ associated return selection/range through the modified HousingRange path.
+ Existing decoded ID0/reflector endpoint proof still qualifies; missing/wrongtag,
+ wrong-image hash, stalecamera/scan and wrongSTOPscope remain refusals. An
+ isolated fullJackie parent mission fixture still completesBOTH_ARRIVED.
+
+Mayday FOLLOWER -> Jackie LEADER:
+ Uses the same primary follower loop and observer/leader-aware sensor pipeline.
+ The installed policy loader returnsNone because independently validated sensor
+ geometry/endpoint is not installed. NoJackie.3949m boundary, intrinsics,
+ extrinsics or physical reflector assumptions were installed forMayday.
+ Generic ORB whole-body size cannot finish this supervised follower mission.
+ Yellow tracking can align/admit forward without a valid range/tag, matching
+ Jackie's navigation-stage requirements. Missing endpoint remains unverified.
+
+Shared sensor stages remain:
+ yellow tracking -> qualified alignment/approach;
+ associated reflector surface -> range;
+ qualified range boundary -> Marvin36h11 ID0 decoded from the SAMEnativeJPEG;
+ genuine scopedSTOP + independent parent completion verification.
+All three references are not required throughout navigation. Final qualified
+sensor arrival still requires its existing same-image/paired-scan evidence.
+AprilTag decoder, ID0, camera calibration and source freshness unchanged.
+
+Tests also exercise observer-role plumbing with equivalent, explicitly synthetic
+role-relabeled geometry. Those fixtures are NOT Mayday calibration, physical
+range observations or a newly accepted stopping threshold. They cannot activate
+Mayday's policy loader or certify physical arrival.
+
+F. Focused validation and installed-code verification
+Candidate:53/53PASS,15.04s. Installed code:53/53PASS,15.22s.
+No repetition of the previous151-test suite or unrelated broad suites.
+
+Coverage by file:
+ test_profile:6 — shared profile/speeds/budgets and strict scopedSTOP eligibility.
+ test_loop:16 — equal search/alignment/forward/loss/reacquisition, stale-camera
+ recovery, invalidROI, ownership/LiveOFF/emergencySTOP/nativeSTOP faults,64action
+ bound without sensor endpoint/falsearrival.
+ test_admission:5 —250ms rejection,1s native acceptance/STOP/completion, unmarked
+ collision veto,Jackie parentBOTH_ARRIVED, genuine native watchdog expiry.
+ test_sensors:26 — retained native image/full raw scan association, role-correct
+ source registration, endpoint proof refusals, unchanged ROI/detector code,
+ fresh/stale/repeated/wrong-source/wrong-leader/lost-lock admission and unchanged
+ successfulJackie primary profile fingerprint.
+
+The hardware-disabled runner denies all socket connections and production
+writes, allows only existing CPU watchdog CLI subprocesses, and uses temporary
+WorldModel/state/evidence paths. Real installed modules were imported, not a
+parallel reimplementation. OperationalOpenCV5.0.0/numpy2.2.6 were used. System
+pytest was made available to the isolated runner; no package was installed or
+operational Python environment changed.
+
+The installed Mayday Bridge module and local_motion_guard dependency were read
+back overSSH and hash-verified before offline installed verification. An initial
+fixture copy lacked that dependency; adding the exact unchanged installed module
+resolved setup without any production change. Final installed53tests all pass.
+Role-relabeled/synthetic near-view inputs are labeledfixtures, never physical
+validation. The existing tag decoder was unchanged; endpoint tests consume its
+retained decoded evidence and test the shared qualification path.
+
+Provenance and results:
+ evidence/tests-before.xml, tests-candidate.xml, tests-installed.xml;
+ evidence/provenance-candidate.json, provenance-installed.json;
+ evidence/installed-native-hashes.json; TEST_SUMMARY.json.
+Installed module paths/hashes agree with every changed Python destination.
+
+Activation verification:
+ Runtime PID1214181 ->1267031; Mayday Bridge PID958 ->543133.
+ Mayday quadruped controller, bringupPID861 and camera relayPID959 unchanged.
+ Tony2 relayPID659498 and visionPID259 unchanged. No ROS/CHAMP/BSP restart.
+ Bridge startup quarantine cleared ONLY through existing zero-only /safety/recover
+ with genuine Runtime idle permit, realSYNC/operation3STOP and
+ motion_authority_created=false. No new mission/ownership lease was created.
+ Existing native controller session remains6abdd0db-6795-4a83-a88c-30ca7945f05a;
+ new Bridge epoch219e4f67-147d-4137-8385-53a0b4bbdf08 fences previous packets.
+ Activation journal window containsZERO segment_start records.
+ All505unrelated protected files retain exact hashes. Both native controllers
+ are stopped; RuntimeIDLE/noqueue/last_errorNone, LiveMotionOFF, audioIDLE.
+
+G. Remaining Mayday-specific geometry and physical validation
+No physical mission/movement/audio occurred in this task. The software changes
+do not establish reliable physical BOTH_ARRIVED in reverse roles yet.
+
+Mayday needs independently justified actual cameraK/distortion and LiDAR-to-
+optical transform/binding, verified camera/scan source timing and live provenance,
+Jackie's actual reflector dimensions/placement/scan-plane intersection and
+association coverage/negatives, then a physically accepted stopped arrangement
+and supported distance/tolerance. Locate/reuse any existing valid Mayday model
+first; do not copyJackie's. Her historical ID0camera-size reference is not a
+Mayday-to-Jackie reflector/body spacing endpoint.
+
+A reviewed Mayday sensor policy can then use the parameterized existing pipeline.
+The policy loader intentionally remains unavailable today; enabling it requires
+independently validated geometry/endpoint and a separate exact rollback/review.
+No value was invented or inferred from commanded travel, yellow area or the
+successfulJackie.3949m envelope. Hardware-disabled fixtures cannot establish it.
+
+The conditional ROI/body safeguard can still reject unsupported real views. A
+future separately authorized physical validation must verify actual acquisition,
+alignment, one-second bounded approach, fresh post-STOP tracking and target loss,
+with retained native candidate/frame diagnostics. The missingd1eb action11 image
+was not fabricated or purportedly repaired. No new supervised mission requested.
+
+H. Exact rollback and baseline preservation
+Run the guarded command in deployment/ROLLBACK.txt while idle/LiveMotionOFF:
+ /home/tkieg/robot_services/cognitive_deployed/.venv/bin/python3 -B /home/tkieg/mayday_acceptance_runs/verified-follower-parity-20261122T202053Z/deployment/activate.py --rollback
+
+It checks exact installed/backup hashes,505other protected files, native identity/
+zero, RuntimeIDLE, inactive admission/ownership, LiveMotionOFF and audioIDLE.
+Restores all seven original Runtime/config files and Mayday's original Bridge
+module with original metadata, reactivates only those two services, performs
+existing genuine zero-only idle recovery and verifies healthy stationaryIDLE.
+It refuses later source changes. Exact local backups:deployment/exact-backups/
+and evidence/native-mayday/champ_heartbeat.py. Additional robot-local backup:
+ /home/ubuntu/follower-parity-backups/verified-follower-parity-20261122T202053Z/champ_heartbeat.py
+Rollback is prepared, not exercised by unnecessary production restarts.
+
+Protected GitHub tag both-find-marvin-working-2026-11-22 still resolves to
+63fafd2492388046399330a2e93bd1f7a2c8c2b1. No push/tag modification or WD snapshot
+operation. F:\Mayday_Jackie_Backup_2026-11-22\ untouched. Development commit and
+pre-change snapshot are isolated; production GitHEAD remains its original
+checkout with preserved user changes. No active backup work was interfered with.
+
+Final readiness: DEPLOYED SOFTWARE PARITY PASS.
+Mayday sensor-qualified physical arrival: NOT ENABLED / GEOMETRY VALIDATION REQUIRED.

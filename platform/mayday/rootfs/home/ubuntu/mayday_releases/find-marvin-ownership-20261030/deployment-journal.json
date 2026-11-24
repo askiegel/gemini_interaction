@@ -1,0 +1,8 @@
+{
+  "before_pid": "1253",
+  "restarted": [
+    "mayday-robot-bridge.service"
+  ],
+  "error": "Bridge did not recover verified zero",
+  "rollback": "previous drop-ins restored; Bridge restarted"
+}

@@ -1,0 +1,22 @@
+{
+  "jackie_trial_admission.py": {
+    "before": "58186c9ed1ef0cdf0067a00c4e20f460e44c0e44ecfffc5eadc4a641c446d8b0",
+    "after": "011aab76c2bb2247061c2b856a902f057aa6cc4abdf1f16219503cb425b72ca3",
+    "path": "/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/bridge/jackie_trial_admission.py",
+    "backup": "/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/ownership-diagnostics-backup-20261119T011933Z/jackie_trial_admission.py",
+    "uid": 0,
+    "gid": 0,
+    "mode": 420,
+    "mtime_ns": 1794044052743258332
+  },
+  "app.py": {
+    "before": "2b12a4a804b2fa6499e1d01670a85c5ca75a6aee48e9bf9537cfbdde691a8fc1",
+    "after": "6c97f774c6ea03dcbf9a80e43840e8af7995a35d72826076ee14ce45c602e873",
+    "path": "/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/bridge/app.py",
+    "backup": "/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/ownership-diagnostics-backup-20261119T011933Z/app.py",
+    "uid": 0,
+    "gid": 0,
+    "mode": 420,
+    "mtime_ns": 1794044052731258332
+  }
+}

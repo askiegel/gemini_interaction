@@ -1,0 +1,36 @@
+{
+  "pairs": 12,
+  "unique_camera_stamps": 12,
+  "unique_scan_stamps": 12,
+  "camera_ages_range": [
+    0.04829697399691213,
+    0.1436006520234514
+  ],
+  "lidar_age_limit": 0.3,
+  "source_gap_range": [
+    0.002769493,
+    0.094757239
+  ],
+  "strict_source_gap_pass": 12,
+  "tag_decodes": 12,
+  "body_qualified": 10,
+  "body_states": [
+    "ACQUIRING",
+    "ACQUIRING",
+    "TRACKING",
+    "TRACKING",
+    "TRACKING",
+    "TRACKING",
+    "TRACKING",
+    "TRACKING",
+    "TRACKING",
+    "TRACKING",
+    "TRACKING",
+    "TRACKING"
+  ],
+  "range_policy": null,
+  "qualified_reflector_runs": 0,
+  "association_missing_reasons": [
+    "target_reflector_geometry_unavailable"
+  ]
+}

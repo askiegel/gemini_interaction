@@ -1,0 +1,100 @@
+MAYDAY MULTISENSOR ARRIVAL — DEPLOYED PASS
+Commit: b99b7e625c66a1bc0f5919392df64cf4250d8ea9 (parent 43afa8d)
+No physical movement, mission or audio playback occurred.
+
+A. Exact Mayday-specific mapping correction
+
+The Mayday policy applies one numerical optical-Y rotation:
+
+  T_new = R_optical_Y(+0.035730835606527796 rad) @ T_previous
+        = R_optical_Y(+2.0472260787298078 degrees) @ T_previous
+
+Both the rotation block and translation are transformed consistently. This is a fitted mapping correction, not a measured physical camera-mount angle. Intrinsics, distortion, native images, cylinder geometry, edge tolerances and association code are unchanged.
+
+Seven reviewed upper-cylinder edge pairs from observations 1, 3 and 5 determine this single parameter. The objective minimizes predicted versus observed edge position, not verifier acceptance. Edge residual RMS improves from 22.100 to 2.709 pixels.
+
+The candidate was frozen before replay. Observations 2, 4, 7, 8, 9, 10 and 11 were excluded from the fit and all seven complete intended runs associate. These held-out frames come from the same stationary arrangement; independent-pose or full six-DOF calibration validation is not claimed. An earlier cropped-reflector batch supplies independent negative images. No new calibration capture or broad calibration campaign occurred.
+
+B. Before/after reflector association
+
+The unchanged installed camera_confirmed_reflector_runs gives:
+- Intended reflector: 0/12 before, 10/12 after correction.
+- All 10 complete cylinder-compatible runs associate, with medians 412–419 mm.
+- Observation 6 remains unavailable: two separated fragments of two returns each.
+- Observation 12 remains unavailable: no compatible near run.
+- The first two body observations are ACQUIRING. Eight later three-frame identity windows plus current sensor proof qualify the existing arrival decision in offline replay.
+- Marvin ID 0 decodes from all 12 original native images. The body/range/tag proof retains the same JPEG hash and source stamp.
+
+No missing raw samples were joined, substituted or credited as evidence.
+
+C. Unrelated structures
+
+No desired-range or bearing filter was added to select or hide associations. Every accepted raw run is retained in the replay record.
+
+The unrelated 643/637 mm structures accepted in the previous model's observations 9/11 are rejected after this correction. No unrelated run is accepted across the 12 positive observations. The independent earlier batch, with Jackie body visible but the reflector outside the image, produces zero accepts in 12 observations. Ten of those negative images have qualified body identity, so body recognition alone does not bypass reflector association.
+
+These are results on the retained positive and negative sets, not a claim that every possible environment has been validated.
+
+D. Effective boundary and actual verifier checks
+
+Mayday's operator-defined supervised-demo policy uses:
+- Physical reference: 0.395 m.
+- Operator allowance: 0.0395 m.
+- Upper stopping boundary: 0.4345 m.
+- Lower metadata boundary: 0.3555 m.
+
+Native float mirror fields are consistent. The stopping endpoint is labelled operator-defined, not an independently calibrated measurement.
+
+The loader selects the Mayday tuple (0.395, 0.0395, 0.4345), while preserving Jackie's exact tuple (0.359, 0.0359, 0.3949). The unchanged association runs before the stopping comparison. No projection, cylinder, identity, freshness, ownership or native STOP requirement was relaxed.
+
+Twenty-four focused hardware-disabled checks pass on both candidate and installed code. They exercise the actual shared HousingRange, proximity_decision, proximity_identity_current, visual_approach_decision and qualified_arrival_view with retained native sensor bytes and original source ages/stamps.
+
+The original genuine Mayday STOP certificate, generation 184 / sequence 18 from mission-5749e386, is replayed without changing its bytes. The replay clock and historical context exercise the code; they do not renew physical authority or retroactively declare that mission successful.
+
+Checks cover the 10 associated scans, eight qualified arrival windows, 12 same-image ID 0 decodes, unavailable scans, missing/wrong tags, different JPEG hashes, stale observations, absent/mismatched STOP scopes, noncontiguous or absent associations, unqualified identity, repeated sources, and unacknowledged/nonzero STOP failures. A controlled farther-than-434.5-mm negative proof requests APPROACH rather than arrival.
+
+The genuine retained Jackie arrival fixtures from ad6db4f9 and ef3849f7 still return STOP_CAMERA_LIDAR. Tests deny network sockets and execute no controller client, ROS node or mission.
+
+E. Jackie and working behavior preserved
+
+Jackie's config/cooperative_camera_lidar.json remains byte-for-byte unchanged, SHA256:
+  da9425357b7b6de6fa7015439fbaa04110d39bf34d4af94a6edcb301f2ce6b6d
+
+Its calibration, association and 394.9 mm upper boundary are unchanged. All shared association, verifier and STOP definitions match the previous deployment; only the policy loader changes. All 512 other deployed files match the manifest, including cooperative_leader_vision.py and cooperative_find_marvin.py.
+
+Mayday search 0.40 rad/s, Jackie search 0.80 rad/s, both alignment speeds 0.40 rad/s, forward 0.15 m/s for one second, 64 actions and 25 searches remain unchanged. Yellow/ROI tracking, AprilTag navigation, bounded motion, ownership, watchdogs and freshness are preserved. Protected November 22 GitHub/WD baselines and earlier rollback artifacts were not modified or pushed.
+
+F. Deployment and exact rollback
+
+DEPLOYMENT PASS. Only these production files changed:
+  /home/tkieg/robot_services/cognitive_deployed/config/cooperative_camera_lidar_mayday.json
+  /home/tkieg/robot_services/cognitive_deployed/cooperative_camera_lidar.py
+
+The existing idle-only atomic activation procedure used exact backups and hash/source guards. Only Runtime restarted for this authorized deployment. Native controller command identity is unchanged. Voice, vision, Bridge and ROS camera services were not restarted.
+
+Runtime is enabled, running and healthy IDLE; mission queue empty, Live Motion OFF, audio IDLE, native controllers zero and stationary.
+
+Rollback exactly this change to deployment 43afa8d:
+/home/tkieg/robot_services/cognitive_deployed/.venv/bin/python3 -B /home/tkieg/mayday_acceptance_runs/mayday-specific-mapping-20261123T195923Z/deployment/activate.py --rollback
+
+It restores both previous files: the original copied transform, Mayday's 394.9 mm boundary and the prior loader. Other development changes and Jackie's policy remain intact. It requires healthy IDLE, Live Motion OFF, no active ownership/motion, fresh native stationarity and exact installed hashes, then restarts only Runtime. Rollback is prepared, not unnecessarily exercised.
+
+Backups: deployment/exact-backups/
+Manifest: DEPLOYMENT_MANIFEST.json
+
+G. Readiness and remaining physical validation
+
+READY for one separately operator-authorized supervised reverse-role trial using Mayday's unchanged camera/reflector hardware configuration. This task did not initiate that trial or enable Live Motion.
+
+Physical BOTH_ARRIVED with this correction remains unmeasured. The fitted correction is supported by one retained stationary positive arrangement and an independent negative arrangement; temporal held-out images are not broad geometric validation. The next trial must still produce actual current body, associated reflector, same-image ID 0 and genuine scoped STOP proof. Missing or stale evidence continues to refuse qualification.
+
+Jackie was moved after the earlier measurement session. The historical 395 mm reference and 412–419 mm observations are not assumed to describe her current position.
+
+Evidence
+
+FROZEN_YAW_MAPPING_CANDIDATE.json: exact transform, fit labels/split and residuals.
+FROZEN_MAPPING_REPLAY.json: all positive/negative association outcomes.
+candidate-VERIFIER_REPLAY.json and installed-VERIFIER_REPLAY.json: focused checks and decisions.
+*-REPLAY_FIXTURE.json: explicitly non-authoritative sensor/STOP replay fixtures.
+DEVELOPMENT.patch and DEVELOPMENT_COMMIT.txt: separate two-file change.
+FINAL_RESULT.json, FINAL_PRESERVATION.json and deployment/activation*.json: installed state, hashes and stationarity.

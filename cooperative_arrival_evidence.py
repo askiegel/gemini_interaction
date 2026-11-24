@@ -17,8 +17,16 @@ MAX_MISSIONS = 8
 MAX_EVALUATIONS = 4
 MAX_FRAME_BYTES = 2 * 1024 * 1024
 MAX_ASSOCIATIONS = 12
+MAX_TRACKING_EVALUATIONS = 72  # bounded actions plus terminal/recovery diagnostics
 MAX_SCAN_SAMPLES = 2048
 MAX_SCAN_BYTES = 256 * 1024
+
+
+def _json_diagnostic(value):
+    if isinstance(value,float) and not math.isfinite(value):return dict(nonfinite=repr(value))
+    if isinstance(value,dict):return {k:_json_diagnostic(v)for k,v in value.items()}
+    if isinstance(value,(list,tuple)):return [_json_diagnostic(v)for v in value]
+    return value
 
 
 def _safe_id(value):
@@ -113,8 +121,9 @@ class ArrivalEvidenceWriter:
         evicting a queued final STOP/arrival record. It grants no authority.
         """
         parent=_safe_id(payload['parent_mission_id']);event=uuid.uuid4().hex
-        reference=dict(event_id=event,record_path=str(self.root/parent/'associations'/event/'metadata.json'),
-            status='queued',authoritative=False,frame_count=1)
+        folder='tracking' if payload.get('kind')=='follower_tracking' else 'associations'
+        reference=dict(event_id=event,record_path=str(self.root/parent/folder/event/'metadata.json'),
+            status='queued',authoritative=False,frame_count=min(3,len(payload['snapshots']))if folder=='tracking'else 1)
         item=(reference,None,None,None,payload)
         # Thread startup is done at follower entry, before observations/dispatch.
         if self.worker is None:return dict(reference,status='unavailable',reason='writer_not_started')
@@ -127,11 +136,11 @@ class ArrivalEvidenceWriter:
             reference,metadata,images,callback,association=self.queue.get()
             try:
                 if association is not None:
-                    metadata,images=self._association_payload(association)
+                    metadata,images=(self._tracking_payload(association) if association.get('kind')=='follower_tracking' else self._association_payload(association))
                 self._write(reference,metadata,images)
-                reference=dict(reference,status='retained')
+                reference.update(status='retained')
             except Exception as exc:
-                reference=dict(reference,status='unavailable',error=type(exc).__name__)
+                reference.update(status='unavailable',error=type(exc).__name__)
             try:
                 if callback:callback(reference)
             except Exception:
@@ -140,7 +149,7 @@ class ArrivalEvidenceWriter:
 
     @staticmethod
     def _trim(root, maximum):
-        children=sorted((p for p in root.iterdir() if p.is_dir() and not p.is_symlink() and p.name!='associations'),key=lambda p:p.stat().st_mtime_ns)
+        children=sorted((p for p in root.iterdir() if p.is_dir() and not p.is_symlink() and p.name not in ('associations','tracking')),key=lambda p:p.stat().st_mtime_ns)
         for old in children[:-maximum]:shutil.rmtree(old)
 
     def _write(self, reference, metadata, images):
@@ -176,7 +185,8 @@ class ArrivalEvidenceWriter:
         by_stamp={str(stamp):(data,scope)for stamp,data,scope in images}
         frames=[]
         for row in metadata['observations']:
-            stamp=str(row['source_frame_stamp_ns']);item=by_stamp.get(stamp)
+            stamp=str(row.get('source_frame_stamp_ns'));item=by_stamp.get(stamp)
+            # A cleared LOST row is evidence of missing provenance, not a writer error.
             record=dict(observation=row,native_image_available=item is not None)
             if item is not None:
                 data,scope=item
@@ -187,13 +197,41 @@ class ArrivalEvidenceWriter:
             frames.append(record)
         metadata=dict(metadata,frames=frames,predicate_results=_predicates(metadata['observations'],metadata['profile'],metadata['evaluated_monotonic']),
             retention=dict(maximum_missions=MAX_MISSIONS,maximum_evaluations_per_mission=MAX_EVALUATIONS,
-                maximum_associations_per_mission=MAX_ASSOCIATIONS,maximum_scans_per_association=4,
+                maximum_associations_per_mission=MAX_ASSOCIATIONS,maximum_tracking_evaluations_per_mission=MAX_TRACKING_EVALUATIONS,maximum_scans_per_association=4,
                 maximum_scan_samples=MAX_SCAN_SAMPLES,maximum_scan_bytes=MAX_SCAN_BYTES,
                 maximum_frames_per_evaluation=3,maximum_frame_bytes=MAX_FRAME_BYTES,queue_dropped=self.dropped),
             authoritative=False,authorizes_motion=False,certifies_arrival=False)
-        tmp=root/'metadata.tmp';tmp.write_text(json.dumps(metadata,allow_nan=False,indent=2));tmp.chmod(0o600);tmp.replace(root/'metadata.json')
-        self._trim(root.parent,MAX_ASSOCIATIONS if metadata.get('kind')=='camera_lidar_association'else MAX_EVALUATIONS)
+        tmp=root/'metadata.tmp';tmp.write_text(json.dumps(_json_diagnostic(metadata),allow_nan=False,indent=2));tmp.chmod(0o600);tmp.replace(root/'metadata.json')
+        self._trim(root.parent,MAX_TRACKING_EVALUATIONS if metadata.get('kind')=='follower_tracking' else MAX_ASSOCIATIONS if metadata.get('kind')=='camera_lidar_association'else MAX_EVALUATIONS)
         self._trim(self.root,MAX_MISSIONS)
+
+    @staticmethod
+    def _tracking_payload(p):
+        # Runs only on the existing bounded writer thread. No new camera fetch.
+        snapshots=list(p['snapshots'])[-3:];rows=[];images=[];decisions=[]
+        for item in snapshots:
+            value=item['frame'];row=copy.deepcopy(item['effective'])
+            scope={k:value.get(k) for k in ('robot_id','domain_id','hostname','source_session',
+                'publisher_gid','source_frame_stamp_ns','received_monotonic_seconds',
+                'source_age_at_receipt_bound_seconds')}
+            for k in ('source_frame_stamp_ns','source_session','publisher_gid',
+                    'received_monotonic_seconds','source_age_at_receipt_bound_seconds'):
+                row.setdefault(k,value.get(k))  # Diagnostic join, never renews authority.
+            rows.append(row);images.append((value['source_frame_stamp_ns'],value['frame'].data,scope))
+            decision={k:copy.deepcopy(v) for k,v in item.items() if k!='frame'}
+            decision['camera_scope']=scope
+            received=value.get('received_monotonic_seconds');age=value.get('source_age_at_receipt_bound_seconds')
+            evaluated=item['evaluated_monotonic']
+            decision['source_age_at_decision_seconds']=(age+evaluated-received
+                if type(age) in (int,float) and type(received) in (int,float) else None)
+            decisions.append(decision)
+        return dict(kind='follower_tracking',parent_mission_id=p['parent_mission_id'],
+            follower_mission_id=p['follower_mission_id'],robot_id=p['robot_id'],leader_id=p['leader_id'],
+            observations=rows,tracking_decisions=decisions,profile=copy.deepcopy(p['profile']),
+            evaluated_monotonic=p['evaluated_monotonic'],next_action=copy.deepcopy(p['next_action']),
+            decision=p['decision'],native_outcome=copy.deepcopy(p.get('native_outcome')),
+            stop_reference=copy.deepcopy(p.get('stop_reference')),
+            captured_after_native_return=True),images
 
     @staticmethod
     def _diagnostic_projection(scan, model):
@@ -235,6 +273,29 @@ class ArrivalEvidenceWriter:
             selected_scan_available=selected is not None,
             unselected_scans_are_unqualified=True)
         return metadata,[(value['source_frame_stamp_ns'],value['frame'].data,scope)]
+
+
+def native_outcome(value, *, depth=0):
+    """Bounded diagnostic projection, never a receipt or safety decision."""
+    if not isinstance(value,dict) or depth>4:return None
+    scalar=('ok','state','evidence_valid','reason','error','delivery_uncertain','forwarded',
+        'transport_attempted','native_dispatch_attempted','controller_session','bridge_epoch',
+        'generation','sequence','start_ns','deadline_ns','controller_gait_zero','stop_reason',
+        'native_acknowledged','controller_zero','interlock_stop_succeeded','stop_succeeded',
+        'failed_predicate','accepted','recorded_monotonic_ns','last_operation',
+        'last_request_accepted','last_request_generation','last_request_sequence',
+        'last_request_issued_ns','evaluated_ns','active','gait_zero','admission_quarantined',
+        'recovery_state','recorded_ns','started_monotonic_seconds','completed_monotonic_seconds','linear_x','linear_y','angular_z','native_operation','robot_id',
+        'child_mission_id','parent_mission_id','duration','physical_stop_verified','completed_progress_credit')
+    result={k:value[k] for k in scalar if k in value and (value[k] is None
+        or type(value[k]) in (bool,int,float) or isinstance(value[k],str) and len(value[k])<=512)}
+    for k in ('transport_result','controller_acceptance','stop_certificate','stop_result',
+            'interlock_dispatch_outcome','first_failure','actual_verification_status','guarded_controller',
+            'rejected_bridge_status','result'):
+        if k in value:result[k]=native_outcome(value[k],depth=depth+1)
+    if isinstance(value.get('stop_events'),list):
+        result['stop_events']=[native_outcome(v,depth=depth+1)for v in value['stop_events'][-8:]]
+    return result
 
 
 _writer=None

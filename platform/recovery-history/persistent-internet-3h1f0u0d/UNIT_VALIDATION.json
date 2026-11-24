@@ -1,5 +1,0 @@
-{
-  "returncode": 0,
-  "stdout": "",
-  "stderr": "/lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.\n"
-}

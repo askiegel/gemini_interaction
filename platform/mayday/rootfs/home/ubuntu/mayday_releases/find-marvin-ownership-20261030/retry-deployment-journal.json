@@ -1,0 +1,10 @@
+{
+  "before_pid": "1149944",
+  "reason": "first10s startup check shorter than demonstrated13s initialization",
+  "restarted": [
+    "mayday-robot-bridge.service"
+  ],
+  "ok": true,
+  "ready_after_seconds": 13.680021437001415,
+  "after_pid": "1151207"
+}

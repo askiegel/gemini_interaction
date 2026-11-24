@@ -1,0 +1,5502 @@
+{
+  "frozen_candidate_sha256": "16a9bf4fe4ea4d8b23807043c7375de0724fce7e0efde88534ccd4b48e3efac0",
+  "unchanged_association_function": true,
+  "range_filter_used_to_select_or_hide_associations": false,
+  "results": {
+    "positive": [
+      {
+        "pair": 1,
+        "body_qualified": false,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446192447272792.jpg",
+        "accepted_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.583325602114201,
+                "range_m": 0.4189999997615814,
+                "native_pixel": [
+                  457.1798296858818,
+                  192.82175107913432
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.595917155966163,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  444.69142908122035,
+                  192.2658889021829
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.608508709818125,
+                "range_m": 0.41499999165534973,
+                "native_pixel": [
+                  431.93857878041734,
+                  192.131109634387
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.621100263670087,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  419.0335430297501,
+                  192.42195524983256
+                ]
+              },
+              {
+                "raw_index": 368,
+                "raw_angle_rad": 4.633691817522049,
+                "range_m": 0.4169999957084656,
+                "native_pixel": [
+                  406.2627843681414,
+                  192.6905759826923
+                ]
+              }
+            ],
+            "median_range_m": 0.41600000858306885,
+            "image_center": [
+              431.93857878041734,
+              192.42195524983256
+            ],
+            "native_point_span_m": 0.02114558773017639,
+            "upright_edge_levels": [
+              {
+                "y": 142,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  408.01016564926704,
+                  455.06314867297704
+                ],
+                "sampling_allowance_pixels": 13.643050179899944
+              },
+              {
+                "y": 125,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  408.28199099774696,
+                  455.36475236845445
+                ],
+                "sampling_allowance_pixels": 13.65084434278458
+              },
+              {
+                "y": 108,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  408.56846802883933,
+                  455.6800564082493
+                ],
+                "sampling_allowance_pixels": 13.658397054460465
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "intended_target_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.583325602114201,
+                "range_m": 0.4189999997615814,
+                "native_pixel": [
+                  457.1798296858818,
+                  192.82175107913432
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.595917155966163,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  444.69142908122035,
+                  192.2658889021829
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.608508709818125,
+                "range_m": 0.41499999165534973,
+                "native_pixel": [
+                  431.93857878041734,
+                  192.131109634387
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.621100263670087,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  419.0335430297501,
+                  192.42195524983256
+                ]
+              },
+              {
+                "raw_index": 368,
+                "raw_angle_rad": 4.633691817522049,
+                "range_m": 0.4169999957084656,
+                "native_pixel": [
+                  406.2627843681414,
+                  192.6905759826923
+                ]
+              }
+            ],
+            "median_range_m": 0.41600000858306885,
+            "image_center": [
+              431.93857878041734,
+              192.42195524983256
+            ],
+            "native_point_span_m": 0.02114558773017639,
+            "upright_edge_levels": [
+              {
+                "y": 142,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  408.01016564926704,
+                  455.06314867297704
+                ],
+                "sampling_allowance_pixels": 13.643050179899944
+              },
+              {
+                "y": 125,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  408.28199099774696,
+                  455.36475236845445
+                ],
+                "sampling_allowance_pixels": 13.65084434278458
+              },
+              {
+                "y": 108,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  408.56846802883933,
+                  455.6800564082493
+                ],
+                "sampling_allowance_pixels": 13.658397054460465
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "associated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                340,
+                341,
+                342,
+                343,
+                344,
+                345,
+                346
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                348,
+                349,
+                350,
+                351,
+                352,
+                353,
+                354,
+                355,
+                356,
+                357,
+                358,
+                359,
+                360,
+                361,
+                362,
+                363
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                373,
+                374,
+                375,
+                376,
+                377
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                378,
+                379,
+                380
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                382
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389,
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                397,
+                398,
+                399,
+                400
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                403,
+                404,
+                405,
+                406
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                408,
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 2,
+        "body_qualified": false,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446192746482200.jpg",
+        "accepted_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.583325602114201,
+                "range_m": 0.42100000381469727,
+                "native_pixel": [
+                  456.85064384830673,
+                  193.2539061842287
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.595917155966163,
+                "range_m": 0.41499999165534973,
+                "native_pixel": [
+                  444.8401337480841,
+                  192.04287537012087
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.608508709818125,
+                "range_m": 0.4169999957084656,
+                "native_pixel": [
+                  431.68534519210493,
+                  192.57352660303633
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.621100263670087,
+                "range_m": 0.4189999997615814,
+                "native_pixel": [
+                  418.7208860486779,
+                  193.07527551777298
+                ]
+              },
+              {
+                "raw_index": 368,
+                "raw_angle_rad": 4.633691817522049,
+                "range_m": 0.4300000071525574,
+                "native_pixel": [
+                  405.225161500965,
+                  195.38381361319793
+                ]
+              }
+            ],
+            "median_range_m": 0.4189999997615814,
+            "image_center": [
+              431.68534519210493,
+              193.07527551777298
+            ],
+            "native_point_span_m": 0.02324073744389143,
+            "upright_edge_levels": [
+              {
+                "y": 280,
+                "z_relative_scan_m": -0.0375,
+                "observed_edges": [
+                  406,
+                  462
+                ],
+                "projected_edges": [
+                  406.50374361623113,
+                  452.9104564574044
+                ],
+                "sampling_allowance_pixels": 13.55861540943988
+              },
+              {
+                "y": 144,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  407.9204593088756,
+                  454.42722741112027
+                ],
+                "sampling_allowance_pixels": 13.584365901053388
+              },
+              {
+                "y": 127,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  408.1879665213076,
+                  454.724009832362
+                ],
+                "sampling_allowance_pixels": 13.592079128090631
+              },
+              {
+                "y": 109,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  408.4699991569432,
+                  455.0345899041531
+                ],
+                "sampling_allowance_pixels": 13.599607804289462
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "intended_target_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.583325602114201,
+                "range_m": 0.42100000381469727,
+                "native_pixel": [
+                  456.85064384830673,
+                  193.2539061842287
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.595917155966163,
+                "range_m": 0.41499999165534973,
+                "native_pixel": [
+                  444.8401337480841,
+                  192.04287537012087
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.608508709818125,
+                "range_m": 0.4169999957084656,
+                "native_pixel": [
+                  431.68534519210493,
+                  192.57352660303633
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.621100263670087,
+                "range_m": 0.4189999997615814,
+                "native_pixel": [
+                  418.7208860486779,
+                  193.07527551777298
+                ]
+              },
+              {
+                "raw_index": 368,
+                "raw_angle_rad": 4.633691817522049,
+                "range_m": 0.4300000071525574,
+                "native_pixel": [
+                  405.225161500965,
+                  195.38381361319793
+                ]
+              }
+            ],
+            "median_range_m": 0.4189999997615814,
+            "image_center": [
+              431.68534519210493,
+              193.07527551777298
+            ],
+            "native_point_span_m": 0.02324073744389143,
+            "upright_edge_levels": [
+              {
+                "y": 280,
+                "z_relative_scan_m": -0.0375,
+                "observed_edges": [
+                  406,
+                  462
+                ],
+                "projected_edges": [
+                  406.50374361623113,
+                  452.9104564574044
+                ],
+                "sampling_allowance_pixels": 13.55861540943988
+              },
+              {
+                "y": 144,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  407.9204593088756,
+                  454.42722741112027
+                ],
+                "sampling_allowance_pixels": 13.584365901053388
+              },
+              {
+                "y": 127,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  408.1879665213076,
+                  454.724009832362
+                ],
+                "sampling_allowance_pixels": 13.592079128090631
+              },
+              {
+                "y": 109,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  408.4699991569432,
+                  455.0345899041531
+                ],
+                "sampling_allowance_pixels": 13.599607804289462
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "associated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                340,
+                341,
+                342,
+                343,
+                344,
+                345,
+                346
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                348,
+                349,
+                350,
+                351,
+                352,
+                353,
+                354,
+                355,
+                356,
+                357,
+                358,
+                359,
+                360,
+                361,
+                362,
+                363
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                370,
+                371,
+                372,
+                373,
+                374,
+                375,
+                376,
+                377
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                378,
+                379,
+                380,
+                381,
+                382
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                383
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                385,
+                386,
+                387,
+                388,
+                389,
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                397,
+                398,
+                399,
+                400
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                403,
+                404,
+                405,
+                406,
+                407
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 3,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446193123205467.jpg",
+        "accepted_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 363,
+                "raw_angle_rad": 4.579912313260138,
+                "range_m": 0.42100000381469727,
+                "native_pixel": [
+                  460.3637358356378,
+                  193.22366528153194
+                ]
+              },
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.592529151588678,
+                "range_m": 0.414000004529953,
+                "native_pixel": [
+                  448.4861947326083,
+                  191.7909133857892
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.605145989917219,
+                "range_m": 0.41200000047683716,
+                "native_pixel": [
+                  435.77875015961035,
+                  191.43143094297773
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.617762828245759,
+                "range_m": 0.4099999964237213,
+                "native_pixel": [
+                  423.09388896838215,
+                  191.04916734626207
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.630379666574299,
+                "range_m": 0.4090000092983246,
+                "native_pixel": [
+                  410.3251386073507,
+                  190.87674667065806
+                ]
+              }
+            ],
+            "median_range_m": 0.41200000047683716,
+            "image_center": [
+              435.77875015961035,
+              191.43143094297773
+            ],
+            "native_point_span_m": 0.02413429566955226,
+            "upright_edge_levels": [
+              {
+                "y": 141,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  411.47786075311444,
+                  459.3807768556494
+                ],
+                "sampling_allowance_pixels": 13.775226490999103
+              },
+              {
+                "y": 123,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  459
+                ],
+                "projected_edges": [
+                  411.75842802247087,
+                  459.6899577699375
+                ],
+                "sampling_allowance_pixels": 13.78267757462595
+              },
+              {
+                "y": 105,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  460
+                ],
+                "projected_edges": [
+                  412.0538467378668,
+                  460.0123864776732
+                ],
+                "sampling_allowance_pixels": 13.789718915002766
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "intended_target_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 363,
+                "raw_angle_rad": 4.579912313260138,
+                "range_m": 0.42100000381469727,
+                "native_pixel": [
+                  460.3637358356378,
+                  193.22366528153194
+                ]
+              },
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.592529151588678,
+                "range_m": 0.414000004529953,
+                "native_pixel": [
+                  448.4861947326083,
+                  191.7909133857892
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.605145989917219,
+                "range_m": 0.41200000047683716,
+                "native_pixel": [
+                  435.77875015961035,
+                  191.43143094297773
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.617762828245759,
+                "range_m": 0.4099999964237213,
+                "native_pixel": [
+                  423.09388896838215,
+                  191.04916734626207
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.630379666574299,
+                "range_m": 0.4090000092983246,
+                "native_pixel": [
+                  410.3251386073507,
+                  190.87674667065806
+                ]
+              }
+            ],
+            "median_range_m": 0.41200000047683716,
+            "image_center": [
+              435.77875015961035,
+              191.43143094297773
+            ],
+            "native_point_span_m": 0.02413429566955226,
+            "upright_edge_levels": [
+              {
+                "y": 141,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  411.47786075311444,
+                  459.3807768556494
+                ],
+                "sampling_allowance_pixels": 13.775226490999103
+              },
+              {
+                "y": 123,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  459
+                ],
+                "projected_edges": [
+                  411.75842802247087,
+                  459.6899577699375
+                ],
+                "sampling_allowance_pixels": 13.78267757462595
+              },
+              {
+                "y": 105,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  460
+                ],
+                "projected_edges": [
+                  412.0538467378668,
+                  460.0123864776732
+                ],
+                "sampling_allowance_pixels": 13.789718915002766
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "associated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                339,
+                340,
+                341,
+                342,
+                343,
+                344,
+                345
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                347,
+                348,
+                349,
+                350,
+                351,
+                352,
+                353,
+                354,
+                355,
+                356,
+                357,
+                358,
+                359,
+                360,
+                361,
+                362
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                369,
+                370,
+                371,
+                372,
+                373,
+                374,
+                375,
+                376
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                377,
+                378,
+                379,
+                380,
+                381
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389,
+                390,
+                391,
+                392,
+                393,
+                394,
+                395
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                396
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                398,
+                399,
+                400
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                403,
+                404,
+                405
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                408
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 4,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446193457322205.jpg",
+        "accepted_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 363,
+                "raw_angle_rad": 4.579912313260138,
+                "range_m": 0.4309999942779541,
+                "native_pixel": [
+                  458.7378895257133,
+                  195.2882588344782
+                ]
+              },
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.592529151588678,
+                "range_m": 0.4189999997615814,
+                "native_pixel": [
+                  447.71949647430307,
+                  192.89840394674906
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.605145989917219,
+                "range_m": 0.41499999165534973,
+                "native_pixel": [
+                  435.3736338018915,
+                  192.10935742059036
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.617762828245759,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  422.4110189464333,
+                  192.40556664232707
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.630379666574299,
+                "range_m": 0.42100000381469727,
+                "native_pixel": [
+                  409.2343027563976,
+                  193.5382470176149
+                ]
+              }
+            ],
+            "median_range_m": 0.4189999997615814,
+            "image_center": [
+              435.3736338018915,
+              192.89840394674906
+            ],
+            "native_point_span_m": 0.023707573297347493,
+            "upright_edge_levels": [
+              {
+                "y": 280,
+                "z_relative_scan_m": -0.0375,
+                "observed_edges": [
+                  406,
+                  456
+                ],
+                "projected_edges": [
+                  409.804876687006,
+                  456.31338395975615
+                ],
+                "sampling_allowance_pixels": 13.61045856042358
+              },
+              {
+                "y": 144,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  411.2299391438948,
+                  457.83458328459494
+                ],
+                "sampling_allowance_pixels": 13.635312032723846
+              },
+              {
+                "y": 126,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  411.50013176658143,
+                  458.1324086276044
+                ],
+                "sampling_allowance_pixels": 13.642619250089808
+              },
+              {
+                "y": 109,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  411.7849150879019,
+                  458.44381110693973
+                ],
+                "sampling_allowance_pixels": 13.649665206339137
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "intended_target_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 363,
+                "raw_angle_rad": 4.579912313260138,
+                "range_m": 0.4309999942779541,
+                "native_pixel": [
+                  458.7378895257133,
+                  195.2882588344782
+                ]
+              },
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.592529151588678,
+                "range_m": 0.4189999997615814,
+                "native_pixel": [
+                  447.71949647430307,
+                  192.89840394674906
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.605145989917219,
+                "range_m": 0.41499999165534973,
+                "native_pixel": [
+                  435.3736338018915,
+                  192.10935742059036
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.617762828245759,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  422.4110189464333,
+                  192.40556664232707
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.630379666574299,
+                "range_m": 0.42100000381469727,
+                "native_pixel": [
+                  409.2343027563976,
+                  193.5382470176149
+                ]
+              }
+            ],
+            "median_range_m": 0.4189999997615814,
+            "image_center": [
+              435.3736338018915,
+              192.89840394674906
+            ],
+            "native_point_span_m": 0.023707573297347493,
+            "upright_edge_levels": [
+              {
+                "y": 280,
+                "z_relative_scan_m": -0.0375,
+                "observed_edges": [
+                  406,
+                  456
+                ],
+                "projected_edges": [
+                  409.804876687006,
+                  456.31338395975615
+                ],
+                "sampling_allowance_pixels": 13.61045856042358
+              },
+              {
+                "y": 144,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  411.2299391438948,
+                  457.83458328459494
+                ],
+                "sampling_allowance_pixels": 13.635312032723846
+              },
+              {
+                "y": 126,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  411.50013176658143,
+                  458.1324086276044
+                ],
+                "sampling_allowance_pixels": 13.642619250089808
+              },
+              {
+                "y": 109,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  411.7849150879019,
+                  458.44381110693973
+                ],
+                "sampling_allowance_pixels": 13.649665206339137
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "associated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                339,
+                340,
+                341,
+                342,
+                343,
+                344,
+                345
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                347,
+                348,
+                349,
+                350,
+                351,
+                352,
+                353,
+                354,
+                355,
+                356,
+                357,
+                358,
+                359,
+                360,
+                361,
+                362
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                369,
+                370,
+                371,
+                372,
+                373,
+                374,
+                375,
+                376
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                377,
+                378,
+                379,
+                380,
+                381
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389,
+                390,
+                391,
+                392,
+                393,
+                394
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                396
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                397,
+                398,
+                399
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                402,
+                403,
+                404,
+                405
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                408,
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 5,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446193660204149.jpg",
+        "accepted_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.592529151588678,
+                "range_m": 0.421999990940094,
+                "native_pixel": [
+                  447.2740277327382,
+                  193.5419467375529
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.605145989917219,
+                "range_m": 0.41499999165534973,
+                "native_pixel": [
+                  435.3736338018915,
+                  192.10935742059036
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.617762828245759,
+                "range_m": 0.414000004529953,
+                "native_pixel": [
+                  422.63493197828075,
+                  191.96077376297063
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.630379666574299,
+                "range_m": 0.4189999997615814,
+                "native_pixel": [
+                  409.4088528404223,
+                  193.11228734041754
+                ]
+              }
+            ],
+            "median_range_m": 0.4169999957084656,
+            "image_center": [
+              429.00428289008613,
+              192.61082238050395
+            ],
+            "native_point_span_m": 0.016195370875859205,
+            "upright_edge_levels": [
+              {
+                "y": 280,
+                "z_relative_scan_m": -0.0375,
+                "observed_edges": [
+                  406,
+                  456
+                ],
+                "projected_edges": [
+                  403.65471275925637,
+                  450.3335568204071
+                ],
+                "sampling_allowance_pixels": 13.599687607803787
+              },
+              {
+                "y": 143,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  405.0772951654301,
+                  451.86125400097643
+                ],
+                "sampling_allowance_pixels": 13.62662087901191
+              },
+              {
+                "y": 126,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  405.3452252551742,
+                  452.16021411140423
+                ],
+                "sampling_allowance_pixels": 13.634766162444805
+              },
+              {
+                "y": 108,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  405.6277021484349,
+                  452.4730946069588
+                ],
+                "sampling_allowance_pixels": 13.642754859937213
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "intended_target_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.592529151588678,
+                "range_m": 0.421999990940094,
+                "native_pixel": [
+                  447.2740277327382,
+                  193.5419467375529
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.605145989917219,
+                "range_m": 0.41499999165534973,
+                "native_pixel": [
+                  435.3736338018915,
+                  192.10935742059036
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.617762828245759,
+                "range_m": 0.414000004529953,
+                "native_pixel": [
+                  422.63493197828075,
+                  191.96077376297063
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.630379666574299,
+                "range_m": 0.4189999997615814,
+                "native_pixel": [
+                  409.4088528404223,
+                  193.11228734041754
+                ]
+              }
+            ],
+            "median_range_m": 0.4169999957084656,
+            "image_center": [
+              429.00428289008613,
+              192.61082238050395
+            ],
+            "native_point_span_m": 0.016195370875859205,
+            "upright_edge_levels": [
+              {
+                "y": 280,
+                "z_relative_scan_m": -0.0375,
+                "observed_edges": [
+                  406,
+                  456
+                ],
+                "projected_edges": [
+                  403.65471275925637,
+                  450.3335568204071
+                ],
+                "sampling_allowance_pixels": 13.599687607803787
+              },
+              {
+                "y": 143,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  405.0772951654301,
+                  451.86125400097643
+                ],
+                "sampling_allowance_pixels": 13.62662087901191
+              },
+              {
+                "y": 126,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  405.3452252551742,
+                  452.16021411140423
+                ],
+                "sampling_allowance_pixels": 13.634766162444805
+              },
+              {
+                "y": 108,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  405.6277021484349,
+                  452.4730946069588
+                ],
+                "sampling_allowance_pixels": 13.642754859937213
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "associated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                339,
+                340,
+                341,
+                342,
+                343,
+                344,
+                345
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                346,
+                347,
+                348,
+                349,
+                350,
+                351,
+                352,
+                353,
+                354,
+                355,
+                356,
+                357
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                359,
+                360,
+                361,
+                362,
+                363
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                369,
+                370,
+                371,
+                372,
+                373,
+                374,
+                375,
+                376
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                377,
+                378,
+                379,
+                380,
+                381
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389,
+                390,
+                391,
+                392,
+                393,
+                394,
+                395
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                396,
+                397,
+                398,
+                399
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                402,
+                403,
+                404,
+                405,
+                406
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 6,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446194117613619.jpg",
+        "accepted_runs": [],
+        "intended_target_runs": [],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "reflector_region_unassociated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                339,
+                340,
+                341,
+                342,
+                343,
+                344,
+                345
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                346,
+                347,
+                348,
+                349,
+                350,
+                351,
+                352
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                354,
+                355,
+                356,
+                357,
+                358,
+                359,
+                360,
+                361,
+                362
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                363,
+                364
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                366,
+                367
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                369,
+                370,
+                371,
+                372,
+                373,
+                374,
+                375
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                377,
+                378,
+                379,
+                380,
+                381
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389,
+                390,
+                391,
+                392
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                394,
+                395
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                396,
+                397,
+                398,
+                399
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                402,
+                403,
+                404,
+                405,
+                406
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 7,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446194433724207.jpg",
+        "accepted_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.583325602114201,
+                "range_m": 0.4169999957084656,
+                "native_pixel": [
+                  457.5143301948947,
+                  192.38263937567046
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.595917155966163,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  444.69142908122035,
+                  192.2658889021829
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.608508709818125,
+                "range_m": 0.4169999957084656,
+                "native_pixel": [
+                  431.68534519210493,
+                  192.57352660303633
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.621100263670087,
+                "range_m": 0.4180000126361847,
+                "native_pixel": [
+                  418.8242684050826,
+                  192.85924313486558
+                ]
+              }
+            ],
+            "median_range_m": 0.4169999957084656,
+            "image_center": [
+              438.18838713666264,
+              192.4780829893534
+            ],
+            "native_point_span_m": 0.015801647489521297,
+            "upright_edge_levels": [
+              {
+                "y": 143,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  414.199684261656,
+                  461.2584334542538
+                ],
+                "sampling_allowance_pixels": 13.67213399389152
+              },
+              {
+                "y": 125,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  414.4750828373111,
+                  461.56334355124045
+                ],
+                "sampling_allowance_pixels": 13.679076635792399
+              },
+              {
+                "y": 108,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  460
+                ],
+                "projected_edges": [
+                  414.7651896579864,
+                  461.8814572778943
+                ],
+                "sampling_allowance_pixels": 13.685647930117057
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "intended_target_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.583325602114201,
+                "range_m": 0.4169999957084656,
+                "native_pixel": [
+                  457.5143301948947,
+                  192.38263937567046
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.595917155966163,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  444.69142908122035,
+                  192.2658889021829
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.608508709818125,
+                "range_m": 0.4169999957084656,
+                "native_pixel": [
+                  431.68534519210493,
+                  192.57352660303633
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.621100263670087,
+                "range_m": 0.4180000126361847,
+                "native_pixel": [
+                  418.8242684050826,
+                  192.85924313486558
+                ]
+              }
+            ],
+            "median_range_m": 0.4169999957084656,
+            "image_center": [
+              438.18838713666264,
+              192.4780829893534
+            ],
+            "native_point_span_m": 0.015801647489521297,
+            "upright_edge_levels": [
+              {
+                "y": 143,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  414.199684261656,
+                  461.2584334542538
+                ],
+                "sampling_allowance_pixels": 13.67213399389152
+              },
+              {
+                "y": 125,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  414.4750828373111,
+                  461.56334355124045
+                ],
+                "sampling_allowance_pixels": 13.679076635792399
+              },
+              {
+                "y": 108,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  460
+                ],
+                "projected_edges": [
+                  414.7651896579864,
+                  461.8814572778943
+                ],
+                "sampling_allowance_pixels": 13.685647930117057
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "associated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                340,
+                341,
+                342,
+                343,
+                344,
+                345,
+                346
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                347,
+                348,
+                349,
+                350,
+                351,
+                352,
+                353,
+                354,
+                355,
+                356,
+                357,
+                358,
+                359,
+                360,
+                361,
+                362,
+                363
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                370,
+                371,
+                372,
+                373,
+                374,
+                375,
+                376
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                377,
+                378,
+                379,
+                380,
+                381,
+                382
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                391,
+                392,
+                393,
+                394,
+                395,
+                396
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                397,
+                398,
+                399,
+                400
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                403,
+                404,
+                405,
+                406
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 8,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446194754256578.jpg",
+        "accepted_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 363,
+                "raw_angle_rad": 4.579912313260138,
+                "range_m": 0.4230000078678131,
+                "native_pixel": [
+                  460.0283109834236,
+                  193.6495704664207
+                ]
+              },
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.592529151588678,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  448.1757888328051,
+                  192.23927539011802
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.605145989917219,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  435.24077758967553,
+                  192.33169363397343
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.617762828245759,
+                "range_m": 0.4189999997615814,
+                "native_pixel": [
+                  422.0818577735081,
+                  193.05948283992626
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.630379666574299,
+                "range_m": 0.42100000381469727,
+                "native_pixel": [
+                  409.2343027563976,
+                  193.5382470176149
+                ]
+              }
+            ],
+            "median_range_m": 0.4189999997615814,
+            "image_center": [
+              435.24077758967553,
+              193.05948283992626
+            ],
+            "native_point_span_m": 0.02138861691129998,
+            "upright_edge_levels": [
+              {
+                "y": 280,
+                "z_relative_scan_m": -0.0375,
+                "observed_edges": [
+                  406,
+                  462
+                ],
+                "projected_edges": [
+                  409.804876687006,
+                  456.31338395975615
+                ],
+                "sampling_allowance_pixels": 13.61045856042358
+              },
+              {
+                "y": 144,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  411.2299391438948,
+                  457.83458328459494
+                ],
+                "sampling_allowance_pixels": 13.635312032723846
+              },
+              {
+                "y": 126,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  411.50013176658143,
+                  458.1324086276044
+                ],
+                "sampling_allowance_pixels": 13.642619250089808
+              },
+              {
+                "y": 109,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  411.7849150879019,
+                  458.44381110693973
+                ],
+                "sampling_allowance_pixels": 13.649665206339137
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "intended_target_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 363,
+                "raw_angle_rad": 4.579912313260138,
+                "range_m": 0.4230000078678131,
+                "native_pixel": [
+                  460.0283109834236,
+                  193.6495704664207
+                ]
+              },
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.592529151588678,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  448.1757888328051,
+                  192.23927539011802
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.605145989917219,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  435.24077758967553,
+                  192.33169363397343
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.617762828245759,
+                "range_m": 0.4189999997615814,
+                "native_pixel": [
+                  422.0818577735081,
+                  193.05948283992626
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.630379666574299,
+                "range_m": 0.42100000381469727,
+                "native_pixel": [
+                  409.2343027563976,
+                  193.5382470176149
+                ]
+              }
+            ],
+            "median_range_m": 0.4189999997615814,
+            "image_center": [
+              435.24077758967553,
+              193.05948283992626
+            ],
+            "native_point_span_m": 0.02138861691129998,
+            "upright_edge_levels": [
+              {
+                "y": 280,
+                "z_relative_scan_m": -0.0375,
+                "observed_edges": [
+                  406,
+                  462
+                ],
+                "projected_edges": [
+                  409.804876687006,
+                  456.31338395975615
+                ],
+                "sampling_allowance_pixels": 13.61045856042358
+              },
+              {
+                "y": 144,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  411.2299391438948,
+                  457.83458328459494
+                ],
+                "sampling_allowance_pixels": 13.635312032723846
+              },
+              {
+                "y": 126,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  411.50013176658143,
+                  458.1324086276044
+                ],
+                "sampling_allowance_pixels": 13.642619250089808
+              },
+              {
+                "y": 109,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  411.7849150879019,
+                  458.44381110693973
+                ],
+                "sampling_allowance_pixels": 13.649665206339137
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "associated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                338,
+                339,
+                340,
+                341,
+                342,
+                343,
+                344,
+                345
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                346,
+                347,
+                348,
+                349,
+                350,
+                351,
+                352,
+                353,
+                354,
+                355,
+                356,
+                357,
+                358,
+                359
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                361,
+                362
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                369,
+                370,
+                371,
+                372,
+                373,
+                374,
+                375,
+                376
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                377,
+                378,
+                379,
+                380,
+                381
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389,
+                390,
+                391,
+                392,
+                393,
+                394
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                396,
+                397,
+                398,
+                399
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                400,
+                401
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                402,
+                403,
+                404,
+                405
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                407
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 9,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446195125395025.jpg",
+        "accepted_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 363,
+                "raw_angle_rad": 4.579912313260138,
+                "range_m": 0.421999990940094,
+                "native_pixel": [
+                  460.1953621786139,
+                  193.4374551099718
+                ]
+              },
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.592529151588678,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  448.1757888328051,
+                  192.23927539011802
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.605145989917219,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  435.24077758967553,
+                  192.33169363397343
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.617762828245759,
+                "range_m": 0.4169999957084656,
+                "native_pixel": [
+                  422.30041622494116,
+                  192.62528454307764
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.630379666574299,
+                "range_m": 0.421999990940094,
+                "native_pixel": [
+                  409.14806162952544,
+                  193.74871503208325
+                ]
+              }
+            ],
+            "median_range_m": 0.4169999957084656,
+            "image_center": [
+              435.24077758967553,
+              192.62528454307764
+            ],
+            "native_point_span_m": 0.02129496258658921,
+            "upright_edge_levels": [
+              {
+                "y": 143,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  411.2993717544803,
+                  458.2677290437405
+                ],
+                "sampling_allowance_pixels": 13.674511405827104
+              },
+              {
+                "y": 126,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  411.5724638126975,
+                  458.5687399520764
+                ],
+                "sampling_allowance_pixels": 13.681861986353113
+              },
+              {
+                "y": 108,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  411.86022505404986,
+                  458.88325080244533
+                ],
+                "sampling_allowance_pixels": 13.688911752801573
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "intended_target_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 363,
+                "raw_angle_rad": 4.579912313260138,
+                "range_m": 0.421999990940094,
+                "native_pixel": [
+                  460.1953621786139,
+                  193.4374551099718
+                ]
+              },
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.592529151588678,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  448.1757888328051,
+                  192.23927539011802
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.605145989917219,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  435.24077758967553,
+                  192.33169363397343
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.617762828245759,
+                "range_m": 0.4169999957084656,
+                "native_pixel": [
+                  422.30041622494116,
+                  192.62528454307764
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.630379666574299,
+                "range_m": 0.421999990940094,
+                "native_pixel": [
+                  409.14806162952544,
+                  193.74871503208325
+                ]
+              }
+            ],
+            "median_range_m": 0.4169999957084656,
+            "image_center": [
+              435.24077758967553,
+              192.62528454307764
+            ],
+            "native_point_span_m": 0.02129496258658921,
+            "upright_edge_levels": [
+              {
+                "y": 143,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  411.2993717544803,
+                  458.2677290437405
+                ],
+                "sampling_allowance_pixels": 13.674511405827104
+              },
+              {
+                "y": 126,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  411.5724638126975,
+                  458.5687399520764
+                ],
+                "sampling_allowance_pixels": 13.681861986353113
+              },
+              {
+                "y": 108,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  411.86022505404986,
+                  458.88325080244533
+                ],
+                "sampling_allowance_pixels": 13.688911752801573
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "associated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                339,
+                340,
+                341,
+                342,
+                343,
+                344,
+                345
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                346,
+                347,
+                348,
+                349,
+                350,
+                351,
+                352,
+                353,
+                354,
+                355,
+                356,
+                357,
+                358,
+                359,
+                360,
+                361,
+                362
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                372,
+                373,
+                374,
+                375,
+                376
+              ],
+              "reason": "camera_reflector_surface_not_continuous"
+            },
+            {
+              "raw_indices": [
+                377,
+                378,
+                379,
+                380,
+                381
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389,
+                390,
+                391,
+                392
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                394,
+                395
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                396,
+                397,
+                398,
+                399
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                400,
+                401,
+                402
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                403,
+                404,
+                405
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                408,
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 10,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446195557820796.jpg",
+        "accepted_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.583325602114201,
+                "range_m": 0.42500001192092896,
+                "native_pixel": [
+                  456.2077177417926,
+                  194.09799763015798
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.595917155966163,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  444.69142908122035,
+                  192.2658889021829
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.608508709818125,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  431.8114479908771,
+                  192.35321280399097
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.621100263670087,
+                "range_m": 0.4189999997615814,
+                "native_pixel": [
+                  418.7208860486779,
+                  193.07527551777298
+                ]
+              },
+              {
+                "raw_index": 368,
+                "raw_angle_rad": 4.633691817522049,
+                "range_m": 0.42100000381469727,
+                "native_pixel": [
+                  405.93213903886874,
+                  193.54865568724392
+                ]
+              }
+            ],
+            "median_range_m": 0.4189999997615814,
+            "image_center": [
+              431.8114479908771,
+              193.07527551777298
+            ],
+            "native_point_span_m": 0.02167471210484931,
+            "upright_edge_levels": [
+              {
+                "y": 280,
+                "z_relative_scan_m": -0.0375,
+                "observed_edges": [
+                  406,
+                  462
+                ],
+                "projected_edges": [
+                  406.50374361623113,
+                  452.9104564574044
+                ],
+                "sampling_allowance_pixels": 13.55861540943988
+              },
+              {
+                "y": 144,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  407.9204593088756,
+                  454.42722741112027
+                ],
+                "sampling_allowance_pixels": 13.584365901053388
+              },
+              {
+                "y": 127,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  408.1879665213076,
+                  454.724009832362
+                ],
+                "sampling_allowance_pixels": 13.592079128090631
+              },
+              {
+                "y": 109,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  408.4699991569432,
+                  455.0345899041531
+                ],
+                "sampling_allowance_pixels": 13.599607804289462
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "intended_target_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.583325602114201,
+                "range_m": 0.42500001192092896,
+                "native_pixel": [
+                  456.2077177417926,
+                  194.09799763015798
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.595917155966163,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  444.69142908122035,
+                  192.2658889021829
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.608508709818125,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  431.8114479908771,
+                  192.35321280399097
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.621100263670087,
+                "range_m": 0.4189999997615814,
+                "native_pixel": [
+                  418.7208860486779,
+                  193.07527551777298
+                ]
+              },
+              {
+                "raw_index": 368,
+                "raw_angle_rad": 4.633691817522049,
+                "range_m": 0.42100000381469727,
+                "native_pixel": [
+                  405.93213903886874,
+                  193.54865568724392
+                ]
+              }
+            ],
+            "median_range_m": 0.4189999997615814,
+            "image_center": [
+              431.8114479908771,
+              193.07527551777298
+            ],
+            "native_point_span_m": 0.02167471210484931,
+            "upright_edge_levels": [
+              {
+                "y": 280,
+                "z_relative_scan_m": -0.0375,
+                "observed_edges": [
+                  406,
+                  462
+                ],
+                "projected_edges": [
+                  406.50374361623113,
+                  452.9104564574044
+                ],
+                "sampling_allowance_pixels": 13.55861540943988
+              },
+              {
+                "y": 144,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  407.9204593088756,
+                  454.42722741112027
+                ],
+                "sampling_allowance_pixels": 13.584365901053388
+              },
+              {
+                "y": 127,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  408.1879665213076,
+                  454.724009832362
+                ],
+                "sampling_allowance_pixels": 13.592079128090631
+              },
+              {
+                "y": 109,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  408.4699991569432,
+                  455.0345899041531
+                ],
+                "sampling_allowance_pixels": 13.599607804289462
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "associated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                340,
+                341,
+                342,
+                343,
+                344,
+                345,
+                346
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                347,
+                348,
+                349,
+                350,
+                351,
+                352,
+                353,
+                354,
+                355,
+                356,
+                357,
+                358,
+                359,
+                360,
+                361,
+                362,
+                363
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                370,
+                371,
+                372,
+                373,
+                374,
+                375,
+                376
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                377,
+                378,
+                379,
+                380,
+                381
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389,
+                390,
+                391
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                393,
+                394,
+                395,
+                396
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                397,
+                398,
+                399,
+                400
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                403,
+                404,
+                405,
+                406
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                408,
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428,
+                429
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 11,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446195862033281.jpg",
+        "accepted_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.583325602114201,
+                "range_m": 0.41999998688697815,
+                "native_pixel": [
+                  457.01458282899705,
+                  193.03868461215805
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.595917155966163,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  444.69142908122035,
+                  192.2658889021829
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.608508709818125,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  431.8114479908771,
+                  192.35321280399097
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.621100263670087,
+                "range_m": 0.4169999957084656,
+                "native_pixel": [
+                  418.9284861055876,
+                  192.64147235981233
+                ]
+              },
+              {
+                "raw_index": 368,
+                "raw_angle_rad": 4.633691817522049,
+                "range_m": 0.4230000078678131,
+                "native_pixel": [
+                  405.770712807276,
+                  193.96763047365533
+                ]
+              }
+            ],
+            "median_range_m": 0.4169999957084656,
+            "image_center": [
+              431.8114479908771,
+              192.64147235981233
+            ],
+            "native_point_span_m": 0.021437930537852076,
+            "upright_edge_levels": [
+              {
+                "y": 143,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  407.9800258893877,
+                  454.8495213418423
+                ],
+                "sampling_allowance_pixels": 13.623336982808212
+              },
+              {
+                "y": 126,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  408.2503992079055,
+                  455.149505849071
+                ],
+                "sampling_allowance_pixels": 13.63110448972185
+              },
+              {
+                "y": 108,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  408.53538276617394,
+                  455.4632261640045
+                ],
+                "sampling_allowance_pixels": 13.638650044184772
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "intended_target_runs": [
+          {
+            "selected_returns": [
+              {
+                "raw_index": 364,
+                "raw_angle_rad": 4.583325602114201,
+                "range_m": 0.41999998688697815,
+                "native_pixel": [
+                  457.01458282899705,
+                  193.03868461215805
+                ]
+              },
+              {
+                "raw_index": 365,
+                "raw_angle_rad": 4.595917155966163,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  444.69142908122035,
+                  192.2658889021829
+                ]
+              },
+              {
+                "raw_index": 366,
+                "raw_angle_rad": 4.608508709818125,
+                "range_m": 0.41600000858306885,
+                "native_pixel": [
+                  431.8114479908771,
+                  192.35321280399097
+                ]
+              },
+              {
+                "raw_index": 367,
+                "raw_angle_rad": 4.621100263670087,
+                "range_m": 0.4169999957084656,
+                "native_pixel": [
+                  418.9284861055876,
+                  192.64147235981233
+                ]
+              },
+              {
+                "raw_index": 368,
+                "raw_angle_rad": 4.633691817522049,
+                "range_m": 0.4230000078678131,
+                "native_pixel": [
+                  405.770712807276,
+                  193.96763047365533
+                ]
+              }
+            ],
+            "median_range_m": 0.4169999957084656,
+            "image_center": [
+              431.8114479908771,
+              192.64147235981233
+            ],
+            "native_point_span_m": 0.021437930537852076,
+            "upright_edge_levels": [
+              {
+                "y": 143,
+                "z_relative_scan_m": 0.0225,
+                "observed_edges": [
+                  407,
+                  457
+                ],
+                "projected_edges": [
+                  407.9800258893877,
+                  454.8495213418423
+                ],
+                "sampling_allowance_pixels": 13.623336982808212
+              },
+              {
+                "y": 126,
+                "z_relative_scan_m": 0.03,
+                "observed_edges": [
+                  408,
+                  458
+                ],
+                "projected_edges": [
+                  408.2503992079055,
+                  455.149505849071
+                ],
+                "sampling_allowance_pixels": 13.63110448972185
+              },
+              {
+                "y": 108,
+                "z_relative_scan_m": 0.0375,
+                "observed_edges": [
+                  409,
+                  459
+                ],
+                "projected_edges": [
+                  408.53538276617394,
+                  455.4632261640045
+                ],
+                "sampling_allowance_pixels": 13.638650044184772
+              }
+            ],
+            "association_basis": "yellow_identified_jackie_reflector_complete_run_and_projected_upright_surface_edges"
+          }
+        ],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "associated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                340,
+                341,
+                342,
+                343,
+                344,
+                345,
+                346
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                347,
+                348,
+                349,
+                350,
+                351,
+                352,
+                353,
+                354,
+                355,
+                356,
+                357,
+                358,
+                359,
+                360,
+                361,
+                362,
+                363
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                373,
+                374,
+                375,
+                376,
+                377
+              ],
+              "reason": "camera_reflector_surface_not_continuous"
+            },
+            {
+              "raw_indices": [
+                378,
+                379,
+                380,
+                381
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                382,
+                383,
+                384,
+                385
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                387,
+                388,
+                389,
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                397,
+                398,
+                399,
+                400
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                403,
+                404,
+                405,
+                406
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                408,
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 12,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446196133492606.jpg",
+        "accepted_runs": [],
+        "intended_target_runs": [],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "reflector_region_unassociated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                340,
+                341,
+                342,
+                343,
+                344,
+                345
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                347,
+                348,
+                349,
+                350,
+                351,
+                352,
+                353,
+                354,
+                355,
+                356,
+                357,
+                358,
+                359,
+                360,
+                361,
+                362,
+                363
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                370,
+                371,
+                372,
+                373,
+                374,
+                375,
+                376
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                377,
+                378,
+                379,
+                380,
+                381
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                382,
+                383,
+                384,
+                385
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                387,
+                388,
+                389,
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                397,
+                398,
+                399
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                400,
+                401,
+                402
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                403,
+                404,
+                405,
+                406
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                408,
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428,
+                429
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      }
+    ],
+    "cropped_reflector_negative": [
+      {
+        "pair": 1,
+        "body_qualified": false,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445481587044051.jpg",
+        "accepted_runs": [],
+        "intended_target_runs": [],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "reflector_region_unassociated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                345,
+                346,
+                347,
+                348
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                349,
+                350,
+                351,
+                352
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                353,
+                354,
+                355
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                356,
+                357,
+                358,
+                359,
+                360
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                361,
+                362,
+                363,
+                364,
+                365,
+                366,
+                367,
+                368,
+                369,
+                370
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                371,
+                372,
+                373
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                374,
+                375,
+                376,
+                377,
+                378,
+                379,
+                380,
+                381,
+                382,
+                383
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                385,
+                386,
+                387,
+                388,
+                389
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396,
+                397,
+                398
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                401,
+                402,
+                403,
+                404,
+                405
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                408,
+                409,
+                410,
+                411,
+                412
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 2,
+        "body_qualified": false,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445481979609441.jpg",
+        "accepted_runs": [],
+        "intended_target_runs": [],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "reflector_region_unassociated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                346,
+                347,
+                348,
+                349
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                350,
+                351,
+                352,
+                353
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                354,
+                355,
+                356
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                357,
+                358,
+                359,
+                360,
+                361
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                362,
+                363,
+                364,
+                365,
+                366,
+                367,
+                368
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                370,
+                371
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                372,
+                373,
+                374
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                375,
+                376,
+                377,
+                378,
+                379,
+                380,
+                381,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389,
+                390
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                391,
+                392,
+                393,
+                394,
+                395,
+                396,
+                397,
+                398,
+                399
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                402,
+                403,
+                404,
+                405,
+                406
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428,
+                429,
+                430,
+                431,
+                432,
+                433
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 3,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445482351555435.jpg",
+        "accepted_runs": [],
+        "intended_target_runs": [],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "reflector_region_unassociated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                344,
+                345,
+                346
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                348,
+                349
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                350,
+                351,
+                352
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                353,
+                354,
+                355
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                356,
+                357,
+                358,
+                359,
+                360
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                362,
+                363,
+                364,
+                365,
+                366,
+                367,
+                368
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                369,
+                370,
+                371,
+                372,
+                373
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                374,
+                375,
+                376,
+                377,
+                378,
+                379,
+                380,
+                381,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396,
+                397,
+                398,
+                399
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                402,
+                403,
+                404,
+                405
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428,
+                429,
+                430,
+                431,
+                432
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 4,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445482691806187.jpg",
+        "accepted_runs": [],
+        "intended_target_runs": [],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "reflector_region_unassociated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                344,
+                345,
+                346,
+                347,
+                348,
+                349
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                352
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                354,
+                355,
+                356
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                357,
+                358,
+                359,
+                360
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                361,
+                362,
+                363,
+                364
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                366,
+                367,
+                368,
+                369,
+                370,
+                371,
+                372,
+                373,
+                374
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                375,
+                376,
+                377,
+                378,
+                379,
+                380,
+                381,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                389,
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396,
+                397,
+                398
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                401,
+                402,
+                403,
+                404
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                406
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428,
+                429,
+                430,
+                431
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 5,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445482980572904.jpg",
+        "accepted_runs": [],
+        "intended_target_runs": [],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "reflector_region_unassociated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                344,
+                345,
+                346,
+                347,
+                348
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                349,
+                350,
+                351
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                352,
+                353,
+                354
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                355,
+                356,
+                357,
+                358,
+                359
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                360,
+                361,
+                362,
+                363
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                365,
+                366,
+                367,
+                368,
+                369,
+                370,
+                371,
+                372,
+                373
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                374,
+                375,
+                376,
+                377,
+                378,
+                379,
+                380,
+                381,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396,
+                397
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                401,
+                402,
+                403,
+                404
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428,
+                429,
+                430
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 6,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445483397437014.jpg",
+        "accepted_runs": [],
+        "intended_target_runs": [],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "reflector_region_unassociated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                345,
+                346,
+                347,
+                348,
+                349
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                350,
+                351,
+                352
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                353,
+                354,
+                355
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                356,
+                357,
+                358,
+                359
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                361,
+                362,
+                363,
+                364,
+                365,
+                366,
+                367,
+                368,
+                369,
+                370,
+                371
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                374,
+                375,
+                376,
+                377,
+                378,
+                379,
+                380,
+                381,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396,
+                397,
+                398
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                399,
+                400,
+                401
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                402,
+                403,
+                404,
+                405,
+                406
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428,
+                429,
+                430,
+                431,
+                432
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 7,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445483727208602.jpg",
+        "accepted_runs": [],
+        "intended_target_runs": [],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "reflector_region_unassociated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                345,
+                346,
+                347,
+                348
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                349,
+                350,
+                351,
+                352
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                353,
+                354,
+                355
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                356,
+                357,
+                358,
+                359,
+                360
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                361,
+                362,
+                363,
+                364,
+                365,
+                366,
+                367,
+                368
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                371,
+                372,
+                373
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                374,
+                375,
+                376,
+                377,
+                378,
+                379,
+                380,
+                381,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396,
+                397,
+                398
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                399,
+                400,
+                401
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                402,
+                403,
+                404,
+                405
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428,
+                429,
+                430,
+                431,
+                432
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 8,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445484029667495.jpg",
+        "accepted_runs": [],
+        "intended_target_runs": [],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "reflector_region_unassociated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                345,
+                346,
+                347,
+                348,
+                349
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                350,
+                351,
+                352
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                353,
+                354,
+                355
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                356,
+                357,
+                358,
+                359,
+                360
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                361,
+                362,
+                363,
+                364,
+                365,
+                366,
+                367,
+                368,
+                369,
+                370,
+                371,
+                372,
+                373
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                374,
+                375,
+                376,
+                377,
+                378,
+                379,
+                380
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396,
+                397,
+                398
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                401,
+                402,
+                403,
+                404,
+                405
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428,
+                429,
+                430,
+                431,
+                432
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 9,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445484438317408.jpg",
+        "accepted_runs": [],
+        "intended_target_runs": [],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "reflector_region_unassociated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                345,
+                346,
+                347,
+                348,
+                349
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                353,
+                354,
+                355
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                356,
+                357,
+                358,
+                359,
+                360
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                361,
+                362,
+                363,
+                364,
+                365,
+                366,
+                367,
+                368
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                371,
+                372,
+                373
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                374,
+                375,
+                376,
+                377,
+                378,
+                379,
+                380,
+                381,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396,
+                397,
+                398
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                401,
+                402,
+                403,
+                404,
+                405
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428,
+                429,
+                430,
+                431,
+                432
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 10,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445484764260383.jpg",
+        "accepted_runs": [],
+        "intended_target_runs": [],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "reflector_region_unassociated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                345,
+                346,
+                347,
+                348
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                349,
+                350,
+                351,
+                352
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                353,
+                354,
+                355
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                356,
+                357,
+                358,
+                359,
+                360
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                361,
+                362,
+                363,
+                364,
+                365,
+                366,
+                367,
+                368
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                371,
+                372,
+                373
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                374,
+                375,
+                376,
+                377,
+                378,
+                379,
+                380,
+                381,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396,
+                397,
+                398
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                401,
+                402,
+                403,
+                404,
+                405
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                408,
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428,
+                429,
+                430,
+                431,
+                432
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 11,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445485041191360.jpg",
+        "accepted_runs": [],
+        "intended_target_runs": [],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "reflector_region_unassociated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                345,
+                346,
+                347,
+                348,
+                349
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                350,
+                351,
+                352
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                353,
+                354,
+                355
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                356,
+                357,
+                358,
+                359,
+                360
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                362,
+                363
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                365,
+                366,
+                367,
+                368,
+                369,
+                370,
+                371,
+                372,
+                373
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                374,
+                375,
+                376,
+                377,
+                378,
+                379,
+                380,
+                381,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396,
+                397,
+                398
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                399,
+                400,
+                401
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                402,
+                403,
+                404,
+                405
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428,
+                429,
+                430,
+                431,
+                432
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      },
+      {
+        "pair": 12,
+        "body_qualified": true,
+        "nativeID0": true,
+        "same_original_image": "/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445485436354659.jpg",
+        "accepted_runs": [],
+        "intended_target_runs": [],
+        "other_runs": [],
+        "diagnostic": {
+          "reason": "reflector_region_unassociated",
+          "candidate_rejections": [
+            {
+              "raw_indices": [
+                343,
+                344,
+                345,
+                346
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                348,
+                349
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                350,
+                351,
+                352
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                353,
+                354,
+                355
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                356,
+                357,
+                358,
+                359,
+                360
+              ],
+              "reason": "camera_reflector_edges_or_assembly_context_unqualified"
+            },
+            {
+              "raw_indices": [
+                361,
+                362,
+                363,
+                364,
+                365,
+                366,
+                367,
+                368,
+                369,
+                370
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                374,
+                375,
+                376,
+                377,
+                378,
+                379,
+                380,
+                381,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                389
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                390,
+                391,
+                392,
+                393,
+                394,
+                395,
+                396,
+                397
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                401,
+                402,
+                403,
+                404,
+                405
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            },
+            {
+              "raw_indices": [
+                409,
+                410,
+                411,
+                412,
+                413,
+                414,
+                415,
+                416,
+                417,
+                418,
+                419,
+                420,
+                421,
+                422,
+                423,
+                424,
+                425,
+                426,
+                427,
+                428,
+                429,
+                430,
+                431
+              ],
+              "reason": "complete_cylinder_run_unqualified"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "positive_target_accept_count": 10,
+  "positive_other_accept_count": 0,
+  "negative_accept_count": 0,
+  "production_changed": false
+}

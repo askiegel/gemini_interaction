@@ -1,3 +1,0 @@
-/**:
-  ros__parameters:
-    joint_controller_topic: joint_group_effort_controller/joint_trajectory

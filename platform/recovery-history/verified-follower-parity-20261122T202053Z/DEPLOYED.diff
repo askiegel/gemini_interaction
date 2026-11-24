@@ -1,0 +1,536 @@
+diff --git a/config/cooperative_homing.json b/config/cooperative_homing.json
+index 1842ccc..1b8490c 100644
+--- a/config/cooperative_homing.json
++++ b/config/cooperative_homing.json
+@@ -25,7 +25,7 @@
+       "stop_reference_scale_ratio": 0.8,
+       "maximum_stationary_scale_spread": 0.2,
+       "forward_linear_x": 0.15,
+-      "forward_seconds": 0.25,
++      "forward_seconds": 1.0,
+       "unknown_proximity_result": "LEADER_VISUALLY_LOCATED",
+       "supervised_environment": "operator-supervised 2 x 2 metre demonstration",
+       "metric_distance_required": false
+diff --git a/cooperative_camera_lidar.py b/cooperative_camera_lidar.py
+index a7cfba3..a4c94ce 100644
+--- a/cooperative_camera_lidar.py
++++ b/cooperative_camera_lidar.py
+@@ -14,7 +14,7 @@ from pathlib import Path
+ CONFIG = Path(__file__).with_name('config')/'cooperative_camera_lidar.json'
+ 
+ 
+-def camera_confirmed_reflector_runs(value, row, scan, model):
++def camera_confirmed_reflector_runs(value, row, scan, model, *, leader='mayday'):
+     """Candidate geometric association, independent of stopping distance.
+ 
+     Existing yellow identity selects the robot. Complete raw runs must agree
+@@ -26,9 +26,15 @@ def camera_confirmed_reflector_runs(value, row, scan, model):
+     gray=cv2.imdecode(np.frombuffer(value['frame'].data,np.uint8),cv2.IMREAD_GRAYSCALE)
+     if gray is None or gray.shape!=(480,640):return [],dict(reason='native_image_invalid')
+     box=row.get('bbox')or{};centroid=row.get('centroid')or{}
+-    if (row.get('leader_id')!='mayday' or row.get('perception_policy')!='jackie_cooperative_lower_half_yellow'
++    assembly=model.get('reflector_geometry')
++    if assembly is None and leader=='mayday':
++        assembly=dict(diameter_m=.020,vertical_levels_m=(-.0375,-.030,-.0225,-.015,-.0075,0.,.0075,.015,.0225,.030,.0375),image_side='RIGHT')
++    if not assembly:return [],dict(reason='target_reflector_geometry_unavailable')
++    diameter=assembly['diameter_m'];radius=diameter/2
++    side=assembly['image_side']
++    if (row.get('leader_id')!=leader or row.get('perception_policy')!='jackie_cooperative_lower_half_yellow'
+             or row.get('state')not in('ACQUIRING','TRACKING') or not all(k in box for k in('x1','x2','y1','y2'))):
+-        return [],dict(reason='Mayday_visual_identity_unavailable')
++        return [],dict(reason=leader.title()+'_visual_identity_unavailable')
+     K=np.array(model['camera_matrix']);D=np.array(model['distortion_coefficients']);T=np.array(model['T_camera_optical_from_lidar'])
+     def project(x,y,z=0.):
+         q=T[:3,:3]@np.array([x,y,z])+T[:3,3]
+@@ -55,22 +61,23 @@ def camera_confirmed_reflector_runs(value, row, scan, model):
+             median=statistics.median(q['range_m']for q in part);angle=statistics.median(q['raw_angle_rad']for q in part)
+             xy=np.array([[q['range_m']*math.cos(q['raw_angle_rad']),q['range_m']*math.sin(q['raw_angle_rad'])]for q in part])
+             cell=median*abs(math.sin(scan['angle_increment']));span=max(np.linalg.norm(a-b)for a in xy for b in xy)
+-            if max(0.,.020-2*cell)<=span<=.020+2*cell:
+-                cx=(median+.010)*math.cos(angle);cy=(median+.010)*math.sin(angle)
++            if max(0.,diameter-2*cell)<=span<=diameter+2*cell:
++                cx=(median+radius)*math.cos(angle);cy=(median+radius)*math.sin(angle)
+                 middle=project(cx,cy);uvs=[q['native_pixel']for q in part]
+                 mx=statistics.median(p[0]for p in uvs);my=statistics.median(p[1]for p in uvs)
+                 width=box['x2']-box['x1'];height=box['y2']-box['y1']
+                 # Assembly context only, never a pixel-size arrival reference.
+-                context=(centroid.get('x',640)<mx<box['x2']+2*max(width,height)
++                context=((centroid.get('x',640)<mx<box['x2']+2*max(width,height) if side=='RIGHT'
++                    else box['x1']-2*max(width,height)<mx<centroid.get('x',0) if side=='LEFT' else False)
+                     and box['y1']-2*height<my<centroid.get('y',0))
+                 levels=[];width_refusals=0;previous_level=None;continuous_surface=False
+                 if context and middle is not None:
+-                    for level_index,z in enumerate((-.0375,-.030,-.0225,-.015,-.0075,0.,.0075,.015,.0225,.030,.0375)):
+-                        circle=[project(cx+.010*math.cos(a),cy+.010*math.sin(a),z)for a in np.linspace(0,2*math.pi,32)]
++                    for level_index,z in enumerate(assembly['vertical_levels_m']):
++                        circle=[project(cx+radius*math.cos(a),cy+radius*math.sin(a),z)for a in np.linspace(0,2*math.pi,32)]
+                         if any(p is None for p in circle):continue
+                         edges=(min(p[0]for p in circle),max(p[0]for p in circle));y=int(round(statistics.median(p[1]for p in circle)))
+-                        a=project((median+.010)*math.cos(angle-scan['angle_increment']/2),(median+.010)*math.sin(angle-scan['angle_increment']/2),z)
+-                        b=project((median+.010)*math.cos(angle+scan['angle_increment']/2),(median+.010)*math.sin(angle+scan['angle_increment']/2),z)
++                        a=project((median+radius)*math.cos(angle-scan['angle_increment']/2),(median+radius)*math.sin(angle-scan['angle_increment']/2),z)
++                        b=project((median+radius)*math.cos(angle+scan['angle_increment']/2),(median+radius)*math.sin(angle+scan['angle_increment']/2),z)
+                         if a is None or b is None or not 0<=y<480:continue
+                         allowance=abs(a[0]-b[0])+1.;padding=max(edges[1]-edges[0],2*allowance)
+                         l=max(0,int(edges[0]-padding));r=min(640,int(edges[1]+padding)+1);x=int(round((edges[0]+edges[1])/2))
+@@ -103,7 +110,7 @@ def camera_confirmed_reflector_runs(value, row, scan, model):
+                 if len({p['y']for p in levels})>=2 and continuous_surface:
+                     accepted.append(dict(selected_returns=part,median_range_m=median,
+                         image_center=[mx,my],native_point_span_m=float(span),upright_edge_levels=levels,
+-                        association_basis='yellow_identified_Mayday_rear_assembly_complete20mm_run_and_projected_upright_surface_edges'))
++                        association_basis=('yellow_identified_Mayday_rear_assembly_complete20mm_run_and_projected_upright_surface_edges' if leader=='mayday' else 'yellow_identified_'+leader+'_reflector_complete_run_and_projected_upright_surface_edges')))
+                     continue
+                 if len({p['y']for p in levels})>=2 and not continuous_surface:
+                     why='camera_reflector_surface_not_continuous'
+@@ -112,7 +119,10 @@ def camera_confirmed_reflector_runs(value, row, scan, model):
+     return accepted,dict(reason='associated'if accepted else'reflector_region_unassociated',candidate_rejections=rejected)
+ 
+ 
+-def load_policy(*, primary_arrival=False):
++def load_policy(*, primary_arrival=False, follower='jackie', leader='mayday'):
++    # Only the independently reviewed observer/target model is installed.
++    # Reverse-role motion is supported; its endpoint remains unavailable.
++    if (follower,leader)!=('jackie','mayday'):return None
+     if not CONFIG.exists():
+         return None
+     raw=CONFIG.read_bytes();p=json.loads(raw)
+@@ -143,7 +153,7 @@ def native_scope(proof,run,mission):
+     from robot_bridge.http_response import _controller_fields
+     try:
+         c=_controller_fields(proof['stop_certificate'],stopped=True)
+-        if (proof['robot_id']!='jackie' or proof['child_mission_id']!=mission.mission_id
++        if (proof['robot_id']!=run.follower or proof['child_mission_id']!=mission.mission_id
+                 or proof['parent_mission_id']!=run.parent.mission_id or c['last_operation']!=3
+                 or c['last_request_accepted']is not True
+                 or c['generation']!=c['last_request_generation']
+@@ -164,10 +174,12 @@ def live_source_binding(value, observation, scope, policy):
+     source = observation.get('source_verification') or {}
+     native = observation.get('native') or {}
+     historical = policy['model']['camera_binding']
+-    if (source.get('robot_id') != 'jackie' or source.get('domain_id') != 43
+-            or historical.get('robot_id') != 'jackie' or historical.get('domain_id') != 43
+-            or value.get('robot_id') != 'jackie' or value.get('domain_id') != 43
+-            or value.get('hostname') != 'jackie'
++    follower=policy['robot_id'];domain=42 if follower=='mayday'else 43
++    host='minipupperv2'if follower=='mayday'else'jackie'
++    if (source.get('robot_id') != follower or source.get('domain_id') != domain
++            or historical.get('robot_id') != follower or historical.get('domain_id') != domain
++            or value.get('robot_id') != follower or value.get('domain_id') != domain
++            or value.get('hostname') != host
+             or value.get('lidar_publishers_count') != 1
+             or any(type(value.get(k)) is not str or not value[k]
+                 for k in ('source_session', 'publisher_gid', 'lidar_publisher_gid'))
+@@ -176,7 +188,7 @@ def live_source_binding(value, observation, scope, policy):
+             or any(source.get(k) != scope.get(k) for k in ('controller_session', 'bridge_epoch'))
+             or not source.get('controller_session') or not source.get('bridge_epoch')):
+         return None
+-    return dict(robot_id='jackie', domain_id=43, camera_session=value['source_session'],
++    return dict(robot_id=follower, domain_id=domain, camera_session=value['source_session'],
+         camera_publisher_gid=value['publisher_gid'], lidar_publisher_gid=value['lidar_publisher_gid'],
+         scan_producer_session=native['producer_session'], controller_session=source['controller_session'],
+         bridge_epoch=source['bridge_epoch'], policy_sha256=policy['policy_sha256'])
+@@ -187,6 +199,7 @@ class HousingRange:
+         from semantic_vision import JpegFrame
+         self.p=policy;self.clock=clock;self.hold=False;self.last_stamp=None;self.last_scan=None;self.last_reason='not_observed';self.diagnostics={}
+         self.proximity_only=proximity_only
++        self.follower=policy['robot_id'];self.leader=policy['leader_id']
+         self.live_binding = None
+         data=(CONFIG.parent/policy['reference_image']).read_bytes()if not proximity_only else None
+         self.seed=JpegFrame(data,640,480,'reference-not-live',1,0.)if data else None
+@@ -210,9 +223,9 @@ class HousingRange:
+         if self.reflector is not None:self.reflector.diagnostics={}
+         try:
+             self.last_reason='STOP_scope_or_observation_not_current'
+-            if not scope or not observation or not frame_current(value,'jackie',now):return None
++            if not scope or not observation or not frame_current(value,self.follower,now):return None
+             if (row.get('perception_policy')!=JackieLowerHalfYellow.POLICY
+-                    or row.get('leader_id')!='mayday' or row.get('state')not in ('ACQUIRING','TRACKING')):return None
++                    or row.get('leader_id')!=self.leader or row.get('state')not in ('ACQUIRING','TRACKING')):return None
+             self.last_reason='camera_binding_mismatch'
+             binding=p['model']['camera_binding']
+             live = live_source_binding(value, observation, scope, p) if self.proximity_only else None
+@@ -240,12 +253,12 @@ class HousingRange:
+                 if ((self.last_stamp is not None and value['source_frame_stamp_ns']<=self.last_stamp)
+                         or(self.last_scan is not None and native['source_stamp_ns']<=self.last_scan)):
+                     self.last_reason='camera_or_scan_not_advancing';return None
+-                runs,diagnostic=camera_confirmed_reflector_runs(value,row,scan,p['model'])
++                runs,diagnostic=camera_confirmed_reflector_runs(value,row,scan,p['model'],leader=self.leader)
+                 self.diagnostics.update(diagnostic)
+                 self.last_reason=diagnostic['reason']
+                 if not runs:return None
+                 evaluated=self.clock()
+-                if not frame_current(value,'jackie',evaluated):
++                if not frame_current(value,self.follower,evaluated):
+                     self.last_reason='camera_expired_during_reflector_association';return None
+                 if not 0<=age+evaluated-received<=MAXIMUM_EFFECTIVE_AGE_SECONDS:
+                     self.last_reason='scan_expired_during_reflector_association';return None
+@@ -264,8 +277,8 @@ class HousingRange:
+                     scan_receipt_monotonic=received,scan_age_at_receipt=age,scan_time_seconds=scan['scan_time'],
+                     association_evaluated_monotonic=evaluated,scan_effective_age_at_association=age+evaluated-received,
+                     camera_effective_age_at_association=value['source_age_at_receipt_bound_seconds']+evaluated-value['received_monotonic_seconds'],
+-                    association_basis='camera_identified_Mayday_installed_rear_reflector_geometry',
+-                    metric_reference='lidar_sensor_to_Mayday_installed_rear_reflector_surface',
++                    association_basis=('camera_identified_Mayday_installed_rear_reflector_geometry'if self.leader=='mayday'else'camera_identified_'+self.leader+'_installed_reflector_geometry'),
++                    metric_reference=('lidar_sensor_to_Mayday_installed_rear_reflector_surface'if self.leader=='mayday'else'lidar_sensor_to_'+self.leader+'_installed_reflector_surface'),
+                     **(dict(live_source_binding=copy.deepcopy(live),
+                         source_verification=copy.deepcopy(observation['source_verification'])) if live else {}))
+                 self.last_stamp=result['camera_stamp_ns'];self.last_scan=result['scan_stamp_ns']
+@@ -275,7 +288,7 @@ class HousingRange:
+             if self.reflector is not None:
+                 candidate=self.reflector.observe(value,row,scan,p['model'])
+                 if candidate is not None:
+-                    if not frame_current(value,'jackie',self.clock()):
++                    if not frame_current(value,self.follower,self.clock()):
+                         self.last_reason='reflector_camera_expired_during_association';return None
+                     evaluated=self.clock()
+                     if not 0<=age+evaluated-received<=MAXIMUM_EFFECTIVE_AGE_SECONDS:
+@@ -324,7 +337,7 @@ class HousingRange:
+             if any(b['raw_index']-a['raw_index']>2 for a,b in zip(selected,selected[1:])):return None
+             ranges=[q['range_m']for q in selected];median=statistics.median(ranges)
+             if min(ranges)<=0 or max(ranges)/min(ranges)-1>p['maximum_consistency_spread']:return None
+-            if not frame_current(value,'jackie',self.clock()):return None
++            if not frame_current(value,self.follower,self.clock()):return None
+             result=dict(policy_sha256=p['policy_sha256'],scope=copy.deepcopy(scope),
+                 image_sha256=hashlib.sha256(value['frame'].data).hexdigest(),
+                 camera_stamp_ns=value['source_frame_stamp_ns'],camera_session=value['source_session'],
+@@ -383,13 +396,16 @@ def proximity_decision(frames,policy,*,scope=None,now=None):
+     from cooperative_leader_vision import MAX_AGE,JackieLowerHalfYellow
+     from lidar_perception import MAXIMUM_EFFECTIVE_AGE_SECONDS
+     now=time.monotonic()if now is None else now
++    if policy is None:return None
++    follower=policy['robot_id'];domain=42 if follower=='mayday'else 43
++    host='minipupperv2'if follower=='mayday'else'jackie'
+     try:
+         if any((r.get('camera_lidar')or{}).get('arrival_eligible')is False for r in frames):return 'INVALID_VISUAL_EVIDENCE'
+         if not 1<=len(frames)<=3:return None
+         last=frames[-1];proof=last.get('camera_lidar')or{}
+         tag=last.get('marvin_apriltag')or{}
+         received=last.get('received_monotonic_seconds');age=last.get('source_age_at_receipt_bound_seconds')
+-        if (last.get('robot_id')!='jackie' or last.get('domain_id')!=43 or last.get('hostname')!='jackie'
++        if (last.get('robot_id')!=follower or last.get('domain_id')!=domain or last.get('hostname')!=host
+                 or not all(isinstance(last.get(k),str)and last[k]for k in ('source_session','publisher_gid'))
+                 or type(last.get('source_frame_stamp_ns'))is not int
+                 or not all(type(v)in(int,float)and math.isfinite(v)for v in (received,age))
+diff --git a/cooperative_find_marvin.py b/cooperative_find_marvin.py
+index c90fe05..5e70809 100644
+--- a/cooperative_find_marvin.py
++++ b/cooperative_find_marvin.py
+@@ -2184,7 +2184,7 @@ class FindMarvinFleet:
+                         results=copy.deepcopy(self.job.results), reason=self.job.reason, acoustic=copy.deepcopy(self.job.acoustic_result),
+                         leader_visual=copy.deepcopy(self.job.visual_result), angular_turn=copy.deepcopy(self.job.angular_result),
+                         arrival_evidence=copy.deepcopy(getattr(self.job,'arrival_evidence',None)))
+-                child=self.job.children.get(('jackie','join'))
++                child=self.job.children.get((self.job.follower,'join'))
+                 result['follower_mission_id']=child.mission_id if child is not None else None
+                 result.update(capabilities)
+                 if self.job.pause_info is not None:
+diff --git a/cooperative_leader_vision.py b/cooperative_leader_vision.py
+index 59661af..b5ec7d4 100644
+--- a/cooperative_leader_vision.py
++++ b/cooperative_leader_vision.py
+@@ -778,24 +778,29 @@ def homing_profile(follower, leader, path=HOMING_PROFILE, *, primary_arrival=Fal
+             or observer.get('clockwise_sign')!=1):
+         raise ValueError('existing_microphone_binding_invalid')
+     policy=value.get('visual_approach')or{}
+-    required=dict(maximum_stationary_scale_spread=.20,forward_linear_x=.15,forward_seconds=.25)
++    required=dict(maximum_stationary_scale_spread=.20,forward_linear_x=.15,forward_seconds=FIND_MARVIN_FORWARD_MAX_SECONDS)
+     if (follower,leader)!=('jackie','mayday'):required['stop_reference_scale_ratio']=.80
+     if any(policy.get(k)!=v for k,v in required.items()):
+         raise ValueError('homing_visual_policy_invalid')
+     result=dict(value,observer=observer,follower_id=follower,leader_id=leader)
+-    if follower=='jackie' and leader=='mayday':
+-        result['visual_approach']=dict(policy,basis='operator_approved_visible_yellow_geometry',
+-            forward_seconds=FIND_MARVIN_FORWARD_MAX_SECONDS)
++    result['visual_approach']=dict(policy,forward_seconds=FIND_MARVIN_FORWARD_MAX_SECONDS)
++    if primary_arrival:
++        # One navigation/terminal sequence for either authorized follower.
++        # Missing validated observer/target geometry is unavailable arrival,
++        # never a generic body-size substitute or an approach prerequisite.
++        result['primary_arrival']='CAMERA_CONFIRMED_LIDAR_PROXIMITY'
++        result['primary_arrival_evidence']=leader.upper()+'_REFLECTOR_AND_MARVIN_ID0'
++        result['visual_approach']['basis']='camera_identified_leader_guarded_following'
+         result['visual_approach'].pop('stop_reference_scale_ratio',None)
+-        if primary_arrival:
+-            result['primary_arrival']='CAMERA_CONFIRMED_LIDAR_PROXIMITY'
+-            result['primary_arrival_evidence']='MAYDAY_REFLECTOR_AND_MARVIN_ID0'
+-            result['visual_approach']['basis']='camera_identified_leader_guarded_following'
+-        else:
+-            result['approved_stopping_view']=approved_stopping_view()
+-            result['approved_rear_stopping_view']=approved_rear_stopping_view()
+         from cooperative_camera_lidar import load_policy
+-        camera_lidar=load_policy(primary_arrival=primary_arrival)
++        result['camera_lidar_arrival']=load_policy(primary_arrival=True,follower=follower,leader=leader)
++    elif follower=='jackie' and leader=='mayday':
++        result['visual_approach']['basis']='operator_approved_visible_yellow_geometry'
++        result['visual_approach'].pop('stop_reference_scale_ratio',None)
++        result['approved_stopping_view']=approved_stopping_view()
++        result['approved_rear_stopping_view']=approved_rear_stopping_view()
++        from cooperative_camera_lidar import load_policy
++        camera_lidar=load_policy()
+         if camera_lidar is not None:result['camera_lidar_arrival']=camera_lidar
+     return result
+ 
+@@ -1032,9 +1037,9 @@ def visual_approach_decision(frames, profile):
+     if profile.get('primary_arrival'):
+         from cooperative_camera_lidar import proximity_decision,proximity_identity_current
+         if len(frames)!=3:return 'WAIT_FOR_VISUAL_CONSENSUS'
+-        if not proximity_identity_current(frames):return 'INVALID_VISUAL_EVIDENCE'
++        if not proximity_identity_current(frames,follower=profile['follower_id'],leader=profile['leader_id']):return 'INVALID_VISUAL_EVIDENCE'
+         proof=frames[-1].get('camera_lidar')or{}
+-        if proximity_decision(frames,profile['camera_lidar_arrival'],scope=proof.get('scope'))=='STOP_CAMERA_LIDAR':return 'STOP_VISUAL_PROXIMITY'
++        if proximity_decision(frames,profile.get('camera_lidar_arrival'),scope=proof.get('scope'))=='STOP_CAMERA_LIDAR':return 'STOP_VISUAL_PROXIMITY'
+         return 'APPROACH'if all(r.get('decision')=='ALIGNED'and abs(r.get('horizontal_error_pixels',float('inf')))<=64 for r in frames)else'INVALID_VISUAL_EVIDENCE'
+     if len(frames)!=3:return 'WAIT_FOR_VISUAL_CONSENSUS'
+     stamps=[v.get('source_frame_stamp_ns')for v in frames]
+@@ -1084,7 +1089,7 @@ def forward_approach_decision(frames, profile, *, shared_tracking=False, proximi
+     The legacy whole-body cue remains an independent conservative endpoint.
+     """
+     if not (shared_tracking and profile.get('follower_id')=='mayday'
+-            and profile.get('leader_id')=='jackie'):
++            and profile.get('leader_id')=='jackie' and not profile.get('primary_arrival')):
+         return visual_approach_decision(frames,profile)
+     if len(frames)!=3:return 'WAIT_FOR_VISUAL_CONSENSUS'
+     from cooperative_camera_lidar import proximity_identity_current
+@@ -1133,8 +1138,8 @@ def supervised_search_freshness_scope(context, mission, run):
+ 
+ 
+ def supervised_proximity_scope(run, child):
+-    """One arrival policy for the existing supervised Jackie follower only."""
+-    return bool(run.follower=='jackie'and run.leader=='mayday'
++    """Shared supervised follower sequence; geometry availability is independent."""
++    return bool({run.follower,run.leader}==set(IDS)
+         and run.parent.robot_id=='both'and run.parent.mission_type=='FIND_MARVIN_FLEET'
+         and run.parent.target=='marvin'and run.phase=='FOLLOWER_HOMING'
+         and getattr(child,'cooperative_target_kind',None)=='leader_homing'
+@@ -1146,7 +1151,7 @@ def supervised_proximity_scope(run, child):
+ def homing_movement_limits(run, child):
+     """Finite action policy only; every existing motion/STOP guard still applies."""
+     parent=run.parent
+-    if (run.follower=='jackie' and run.leader=='mayday'
++    if ({run.follower,run.leader}==set(IDS)
+             and getattr(parent,'robot_id',None)=='both' and getattr(parent,'mission_type',None)=='FIND_MARVIN_FLEET'
+             and getattr(parent,'target',None)=='marvin'
+             and getattr(child,'cooperative_target_kind',None)=='leader_homing'
+@@ -1162,13 +1167,13 @@ def homing_movement_limits(run, child):
+ def homing_turn_speed(context, mission, run):
+     """Command policy only; native identity/STOP/authority guards still apply."""
+     return (JACKIE_COOPERATIVE_TURN_SPEED_RADPS
+-        if context.robot_id=='jackie' and supervised_search_freshness_scope(context,mission,run)
+-            and run.leader=='mayday' else .25)
++        if context.robot_id==run.follower and supervised_search_freshness_scope(context,mission,run)
++            else .25)
+ 
+ 
+ def homing_search_turn_speed(context, mission, run):
+     """Search profile parity; fine visual alignment keeps its existing policy."""
+-    if (context.robot_id=='jackie' and run.leader=='mayday'
++    if (context.robot_id==run.follower
+             and supervised_search_freshness_scope(context,mission,run)):
+         return context.behavior_manager.MARVIN_APRILTAG_SEARCH_TURN_SPEED
+     return homing_turn_speed(context,mission,run)
+@@ -1522,7 +1527,7 @@ def guarded_approach_completed(result, run, child):
+         from robot_bridge.http_response import _controller_fields
+         stop=_controller_fields(proof.get('stop_certificate'),stopped=True)
+         binding=run.native_bindings[run.follower]
+-        seconds=FIND_MARVIN_FORWARD_MAX_SECONDS if (run.follower,run.leader)==('jackie','mayday') else .25
++        seconds=FIND_MARVIN_FORWARD_MAX_SECONDS
+         return bool(type(count)is int and 0<count<=homing_movement_limits(run,child)[1]
+             and proof.get('ok')is True and proof.get('native_operation')=='STOP'
+             and proof.get('robot_id')==run.follower
+@@ -1559,7 +1564,7 @@ def _retain_sensor_arrival(result, run, child, evaluated):
+     if (not supervised_proximity_scope(run, child) or result.get('state') != 'LEADER_REACHED'
+             or result.get('arrival_source') != 'CAMERA_CONFIRMED_LIDAR_PROXIMITY'
+             or result.get('arrival_view') != 'camera_lidar'
+-            or result.get('arrival_qualification')!='MAYDAY_REFLECTOR_AND_MARVIN_ID0'
++            or result.get('arrival_qualification')!=run.leader.upper()+'_REFLECTOR_AND_MARVIN_ID0'
+             or result.get('sensor_verified')is not True
+             or result.get('sensor_qualified_monotonic_seconds')!=evaluated
+             or not run.current(run.leader) or not run.current(run.follower, 'join')
+@@ -1610,7 +1615,7 @@ def homing_terminal_valid(result, run, child):
+         fingerprint=hashlib.sha256(json.dumps(profile,sort_keys=True,allow_nan=False).encode()).hexdigest()
+         if result.get('homing_policy_sha256')!=fingerprint:return False
+         if not partial and profile.get('primary_arrival') and (
+-                result.get('arrival_qualification')!='MAYDAY_REFLECTOR_AND_MARVIN_ID0'
++                result.get('arrival_qualification')!=run.leader.upper()+'_REFLECTOR_AND_MARVIN_ID0'
+                 or result.get('sensor_verified')is not True
+                 or not finite(result.get('sensor_qualified_monotonic_seconds'))):return False
+         if partial:
+@@ -1738,7 +1743,7 @@ def camera_reacquisition_stop_current(context, mission, run, proof, native):
+         cert=_controller_fields(proof.get('stop_certificate'),stopped=True)
+         keys=('controller_session','bridge_epoch','generation','sequence','last_operation',
+             'last_request_generation','last_request_sequence','last_request_issued_ns')
+-        return bool(context.robot_id==run.follower=='jackie' and run.leader=='mayday'
++        return bool(context.robot_id==run.follower and {run.follower,run.leader}==set(IDS)
+             and supervised_search_freshness_scope(context,mission,run)
+             and proof.get('ok')is True and proof.get('native_operation')=='STOP'
+             and proof.get('robot_id')==run.follower and proof.get('child_mission_id')==mission.mission_id
+@@ -1850,7 +1855,7 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
+         if profile.get('primary_arrival'):
+             from marvin_apriltag import AprilTagDetector
+             tag_detector=AprilTagDetector(calibration=getattr(context.behavior_manager,'marvin_apriltag_calibration',{}))
+-        if profile.get('camera_lidar_arrival') and run.follower=='jackie' and run.leader=='mayday':
++        if profile.get('camera_lidar_arrival'):
+             from cooperative_camera_lidar import HousingRange
+             range_adapter=HousingRange(profile['camera_lidar_arrival'],proximity_only=profile.get('primary_arrival')=='CAMERA_CONFIRMED_LIDAR_PROXIMITY')
+             from cooperative_arrival_evidence import prepare_association_writer
+@@ -1896,7 +1901,7 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
+     def approach_decision():
+         nonlocal body_proximity_hold
+         shared=isinstance(track,JackieLowerHalfYellowTrack)and supervised_search_freshness_scope(context,mission,run)
+-        if shared and run.follower=='mayday':
++        if shared and run.follower=='mayday' and not profile.get('primary_arrival'):
+             cues=[visual_scale_cue(row,profile)for row in arrivals]
+             if any(cue is not None and cue['relative_scale']>=profile['visual_approach']['stop_reference_scale_ratio']for cue in cues):
+                 body_proximity_hold=True
+@@ -2592,7 +2597,7 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
+                     recoverable=(status_retry is None and stationary_stop is not None
+                         and (run.angular_result or{}).get('completed') is True
+                         and supervised_search_freshness_scope(context,mission,run)
+-                        and loop_guard.get('failed_predicate')=='mayday.identity.bridge.service_and_robot_identity'
++                        and loop_guard.get('failed_predicate')==run.leader+'.identity.bridge.service_and_robot_identity'
+                         and leader_read.get('bridge',{}).get('reason')=='bridge_motion_state_missing'
+                         and rejected.get('response_timed_out') is True
+                         and rejected.get('observation',{}).get('failed_predicate')=='request_deadline_exceeded'
+@@ -2789,7 +2794,8 @@ def run_homing_child(context, mission, run, lease, *, reader=None, track=None, p
+                         last=dict(last,navigation_identity=identity)
+                     run.visual_result=copy.deepcopy(last)
+                 if (run.follower=='mayday' and isinstance(track,JackieLowerHalfYellowTrack)
+-                        and navigation_identity_detector is not None and last.get('acquired')):
++                        and navigation_identity_detector is not None and last.get('acquired')
++                        and not profile.get('primary_arrival')):
+                     # Navigation uses the same yellow-support lock as Jackie.
+                     # Keep this whole-body evidence for ARRIVAL only;
+                     # a yellow patch must never redefine its size reference.
+diff --git a/lidar_perception.py b/lidar_perception.py
+index 436eeff..5acf0f6 100644
+--- a/lidar_perception.py
++++ b/lidar_perception.py
+@@ -96,10 +96,11 @@ class LidarPerceptionWorker:
+     """One explicit producer, with injectable acquisition and clocks for tests."""
+ 
+     def __init__(self, world_model, *, fetch=None, base_url=None,
+-                 monotonic=time.monotonic, wall_clock=time.time, source_verifier=None):
++                 monotonic=time.monotonic, wall_clock=time.time, source_verifier=None, source_robot='jackie'):
+         self.world_model = world_model
+         self._fetch = fetch
+         self._source_verifier = source_verifier
++        self._source_robot = source_robot
+         self._native_source = None
+         self._pending_source = None
+         self._retired_sources = deque(maxlen=4)
+@@ -201,8 +202,9 @@ class LidarPerceptionWorker:
+             candidate = self._pending_source
+             if candidate is None or candidate['producer'] != producer:
+                 proof = self._source_verifier()
+-                if (not isinstance(proof, dict) or proof.get('robot_id') != 'jackie'
+-                        or proof.get('domain_id') != 43
++                if (not isinstance(proof, dict) or proof.get('robot_id') != self._source_robot
++                        or self._source_robot not in ('mayday','jackie')
++                        or proof.get('domain_id') != (42 if self._source_robot=='mayday'else 43)
+                         or any(type(proof.get(k)) is not str or not proof[k]
+                             for k in ('controller_session', 'bridge_epoch'))
+                         or not finite_number(proof.get('verified_monotonic'))):
+diff --git a/marvin_robot_context.py b/marvin_robot_context.py
+index 9d317f5..370f78f 100644
+--- a/marvin_robot_context.py
++++ b/marvin_robot_context.py
+@@ -706,17 +706,14 @@ class FindMarvinExecutionContext(CognitiveRuntime):
+                     search_speed=homing_search_turn_speed(self,mission,fleet.job)
+                     axes=tuple(kwargs.get(k,0.)for k in ('linear_x','linear_y','angular_z'))
+                     if (args or axes not in ((FIND_MARVIN_FORWARD_SPEED_MPS,0.,0.),(0.,0.,turn_speed),(0.,0.,-turn_speed),(0.,0.,search_speed),(0.,0.,-search_speed))
+-                            or kwargs.get('duration')!=((FIND_MARVIN_FORWARD_MAX_SECONDS if follower_demo and self.robot_id=='jackie' else .25)if axes[0] else 1.) or kwargs.get('streaming')is not False
++                            or kwargs.get('duration')!=(FIND_MARVIN_FORWARD_MAX_SECONDS if axes[0] else 1.) or kwargs.get('streaming')is not False
+                             or kwargs.get('native_collision_authority')is not True
+                             or not callable(kwargs.get('dispatch_guard'))
+                             or any(kwargs.get(k)for k in ('supervised_apriltag_demo','supervised_apriltag_search','supervised_apriltag_alignment'))):
+                         return dict(ok=False,transport_attempted=False,error='leader_homing_bounded_scope_invalid')
+                     if follower_demo:
+-                        # Reuse each Bridge's existing supervised bounded shape.
+-                        # Mayday keeps .25-rad/s turns and .25-s forward pulses;
+-                        # Jackie retains her dedicated follower context.
+-                        kwargs['supervised_cooperative_follower' if self.robot_id=='jackie'
+-                            else 'supervised_apriltag_demo']=True
++                        # Both robots use the proven supervised follower command contract.
++                        kwargs['supervised_cooperative_follower']=True
+                 if getattr(mission,'cooperative_target_kind',None)=='yellow_leader':
+                     run=fleet.job;approval=run.angular_approval if run is not None else None
+                     def refused():
+diff --git a/platform/mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/champ_heartbeat.py b/platform/mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/champ_heartbeat.py
+index 99a84dc..f4abc21 100644
+--- a/platform/mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/champ_heartbeat.py
++++ b/platform/mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/champ_heartbeat.py
+@@ -407,9 +407,13 @@ class HeartbeatCommands:
+         # persistent switch: all unmarked commands retain collision protection.
+         search = motion_context == 'find_marvin_apriltag_search_supervised'
+         alignment = motion_context == 'find_marvin_apriltag_alignment_supervised'
+-        demo = search or alignment or motion_context == 'find_marvin_apriltag_supervised'
++        follower = motion_context == 'find_marvin_cooperative_follower_supervised'
++        demo = follower or search or alignment or motion_context == 'find_marvin_apriltag_supervised'
+         if motion_context is not None and (not demo or not 0 < duration <= 1.
+-                or y != 0 or not ((x == 0 and abs(yaw) == .40 and duration <= .50) if alignment else
++                or y != 0 or not (((x == .15 and yaw == 0 and duration == 1.)
++                    or (x == 0 and abs(yaw) == .40)
++                    or (x == 0 and abs(yaw) == .80 and duration == 1.)) if follower else
++                    (x == 0 and abs(yaw) == .40 and duration <= .50) if alignment else
+                     (x == 0 and yaw in (.80, .60)) if search else
+                     ((x == .15 and yaw == 0) or (x == 0 and abs(yaw) == .25)))):
+             return self._result('refused', 'unsupported_demo_command', False, False)
+diff --git a/runtime.py b/runtime.py
+index d0fca87..b85f7a8 100755
+--- a/runtime.py
++++ b/runtime.py
+@@ -395,8 +395,12 @@ class CognitiveRuntime:
+             if lidar_worker_factory is None:
+                 # Same existing GET/timeout, with passive diagnostic timestamps.
+                 worker_options["fetch"] = self._fetch_lidar_with_imu_clock
+-                if getattr(self, 'robot_id', None) == 'jackie':
+-                    worker_options['source_verifier'] = self._verify_jackie_lidar_source
++                robot=getattr(self,'robot_id',None)
++                from cooperative_camera_lidar import load_policy
++                if robot=='jackie' or (robot=='mayday' and load_policy(primary_arrival=True,
++                        follower=robot,leader='jackie') is not None):
++                    worker_options['source_verifier'] = self._verify_robot_lidar_source
++                    worker_options['source_robot'] = robot
+             self.lidar_worker = factory(self.world_model, **worker_options)
+             try:
+                 self.lidar_worker.diagnostic_sample_callback = lambda sample: self._retain_marvin_diagnostic("record_lidar", sample)
+@@ -421,7 +425,7 @@ class CognitiveRuntime:
+             except Exception:
+                 pass
+ 
+-    def _verify_jackie_lidar_source(self):
++    def _verify_robot_lidar_source(self):
+         """One bounded read on a new scan source, never motion/renewal authority.
+ 
+         Scan intake already owns its robot-specific route. Verify that route's
+@@ -430,8 +434,9 @@ class CognitiveRuntime:
+         """
+         from lidar_perception import REQUEST_TIMEOUT_SECONDS
+         from robot_bridge.status_observation import validate
+-        if (getattr(self, 'robot_id', None) != 'jackie'
+-                or self.robot_config.get('domain_id') != 43
++        robot=getattr(self,'robot_id',None);domain=42 if robot=='mayday'else 43
++        if (robot not in ('mayday','jackie')
++                or self.robot_config.get('domain_id') != domain
+                 or self.robot_config.get('bridge_url', '').rstrip('/') != self.robot_client.base_url.rstrip('/')):
+             raise ValueError('lidar_source_robot_route_mismatch')
+         client = RobotBridgeClient(base_url=self.robot_client.base_url, timeout=REQUEST_TIMEOUT_SECONDS)
+@@ -439,7 +444,8 @@ class CognitiveRuntime:
+         received = time.monotonic()
+         native = status.get('guarded_controller') or {}
+         if (not validate(status, now=received)[0]
+-                or status.get('robot_id') != 'jackie'
++                or ('robot_id'in status and status['robot_id']!=robot)
++                or robot=='jackie'and status.get('robot_id')!=robot
+                 or status.get('service') != 'mini_pupper_robot_bridge'
+                 or status.get('controller') != '/quadruped_controller_node'
+                 or status.get('status') != 'READY' or status.get('ros_ready') is not True
+@@ -448,7 +454,7 @@ class CognitiveRuntime:
+                 or any(native.get(k) != 0 for k in ('linear_x', 'linear_y', 'angular_z'))
+                 or status.get('motion', {}).get('streaming') is not False):
+             raise ValueError('lidar_source_stationary_identity_unverified')
+-        return dict(robot_id='jackie', domain_id=43,
++        return dict(robot_id=robot, domain_id=domain,
+             controller_session=native['controller_session'], bridge_epoch=native['bridge_epoch'],
+             boot_id=(status.get('ownership_admission') or {}).get('boot_id'),
+             verified_monotonic=received, native_evaluated_ns=native['evaluated_ns'])

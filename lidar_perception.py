@@ -96,10 +96,11 @@ class LidarPerceptionWorker:
     """One explicit producer, with injectable acquisition and clocks for tests."""
 
     def __init__(self, world_model, *, fetch=None, base_url=None,
-                 monotonic=time.monotonic, wall_clock=time.time, source_verifier=None):
+                 monotonic=time.monotonic, wall_clock=time.time, source_verifier=None, source_robot='jackie'):
         self.world_model = world_model
         self._fetch = fetch
         self._source_verifier = source_verifier
+        self._source_robot = source_robot
         self._native_source = None
         self._pending_source = None
         self._retired_sources = deque(maxlen=4)
@@ -201,8 +202,9 @@ class LidarPerceptionWorker:
             candidate = self._pending_source
             if candidate is None or candidate['producer'] != producer:
                 proof = self._source_verifier()
-                if (not isinstance(proof, dict) or proof.get('robot_id') != 'jackie'
-                        or proof.get('domain_id') != 43
+                if (not isinstance(proof, dict) or proof.get('robot_id') != self._source_robot
+                        or self._source_robot not in ('mayday','jackie')
+                        or proof.get('domain_id') != (42 if self._source_robot=='mayday'else 43)
                         or any(type(proof.get(k)) is not str or not proof[k]
                             for k in ('controller_session', 'bridge_epoch'))
                         or not finite_number(proof.get('verified_monotonic'))):
