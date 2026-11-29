@@ -25,11 +25,9 @@ from datetime import timezone
 from local_motion_guard import MAX_SCAN_SAMPLES
 
 
-# One acquisition attempt, well below the existing 50 ms active-safety cadence.
-# This is not additional scan lifetime; callers still account for reader time.
+# Retained call-site/API budget names. Snapshot readers now copy one immutable
+# published bundle without waiting for the writer; neither path changes scan age.
 CACHE_READ_TIMEOUT_SECONDS = 0.001
-# Only before START: tolerate a short scheduling/handoff delay. Active safety
-# and telemetry retain 1 ms; neither wait grants any additional scan lifetime.
 ADMISSION_CACHE_READ_TIMEOUT_SECONDS = 0.005
 
 
@@ -49,6 +47,7 @@ class LidarTelemetry:
         self._acquisition_sequence = 0  # Distinct source scans, not snapshot reads.
         self._source_stamp_ns = None
         self._currentness_fault = None
+        self._published = None
 
     @staticmethod
     def _finite_or_none(value):
@@ -59,11 +58,24 @@ class LidarTelemetry:
 
         return None
 
+    def _publish_snapshot_locked(self):
+        # One immutable bundle: readers never wait for callback/equality work.
+        # update() replaces scans; no published scan or receipt is rejuvenated.
+        self._published = dict(available=self._scan is not None,
+            status='READY' if self._scan is not None else 'WAITING_FOR_SCAN',
+            received_at=self._received_at, scan=self._scan,
+            producer_session=self._producer_session,
+            acquisition_sequence=self._acquisition_sequence,
+            source_stamp_ns=self._source_stamp_ns,
+            received_monotonic_seconds=self._received_monotonic,
+            currentness_fault=self._currentness_fault)
+
     def _invalidate_source(self, reason):
         # An active command must observe even a fault followed by a fresh scan
         # between two polls. This is a local intake epoch, not driver identity.
         self._producer_session = str(uuid.uuid4())
         self._currentness_fault = reason
+        self._publish_snapshot_locked()
 
     def update(self, message):
         """Record one immutable JSON-compatible scan snapshot."""
@@ -130,42 +142,22 @@ class LidarTelemetry:
             self._source_stamp_ns = source_stamp_ns
             self._acquisition_sequence += 1
             self._currentness_fault = None
+            self._publish_snapshot_locked()
 
     def snapshot(self):
         """Bounded cache read; copy immutable published scans outside the lock."""
         return self._snapshot(CACHE_READ_TIMEOUT_SECONDS)
 
     def admission_snapshot(self):
-        """Pre-START read only; active checks must continue using snapshot()."""
+        """Same coherent published observation; never extend its lifetime."""
         return self._snapshot(ADMISSION_CACHE_READ_TIMEOUT_SECONDS)
 
     def _snapshot(self, timeout):
-        if not self._lock.acquire(timeout=timeout):
-            return {'available': False, 'status': 'CACHE_BUSY', 'received_at': None,
-                    'age_seconds': None, 'scan': None}
-        try:
-            if self._scan is None:
-                return {
-                    'available': False,
-                    'status': 'WAITING_FOR_SCAN',
-                    'received_at': None,
-                    'age_seconds': None,
-                    'scan': None,
-                }
-
-            result = {
-                'available': True,
-                'status': 'READY',
-                'received_at': self._received_at,
-                'scan': self._scan,
-                'producer_session': self._producer_session,
-                'acquisition_sequence': self._acquisition_sequence,
-                'source_stamp_ns': self._source_stamp_ns,
-                'received_monotonic_seconds': self._received_monotonic,
-                'currentness_fault': self._currentness_fault,
-            }
-        finally:
-            self._lock.release()
+        published = self._published
+        if published is None or not published['available']:
+            return dict(available=False, status='WAITING_FOR_SCAN', received_at=None,
+                age_seconds=None, scan=None)
+        result = dict(published)
 
         # update() replaces the scan; it never mutates this captured object.
         scan = dict(result['scan'])

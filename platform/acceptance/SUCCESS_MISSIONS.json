@@ -1,198 +1,35 @@
 [
   {
-    "mission_id": "mission-ad6db4f9",
+    "mission_id": "mission-203c1fcb",
     "leader": "mayday",
     "follower": "jackie",
-    "authorized_at": "2026-11-22T02:37:31.721073+00:00",
-    "finished_at": "2026-11-22T02:39:07.663054+00:00",
-    "status": "COMPLETED",
     "result": "BOTH_ARRIVED",
-    "ok": true,
-    "completed": true,
-    "validated_native_STOPs": {
-      "leader": true,
-      "follower": true
-    },
-    "follower_sensor_verified": true,
-    "arrival_qualification": "MAYDAY_REFLECTOR_AND_MARVIN_ID0",
-    "reflector_range_m": 0.38600000739097595,
-    "follower_actions_completed": 25,
-    "follower_action_counts": {
-      "camera_search_turn": 3,
-      "visual_turn": 11,
-      "forward": 11
-    },
-    "follower_recovery_events": 0,
-    "same_image_Marvin_ID0": true,
-    "follower_scoped_STOP_generation": 137,
-    "follower_scoped_STOP_sequence": 17
+    "range_m": 0.25949999690055847,
+    "arrival_boundary_m": 0.4345,
+    "deployment_revision": "8a29702149c371d93e8290805cbe21f997813d97",
+    "full_parent_recovery_history_available": true,
+    "limitation": null
   },
   {
-    "mission_id": "mission-ef3849f7",
-    "leader": "mayday",
-    "follower": "jackie",
-    "authorized_at": "2026-11-22T14:25:15.561054+00:00",
-    "finished_at": "2026-11-22T14:27:33.344474+00:00",
-    "status": "COMPLETED",
-    "result": "BOTH_ARRIVED",
-    "ok": true,
-    "completed": true,
-    "validated_native_STOPs": {
-      "leader": true,
-      "follower": true
-    },
-    "follower_sensor_verified": true,
-    "arrival_qualification": "MAYDAY_REFLECTOR_AND_MARVIN_ID0",
-    "reflector_range_m": 0.39100000262260437,
-    "follower_actions_completed": 43,
-    "follower_action_counts": {
-      "camera_search_turn": 3,
-      "visual_turn": 23,
-      "forward": 17
-    },
-    "follower_recovery_events": 0,
-    "same_image_Marvin_ID0": true,
-    "follower_scoped_STOP_generation": 230,
-    "follower_scoped_STOP_sequence": 15
-  },
-  {
-    "mission_id": "mission-d2d6fba7",
+    "mission_id": "mission-6c13fe87",
     "leader": "jackie",
     "follower": "mayday",
-    "authorized_at": "2026-11-23T22:28:07.529642+00:00",
-    "finished_at": "2026-11-23T22:29:31.827506+00:00",
-    "status": "COMPLETED",
     "result": "BOTH_ARRIVED",
-    "ok": true,
-    "completed": true,
-    "validated_native_STOPs": {
-      "leader": true,
-      "follower": true
-    },
-    "follower_sensor_verified": true,
-    "arrival_qualification": "JACKIE_REFLECTOR_AND_MARVIN_ID0",
-    "reflector_range_m": 0.41700001060962677,
-    "follower_actions_completed": 22,
-    "follower_action_counts": {
-      "camera_search_turn": 7,
-      "visual_turn": 6,
-      "forward": 9
-    },
-    "follower_recovery_events": 0,
-    "same_image_Marvin_ID0": true,
-    "follower_scoped_STOP_generation": 208,
-    "follower_scoped_STOP_sequence": 18
+    "range_m": 0.4320000112056732,
+    "arrival_boundary_m": 0.4345,
+    "deployment_revision": "b2d0f44d5bb998b78664e05e78a645e62989c590",
+    "full_parent_recovery_history_available": false,
+    "limitation": "Part of historical parent recovery history was not retained; no missing evidence invented."
   },
   {
-    "mission_id": "mission-9eba1664",
+    "mission_id": "mission-b54c0617",
     "leader": "jackie",
     "follower": "mayday",
-    "authorized_at": "2026-11-24T00:52:19.882782+00:00",
-    "finished_at": "2026-11-24T00:55:08.627410+00:00",
-    "status": "COMPLETED",
     "result": "BOTH_ARRIVED",
-    "ok": true,
-    "completed": true,
-    "validated_native_STOPs": {
-      "leader": true,
-      "follower": true
-    },
-    "follower_sensor_verified": true,
-    "arrival_qualification": "JACKIE_REFLECTOR_AND_MARVIN_ID0",
-    "reflector_range_m": 0.42399999499320984,
-    "follower_actions_completed": 53,
-    "follower_action_counts": {
-      "camera_search_turn": 5,
-      "visual_turn": 21,
-      "forward": 27
-    },
-    "follower_recovery_events": 0,
-    "same_image_Marvin_ID0": true,
-    "follower_scoped_STOP_generation": 56,
-    "follower_scoped_STOP_sequence": 17
-  },
-  {
-    "mission_id": "mission-e4455f77",
-    "leader": "mayday",
-    "follower": "jackie",
-    "authorized_at": "2026-11-24T00:56:07.712093+00:00",
-    "finished_at": "2026-11-24T00:56:53.540818+00:00",
-    "status": "COMPLETED",
-    "result": "BOTH_ARRIVED",
-    "ok": true,
-    "completed": true,
-    "validated_native_STOPs": {
-      "leader": true,
-      "follower": true
-    },
-    "follower_sensor_verified": true,
-    "arrival_qualification": "MAYDAY_REFLECTOR_AND_MARVIN_ID0",
-    "reflector_range_m": 0.392999991774559,
-    "follower_actions_completed": 9,
-    "follower_action_counts": {
-      "camera_search_turn": 3,
-      "visual_turn": 3,
-      "forward": 3
-    },
-    "follower_recovery_events": 0,
-    "same_image_Marvin_ID0": true,
-    "follower_scoped_STOP_generation": 27,
-    "follower_scoped_STOP_sequence": 16
-  },
-  {
-    "mission_id": "mission-83fea9b1",
-    "leader": "jackie",
-    "follower": "mayday",
-    "authorized_at": "2026-11-24T00:57:35.424554+00:00",
-    "finished_at": "2026-11-24T00:58:26.396005+00:00",
-    "status": "COMPLETED",
-    "result": "BOTH_ARRIVED",
-    "ok": true,
-    "completed": true,
-    "validated_native_STOPs": {
-      "leader": true,
-      "follower": true
-    },
-    "follower_sensor_verified": true,
-    "arrival_qualification": "JACKIE_REFLECTOR_AND_MARVIN_ID0",
-    "reflector_range_m": 0.42400000989437103,
-    "follower_actions_completed": 8,
-    "follower_action_counts": {
-      "camera_search_turn": 2,
-      "visual_turn": 3,
-      "forward": 3
-    },
-    "follower_recovery_events": 0,
-    "same_image_Marvin_ID0": true,
-    "follower_scoped_STOP_generation": 70,
-    "follower_scoped_STOP_sequence": 18
-  },
-  {
-    "mission_id": "mission-cbb2881d",
-    "leader": "mayday",
-    "follower": "jackie",
-    "authorized_at": "2026-11-24T00:59:24.283024+00:00",
-    "finished_at": "2026-11-24T01:00:20.551530+00:00",
-    "status": "COMPLETED",
-    "result": "BOTH_ARRIVED",
-    "ok": true,
-    "completed": true,
-    "validated_native_STOPs": {
-      "leader": true,
-      "follower": true
-    },
-    "follower_sensor_verified": true,
-    "arrival_qualification": "MAYDAY_REFLECTOR_AND_MARVIN_ID0",
-    "reflector_range_m": 0.38999998569488525,
-    "follower_actions_completed": 8,
-    "follower_action_counts": {
-      "camera_search_turn": 2,
-      "visual_turn": 3,
-      "forward": 3
-    },
-    "follower_recovery_events": 0,
-    "same_image_Marvin_ID0": true,
-    "follower_scoped_STOP_generation": 42,
-    "follower_scoped_STOP_sequence": 16
+    "range_m": 0.3889999985694885,
+    "arrival_boundary_m": 0.4345,
+    "deployment_revision": "5a30ac3251a3fc627f194e6128706a668ccbaa3c",
+    "full_parent_recovery_history_available": true,
+    "limitation": null
   }
 ]

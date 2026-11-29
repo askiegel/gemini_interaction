@@ -5,7 +5,11 @@
     "camera_url": "http://192.168.50.173:8091/camera/latest.jpg",
     "commissioning_reference": "protected mission-869a4e1c / f124151",
     "solo_commissioned": true,
-    "continuous_walking": false
+    "continuous_walking": false,
+    "both_find_marvin_lidar": {
+      "navigation_enabled": true,
+      "obstacle_enforcement": false
+    }
   },
   "jackie": {
     "domain_id": 43,
@@ -40,6 +44,10 @@
       "calibration_scope": "Jackie camera/lens/focus,640x480,80mm ID0 marker; no Mayday thresholds or intrinsics copied. Five of24 reference frames failed decoding in current low light.",
       "captured_utc": "2026-10-31T02:06:38.410702+00:00"
     },
-    "continuous_walking": false
+    "continuous_walking": false,
+    "both_find_marvin_lidar": {
+      "navigation_enabled": true,
+      "obstacle_enforcement": false
+    }
   }
 }

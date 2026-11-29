@@ -1,6 +1,0 @@
-
-DisplayName                                  Enabled Direction Action
------------                                  ------- --------- ------
-Mayday and Jackie NTP on robot Ethernet only    True   Inbound  Allow
-
-

@@ -108,10 +108,22 @@ class ArrivalEvidenceWriter:
                 self.worker.start()
             try:self.queue.put_nowait(item)
             except queue.Full:
-                try:self.queue.get_nowait();self.queue.task_done();self.dropped+=1
-                except queue.Empty:pass
-                try:self.queue.put_nowait(item)
-                except queue.Full:self.dropped+=1;reference['status']='dropped'
+                # Keep the first-transition item even if final arrival follows
+                # immediately. Replace only ordinary queued diagnostics. Queue
+                # accounting is unchanged on replacement; the worker still
+                # owes exactly one task_done for that slot.
+                with self.queue.mutex:
+                    if len(self.queue.queue)<self.queue.maxsize:
+                        self.queue.queue.append(item);self.queue.unfinished_tasks+=1
+                        self.queue.not_empty.notify()
+                    else:
+                        eligible=next((i for i,old in enumerate(self.queue.queue)
+                            if (old[4]or{}).get('kind')!='first_range_hold'),None)
+                        self.dropped+=1
+                        if eligible is None:reference.update(status='dropped',reason='queue_full_preserving_first_hold')
+                        else:
+                            old=self.queue.queue[eligible];self.queue.queue[eligible]=item
+                            old[0].update(status='dropped',reason='queue_evicted_by_final_evaluation')
         return reference
 
     def submit_association(self, payload):
@@ -121,14 +133,15 @@ class ArrivalEvidenceWriter:
         evicting a queued final STOP/arrival record. It grants no authority.
         """
         parent=_safe_id(payload['parent_mission_id']);event=uuid.uuid4().hex
-        folder='tracking' if payload.get('kind')=='follower_tracking' else 'associations'
+        folder=('first-range-hold' if payload.get('kind')=='first_range_hold' else
+            'tracking' if payload.get('kind')=='follower_tracking' else 'associations')
         reference=dict(event_id=event,record_path=str(self.root/parent/folder/event/'metadata.json'),
             status='queued',authoritative=False,frame_count=min(3,len(payload['snapshots']))if folder=='tracking'else 1)
         item=(reference,None,None,None,payload)
         # Thread startup is done at follower entry, before observations/dispatch.
         if self.worker is None:return dict(reference,status='unavailable',reason='writer_not_started')
         try:self.queue.put_nowait(item)
-        except queue.Full:self.dropped+=1;reference['status']='dropped'
+        except queue.Full:self.dropped+=1;reference.update(status='dropped',reason='diagnostic_queue_full')
         return reference
 
     def _run(self):
@@ -141,6 +154,13 @@ class ArrivalEvidenceWriter:
                 reference.update(status='retained')
             except Exception as exc:
                 reference.update(status='unavailable',error=type(exc).__name__)
+                if association is not None and association.get('kind')=='first_range_hold':
+                    # The existing service journal retains failure even if the
+                    # parent has already copied its queued diagnostic link.
+                    print('first_range_hold_retention_failure '+json.dumps(dict(
+                        parent_mission_id=association['parent_mission_id'],
+                        follower_mission_id=association['follower_mission_id'],
+                        event_id=reference['event_id'],error=type(exc).__name__)),flush=True)
             try:
                 if callback:callback(reference)
             except Exception:
@@ -149,7 +169,7 @@ class ArrivalEvidenceWriter:
 
     @staticmethod
     def _trim(root, maximum):
-        children=sorted((p for p in root.iterdir() if p.is_dir() and not p.is_symlink() and p.name not in ('associations','tracking')),key=lambda p:p.stat().st_mtime_ns)
+        children=sorted((p for p in root.iterdir() if p.is_dir() and not p.is_symlink() and p.name not in ('associations','tracking','first-range-hold')),key=lambda p:p.stat().st_mtime_ns)
         for old in children[:-maximum]:shutil.rmtree(old)
 
     def _write(self, reference, metadata, images):
@@ -197,12 +217,13 @@ class ArrivalEvidenceWriter:
             frames.append(record)
         metadata=dict(metadata,frames=frames,predicate_results=_predicates(metadata['observations'],metadata['profile'],metadata['evaluated_monotonic']),
             retention=dict(maximum_missions=MAX_MISSIONS,maximum_evaluations_per_mission=MAX_EVALUATIONS,
-                maximum_associations_per_mission=MAX_ASSOCIATIONS,maximum_tracking_evaluations_per_mission=MAX_TRACKING_EVALUATIONS,maximum_scans_per_association=4,
+                maximum_associations_per_mission=MAX_ASSOCIATIONS,maximum_first_range_holds_per_mission=1,
+                maximum_tracking_evaluations_per_mission=MAX_TRACKING_EVALUATIONS,maximum_scans_per_association=4,
                 maximum_scan_samples=MAX_SCAN_SAMPLES,maximum_scan_bytes=MAX_SCAN_BYTES,
                 maximum_frames_per_evaluation=3,maximum_frame_bytes=MAX_FRAME_BYTES,queue_dropped=self.dropped),
             authoritative=False,authorizes_motion=False,certifies_arrival=False)
         tmp=root/'metadata.tmp';tmp.write_text(json.dumps(_json_diagnostic(metadata),allow_nan=False,indent=2));tmp.chmod(0o600);tmp.replace(root/'metadata.json')
-        self._trim(root.parent,MAX_TRACKING_EVALUATIONS if metadata.get('kind')=='follower_tracking' else MAX_ASSOCIATIONS if metadata.get('kind')=='camera_lidar_association'else MAX_EVALUATIONS)
+        self._trim(root.parent,1 if metadata.get('kind')=='first_range_hold' else MAX_TRACKING_EVALUATIONS if metadata.get('kind')=='follower_tracking' else MAX_ASSOCIATIONS if metadata.get('kind')=='camera_lidar_association'else MAX_EVALUATIONS)
         self._trim(self.root,MAX_MISSIONS)
 
     @staticmethod
@@ -231,6 +252,7 @@ class ArrivalEvidenceWriter:
             evaluated_monotonic=p['evaluated_monotonic'],next_action=copy.deepcopy(p['next_action']),
             decision=p['decision'],native_outcome=copy.deepcopy(p.get('native_outcome')),
             stop_reference=copy.deepcopy(p.get('stop_reference')),
+            first_range_hold_evidence=copy.deepcopy(p.get('first_range_hold_evidence')),
             captured_after_native_return=True),images
 
     @staticmethod
@@ -266,19 +288,68 @@ class ArrivalEvidenceWriter:
             candidates=(candidates+[selected])[-4:]
         diagnostics=copy.deepcopy(p['diagnostics'])
         scans=[dict(observation=copy.deepcopy(s),selected=selected is not None and s.get('native')==selected.get('native'))for s in candidates]
-        metadata=dict(kind='camera_lidar_association',parent_mission_id=p['parent_mission_id'],follower_mission_id=p['follower_mission_id'],robot_id='jackie',leader_id='mayday',domain_id=43,
+        metadata=dict(kind=p.get('kind','camera_lidar_association'),parent_mission_id=p['parent_mission_id'],follower_mission_id=p['follower_mission_id'],robot_id=p['profile']['follower_id'],leader_id=p['profile']['leader_id'],domain_id=scope.get('domain_id'),
             evaluated_monotonic=p['evaluated_monotonic'],observations=[row],profile=copy.deepcopy(p['profile']),
             decision=p['reason'],stop_reference=copy.deepcopy(p['stop_reference']),
             association=diagnostics,progress=copy.deepcopy(p['progress']),_diagnostic_raw_scans=scans,
+            first_range_hold_evidence=copy.deepcopy(p.get('first_range_hold_evidence')),
             selected_scan_available=selected is not None,
             unselected_scans_are_unqualified=True)
+        if p.get('kind')=='first_range_hold':
+            metadata['arrival_verifier']=_primary_verifier_snapshot(row,p['profile'],p['arrival_evaluated_monotonic'])
+            metadata['continuation_snapshot']=copy.deepcopy(p.get('continuation_snapshot'))
         return metadata,[(value['source_frame_stamp_ns'],value['frame'].data,scope)]
+
+
+def _primary_verifier_snapshot(row, profile, evaluated):
+    """Writer-thread diagnostics of the real verifier at its original clock.
+
+    Trace only this thread; no evidence is renewed, no validator is replaced,
+    and neither this result nor diagnostic persistence grants authority.
+    """
+    import ast
+    import inspect
+    import sys
+    from cooperative_camera_lidar import _proximity_decision,proximity_decision,proximity_range_decision
+    policy=profile['camera_lidar_arrival'];scope=(row.get('camera_lidar')or{}).get('scope')
+    source,first=inspect.getsourcelines(_proximity_decision)
+    tree=ast.parse(''.join(source));rejections=[]
+    def trace(frame,event,arg):
+        if frame.f_code is not _proximity_decision.__code__:return None
+        if event=='return' and arg is None:
+            line=frame.f_lineno-first+1
+            guards=[node for node in ast.walk(tree)if isinstance(node,ast.If)
+                and any(isinstance(item,ast.Return)and item.lineno==line for item in node.body)]
+            predicates=[]
+            for guard in guards:
+                test=guard.test
+                if (isinstance(test,ast.BoolOp)and isinstance(test.op,ast.And)
+                        and isinstance(test.values[0],ast.Name)and test.values[0].id=='require_tag'
+                        and frame.f_locals['require_tag']):test=test.values[1]
+                tests=test.values if isinstance(test,ast.BoolOp)and isinstance(test.op,ast.Or)else[test]
+                for test in tests:
+                    try:observed=bool(eval(compile(ast.Expression(test),'<arrival-diagnostic>','eval'),frame.f_globals,frame.f_locals))
+                    except Exception as exc:observed=dict(unavailable=type(exc).__name__)
+                    predicates.append(dict(predicate=ast.unparse(test),expected=False,observed=observed))
+            rejections.append(dict(require_tag=frame.f_locals['require_tag'],source_line=frame.f_lineno,
+                rejecting_predicates=predicates))
+        return trace
+    previous=sys.gettrace();sys.settrace(trace)
+    try:
+        full=proximity_decision([row],policy,scope=scope,now=evaluated)
+        range_only=proximity_range_decision([row],policy,scope=scope,now=evaluated)
+    finally:sys.settrace(previous)
+    return dict(evaluated_monotonic=evaluated,full_result=full,range_only_result=range_only,
+        rejected_checks=rejections,scope=copy.deepcopy(scope),
+        required_surface_boundary_m=policy['reflector_arrival']['components']['image_right_pole']['upper_boundary_m'],
+        observed_surface_range_m=(row.get('camera_lidar')or{}).get('median_range_m'),
+        tag_evidence=copy.deepcopy(row.get('marvin_apriltag')),authoritative=False)
 
 
 def native_outcome(value, *, depth=0):
     """Bounded diagnostic projection, never a receipt or safety decision."""
     if not isinstance(value,dict) or depth>4:return None
-    scalar=('ok','state','evidence_valid','reason','error','delivery_uncertain','forwarded',
+    scalar=('ok','state','evidence_valid','evidence_rejection','reason','error','delivery_uncertain','forwarded',
         'transport_attempted','native_dispatch_attempted','controller_session','bridge_epoch',
         'generation','sequence','start_ns','deadline_ns','controller_gait_zero','stop_reason',
         'native_acknowledged','controller_zero','interlock_stop_succeeded','stop_succeeded',
@@ -315,9 +386,9 @@ def prepare_association_writer():
 
 def retain_association(payload):
     try:
-        if _writer is None:return None
+        if _writer is None:return dict(status='unavailable',reason='writer_not_started',authoritative=False)
         return _writer.submit_association(payload)
-    except Exception:return None  # Diagnostic loss never changes command/STOP outcomes.
+    except Exception as exc:return dict(status='unavailable',error=type(exc).__name__,authoritative=False)
 
 def retain(run, mission, frames, observations, profile, decision, stop, *, evaluated=None):
     global _writer

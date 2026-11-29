@@ -3,1032 +3,1020 @@
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/cross-activation/libquadruped_controller.so",
     "sha256": "07381d87e9ab81232b1d89ddb658d35cf992dce6ef055385e24b79236c87aa04",
     "bytes": 27756128,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/cross-activation/quadruped_controller_node",
     "sha256": "47436340c9eb9ecf09868ea57d7300e58aea382b96d6d7088e6267513ebafd50",
     "bytes": 1386296,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guard_contract",
     "sha256": "e04d6cdd6c042c416848d0a620ac21ed0e43d613f2d9c4d7a0384f207a829ef8",
     "bytes": 83816,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_base/lib/champ_base/quadruped_controller_node",
     "sha256": "47436340c9eb9ecf09868ea57d7300e58aea382b96d6d7088e6267513ebafd50",
     "bytes": 1386296,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_base/lib/libquadruped_controller.so",
     "sha256": "07381d87e9ab81232b1d89ddb658d35cf992dce6ef055385e24b79236c87aa04",
     "bytes": 27756128,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_generator_c.so",
     "sha256": "cc491bdfef16d3dfea838f82c5b90e6d2eb15bc17e999b7c238663849f2afa2a",
     "bytes": 155232,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_generator_py.so",
     "sha256": "57fc85f3b0ce314112dfa14128f4bfaf403e7d4d98c4a1237da4b48a80d0f497",
     "bytes": 189376,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_c.so",
     "sha256": "411d2483cac8a98c1a10ff477cac1dfa66cbbb0c7068ed99bd4130bdb3fd9749",
     "bytes": 54136,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_cpp.so",
     "sha256": "cb7e57b903c69ec0dc5240c30c65fdda892ea172758e0b4b3dc7eaa9c9da6cf6",
     "bytes": 168720,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_fastrtps_c.so",
     "sha256": "6558657fcb36d1220c5060cf3fc7cff4b607e8bdca34a6bb029972c52cb57d8e",
     "bytes": 699784,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_fastrtps_cpp.so",
     "sha256": "58791634368dee56bb0dbaf57b31bbe1ba982b3953e55e32323a2ce05151c4cd",
     "bytes": 780360,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_introspection_c.so",
     "sha256": "3ac79f81e93e0549bc24e4e507dc85c28c7cb7e4aab9b9ecbe6499f4d4bb7231",
     "bytes": 97256,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_introspection_cpp.so",
     "sha256": "116ce2bd1183d8dd3d7d7a8a4b9062b293410dd5f095b1ad8f2c0799db23e4ed",
     "bytes": 490448,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/champ_msgs_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "97f962aea8b1a5057347cd649382a105bf0983716f8c32c909a98581bb858e5b",
     "bytes": 68376,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/champ_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "197db16ab3c709bf82f550d2f85e6a5d67a65a4bd40f8b4d7e985808c7c37ae7",
     "bytes": 68408,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/champ_msgs_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "b509070ba5e39787c40f8c6ba773518b2666e85c115de764765f0c4f180a00d3",
     "bytes": 68432,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/guarded_install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/libchamp_msgs__rosidl_generator_py.so",
     "sha256": "2738ca4e47fc33a2f6f1958fe6c29062cba5e2bd071548de60e37637491fbe83",
     "bytes": 189376,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_base/lib/champ_base/quadruped_controller_node",
     "sha256": "9953e912ab417bdd219596e799ee073fae9d1f76ef8d39f2ede73154bc06a25f",
     "bytes": 51384,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_base/lib/libquadruped_controller.so",
     "sha256": "4ae3ab5b8ee92930a139a098802648c01f7fdc9391f931e4d844d61c40f3826a",
     "bytes": 2222584,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_generator_c.so",
     "sha256": "35771baeb637c67041d5c44bef4f48d0409539dd2779579feae6df0c48662a76",
     "bytes": 78040,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_generator_py.so",
     "sha256": "d1ac07754481e92c07109b5b7ac831f308b95315f5c49bdb34fc25c890f4879d",
     "bytes": 77592,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_c.so",
     "sha256": "83ee4994ac447e66ac95f214ccef24782d56bb76119b44f35ff5455e7db5918b",
     "bytes": 30792,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_cpp.so",
     "sha256": "34ae5c6b12e659150a5fbb9073910f6aa9a40815365a2338bd8b3e7301b64eab",
     "bytes": 38080,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_fastrtps_c.so",
     "sha256": "87e48c15a25cc73da872df3eb590d3a294c6877f959805ce4ab44d4818473a10",
     "bytes": 70784,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_fastrtps_cpp.so",
     "sha256": "fbac82acc6d99222d38116434ed7fa3afe6f58b7f1cef38b4e39f058d4b80e2a",
     "bytes": 115832,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_introspection_c.so",
     "sha256": "d5a6a45ddac3330041cb15f04b213da918c4b2c3da63f6698ef9de8a049fd004",
     "bytes": 49264,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_introspection_cpp.so",
     "sha256": "3471334dd46804049efb65ad4af744f15bc49fa58e0fa63d42d422710d4db2ef",
     "bytes": 133720,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/champ_msgs_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "33dfa2d9a98c3878f4dde19bd88c21f1538b37da3f0b9e52d429929202ebacc4",
     "bytes": 35512,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/champ_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "1faf912cad568d456a56317939ddc16a8066d92162f66c8453f1dfca5a9908bd",
     "bytes": 35528,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/champ_msgs_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "156df694aed010228c9283b714b4e92383f56afc97ed94a2d203d6678745b306",
     "bytes": 35536,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/guarded_install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/libchamp_msgs__rosidl_generator_py.so",
     "sha256": "48979a86e2b4613d1b4bfec3e3ff37a7cfb80e9ea1983f3e3f2d345938ef7195",
     "bytes": 77592,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "jackie/rootfs/home/ubuntu/jackie_releases/leader-bounded-steering-4gym7nhq/champ_base/bin/quadruped_controller_node",
+    "sha256": "1167f47e3d7bdd1f26e301ab46dd4d39996fc907c77e06a1c075889829c77865",
+    "bytes": 1385400,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "jackie/rootfs/home/ubuntu/jackie_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/champ_base/message_relay_node",
+    "sha256": "24197776a4e16c39c2281d33d25c50106a5aa224ba9a44cf4d6c7e328917e924",
+    "bytes": 165592,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "jackie/rootfs/home/ubuntu/jackie_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/champ_base/quadruped_controller_node",
+    "sha256": "1167f47e3d7bdd1f26e301ab46dd4d39996fc907c77e06a1c075889829c77865",
+    "bytes": 1385400,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "jackie/rootfs/home/ubuntu/jackie_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/champ_base/state_estimation_node",
+    "sha256": "8f43ab6681393abb3b417963512a7df2ea66d15c0bd37884aa23896ebb6e9ac0",
+    "bytes": 165880,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "jackie/rootfs/home/ubuntu/jackie_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/libquadruped_controller.so",
+    "sha256": "2dc0480e0b322c75ca3ed887edb93f9b14aef84ce7747005b83a8a64d1026961",
+    "bytes": 27766288,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/mini_pupper_bsp/esp32_proxy/esp32-proxy",
     "sha256": "75b16d0448f3e4c49027e70ea1f43f475a24a73ebda235e79177563887edf342",
     "bytes": 29680,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/mini_pupper_bsp/esp32_proxy/esp32-proxy.o",
     "sha256": "4286f8cafd4b504118b5ea880230d7ad50318f6b8086af4aceed5b025015d8dc",
     "bytes": 36976,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/champ_base/libmessage_relay.so",
     "sha256": "456afb4086e21afed41ca082ab658d7133ba579a5214a10cafee2e346d7c64d5",
     "bytes": 13481256,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/champ_base/libquadruped_controller.so",
     "sha256": "09dc8369d216fc494f72244dd3d32cbc47f21ad3d23fb01aec963e9655c85325",
     "bytes": 9872480,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/champ_base/libstate_estimation.so",
     "sha256": "39dc7f3bf084d3a15a5745214b194fb8b3dfc0875ea2071aafc9890928f830b9",
     "bytes": 15172008,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/champ_base/message_relay_node",
     "sha256": "24197776a4e16c39c2281d33d25c50106a5aa224ba9a44cf4d6c7e328917e924",
     "bytes": 165592,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/champ_base/quadruped_controller_node",
     "sha256": "75ffb4a69343245c050cff72d39bd9e7a4b46826fadaa8377c719aa2c0d5c981",
     "bytes": 166256,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/champ_base/state_estimation_node",
     "sha256": "8f43ab6681393abb3b417963512a7df2ea66d15c0bd37884aa23896ebb6e9ac0",
     "bytes": 165880,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/champ_msgs/rosidl_generator_py/champ_msgs/champ_msgs_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "203000870cf256f85f962255881b401e0b4f18dbc2dfb5b2af960de8350ee4a7",
     "bytes": 30088,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/champ_msgs/rosidl_generator_py/champ_msgs/champ_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "3b4b9f61abb8623dd0debdfa90d85e3b514d978073c2b3c9a07210b1b1c853b3",
     "bytes": 30104,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/champ_msgs/rosidl_generator_py/champ_msgs/champ_msgs_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "0291795bba96287be452cc867d95b9b207dca4e95092e33ad45982ed14568c30",
     "bytes": 30112,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/champ_msgs/rosidl_generator_py/champ_msgs/libchamp_msgs__rosidl_generator_py.so",
     "sha256": "4ea74bac52a8d2bb08198f61e132084350df01733e0d0601193be44c87e8457b",
     "bytes": 59576,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/ldlidar_stl_ros2/ldlidar_stl_ros2_node",
     "sha256": "6f6e198bba9398012338742e793f9f10e14a5262eca3577db8e9d200ec6435aa",
     "bytes": 1103456,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/mini_pupper_interfaces/rosidl_generator_py/mini_pupper_interfaces/libmini_pupper_interfaces__rosidl_generator_py.so",
     "sha256": "265949e2b23ff023efff82334e2446f9855a1bdd1736c04c85b04dc4a9128b6e",
     "bytes": 45416,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/mini_pupper_interfaces/rosidl_generator_py/mini_pupper_interfaces/mini_pupper_interfaces_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "1acf646e5f0c7f36aa4484b16716469a07b94fd02c10834451675490251cbfda",
     "bytes": 31656,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/mini_pupper_interfaces/rosidl_generator_py/mini_pupper_interfaces/mini_pupper_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "921560de83e91a861f6b77363e5ce975c1a5a6fbca9a670999ae9c9c6c14bf8a",
     "bytes": 31680,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/mini_pupper_interfaces/rosidl_generator_py/mini_pupper_interfaces/mini_pupper_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "61a529afef525df4d3a2a5290ac20fd6e241eb51fe5ce4bf4aab28765a669431",
     "bytes": 31688,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/build/mini_pupper_navigation/odometry_nav_tf_relay",
     "sha256": "7e777375244315c55336d8d3ed39219c4b7a58192f83ca3c64e39ca83db2a78c",
     "bytes": 3407840,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_generator_c.so",
     "sha256": "75f38e373f243dd42151d9eea8ab50cf1d2a561dd118d96cb1ecaee0238dd87a",
     "bytes": 63112,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_generator_py.so",
     "sha256": "4a2735f77ac2e6e7d57bf3b15c5d5f64fac5d492590e29bcf5239a39d53fa733",
     "bytes": 59576,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_c.so",
     "sha256": "1ba5b7aa7579dcda4fc8ee0d4ee93bf38f61f52b30159d85db0893c6cfb3ecca",
     "bytes": 24688,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_cpp.so",
     "sha256": "9acd5e79ebe972a326b3b1640abede559f6e4255279170f3f2e0227782e2a5ab",
     "bytes": 31392,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_fastrtps_c.so",
     "sha256": "d1c646aa157bef604c50cdec758938eb9fd8bb781952f3e4f721a4accabc44d9",
     "bytes": 49096,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_fastrtps_cpp.so",
     "sha256": "b766578286fa97a41792324ec9b17507e9cb2832e3c8afc70efa26d5eb22a765",
     "bytes": 91944,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_introspection_c.so",
     "sha256": "2413c1ca10ab172cc2d229a81e80880c386744a17c4ef9b022d68d20d7216900",
     "bytes": 39576,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_introspection_cpp.so",
     "sha256": "02c66b1b1d77c07fd21b0d5a8acde7203dd42e682d9dadb2fb12bc6ef6075631",
     "bytes": 121296,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_generator_c.so",
     "sha256": "9b3e84709e1c4bf1df82b1b0a40ffa882439fcfe7e833e5681f798d2dfb47c80",
     "bytes": 54880,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_generator_py.so",
     "sha256": "6df773154f7137a59feb8bf5482360535e170518b53b744067cc160c847d8a0d",
     "bytes": 45416,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_c.so",
     "sha256": "6731b9cfa91afce386d0bbb8af0147b8da98f9e57601d10539c98ca79b42c774",
     "bytes": 26424,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_cpp.so",
     "sha256": "eaac68e54d3daa8e5bf8128cf7c2568e54bcace304e233fbec15ab21c2097bc0",
     "bytes": 37088,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_fastrtps_c.so",
     "sha256": "c7e60fd8a8728d497b99dfeffeee2ac972bc227133df3ea3e4eeccaabd28842d",
     "bytes": 49320,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_fastrtps_cpp.so",
     "sha256": "96ecf9d8f58acad02c0f2adb523c4b8621fe1e0b7b0477b059d65a63bb6f7c7b",
     "bytes": 58400,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_introspection_c.so",
     "sha256": "e84530e297b6841f644ca45622d0613bbaac2a7bad684d7310de3d812dd2c8c2",
     "bytes": 33216,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_introspection_cpp.so",
     "sha256": "0c40cef0cf6e78afc04cafddedcf80e7bfd8f5cb067db738e100e69c9c17ec31",
     "bytes": 54288,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "jackie/rootfs/home/ubuntu/ros2_ws/src/champ/champ/docs/images/navigation.gif",
+    "sha256": "42c247d068786b20f308dafd3bd2fa83557aff62e56fb666517c3e3310e78c51",
+    "bytes": 3317719,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "jackie/rootfs/home/ubuntu/ros2_ws/src/champ/champ/docs/images/robots.gif",
+    "sha256": "46e5a7a091834dea5d5463f8544e61a9985e4c98a5011aa820e630f6607e2750",
+    "bytes": 3907212,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "jackie/rootfs/home/ubuntu/ros2_ws/src/champ/champ/docs/images/slam.gif",
+    "sha256": "3681588e65a7c93e8212dfffbdbab0cdbedf0c630a978988075abcce91533e05",
+    "bytes": 3620585,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "jackie/rootfs/var/lib/mini_pupper_bsp/esp32-proxy",
     "sha256": "75b16d0448f3e4c49027e70ea1f43f475a24a73ebda235e79177563887edf342",
     "bytes": 29680,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_base/bin/message_relay_node",
     "sha256": "f3477abf47b9d28409bc9839d62b53fb8177f6d36fde1d5f8f23292a87119e07",
     "bytes": 165592,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_base/bin/quadruped_controller_node",
     "sha256": "368abd94d0df003764fffc49dea1e36ba5039f063b06e0c6c68c991ed2930b31",
     "bytes": 1554968,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_base/bin/state_estimation_node",
     "sha256": "6ef9294756cf17b0586463c9ccad25e741c74378b0ea7ebeb50e6cf2e00def3a",
     "bytes": 165880,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_base/lib/champ_base/message_relay_node",
     "sha256": "f3477abf47b9d28409bc9839d62b53fb8177f6d36fde1d5f8f23292a87119e07",
     "bytes": 165592,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_base/lib/champ_base/quadruped_controller_node",
     "sha256": "368abd94d0df003764fffc49dea1e36ba5039f063b06e0c6c68c991ed2930b31",
     "bytes": 1554968,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_base/lib/champ_base/state_estimation_node",
     "sha256": "6ef9294756cf17b0586463c9ccad25e741c74378b0ea7ebeb50e6cf2e00def3a",
     "bytes": 165880,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_base/lib/libmessage_relay.so",
     "sha256": "b3ce5af0d4baaad90e6416336103f812cb2dd83192946ef6783607f3b2cea0cd",
     "bytes": 13506272,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_base/lib/libquadruped_controller.so",
     "sha256": "bb0753fa4bb6100a5685626acdd2edab3e7e850b243853ed29604b47b70e00dc",
     "bytes": 27589304,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_base/lib/libstate_estimation.so",
     "sha256": "3e92cd413e73169c8ce82791c8b30d8ac83e0c5ef4d1453169a0d2122dd5d452",
     "bytes": 15169768,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_msgs/lib/libchamp_msgs__rosidl_generator_c.so",
     "sha256": "7a900bd71f3bb67b1b54e356fdbaba1578684279369d6f7ee62f258ece20d885",
     "bytes": 65000,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_msgs/lib/libchamp_msgs__rosidl_generator_py.so",
     "sha256": "ff9768f06b833bc3def672b1d636b8d3d878fb78feb764f87c6da66e6f0cb918",
     "bytes": 37856,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_c.so",
     "sha256": "ad3d97d508c3346cc8c59dadcc51a0cfe84454e28124b99f5d7b74af7fad3800",
     "bytes": 26648,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_cpp.so",
     "sha256": "3a73948fd7c90d1d6ddec6c2cdf31081faf1cb32b2ed974e832238acd925cc81",
     "bytes": 32760,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_fastrtps_c.so",
     "sha256": "190f70c1c8cf428f57a046fe68b03ef79669a8ff5c665b9fa0bca1f95489b35f",
     "bytes": 55160,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_fastrtps_cpp.so",
     "sha256": "e28aae0926a662a5b0f91f1dbdfd7053b794227c8573c33b38cc09a070992370",
     "bytes": 74888,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_introspection_c.so",
     "sha256": "edb61264a6d9520ab05cb948a23993b7c38b68c861970cd47e05584b1fc63db4",
     "bytes": 49824,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_introspection_cpp.so",
     "sha256": "eea800f1707dd411015df8e9fb56355352283b4f8c780051fe87331cb7152e1d",
     "bytes": 58392,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/champ_msgs_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "7715bbb14961cd0f64a11dead095cca950efd8ef7c867871602792db07c33749",
     "bytes": 31344,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/champ_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "ca092e081f47bea1e3d4b19b5a15fda948abad7dd62ec64a44f42309b0f5271b",
     "bytes": 31360,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/champ_msgs_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "b4740c56e7daaf41a45eec6a8025b095f3a0085f48319fe53ecef78d970c7273",
     "bytes": 31368,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/libchamp_msgs__rosidl_generator_py.so",
     "sha256": "a106cb203b8eda386458c809850d8f3e6a0f93036276b1837985e933f86fffac",
     "bytes": 37856,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/cross-activation/libquadruped_controller.so",
     "sha256": "bb0753fa4bb6100a5685626acdd2edab3e7e850b243853ed29604b47b70e00dc",
     "bytes": 27589304,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/cross-activation/quadruped_controller_node",
     "sha256": "368abd94d0df003764fffc49dea1e36ba5039f063b06e0c6c68c991ed2930b31",
     "bytes": 1554968,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/guard_contract",
     "sha256": "f7a3e9e7af90f969fa1363cefb1be8f025194552ec39c57f4800c228d0f67ef8",
     "bytes": 76872,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "mayday/rootfs/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/bin/message_relay_node",
+    "sha256": "f3477abf47b9d28409bc9839d62b53fb8177f6d36fde1d5f8f23292a87119e07",
+    "bytes": 165592,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "mayday/rootfs/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/bin/quadruped_controller_node",
+    "sha256": "9b029f1e57966e3733704a8a364e053a6ae5e8c48988ef554f7852d88ee9198c",
+    "bytes": 51424,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "mayday/rootfs/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/bin/state_estimation_node",
+    "sha256": "6ef9294756cf17b0586463c9ccad25e741c74378b0ea7ebeb50e6cf2e00def3a",
+    "bytes": 165880,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "mayday/rootfs/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/champ_base/message_relay_node",
+    "sha256": "f3477abf47b9d28409bc9839d62b53fb8177f6d36fde1d5f8f23292a87119e07",
+    "bytes": 165592,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "mayday/rootfs/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/champ_base/quadruped_controller_node",
+    "sha256": "9b029f1e57966e3733704a8a364e053a6ae5e8c48988ef554f7852d88ee9198c",
+    "bytes": 51424,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "mayday/rootfs/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/champ_base/state_estimation_node",
+    "sha256": "6ef9294756cf17b0586463c9ccad25e741c74378b0ea7ebeb50e6cf2e00def3a",
+    "bytes": 165880,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "mayday/rootfs/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/libmessage_relay.so",
+    "sha256": "b3ce5af0d4baaad90e6416336103f812cb2dd83192946ef6783607f3b2cea0cd",
+    "bytes": 13506272,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "mayday/rootfs/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/libquadruped_controller.so",
+    "sha256": "2ac71b7cfda44606d2d3a80f91a112e103e766e6f1474e783f7ae89f5c610c30",
+    "bytes": 2218720,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "mayday/rootfs/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/libstate_estimation.so",
+    "sha256": "3e92cd413e73169c8ce82791c8b30d8ac83e0c5ef4d1453169a0d2122dd5d452",
+    "bytes": 15169768,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "mayday/rootfs/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/rollback/libquadruped_controller.so",
+    "sha256": "f03ce73849d98c27d11b7902c170b8cefde9da3aeb437e9b62abcfd76e9f9d6d",
+    "bytes": 2222728,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "mayday/rootfs/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/rollback/quadruped_controller_node",
+    "sha256": "9b029f1e57966e3733704a8a364e053a6ae5e8c48988ef554f7852d88ee9198c",
+    "bytes": 51424,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mini_pupper_bsp/esp32_proxy/esp32-proxy",
     "sha256": "75b16d0448f3e4c49027e70ea1f43f475a24a73ebda235e79177563887edf342",
     "bytes": 29680,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/mini_pupper_bsp/esp32_proxy/esp32-proxy.o",
     "sha256": "4286f8cafd4b504118b5ea880230d7ad50318f6b8086af4aceed5b025015d8dc",
     "bytes": 36976,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/champ_base/libmessage_relay.so",
     "sha256": "456afb4086e21afed41ca082ab658d7133ba579a5214a10cafee2e346d7c64d5",
     "bytes": 13481256,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/champ_base/libquadruped_controller.so",
     "sha256": "09dc8369d216fc494f72244dd3d32cbc47f21ad3d23fb01aec963e9655c85325",
     "bytes": 9872480,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/champ_base/libstate_estimation.so",
     "sha256": "39dc7f3bf084d3a15a5745214b194fb8b3dfc0875ea2071aafc9890928f830b9",
     "bytes": 15172008,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/champ_base/message_relay_node",
     "sha256": "24197776a4e16c39c2281d33d25c50106a5aa224ba9a44cf4d6c7e328917e924",
     "bytes": 165592,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/champ_base/quadruped_controller_node",
     "sha256": "75ffb4a69343245c050cff72d39bd9e7a4b46826fadaa8377c719aa2c0d5c981",
     "bytes": 166256,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/champ_base/state_estimation_node",
     "sha256": "8f43ab6681393abb3b417963512a7df2ea66d15c0bd37884aa23896ebb6e9ac0",
     "bytes": 165880,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/champ_msgs/rosidl_generator_py/champ_msgs/champ_msgs_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "203000870cf256f85f962255881b401e0b4f18dbc2dfb5b2af960de8350ee4a7",
     "bytes": 30088,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/champ_msgs/rosidl_generator_py/champ_msgs/champ_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "3b4b9f61abb8623dd0debdfa90d85e3b514d978073c2b3c9a07210b1b1c853b3",
     "bytes": 30104,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/champ_msgs/rosidl_generator_py/champ_msgs/champ_msgs_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "0291795bba96287be452cc867d95b9b207dca4e95092e33ad45982ed14568c30",
     "bytes": 30112,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/champ_msgs/rosidl_generator_py/champ_msgs/libchamp_msgs__rosidl_generator_py.so",
     "sha256": "4ea74bac52a8d2bb08198f61e132084350df01733e0d0601193be44c87e8457b",
     "bytes": 59576,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/ldlidar_stl_ros2/ldlidar_stl_ros2_node",
     "sha256": "6f6e198bba9398012338742e793f9f10e14a5262eca3577db8e9d200ec6435aa",
     "bytes": 1103456,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/mini_pupper_interfaces/rosidl_generator_py/mini_pupper_interfaces/libmini_pupper_interfaces__rosidl_generator_py.so",
     "sha256": "265949e2b23ff023efff82334e2446f9855a1bdd1736c04c85b04dc4a9128b6e",
     "bytes": 45416,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/mini_pupper_interfaces/rosidl_generator_py/mini_pupper_interfaces/mini_pupper_interfaces_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "1acf646e5f0c7f36aa4484b16716469a07b94fd02c10834451675490251cbfda",
     "bytes": 31656,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/mini_pupper_interfaces/rosidl_generator_py/mini_pupper_interfaces/mini_pupper_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "921560de83e91a861f6b77363e5ce975c1a5a6fbca9a670999ae9c9c6c14bf8a",
     "bytes": 31680,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/mini_pupper_interfaces/rosidl_generator_py/mini_pupper_interfaces/mini_pupper_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so",
     "sha256": "61a529afef525df4d3a2a5290ac20fd6e241eb51fe5ce4bf4aab28765a669431",
     "bytes": 31688,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/build/mini_pupper_navigation/odometry_nav_tf_relay",
     "sha256": "7e777375244315c55336d8d3ed39219c4b7a58192f83ca3c64e39ca83db2a78c",
     "bytes": 3407840,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_generator_c.so",
     "sha256": "75f38e373f243dd42151d9eea8ab50cf1d2a561dd118d96cb1ecaee0238dd87a",
     "bytes": 63112,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_generator_py.so",
     "sha256": "4a2735f77ac2e6e7d57bf3b15c5d5f64fac5d492590e29bcf5239a39d53fa733",
     "bytes": 59576,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_c.so",
     "sha256": "1ba5b7aa7579dcda4fc8ee0d4ee93bf38f61f52b30159d85db0893c6cfb3ecca",
     "bytes": 24688,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_cpp.so",
     "sha256": "9acd5e79ebe972a326b3b1640abede559f6e4255279170f3f2e0227782e2a5ab",
     "bytes": 31392,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_fastrtps_c.so",
     "sha256": "d1c646aa157bef604c50cdec758938eb9fd8bb781952f3e4f721a4accabc44d9",
     "bytes": 49096,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_fastrtps_cpp.so",
     "sha256": "b766578286fa97a41792324ec9b17507e9cb2832e3c8afc70efa26d5eb22a765",
     "bytes": 91944,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_introspection_c.so",
     "sha256": "2413c1ca10ab172cc2d229a81e80880c386744a17c4ef9b022d68d20d7216900",
     "bytes": 39576,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/champ_msgs/lib/libchamp_msgs__rosidl_typesupport_introspection_cpp.so",
     "sha256": "02c66b1b1d77c07fd21b0d5a8acde7203dd42e682d9dadb2fb12bc6ef6075631",
     "bytes": 121296,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_generator_c.so",
     "sha256": "9b3e84709e1c4bf1df82b1b0a40ffa882439fcfe7e833e5681f798d2dfb47c80",
     "bytes": 54880,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_generator_py.so",
     "sha256": "6df773154f7137a59feb8bf5482360535e170518b53b744067cc160c847d8a0d",
     "bytes": 45416,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_c.so",
     "sha256": "6731b9cfa91afce386d0bbb8af0147b8da98f9e57601d10539c98ca79b42c774",
     "bytes": 26424,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_cpp.so",
     "sha256": "eaac68e54d3daa8e5bf8128cf7c2568e54bcace304e233fbec15ab21c2097bc0",
     "bytes": 37088,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_fastrtps_c.so",
     "sha256": "c7e60fd8a8728d497b99dfeffeee2ac972bc227133df3ea3e4eeccaabd28842d",
     "bytes": 49320,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_fastrtps_cpp.so",
     "sha256": "96ecf9d8f58acad02c0f2adb523c4b8621fe1e0b7b0477b059d65a63bb6f7c7b",
     "bytes": 58400,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_introspection_c.so",
     "sha256": "e84530e297b6841f644ca45622d0613bbaac2a7bad684d7310de3d812dd2c8c2",
     "bytes": 33216,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_introspection_cpp.so",
     "sha256": "0c40cef0cf6e78afc04cafddedcf80e7bfd8f5cb067db738e100e69c9c17ec31",
     "bytes": 54288,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "mayday/rootfs/home/ubuntu/ros2_ws/src/champ/champ/docs/images/navigation.gif",
+    "sha256": "42c247d068786b20f308dafd3bd2fa83557aff62e56fb666517c3e3310e78c51",
+    "bytes": 3317719,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "mayday/rootfs/home/ubuntu/ros2_ws/src/champ/champ/docs/images/robots.gif",
+    "sha256": "46e5a7a091834dea5d5463f8544e61a9985e4c98a5011aa820e630f6607e2750",
+    "bytes": 3907212,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "mayday/rootfs/home/ubuntu/ros2_ws/src/champ/champ/docs/images/slam.gif",
+    "sha256": "3681588e65a7c93e8212dfffbdbab0cdbedf0c630a978988075abcce91533e05",
+    "bytes": 3620585,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "mayday/rootfs/var/lib/mini_pupper_bsp/esp32-proxy",
     "sha256": "75b16d0448f3e4c49027e70ea1f43f475a24a73ebda235e79177563887edf342",
     "bytes": 29680,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/CURRENT_EVIDENCE.jpg",
-    "sha256": "027f19eb391ffff3f5450f1fcdf972f0524c32cb3360bb291ad89de8e8e67ce0",
-    "bytes": 119041,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/CURRENT_NATIVE_ANNOTATED.jpg",
-    "sha256": "1b0884b2c7b66d4aec9cad20312122ff615f888ed2889c2047775e8b3bf22e0a",
-    "bytes": 107360,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445481587044051.jpg",
-    "sha256": "cef2033e80f6c30525fd8db6f5d0ffc1366bb52ce28e0f501ffe505a64c920b1",
-    "bytes": 103688,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445481979609441.jpg",
-    "sha256": "3a86836a7eb56d6f526402cfdd7f43657c2707be646f7bbfda48b2079c40d618",
-    "bytes": 104022,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445482351555435.jpg",
-    "sha256": "b354443e17a55834e3d07746a367f13967d3a1a139a404c2f2647e9ba4bef29e",
-    "bytes": 102825,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445482691806187.jpg",
-    "sha256": "35384f7ab0c0225322635936df3a01b17684cae8640b516b4b4b9d29269eaa32",
-    "bytes": 103623,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445482980572904.jpg",
-    "sha256": "2ac48b8b7adfd0cf849dea0f4272b2277b81835e0175aa16483a737b14322ec3",
-    "bytes": 103069,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445483397437014.jpg",
-    "sha256": "e73c587dee6364bb362df4c582c6c063ec53b225cbbbab7e7a9484236a35f9f5",
-    "bytes": 103109,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445483727208602.jpg",
-    "sha256": "150ff3cd973ef855bd25f0a2c4baa45c5dd5f8177458559ca47466ceb1d7d3da",
-    "bytes": 102773,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445484029667495.jpg",
-    "sha256": "22beaa8446f008e2aa0e38b02e928b6a396ade07929f200e4e018dea1dfd7ee4",
-    "bytes": 102726,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445484438317408.jpg",
-    "sha256": "dce76dd63cb547ae6508e4bf20086b127cede790673d38c6d5c8ac0001278125",
-    "bytes": 103448,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445484764260383.jpg",
-    "sha256": "e221d7fc545546fdf0b6e090361c3ba5b73556168a5a5a6f5b48cc594f38a0f6",
-    "bytes": 104230,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445485041191360.jpg",
-    "sha256": "260b4f76009f997461d224d8192576b524f59055d2667c736a06e431786d9b37",
-    "bytes": 103533,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-arrival-position-20261123T145049Z/evidence/stationary-pairs/1795445485436354659.jpg",
-    "sha256": "a6cf0e41f0158ee38504baac48eb7812d33c1a25672d1ea731c77f86c1cc9c10",
-    "bytes": 101946,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/ALL_THREE_NATIVE_EVIDENCE.jpg",
-    "sha256": "da52ac5db9ab95fb9a2da4f66964e2eb13aa2b57cc70cdff6be916cf06393fef",
-    "bytes": 121294,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/CURRENT_NATIVE_ANNOTATED.jpg",
-    "sha256": "eab9c6b6d6515f88218e64f8884b961e1088562b579c1cc68c4e9788e4ef50a9",
-    "bytes": 109805,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446192447272792.jpg",
-    "sha256": "bed8e376ad3ddf81f2b20056144f87f8e0b15940a73663c3e268e0d0dbe929bb",
-    "bytes": 106779,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446192746482200.jpg",
-    "sha256": "5121405c6e4d1f0f4d2eb826d75cd93af4af784cf3d9184e49f1b108558489d5",
-    "bytes": 106435,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446193123205467.jpg",
-    "sha256": "17286fa964a535b44a40ee839ae1bc05ad12a9eb23fe2b6eee0db48e89b31f7c",
-    "bytes": 106055,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446193457322205.jpg",
-    "sha256": "1b30caebddf089edabfac6d6f9561cc677a89fe7b34f5ae2a0bceb758a542d6a",
-    "bytes": 106693,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446193660204149.jpg",
-    "sha256": "8f82628cf29810ffc2ad27f9726e6b41d812bbc435bb1957eb89a7583a96c1bb",
-    "bytes": 105879,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446194117613619.jpg",
-    "sha256": "f6bfda9b717753e7030e3f974eb2b3e5400c83f8969a646322e3be69b0be3806",
-    "bytes": 107623,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446194433724207.jpg",
-    "sha256": "c1035eea0797b02ad19e99383bb770d36b728aca76d8c52b01568ba6137682de",
-    "bytes": 107025,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446194754256578.jpg",
-    "sha256": "c63c1be4306de4de9c2426ce3d9ff689a5bdf1757035a3b3762f51e6a9142c58",
-    "bytes": 107318,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446195125395025.jpg",
-    "sha256": "cb11ba709db630e2d35bbbb335c46760747a19af132c715fabbb6966cee72c79",
-    "bytes": 107180,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446195557820796.jpg",
-    "sha256": "705fb3297ccd39e5a0b7c50cdea41fd74c6da9e3088a4ff4b7ec42869a2a4c13",
-    "bytes": 105492,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446195862033281.jpg",
-    "sha256": "f253f0b4e17c2532412b565056b96ff20d284c15d06b55f29005707a45bd2137",
-    "bytes": 106997,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
-  },
-  {
-    "path": "tony2/rootfs/home/tkieg/mayday_acceptance_runs/mayday-final-arrival-20261123T150304Z/evidence/stationary-pairs/1795446196133492606.jpg",
-    "sha256": "5984e27d24635efdfd0cc05755a8ccbf48bfe0f161e4d99cf02c2a704b8e482e",
-    "bytes": 107134,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/build/ldlidar_stl_ros2/ldlidar_stl_ros2_node",
     "sha256": "9934598bd18ad3716168e54e0f699f0895c1e9a9718e0e6f86a6ad92a2900e15",
     "bytes": 1027920,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/build/mini_pupper_fleet/fleet_controller_node",
     "sha256": "3a38c29292fa5817801abc1c4feaab56c431fe0f6402aae1363225cc8c995e42",
     "bytes": 3178544,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/build/mini_pupper_fleet/imu_ekf_node",
     "sha256": "d66a11be60f5dde446e15547add6264ffb0de01bd8474158b0994bb3c8ee4b07",
     "bytes": 6124976,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/build/mini_pupper_fleet/robot_behaviour_node",
     "sha256": "4c4c3fd83c88f4728fc9707ff082e1f44c28beb2f101cb76ffcccebb51e7cd08",
     "bytes": 4957080,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/build/mini_pupper_hardware/libmini_pupper_hardware.so",
     "sha256": "3e7dd888d8c40299aa0f904ef65163a71ab94e02318b0ba3a3d07b73e3335ec6",
     "bytes": 731736,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/build/mini_pupper_interfaces/rosidl_generator_py/mini_pupper_interfaces/libmini_pupper_interfaces__rosidl_generator_py.so",
     "sha256": "8f3f90c9236cef1d0247a39fec80930053c5c46eca0217eb02a2556fb5d2bfc8",
     "bytes": 83920,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/build/mini_pupper_interfaces/rosidl_generator_py/mini_pupper_interfaces/mini_pupper_interfaces_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so",
     "sha256": "43bb0e973f1581a715c11abb1d795ae3befc7e48d74702d075eecf0ba8133225",
     "bytes": 46616,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/build/mini_pupper_interfaces/rosidl_generator_py/mini_pupper_interfaces/mini_pupper_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so",
     "sha256": "3498283adc51112d8ad13ee209f167a039e9c3de3f76eb66bbdf071111b768a4",
     "bytes": 46632,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/build/mini_pupper_interfaces/rosidl_generator_py/mini_pupper_interfaces/mini_pupper_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so",
     "sha256": "9c83214ffce8531814b3c6536e80098a6da4da19bf2ce13e0b24dba30ffd78da",
     "bytes": 46640,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/install/mini_pupper_controllers/lib/libsimple_quadruped_controller.so",
     "sha256": "e2dbc42201ce7a9d455b4451457bb0ab2d1629a7434c021aabe4ed9d6e65d1e5",
     "bytes": 5583064,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_generator_c.so",
     "sha256": "cdca5d4095cb708140c018564b57339ad9b59736ab76d7982739c03123464361",
     "bytes": 87864,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_generator_py.so",
     "sha256": "614abed58c685e0a55dfe1ee676e866d60f32c30e4b664e8c25394faec750aca",
     "bytes": 83920,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_c.so",
     "sha256": "56d473686c27675bcbea6b246526716a87bffd9a240d3d54f459c3ae3bba01cc",
     "bytes": 41416,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_cpp.so",
     "sha256": "b02af623486876c5c6562d194b621a7e772f50671302ebd6e56a0325eb64ded2",
     "bytes": 49928,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_fastrtps_c.so",
     "sha256": "9f4e8820f9ecd9633198ff75ffbb6f27f6e333b0d3bec1552372b069a3e52304",
     "bytes": 74184,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_fastrtps_cpp.so",
     "sha256": "db0afa8842e91f458f2ba5032d4e810be665f688724800e5c6c2ee5776434360",
     "bytes": 127080,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_introspection_c.so",
     "sha256": "789b78bbaa283b0e42792383ff61f8140b79a84252d2767d17240b00fa267f16",
     "bytes": 64464,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/ros2_ws/install/mini_pupper_interfaces/lib/libmini_pupper_interfaces__rosidl_typesupport_introspection_cpp.so",
     "sha256": "2584355e100be7f202ca268658bdf6b1196374dda356e5847ae279969a24b809",
     "bytes": 123784,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "tony2/rootfs/home/tkieg/ros2_ws/src/mini_pupper_ros/imgs/mini_pupper_navigation_480_12.gif",
+    "sha256": "fd9e6216293020df9ceb15a49cc47e4d39381d7d4743e37e2061b22f1516cf52",
+    "bytes": 5727590,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "tony2/rootfs/home/tkieg/ros2_ws/src/mini_pupper_ros/mini_pupper_fleet/media/mini_pupper_fleet_640_15.gif",
+    "sha256": "19015e2ed7c221f4b70039462992eabf267d577e09f16d38edf16b9e883e09f9",
+    "bytes": 12028854,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "tony2/rootfs/home/tkieg/ros2_ws/src/mini_pupper_ros/mini_pupper_navigation/media/mini_pupper_navigation_640_15.gif",
+    "sha256": "f1403f50e8171eb9a830bc670b57ab1efef411e42c5249c6de20b189ac2a53aa",
+    "bytes": 11871146,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
+  },
+  {
+    "path": "tony2/rootfs/home/tkieg/ros2_ws/src/mini_pupper_ros/mini_pupper_tracking/media/mini_pupper_tracking_640_15.gif",
+    "sha256": "7f93f422c81fcf93a08d90ca864f3b5ed709c2a6642f2cd9d26145344efd4594",
+    "bytes": 8659597,
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   },
   {
     "path": "tony2/rootfs/home/tkieg/vision_server/yolov8n.pt",
     "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
     "bytes": 6549796,
-    "reason": "Exact binary/model/large data or new native diagnostic image reserved for WD; deployable references remain public"
+    "reason": "Exact custom binary/model or asset retained on WD, not public Git"
   }
 ]

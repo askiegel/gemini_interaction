@@ -70,7 +70,7 @@ def prepare_rendezvous(fleet,run,*,transport=request_turn):
     threading.Thread(target=prepare,name='existing-beacon-soundless-preparation',daemon=True).start()
 
 
-def rendezvous(fleet, run, *, transport=request_turn, clock=time.monotonic):
+def _rendezvous_once(fleet, run, *, transport=request_turn, clock=time.monotonic):
     if run.parent.robot_id != 'both' or run.phase not in ('MARVIN_FOUND','FOLLOWER_HOMING','AUDIO_ORIENTATION_TEST') or not run.signal:
         return dict(ok=False, reason='verified_marvin_found_required')
     # Identity is retained in mission/request metadata; audio has a fixed waveform.
@@ -87,7 +87,8 @@ def rendezvous(fleet, run, *, transport=request_turn, clock=time.monotonic):
     request = dict(request_id=nonce, parent_mission_id=run.parent.mission_id,
         leader_mission_id=run.signal['mission_id'], leader=run.leader, follower=run.follower,
         phrase='I have arrived at Marvin.',beacon_format='chirp-700-3000-three-v1',
-        active=True, expires_monotonic=started + 60,
+        active=True, expires_monotonic=min(started + 60, run.acoustic_deadline),
+        beacon_component=('chirps_only' if run.acoustic_attempts_used > 1 else 'announcement_and_chirps'),
         orientation_test=run.parent.target=='audio_turn_test',stationary_commands=commands,
         native_bindings=copy.deepcopy(run.native_bindings),
         verified_arrival_monotonic_ns=getattr(run,'verified_arrival_monotonic_ns',None))
@@ -113,6 +114,21 @@ def rendezvous(fleet, run, *, transport=request_turn, clock=time.monotonic):
             reply = None  # Never attribute another transaction's playback.
             raise ValueError('acoustic_reply_identity_mismatch')
         authorization = fleet.acoustic_status()
+        # A completed received beacon is not replayed merely to refresh native
+        # readiness. Keep its original nonce/deadline while existing recovery
+        # obtains the current STOP/authority proof required for continuation.
+        if (authorization.get('ok') is not True
+                and authorization.get('reason') in {'nonmotion.evidence_over_500ms',
+                    'nonmotion.evidence_expired_before_delivery', 'nonmotion.native_reacquisition_failed'}
+                and reply.get('operation_settled') is True
+                and (reply.get('beacon_reception')or{}).get('status')=='VERIFIED_BEACON'
+                and clock()<request['expires_monotonic']
+                and run.current(run.leader) and run.current(run.follower,'join')
+                and fleet.cooperative_authorization_current(run.parent)):
+            refreshed=run.recover(run.follower,'acoustic_completed_beacon_status',deadline=request['expires_monotonic'])
+            timings['completed_beacon_status_recheck']=dict(original_reason=authorization.get('reason'),
+                recovered=refreshed is not None)
+            if refreshed is not None:authorization=fleet.acoustic_status()
         if authorization.get('ok') is not True:
             raise ValueError(authorization.get('reason') or 'acoustic_request_no_longer_current')
         # Current interfaces cannot prove direct-path speaker attribution or DSP
@@ -187,3 +203,81 @@ def rendezvous(fleet, run, *, transport=request_turn, clock=time.monotonic):
             run.beacon_nonce=None # Every reacquisition needs a NEW, non-replayable beacon.
         fleet.publish(run)
     return copy.deepcopy(run.acoustic_result)
+
+
+def _transient_beacon_failure(result):
+    """Only known audio/evidence failures; uncertain delivery never admits output."""
+    if result.get('operation_settled') is not True:
+        return False
+    reason=(result.get('permit_failure')or{}).get('producer_reason')
+    if reason is not None:
+        return reason in {'nonmotion.evidence_over_500ms',
+            'nonmotion.evidence_expired_before_delivery', 'nonmotion.native_reacquisition_failed',
+            'nonmotion.native_status_unavailable_after_refresh', 'acoustic_monitor_transport_failed'}
+    permit=result.get('permit_failure')or{}
+    if (permit.get('failed_predicate') in {'permit_expired_or_missing','permit_expired_before_renewal'}
+            and type(permit.get('previous_expires_monotonic_ns'))is int):return True
+    if (permit.get('failed_predicate')=='permit_fetch_failed'
+            and permit.get('error_type')in {'TimeoutError','URLError','ConnectionError','ConnectionResetError'}):return True
+    failure=result.get('acoustic_failure')or{}
+    return (failure.get('reason')=='speech_budget_expired'
+        or result.get('failure_stage') in {'capture_readiness','capture_delivery','beacon_verification'}
+        or result.get('beacon_reception',{}).get('reason')=='three_rising_chirp_pattern_not_found')
+
+
+def rendezvous(fleet, run, *, transport=request_turn, clock=time.monotonic):
+    """Existing acoustic acquisition: one shared retry, no roles/leases recreated."""
+    started=clock()
+    admitted=getattr(run.parent,'_marvin_apriltag_admitted_monotonic_seconds',started)
+    deadline=min(started+60.,admitted+660.,getattr(run,'acoustic_navigation_deadline',float('inf')))
+    # A briefly held state lock is not evidence of another audio operation.
+    if not run.lock.acquire(timeout=max(0.,deadline-clock())):
+        return dict(ok=False,reason='acoustic_operation_lock_deadline',operation_settled=False)
+    try:
+        if getattr(run,'acoustic_inflight',False):
+            return dict(ok=False,reason='acoustic_operation_pending',operation_settled=False)
+        run.acoustic_inflight=True
+        run.acoustic_deadline=deadline
+    finally:run.lock.release()
+    try:
+        for index in range(2):
+            if (not run.current(run.leader) or not run.current(run.follower,'join')
+                    or not fleet.cooperative_authorization_current(run.parent)
+                    or not run.ownership_confirmed() or clock()>=run.acoustic_deadline):
+                return dict(ok=False,reason='acoustic_authority_or_deadline_lost')
+            if getattr(run,'acoustic_attempts_used',0)>=3:
+                return dict(ok=False,reason='acoustic_attempt_budget_exhausted')
+            run.acoustic_attempts_used=getattr(run,'acoustic_attempts_used',0)+1
+            reply=_rendezvous_once(fleet,run,transport=transport,clock=clock)
+            history=getattr(run,'acoustic_attempt_history',[])
+            history.append({k:copy.deepcopy(reply.get(k))for k in
+                ('request_id','reason','status','permit_failure','acoustic_failure',
+                 'operation_settled','beacon_playback_verified','evidence_path')})
+            run.acoustic_attempt_history=history[-3:]
+            reply['acquisition_attempts']=copy.deepcopy(run.acoustic_attempt_history)
+            run.acoustic_result=reply
+            if acquisition_verified(reply):return reply
+            if (index or getattr(run,'acoustic_retries_used',0)>=1
+                    or not _transient_beacon_failure(reply)):return reply
+            if (not run.current(run.leader)or not run.current(run.follower,'join')
+                    or not fleet.cooperative_authorization_current(run.parent)
+                    or not run.ownership_confirmed()):return reply
+            run.acoustic_retries_used=getattr(run,'acoustic_retries_used',0)+1
+            # Prior RPC has proved speaker/capture shutdown. Reuse existing
+            # bounded readiness recovery; successful refresh alone is NOT a beacon.
+            fresh=run.recover(run.follower,'acoustic_beacon_unverified',deadline=run.acoustic_deadline)
+            if fresh is None or clock()>=run.acoustic_deadline:
+                return dict(reply,ok=False,reason='acoustic_recovery_evidence_unavailable')
+            run.beacon_nonce=None  # A consumed operation is never replayed.
+        return reply
+    finally:
+        with run.lock:run.acoustic_inflight=False
+
+
+def acquisition_verified(result):
+    """Playback completion alone is not received/qualified beacon evidence."""
+    from cooperative_leader_vision import chirp_direction_usable, verified_beacon_search_hint
+    bearing=result.get('bearing')or{}
+    return bool(result.get('ok')is True and result.get('beacon_playback_verified')is True
+        and result.get('reason')in(None,'') and result.get('authorization_current')is not False
+        and (chirp_direction_usable(bearing)or verified_beacon_search_hint(bearing)))

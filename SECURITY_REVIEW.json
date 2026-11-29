@@ -1,6 +1,6 @@
 {
-  "reviewed_files": 7029,
-  "reviewed_bytes": 329812125,
+  "reviewed_files": 6751,
+  "reviewed_bytes": 197886128,
   "known_private_values_checked": 2,
   "high_confidence_findings": [],
   "forbidden_files": [],
@@ -69,7 +69,5 @@
       "line_sha256": "1e11815eebe8ff94acf22d69518c7163950ab5ff4696a6c9c0950fd26b26937a"
     }
   ],
-  "existing_remote_tip_high_confidence_findings": [],
-  "scope": "Entire proposed published tree; exact known private values plus credential formats/filename review. Existing remote tip checked; no claim of purging historical remote commits.",
-  "generic_literal_review": "All nine assignments are existing test/placeholder literals; no unclassified credential literals."
+  "scope": "Entire newly assembled public tree; exact known private values, credential formats and filename review. Protected public parent/history retained, not rewritten or claimed purged."
 }

@@ -13,6 +13,110 @@ from pathlib import Path
 
 CONFIG = Path(__file__).with_name('config')/'cooperative_camera_lidar.json'
 MAYDAY_CONFIG = CONFIG.with_name('cooperative_camera_lidar_mayday.json')
+GEOMETRY_CONTINUITY = 'scoped_leader_reflector_geometry_continuity'
+
+
+def _reflector_raw_runs(scan, model):
+    """Same complete, consecutive cylinder-bounded runs as image association."""
+    diameter=(model.get('reflector_geometry')or{}).get('diameter_m',.020)
+    runs=[];part=[]
+    for index,r in enumerate(scan['ranges']):
+        if type(r)not in(int,float)or not math.isfinite(r)or not scan['range_min']<=r<=scan['range_max']:continue
+        point=dict(raw_index=index,raw_angle_rad=scan['angle_min']+index*scan['angle_increment'],range_m=r)
+        step=.10
+        if (model.get('reflector_geometry')or{}).get('cylinder_bounded_run_segmentation')is True and part:
+            step=min(step,diameter+2*max(r,part[-1]['range_m'])*abs(math.sin(scan['angle_increment'])))
+        if part and(index!=part[-1]['raw_index']+1 or abs(r-part[-1]['range_m'])>step):runs.append(part);part=[]
+        part.append(point)
+    if part:runs.append(part)
+    return runs
+
+
+def _cylinder_geometry(part, increment, policy):
+    """Existing registered diameter, sampling envelope and arc-fit tolerance.
+
+    All returns participate. Fitted centre/radius identify the surface; the
+    reported distance remains the median of the measured surface returns.
+    """
+    import numpy as np
+    p=policy['reflector_arrival'];diameter=p['pole_diameter_m']
+    ix=[q['raw_index']for q in part]
+    if not p['minimum_returns_per_surface']<=len(ix)<=p['maximum_returns']or ix!=list(range(ix[0],ix[0]+len(ix))):return None
+    xy=np.array([[q['range_m']*math.cos(q['raw_angle_rad']),q['range_m']*math.sin(q['raw_angle_rad'])]for q in part])
+    if not np.isfinite(xy).all()or any(q['range_m']<=0 for q in part):return None
+    median=statistics.median(q['range_m']for q in part);cell=median*abs(math.sin(increment))
+    span=max(float(np.linalg.norm(a-b))for a in xy for b in xy)
+    if not max(0.,diameter-2*cell)<=span<=diameter+2*cell:return None
+    solution,_,rank,_=np.linalg.lstsq(np.column_stack((2*xy,np.ones(len(xy)))),np.sum(xy*xy,axis=1),rcond=None)
+    radius2=solution[2]+sum(solution[:2]**2)
+    if rank!=3 or radius2<=0:return None
+    radius=math.sqrt(radius2);residual=float(max(abs(np.linalg.norm(xy-solution[:2],axis=1)-radius)))
+    if abs(radius-diameter/2)>cell or residual>p['maximum_arc_fit_residual_m']:return None
+    T=np.array(policy['model']['T_camera_optical_from_lidar'])
+    # Registered camera is ahead of chassis/self returns. A behind-camera
+    # surface cannot be the previously identified leader's reflector.
+    if any((T[:3,:3]@np.array([*q,0.])+T[:3,3])[2]<=0 for q in xy):return None
+    return dict(center_sensor_xy_m=solution[:2].tolist(),circle_radius_m=radius,
+        maximum_arc_residual_m=residual,native_point_span_m=span,angular_cell_m=cell)
+
+
+def _target_lock_current(row, image_sha256):
+    lock=row.get('reflector_target_lock')or{}
+    return bool(row.get('state')in('ACQUIRING','TRACKING')
+        and lock.get('policy')in('native_id0_and_connected_yellow','native_id0_acquired_yellow_lock')
+        and lock.get('leader_locked')is True and lock.get('leader_id')==row.get('leader_id')
+        and lock.get('follower_id')==row.get('follower_id')
+        and lock.get('source_image_sha256')==image_sha256
+        and all(lock.get(k)==row.get(k)for k in('source_frame_stamp_ns','source_session','publisher_gid'))
+        and type(lock.get('acquisition_source_stamp'))is int and lock['acquisition_source_stamp']<=row['source_frame_stamp_ns'])
+
+
+def _geometry_anchor_current(anchor, row, scope, policy, image_sha256):
+    """Old evidence is object identity only, never current range or freshness."""
+    try:
+        lock=row['reflector_target_lock'];old=anchor['target_lock']
+        if (not _target_lock_current(row,image_sha256)or anchor['scope']!=scope
+                or anchor['identity_registration_basis']!='verified_leader_reflector_surface'
+                or anchor['policy_sha256']!=policy['policy_sha256']
+                or anchor['leader_id']!=policy['leader_id']or anchor['follower_id']!=policy['robot_id']
+                or anchor['camera_stamp_ns']>=row['source_frame_stamp_ns']
+                or old['source_frame_stamp_ns']!=anchor['camera_stamp_ns']
+                or old['source_image_sha256']!=anchor['image_sha256']
+                or old['acquisition_source_stamp']>anchor['camera_stamp_ns']
+                or any(old[k]!=lock[k]for k in('acquisition_source_stamp','source_session','publisher_gid'))):return False
+        # Existing navigation association margin and stationary scale spread.
+        a,b=old['bbox'],lock['bbox'];ca,cb=old['centroid'],lock['centroid']
+        if abs(ca['x']-cb['x'])>.1*row['image_width']or abs(ca['y']-cb['y'])>.1*row['image_height']:return False
+        spread=policy['reflector_arrival']['terminal_alignment']['maximum_stationary_scale_spread']
+        if any(min(x,y)<=0 or max(x,y)/min(x,y)-1>spread for x,y in
+            ((a['x2']-a['x1'],b['x2']-b['x1']),(a['y2']-a['y1'],b['y2']-b['y1']))):return False
+        return True
+    except (KeyError,TypeError,ValueError):return False
+
+
+def geometry_continuity_reflector_runs(row, scan, scope, policy, anchor, image_sha256):
+    """Unique fresh cylinder at a positively identified, unchanged STOP scope.
+
+    Does not inspect reflector pixels. No hold flag, nearest-return ranking,
+    stale range reuse, movement extrapolation or automatic mount calibration.
+    """
+    import numpy as np
+    if not anchor:return [],dict(reason='reflector_identity_anchor_unavailable')
+    if not _geometry_anchor_current(anchor,row,scope,policy,image_sha256):return [],dict(reason='reflector_identity_scope_or_target_changed')
+    old=_cylinder_geometry(anchor['reference_surface_run']['selected_returns'],anchor['scan_increment_rad'],policy)
+    if old is None:return [],dict(reason='identity_anchor_cylinder_geometry_unqualified')
+    matches=[]
+    for part in _reflector_raw_runs(scan,policy['model']):
+        current=_cylinder_geometry(part,scan['angle_increment'],policy)
+        if current is None:continue
+        allowance=max(policy['reflector_arrival']['maximum_arc_fit_residual_m'],old['angular_cell_m']+current['angular_cell_m'])
+        delta=float(np.linalg.norm(np.array(current['center_sensor_xy_m'])-old['center_sensor_xy_m']))
+        if delta<=allowance:matches.append(dict(selected_returns=part,
+            median_range_m=statistics.median(p['range_m']for p in part),
+            association_basis=GEOMETRY_CONTINUITY,geometry=current,
+            identity_displacement_m=delta,identity_sampling_envelope_m=allowance))
+    if len(matches)!=1:return [],dict(reason='reflector_identity_not_unique'if matches else'reflector_identity_run_unavailable',matching_runs=len(matches))
+    return matches,dict(reason='associated_geometry_continuity',matching_runs=1)
 
 
 def camera_confirmed_reflector_runs(value, row, scan, model, *, leader='mayday'):
@@ -51,13 +155,20 @@ def camera_confirmed_reflector_runs(value, row, scan, model, *, leader='mayday')
         rays.append(dict(raw_index=i,raw_angle_rad=a,range_m=r,native_pixel=None if uv is None else uv.tolist()))
     runs=[];part=[]
     for q in rays:
-        if part and(q['raw_index']!=part[-1]['raw_index']+1 or abs(q['range_m']-part[-1]['range_m'])>.10):
+        step=.10
+        if part and assembly.get('cylinder_bounded_run_segmentation')is True:
+            # A radial jump beyond the same diameter/sampling envelope used
+            # below cannot belong to this cylinder. Keep every resulting run;
+            # no nearest-return selection or arrival-distance filtering.
+            step=min(step,diameter+2*max(q['range_m'],part[-1]['range_m'])*abs(math.sin(scan['angle_increment'])))
+        if part and(q['raw_index']!=part[-1]['raw_index']+1 or abs(q['range_m']-part[-1]['range_m'])>step):
             runs.append(part);part=[]
         part.append(q)
     if part:runs.append(part)
     accepted=[];rejected=[]
     for part in runs:
         why='complete_cylinder_run_unqualified'
+        quantization_only_levels=0
         if 3<=len(part)<=32 and all(q['native_pixel']is not None for q in part):
             median=statistics.median(q['range_m']for q in part);angle=statistics.median(q['raw_angle_rad']for q in part)
             xy=np.array([[q['range_m']*math.cos(q['raw_angle_rad']),q['range_m']*math.sin(q['raw_angle_rad'])]for q in part])
@@ -83,7 +194,15 @@ def camera_confirmed_reflector_runs(value, row, scan, model, *, leader='mayday')
                         allowance=abs(a[0]-b[0])+1.;padding=max(edges[1]-edges[0],2*allowance)
                         l=max(0,int(edges[0]-padding));r=min(640,int(edges[1]+padding)+1);x=int(round((edges[0]+edges[1])/2))
                         if not l<x<r-1:continue
-                        strip=gray[y,l:r].reshape(1,-1);_,dark=cv2.threshold(strip,0,255,cv2.THRESH_BINARY_INV|cv2.THRESH_OTSU)
+                        strip=gray[y,l:r].reshape(1,-1)
+                        # Otsu splits even a clipped JPEG background containing
+                        # only codes0/1. A one-code quantization fluctuation is
+                        # not resolved visual evidence of a cylinder edge.
+                        # Reject this image level, independently of range.
+                        if int(strip.max())-int(strip.min())<=1:
+                            quantization_only_levels+=1
+                            continue
+                        _,dark=cv2.threshold(strip,0,255,cv2.THRESH_BINARY_INV|cv2.THRESH_OTSU)
                         if dark[0,x-l]==0:continue
                         left=right=x-l
                         while left>0 and dark[0,left-1]:left-=1
@@ -108,7 +227,7 @@ def camera_confirmed_reflector_runs(value, row, scan, model, *, leader='mayday')
                             previous_level=(level_index,y)
                             levels.append(dict(y=y,z_relative_scan_m=z,observed_edges=observed,projected_edges=list(edges),sampling_allowance_pixels=allowance))
                 why='camera_reflector_edges_or_assembly_context_unqualified'
-                if len({p['y']for p in levels})>=2 and continuous_surface:
+                if len({p['y']for p in levels})>=assembly.get('minimum_upright_edge_levels',2) and continuous_surface:
                     accepted.append(dict(selected_returns=part,median_range_m=median,
                         image_center=[mx,my],native_point_span_m=float(span),upright_edge_levels=levels,
                         association_basis=('yellow_identified_Mayday_rear_assembly_complete20mm_run_and_projected_upright_surface_edges' if leader=='mayday' else 'yellow_identified_'+leader+'_reflector_complete_run_and_projected_upright_surface_edges')))
@@ -116,7 +235,11 @@ def camera_confirmed_reflector_runs(value, row, scan, model, *, leader='mayday')
                 if len({p['y']for p in levels})>=2 and not continuous_surface:
                     why='camera_reflector_surface_not_continuous'
                 elif width_refusals:why='camera_reflector_cylinder_width_inconsistent'
-        if any(q['native_pixel']is not None for q in part):rejected.append(dict(raw_indices=[q['raw_index']for q in part],reason=why))
+                elif quantization_only_levels and not levels:
+                    why='camera_reflector_edges_below_quantization_resolution'
+        if any(q['native_pixel']is not None for q in part):
+            rejected.append(dict(raw_indices=[q['raw_index']for q in part],reason=why,
+                quantization_only_levels=quantization_only_levels))
     return accepted,dict(reason='associated'if accepted else'reflector_region_unassociated',candidate_rejections=rejected)
 
 
@@ -137,7 +260,7 @@ def load_policy(*, primary_arrival=False, follower='jackie', leader='mayday'):
     if primary_arrival:
         goal=p['reflector_arrival']['components']['image_right_pole']
         # Role-specific endpoint configuration; association and STOP rules stay shared.
-        endpoint=(.395,.0395,.4345)if follower=='mayday'else(.359,.0359,.3949)
+        endpoint=(.395,.0395,.4345)if follower=='mayday'else(.359,.0359,.4345)
         if ((p['robot_id'],p['leader_id'])!=(follower,leader)or goal.get('reference_validated')is not True
                 or (goal.get('reference_m'),goal.get('empirical_tolerance_m'),
                     goal.get('upper_boundary_m'))!=endpoint):
@@ -209,6 +332,7 @@ class HousingRange:
         self.proximity_only=proximity_only
         self.follower=policy['robot_id'];self.leader=policy['leader_id']
         self.live_binding = None
+        self.geometry_anchor = None
         data=(CONFIG.parent/policy['reference_image']).read_bytes()if not proximity_only else None
         self.seed=JpegFrame(data,640,480,'reference-not-live',1,0.)if data else None
         option=policy.get('reflector_arrival')or{}
@@ -242,7 +366,10 @@ class HousingRange:
             if live is None and (value['source_session']!=binding['source_session']or value['publisher_gid']!=binding['publisher_gid']):return None
             if live != self.live_binding:
                 self.hold=False;self.last_stamp=None;self.last_scan=None
+                self.geometry_anchor=None
                 self.live_binding=copy.deepcopy(live)
+            if self.geometry_anchor is not None and self.geometry_anchor['scope']!=scope:
+                self.geometry_anchor=None  # No unmeasured extrapolation through a turn/walk.
             self.diagnostics['live_source_binding']=copy.deepcopy(live)
             if (value['frame'].width,value['frame'].height)!=(640,480):return None
             self.last_reason='scan_pair_timing_or_identity_invalid'
@@ -264,6 +391,11 @@ class HousingRange:
                 runs,diagnostic=camera_confirmed_reflector_runs(value,row,scan,p['model'],leader=self.leader)
                 self.diagnostics.update(diagnostic)
                 self.last_reason=diagnostic['reason']
+                image_runs=bool(runs)
+                if not runs:
+                    runs,geometry_diagnostic=geometry_continuity_reflector_runs(row,scan,scope,p,
+                        self.geometry_anchor,hashlib.sha256(value['frame'].data).hexdigest())
+                    self.diagnostics['geometry_association']=geometry_diagnostic
                 if not runs:return None
                 evaluated=self.clock()
                 if not frame_current(value,self.follower,evaluated):
@@ -291,6 +423,21 @@ class HousingRange:
                         source_verification=copy.deepcopy(observation['source_verification'])) if live else {}))
                 self.last_stamp=result['camera_stamp_ns'];self.last_scan=result['scan_stamp_ns']
                 self.hold=self.hold or result['at_boundary']
+                if not image_runs:
+                    evidence_scan=copy.deepcopy(scan)
+                    evidence_scan['ranges']=[r if type(r)in(int,float)and math.isfinite(r)else None for r in scan['ranges']]
+                    result.update(geometry_identity_anchor=copy.deepcopy(self.geometry_anchor),
+                        geometry_scan=evidence_scan)
+                elif len(runs)==1 and _target_lock_current(row,result['image_sha256']):
+                    self.geometry_anchor=dict(scope=copy.deepcopy(scope),policy_sha256=p['policy_sha256'],
+                        follower_id=self.follower,leader_id=self.leader,
+                        camera_stamp_ns=result['camera_stamp_ns'],image_sha256=result['image_sha256'],
+                        scan_stamp_ns=result['scan_stamp_ns'],scan_increment_rad=scan['angle_increment'],
+                        target_lock=copy.deepcopy(row['reflector_target_lock']),
+                        identity_registration_basis='verified_leader_reflector_surface',
+                        reference_surface_run=dict(median_range_m=runs[0]['median_range_m'],selected_returns=[
+                            {k:q[k]for k in('raw_index','raw_angle_rad','range_m')}for q in runs[0]['selected_returns']]),
+                        live_source_binding=copy.deepcopy(live))
                 self.last_reason='associated_reflector_proximity'
                 return result
             if self.reflector is not None:
@@ -401,6 +548,15 @@ def proximity_decision(frames,policy,*,scope=None,now=None):
     A continuing yellow lock is not a completion requirement. Both observations
     retain their actual source timing and the existing mission/STOP scope.
     """
+    return _proximity_decision(frames,policy,scope=scope,now=now,require_tag=True)
+
+
+def proximity_range_decision(frames,policy,*,scope=None,now=None):
+    """The same current range proof for forward admission; grants no arrival."""
+    return _proximity_decision(frames,policy,scope=scope,now=now,require_tag=False)
+
+
+def _proximity_decision(frames,policy,*,scope,now,require_tag):
     from cooperative_leader_vision import MAX_AGE,JackieLowerHalfYellow
     from lidar_perception import MAXIMUM_EFFECTIVE_AGE_SECONDS
     now=time.monotonic()if now is None else now
@@ -417,8 +573,8 @@ def proximity_decision(frames,policy,*,scope=None,now=None):
                 or not all(isinstance(last.get(k),str)and last[k]for k in ('source_session','publisher_gid'))
                 or type(last.get('source_frame_stamp_ns'))is not int
                 or not all(type(v)in(int,float)and math.isfinite(v)for v in (received,age))
-                or now<received or not 0<=age+now-received<MAX_AGE
-                or tag.get('valid')is not True or tag.get('family')!='36h11'
+                or now<received or not 0<=age+now-received<MAX_AGE):return None
+        if require_tag and (tag.get('valid')is not True or tag.get('family')!='36h11'
                 or type(tag.get('marker_id'))is not int or tag['marker_id']!=0
                 or tag.get('reason')!='apriltag_id0_decoded'
                 or tag.get('source_frame_stamp_ns')!=last['source_frame_stamp_ns']
@@ -447,10 +603,16 @@ def proximity_decision(frames,policy,*,scope=None,now=None):
                 or not 0<=proof['scan_effective_age_at_association']<=MAXIMUM_EFFECTIVE_AGE_SECONDS
                 or not 0<=proof['camera_effective_age_at_association']<MAX_AGE):return None
         medians=[];indices=[]
+        alternative=any(run.get('association_basis')==GEOMETRY_CONTINUITY for run in proof['associated_runs'])
+        if alternative:
+            scan=proof['geometry_scan'];anchor=proof['geometry_identity_anchor']
+            if anchor.get('live_source_binding')!=live or anchor['scan_stamp_ns']>=proof['scan_stamp_ns']:return None
+            expected,_=geometry_continuity_reflector_runs(last,scan,scope,policy,anchor,proof['image_sha256'])
+            if expected!=proof['associated_runs']:return None
         for run in proof['associated_runs']:
             selected=run['selected_returns'];ix=[r['raw_index']for r in selected]
             if not 3<=len(ix)<=32 or ix!=list(range(ix[0],ix[0]+len(ix))):return None
-            if len({p['y']for p in run['upright_edge_levels']})<2:return None
+            if run.get('association_basis')!=GEOMETRY_CONTINUITY and len({p['y']for p in run['upright_edge_levels']})<2:return None
             ranges=[r['range_m']for r in selected]
             if not all(type(r)in(int,float)and math.isfinite(r)and r>0 for r in ranges):return None
             median=statistics.median(ranges)

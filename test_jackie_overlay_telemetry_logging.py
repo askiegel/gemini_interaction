@@ -120,7 +120,7 @@ def sensor_fixture():
 def test_camera_503_logs_original_cause_and_preserves_client_response(caplog,fault,operation,classification,client_error):
     sources,status,headers=sensor_fixture()
     def fail():
-        if 'http'in fault:raise urllib.error.HTTPError('http://user:pass@jackie-camera:8091/status?token=secret',503,'Service Unavailable',{},io.BytesIO(b'{"reason":"busy","token":"private-token","authorization":"Bearer private-auth"}'))
+        if 'http'in fault:raise urllib.error.HTTPError('REPLACE_FROM_ENCRYPTED_RECOVERYjackie-camera:8091/status?token=secret',503,'Service Unavailable',{},io.BytesIO(b'{"reason":"busy","token":"private-token","authorization":"Bearer private-auth"}'))
         raise TimeoutError('upstream read timed out')
     def get_status(url):
         if fault in ['status_timeout','status_http']:fail()
@@ -147,8 +147,8 @@ def test_camera_503_logs_original_cause_and_preserves_client_response(caplog,fau
 
 
 def test_error_body_and_exception_sanitization_do_not_log_authentication_material():
-    exc=urllib.error.HTTPError('http://user:password@camera/status?api_key=SECRET',502,
-        'fetch http://user:password@camera/status?token=SECRET Authorization: Bearer SECRET',{},
+    exc=urllib.error.HTTPError('REPLACE_FROM_ENCRYPTED_RECOVERYcamera/status?api_key=SECRET',502,
+        'fetch REPLACE_FROM_ENCRYPTED_RECOVERYcamera/status?token=SECRET Authorization: Bearer SECRET',{},
         io.BytesIO(b'{"error":"temporarily unavailable","detail":{"password":"SECRET","cookie":"SECRET"},"private_data":"SECRET"}'))
     record=camera_failure_record(exc,'jackie',{'operation':'camera_jpeg_get','upstream_url':exc.url},'correlation')
     text=json.dumps(record);assert 'SECRET'not in text and 'user:password'not in text and 'private_data'not in text

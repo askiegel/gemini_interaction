@@ -1,127 +1,5 @@
 {
   "robot": "mayday",
-  "captured_utc_ns": 1795484186089957377,
-  "boot_id": "c668162b-54b4-4306-ba70-efa052364231",
-  "roots": [
-    "/home/ubuntu/mayday_releases/find-marvin-ownership-20261030",
-    "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh",
-    "/home/ubuntu/robot_bridge",
-    "/home/ubuntu/ros2_ws/src",
-    "/home/ubuntu/ros2_ws/install",
-    "/home/ubuntu/mini_pupper_ros",
-    "/home/ubuntu/mini_pupper_bsp",
-    "/home/ubuntu/StanfordQuadruped",
-    "/home/ubuntu/robot_maps",
-    "/var/lib/mini_pupper_bsp",
-    "/usr/local/lib/python3.10/dist-packages/MangDang",
-    "/usr/local/lib/python3.10/dist-packages/MangDang-1.0.3.dev7.dist-info",
-    "/usr/local/sbin",
-    "/etc/systemd/system",
-    "/etc/udev/rules.d",
-    "/etc/modprobe.d",
-    "/etc/modules-load.d",
-    "/etc/chrony",
-    "/etc/netplan",
-    "/etc/NetworkManager/system-connections",
-    "/etc/ssh",
-    "/home/ubuntu/.ssh",
-    "/home/ubuntu/.ros/camera_info",
-    "/home/ubuntu/.config/systemd",
-    "/home/ubuntu/.config/robot_bridge",
-    "/usr/local/libexec",
-    "/etc/robot",
-    "/etc/default",
-    "/etc/alsa",
-    "/var/lib/alsa",
-    "/etc/os-release",
-    "/etc/hostname",
-    "/etc/hosts",
-    "/etc/rc.local",
-    "/etc/modules",
-    "/etc/environment",
-    "/etc/systemd/timesyncd.conf",
-    "/etc/systemd/resolved.conf",
-    "/etc/chrony.conf",
-    "/etc/ntp.conf",
-    "/boot/firmware/config.txt",
-    "/boot/firmware/cmdline.txt",
-    "/home/ubuntu/.bashrc",
-    "/home/ubuntu/.profile",
-    "/home/ubuntu/.asoundrc",
-    "/etc/asound.conf",
-    "/home/ubuntu/mini-pupper-release",
-    "/tmp/launch_params_i0ijkcka",
-    "/tmp/launch_params_ou3bb16g",
-    "/tmp/launch_params_mndo7z_b",
-    "/tmp/launch_params_zpz88tzi",
-    "/tmp/launch_params_2nfmpds0",
-    "/tmp/launch_params_qwg16hyk",
-    "/tmp/launch_params_o9chps6t",
-    "/home/ubuntu/ros2_ws/install/mini_pupper_description/share/mini_pupper_description/config/champ/mini_pupper_2/joints.yaml",
-    "/home/ubuntu/ros2_ws/install/mini_pupper_description/share/mini_pupper_description/config/champ/mini_pupper_2/links.yaml",
-    "/home/ubuntu/ros2_ws/install/mini_pupper_description/share/mini_pupper_description/config/champ/mini_pupper_2/gait.yaml",
-    "/tmp/launch_params_f42hf269"
-  ],
-  "excluded": [
-    "/usr/local/sbin/__pycache__",
-    "/usr/local/lib/python3.10/dist-packages/MangDang/mini_pupper/__pycache__",
-    "/usr/local/lib/python3.10/dist-packages/MangDang/Adafruit_GPIO/__pycache__",
-    "/usr/local/lib/python3.10/dist-packages/MangDang/LCD/__pycache__",
-    "/home/ubuntu/StanfordQuadruped/pupper/__pycache__",
-    "/home/ubuntu/StanfordQuadruped/src/__pycache__",
-    "/home/ubuntu/StanfordQuadruped/.git",
-    "/home/ubuntu/mini_pupper_bsp/Python_Module/.eggs/pbr-6.1.0-py3.10.egg/pbr/hooks/__pycache__",
-    "/home/ubuntu/mini_pupper_bsp/Python_Module/.eggs/pbr-6.1.0-py3.10.egg/pbr/__pycache__",
-    "/home/ubuntu/mini_pupper_bsp/Python_Module/build",
-    "/home/ubuntu/mini_pupper_bsp/.git",
-    "/home/ubuntu/mini_pupper_ros/mini_pupper_music/audio/robot1.wav",
-    "/home/ubuntu/mini_pupper_ros/.git",
-    "/home/ubuntu/ros2_ws/install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/msg/__pycache__",
-    "/home/ubuntu/ros2_ws/install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/__pycache__",
-    "/home/ubuntu/ros2_ws/install/mini_pupper_driver/share/mini_pupper_driver/launch/__pycache__",
-    "/home/ubuntu/ros2_ws/install/mini_pupper_navigation/share/mini_pupper_navigation/launch/__pycache__",
-    "/home/ubuntu/ros2_ws/install/champ/include/champ/.git",
-    "/home/ubuntu/ros2_ws/install/champ_description/share/champ_description/launch/__pycache__",
-    "/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/local/lib/python3.10/dist-packages/mini_pupper_interfaces/msg/__pycache__",
-    "/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/local/lib/python3.10/dist-packages/mini_pupper_interfaces/srv/__pycache__",
-    "/home/ubuntu/ros2_ws/install/mini_pupper_interfaces/local/lib/python3.10/dist-packages/mini_pupper_interfaces/__pycache__",
-    "/home/ubuntu/ros2_ws/install/mini_pupper_bringup/share/mini_pupper_bringup/launch/__pycache__",
-    "/home/ubuntu/ros2_ws/install/champ_bringup/share/champ_bringup/launch/__pycache__",
-    "/home/ubuntu/ros2_ws/install/champ_bringup/local/lib/python3.10/dist-packages/champ_bringup/__pycache__",
-    "/home/ubuntu/ros2_ws/install/mini_pupper_music/share/mini_pupper_music/audio/robot1.wav",
-    "/home/ubuntu/ros2_ws/src/mini_pupper_ros/mini_pupper_driver/mini_pupper_driver/__pycache__",
-    "/home/ubuntu/ros2_ws/src/mini_pupper_ros/mini_pupper_navigation/launch/__pycache__",
-    "/home/ubuntu/ros2_ws/src/mini_pupper_ros/mini_pupper_navigation/test/__pycache__",
-    "/home/ubuntu/ros2_ws/src/mini_pupper_ros/mini_pupper_navigation/scripts/__pycache__",
-    "/home/ubuntu/ros2_ws/src/mini_pupper_ros/mini_pupper_stanford/test/__pycache__",
-    "/home/ubuntu/ros2_ws/src/mini_pupper_ros/mini_pupper_stanford/mini_pupper_stanford/__pycache__",
-    "/home/ubuntu/ros2_ws/src/mini_pupper_ros/mini_pupper_stanford/.pytest_cache",
-    "/home/ubuntu/ros2_ws/src/mini_pupper_ros/.pytest_cache",
-    "/home/ubuntu/ros2_ws/src/mini_pupper_ros/mini_pupper_music/audio/robot1.wav",
-    "/home/ubuntu/ros2_ws/src/mini_pupper_ros/.git",
-    "/home/ubuntu/ros2_ws/src/ldlidar_stl_ros/.git",
-    "/home/ubuntu/ros2_ws/src/champ/champ_teleop/.git",
-    "/home/ubuntu/ros2_ws/src/champ/champ/champ/include/champ/.git",
-    "/home/ubuntu/ros2_ws/src/champ/champ/.git",
-    "/home/ubuntu/robot_bridge/logs",
-    "/home/ubuntu/robot_bridge/__pycache__",
-    "/home/ubuntu/robot_bridge/robot_bridge/__pycache__",
-    "/home/ubuntu/robot_bridge/.pytest_cache",
-    "/home/ubuntu/robot_bridge/.git",
-    "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/colcon-log",
-    "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/rollback",
-    "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/build.pid",
-    "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/msg/__pycache__",
-    "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/champ_install/champ_msgs/local/lib/python3.10/dist-packages/champ_msgs/__pycache__",
-    "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/cross-activation.tar.gz",
-    "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/ARM_BUILD.log",
-    "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/build-source.tar.gz",
-    "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/build",
-    "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge-update.tar.gz",
-    "/home/ubuntu/mayday_releases/find-marvin-ownership-20261030/bridge/__pycache__",
-    "/home/ubuntu/mayday_releases/find-marvin-ownership-20261030/bridge/.git"
-  ],
-  "errors": [],
   "files": [
     {
       "path": "/boot/firmware/cmdline.txt",
@@ -844,42 +722,6 @@
       "mtime_ns": 1790214545089173214
     },
     {
-      "path": "/home/ubuntu/StanfordQuadruped/imgs/MP.MP2.smallsize.jpg",
-      "sha256": "50cd57e4b9a64d72bfea8bb03b4f79b8d2bf1e90459ba95bd5f8e8b38293d696",
-      "bytes": 304927,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1790214545093173190
-    },
-    {
-      "path": "/home/ubuntu/StanfordQuadruped/imgs/changeWiFi.png",
-      "sha256": "e4771810c38eece3f262d5efd862c53315903b5162c9c2033e2dadfe1bcef003",
-      "bytes": 130262,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1790214545097173167
-    },
-    {
-      "path": "/home/ubuntu/StanfordQuadruped/imgs/diagram1.jpg",
-      "sha256": "163705e8cd0b36963fb49ea7ad978066c6e2316fabc5e3621768d735ff96c590",
-      "bytes": 480722,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1790214545105173120
-    },
-    {
-      "path": "/home/ubuntu/StanfordQuadruped/imgs/diagram2.jpg",
-      "sha256": "423079d16f55a0dafc3d719bed28a3525c8cab5f43c1c170dcc8d848a2f71598",
-      "bytes": 329019,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1790214545109173096
-    },
-    {
       "path": "/home/ubuntu/StanfordQuadruped/install.sh",
       "sha256": "b79aaf21dbe99f12c5f9bff06fe9835d5b92fb2a46864888ae2178448a7b4c1e",
       "bytes": 2268,
@@ -1177,13 +1019,22 @@
       "mtime_ns": 1793057939981493893
     },
     {
+      "path": "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/ack_timing.py",
+      "sha256": "9d2d43649d89376e9b44c4e892a559da0978f675962c5a7019b98cbdeee90f8d",
+      "bytes": 8595,
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795919319375197148
+    },
+    {
       "path": "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/app.py",
-      "bytes": 125420,
-      "sha256": "41abe2607a9f160d25422d83459b5176298ce8e32a9446fda8b53de5947ddce5",
+      "bytes": 128375,
+      "sha256": "0f58a7c2b8fa7b2feed0051777bdfbe6436ea64e19ad2f17dfb06f9f19278138",
       "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795216304952971443
+      "mtime_ns": 1795919319467197253
     },
     {
       "path": "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/camera_relay.py",
@@ -1205,21 +1056,21 @@
     },
     {
       "path": "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/champ_heartbeat.py",
-      "sha256": "1cac28c92699364ad592c7a92dd34ce92be77ccbb6cac5da6eb443bb8075fa18",
-      "bytes": 61594,
+      "sha256": "8e0ffa7bf9e1936cf2ce937f017285f99048789c536883ff0a4703f5871dbde1",
+      "bytes": 81781,
       "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795380198378047482
+      "mtime_ns": 1795962492776836691
     },
     {
       "path": "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/champ_ros_adapter.py",
-      "sha256": "9fa2c54f7ea3f932b79b3ce5b70e3f2034d910e3d8e2f34db61ea0af5fdc8ba5",
-      "bytes": 5891,
+      "sha256": "f9582f81964b2468bc488ac07e5298be1fb1c98697024a05b69ed0c6d3d10042",
+      "bytes": 8957,
       "mode": 420,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795140143107146501
+      "mtime_ns": 1795730143516889036
     },
     {
       "path": "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/cooperative_initial_stop.py",
@@ -1259,12 +1110,12 @@
     },
     {
       "path": "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/lidar_telemetry.py",
-      "sha256": "1bfa6ce1083e922db4be9a5ed7bcffdb5c8ee4600dc5042cc1108d9f0ad1d9bd",
-      "bytes": 6812,
+      "sha256": "bcea87274adfc9077028d2b1f707b20d48b815fe4fac55a798112ffd0b8f4330",
+      "bytes": 6664,
       "mode": 436,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1793057939985493862
+      "mtime_ns": 1795919319363197135
     },
     {
       "path": "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/live_mapping_telemetry.py",
@@ -1277,12 +1128,12 @@
     },
     {
       "path": "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/local_motion_guard.py",
-      "sha256": "80be15e07679244c0e08f125a2f4d2d2e36b73a1352fa3c6c0e0599a2c54695b",
-      "bytes": 7058,
+      "sha256": "56f1a8c1e46e7e46e1f707e152b24119cb7c48d0717cca56b1942414938094f5",
+      "bytes": 10406,
       "mode": 436,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1793057939989493832
+      "mtime_ns": 1795799461649635950
     },
     {
       "path": "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/localization_control.py",
@@ -1580,15 +1431,6 @@
       "uid": 1000,
       "gid": 1000,
       "mtime_ns": 1793057940005493709
-    },
-    {
-      "path": "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/test_fixtures/october6_marvin_53532164.json",
-      "sha256": "3ffb013dd450a95e8c209fea6e454996c9575a063bc8cdae6932f04ac36c0006",
-      "bytes": 21569,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1793057940009493678
     },
     {
       "path": "/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/test_lateral_motion.py",
@@ -5983,15 +5825,6 @@
       "mtime_ns": 1793057940005493709
     },
     {
-      "path": "/home/ubuntu/mayday_releases/find-marvin-ownership-20261030/bridge/test_fixtures/october6_marvin_53532164.json",
-      "sha256": "3ffb013dd450a95e8c209fea6e454996c9575a063bc8cdae6932f04ac36c0006",
-      "bytes": 21569,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1793057940009493678
-    },
-    {
       "path": "/home/ubuntu/mayday_releases/find-marvin-ownership-20261030/bridge/test_lateral_motion.py",
       "sha256": "d90818d6f283f0c3b7fa900fd72630ca5dc1f39f926c1bc87aac9dde3c276072",
       "bytes": 5568,
@@ -6361,6 +6194,24 @@
       "mtime_ns": 1793383653104733533
     },
     {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/champ_base/quadruped_controller_node",
+      "mode": 493,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795098109519723,
+      "sha256": "9b029f1e57966e3733704a8a364e053a6ae5e8c48988ef554f7852d88ee9198c",
+      "bytes": 51424
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/libquadruped_controller.so",
+      "mode": 493,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795098141519629,
+      "sha256": "2ac71b7cfda44606d2d3a80f91a112e103e766e6f1474e783f7ae89f5c610c30",
+      "bytes": 2218720
+    },
+    {
       "path": "/home/ubuntu/mini-pupper-release",
       "sha256": "b8683a19e0dd75019438d784a8d82595a98759dbb4c7f1514a3d726425db91cc",
       "bytes": 182,
@@ -6451,78 +6302,6 @@
       "mtime_ns": 1728730659992990950
     },
     {
-      "path": "/home/ubuntu/mini_pupper_bsp/Display/deactivated.png",
-      "sha256": "b5d89eddb312c251012ecdefbf7af812cc2c248dffc3ca00da49f30554169870",
-      "bytes": 5884,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730659992990950
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/Display/finishhop.png",
-      "sha256": "da53464a7a25a71c00185e2fdd6c155c81949527eaee92285a97a15d29c53d12",
-      "bytes": 9521,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730659992990950
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/Display/hop.png",
-      "sha256": "8e40c7913f005d264001d77df5a495d20a9aad0da318b33b22639919a36ba1cb",
-      "bytes": 8658,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730659992990950
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/Display/ip.png",
-      "sha256": "d9b2ee6ba91856571a6d1f022b736f1374289da34a6a75958d41ca4ed5ac04dc",
-      "bytes": 2303,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730659992990950
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/Display/lowbattery.png",
-      "sha256": "b4b7029fa0765af84cf45894faefc548a07acf9d399593522dcbcea12e8622f5",
-      "bytes": 7713,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730659992990950
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/Display/rest.png",
-      "sha256": "73aecfa084ee945bc082e2cd09e8c643eee63bb657988d47c9c91b2835aa1260",
-      "bytes": 10124,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730659996990693
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/Display/shutdown.png",
-      "sha256": "f438b36f5f56877885b428c54cf6631e874e697c1f83a4b3592f3c7676c62f14",
-      "bytes": 3494,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730659996990693
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/Display/test.png",
-      "sha256": "b48f78d5affef61dd2077d765564372a0def2249936f6124d40c3b1256251edc",
-      "bytes": 71440,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730659996990693
-    },
-    {
       "path": "/home/ubuntu/mini_pupper_bsp/Display/test.py",
       "sha256": "22a789c60e90f4e4fc267566906b6ba7f82759f593a8f13b7fdcd6a7a290c11a",
       "bytes": 364,
@@ -6530,24 +6309,6 @@
       "uid": 1000,
       "gid": 1000,
       "mtime_ns": 1728730659996990693
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/Display/trot.png",
-      "sha256": "03d8bee56656b202866245f07bca0847071e3efd4022267becf42cd3c9e3e0ea",
-      "bytes": 6863,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730659996990693
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/Display/usi_robotics.png",
-      "sha256": "59dfb6d2c60f9e3a585516e2a18e4fb190f4a9370a697275646ee9165f0d150e",
-      "bytes": 29931,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1790958044458390446
     },
     {
       "path": "/home/ubuntu/mini_pupper_bsp/FuelGauge/battery_monitor",
@@ -7396,15 +7157,6 @@
       "mtime_ns": 1728730660000990431
     },
     {
-      "path": "/home/ubuntu/mini_pupper_bsp/Python_Module/MangDang/mini_pupper/MiniPupper.Calibration.png",
-      "sha256": "ed3587c6fd6017a06611616f8ecb8fc2683d5de346eecc075fbc1d90d5d56769",
-      "bytes": 59505,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730660000990431
-    },
-    {
       "path": "/home/ubuntu/mini_pupper_bsp/Python_Module/MangDang/mini_pupper/ServoCalibration.py",
       "sha256": "4b89868655d18c3d4b30b66c6eab04618a03e4b807f4b55a8cea42b54a136b63",
       "bytes": 241,
@@ -8089,78 +7841,6 @@
       "mtime_ns": 1728730660012989682
     },
     {
-      "path": "/home/ubuntu/mini_pupper_bsp/imgs/camera_all.jpg",
-      "sha256": "fc4fa53feb118f7c307120f0f25e05420b3ad6d2d94eb5a2eb5fc875d5c476d2",
-      "bytes": 2074728,
-      "mode": 509,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730660044987684
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/imgs/camera_board_close.jpg",
-      "sha256": "e41737f564be4c54e8e13c57f81b8f8e5b4f110c094c47657be8dc7a73a325c0",
-      "bytes": 577126,
-      "mode": 509,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730660052987185
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/imgs/camera_board_open.jpg",
-      "sha256": "d9d1b424870bb3f465cb4576610e1c14c48a753b7638c5261bce2f7408d2d502",
-      "bytes": 473505,
-      "mode": 509,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730660056986935
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/imgs/camera_board_plugin.jpg",
-      "sha256": "c63a0f3330b9ddd818373c8f0376e0d17de5a4a6c94e92a57d5eb9d9b58da536",
-      "bytes": 808640,
-      "mode": 509,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730660064986436
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/imgs/camera_cable.jpg",
-      "sha256": "1648985f19247d5be77ac6b869fbfdf0b385a8bca9781e325f6a013c296393b8",
-      "bytes": 2079331,
-      "mode": 509,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730660088984937
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/imgs/camera_cable_and_camera.jpg",
-      "sha256": "569af179fcf272eb357b133ec63c777bd40efde763037b9f19abdab40ca48968",
-      "bytes": 1830185,
-      "mode": 509,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730660108983689
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/imgs/camera_cable_direction.jpg",
-      "sha256": "1a9d0f82ebd6b478df4cddca07a3ede6e0b31531ff96d8d2f200c8a10e707770",
-      "bytes": 576725,
-      "mode": 509,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730660116983190
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_bsp/imgs/camera_camera_plugin.jpg",
-      "sha256": "b6e98d851d0058d376e55a55bc2ed0af1a67fc2c85f74e1c5454d174a7f16f1e",
-      "bytes": 997482,
-      "mode": 509,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728730660124982690
-    },
-    {
       "path": "/home/ubuntu/mini_pupper_bsp/install.sh",
       "sha256": "d3016303075da3fdf153136791d0a13480ca775cb42c4857b7c0d60c0ee51315",
       "bytes": 5367,
@@ -8546,24 +8226,6 @@
       "uid": 1000,
       "gid": 1000,
       "mtime_ns": 1728732276810919953
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_ros/imgs/check_ROS_DOMAIN_ID.png",
-      "sha256": "e363c0d7285bebf0b14562aa942967bf346bfeb49c7b0208a8d2ac2641505e02",
-      "bytes": 31541,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728732276814920008
-    },
-    {
-      "path": "/home/ubuntu/mini_pupper_ros/imgs/nodeList.png",
-      "sha256": "4d7c9980e53594e2ea2e534ebb93ad78e086ffc19f13b91311d63956e86e312f",
-      "bytes": 70625,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728732276814920008
     },
     {
       "path": "/home/ubuntu/mini_pupper_ros/mini_pupper_bringup/CMakeLists.txt",
@@ -9871,15 +9533,6 @@
       "mtime_ns": 1728732277510929450
     },
     {
-      "path": "/home/ubuntu/mini_pupper_ros/mini_pupper_navigation/maps/map.pgm",
-      "sha256": "5bb91d30c329b59371619e2f3763a4d3122fa24dbe5f684ed15b064f3085478e",
-      "bytes": 10206,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728732277510929450
-    },
-    {
       "path": "/home/ubuntu/mini_pupper_ros/mini_pupper_navigation/maps/map.yaml",
       "sha256": "90923d06f7bcc6bfd215b86e9c152f3d421ac6361381393b6d13459027641980",
       "bytes": 120,
@@ -10679,33 +10332,6 @@
       "uid": 1000,
       "gid": 1000,
       "mtime_ns": 1790207150069836913
-    },
-    {
-      "path": "/home/ubuntu/robot_maps/mayday_supervised_route_03/SHA256SUMS",
-      "sha256": "8fad20977bb215a54eadb1a5a2dc8c7ff6674598a5fe3a7c2fc7894f77bda7b2",
-      "bytes": 195,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1790116557919979395
-    },
-    {
-      "path": "/home/ubuntu/robot_maps/mayday_supervised_route_03/mayday_supervised_route_03.pgm",
-      "sha256": "e2cf598840f8fe65475205ba08d99106d4c48bcc91deff3e2df15ca138a84f51",
-      "bytes": 14044,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1790116557903979443
-    },
-    {
-      "path": "/home/ubuntu/robot_maps/mayday_supervised_route_03/mayday_supervised_route_03.yaml",
-      "sha256": "8b9d9b9aae7875a30b0611b0d88496ccaafbf54c75be1d808eea61f90aeedf1f",
-      "bytes": 146,
-      "mode": 420,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1790116557891979479
     },
     {
       "path": "/home/ubuntu/ros2_ws/build/champ/ament_cmake_core/champConfig-version.cmake",
@@ -17719,15 +17345,6 @@
       "mtime_ns": 1728732677062513638
     },
     {
-      "path": "/home/ubuntu/ros2_ws/src/champ/champ/champ_config/maps/map.pgm",
-      "sha256": "bce34eb3940c2eff60c814033e860f247e947f8140c2f9535e7149780bc2bc87",
-      "bytes": 3936310,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728732677118512883
-    },
-    {
       "path": "/home/ubuntu/ros2_ws/src/champ/champ/champ_config/maps/map.yaml",
       "sha256": "5aea0cdbbf2b6ee08a93745673ca74d04e129bed4eba31aa31b92bb4abcc35cf",
       "bytes": 131,
@@ -17735,15 +17352,6 @@
       "uid": 1000,
       "gid": 1000,
       "mtime_ns": 1728732677118512883
-    },
-    {
-      "path": "/home/ubuntu/ros2_ws/src/champ/champ/champ_config/maps/playground.pgm",
-      "sha256": "6ff893dc2aa33242feb2c59d1f069d283c7efe47b511000f3d45aa4538ef6dee",
-      "bytes": 281765,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728732677122512829
     },
     {
       "path": "/home/ubuntu/ros2_ws/src/champ/champ/champ_config/maps/playground.yaml",
@@ -18385,15 +17993,6 @@
       "mtime_ns": 1728732677150512451
     },
     {
-      "path": "/home/ubuntu/ros2_ws/src/champ/champ/docs/images/leg_stretched.png",
-      "sha256": "d343a3c2c259c0573bd2be20ab25aaef7832620330b8eecac77b1a58021c1ab2",
-      "bytes": 8131,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728732677154512398
-    },
-    {
       "path": "/home/ubuntu/ros2_ws/src/champ/champ/docs/images/navigation.gif",
       "sha256": "42c247d068786b20f308dafd3bd2fa83557aff62e56fb666517c3e3310e78c51",
       "bytes": 3317719,
@@ -18833,24 +18432,6 @@
       "uid": 1000,
       "gid": 1000,
       "mtime_ns": 1728732669890610754
-    },
-    {
-      "path": "/home/ubuntu/ros2_ws/src/mini_pupper_ros/imgs/check_ROS_DOMAIN_ID.png",
-      "sha256": "e363c0d7285bebf0b14562aa942967bf346bfeb49c7b0208a8d2ac2641505e02",
-      "bytes": 31541,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728732669890610754
-    },
-    {
-      "path": "/home/ubuntu/ros2_ws/src/mini_pupper_ros/imgs/nodeList.png",
-      "sha256": "4d7c9980e53594e2ea2e534ebb93ad78e086ffc19f13b91311d63956e86e312f",
-      "bytes": 70625,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728732669894610699
     },
     {
       "path": "/home/ubuntu/ros2_ws/src/mini_pupper_ros/mini_pupper_bringup/CMakeLists.txt",
@@ -20257,15 +19838,6 @@
       "mtime_ns": 1790037378223889972
     },
     {
-      "path": "/home/ubuntu/ros2_ws/src/mini_pupper_ros/mini_pupper_navigation/maps/map.pgm",
-      "sha256": "5bb91d30c329b59371619e2f3763a4d3122fa24dbe5f684ed15b064f3085478e",
-      "bytes": 10206,
-      "mode": 436,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1728732670594601187
-    },
-    {
       "path": "/home/ubuntu/ros2_ws/src/mini_pupper_ros/mini_pupper_navigation/maps/map.yaml",
       "sha256": "90923d06f7bcc6bfd215b86e9c152f3d421ac6361381393b6d13459027641980",
       "bytes": 120,
@@ -20797,76 +20369,76 @@
       "mtime_ns": 1728732670598601133
     },
     {
-      "path": "/tmp/launch_params_2nfmpds0",
-      "sha256": "07d7dd0ae00f95db5be07767c4f022c82fdde37713d56f4b3acc60cfc104d493",
-      "bytes": 56,
-      "mode": 384,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1795361544359599296
-    },
-    {
-      "path": "/tmp/launch_params_f42hf269",
-      "sha256": "be13708c0d2ee00f62f82c8b8124a6bc4e738166ad0a3779b91ff7a5ef048029",
-      "bytes": 50,
-      "mode": 384,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1795361547055599294
-    },
-    {
-      "path": "/tmp/launch_params_i0ijkcka",
-      "sha256": "b21c49e50b2f3fedc302a95a5d85492ae86f46b9813357e954ceaaa3b51d86bd",
-      "bytes": 48,
-      "mode": 384,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1795361544347599296
-    },
-    {
-      "path": "/tmp/launch_params_mndo7z_b",
+      "path": "/tmp/launch_params_3amzvhpc",
       "sha256": "0b76292d580e0335f39d6c57824b45f5ed7ea1d9457b83b38410cf5c09c12744",
       "bytes": 55,
       "mode": 384,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795361544355599296
+      "mtime_ns": 1795821950493886604
     },
     {
-      "path": "/tmp/launch_params_o9chps6t",
-      "sha256": "0f334041f0ea3901f97256a4ccb162443f2290ca8a41d527096ac353896abecc",
-      "bytes": 45600,
-      "mode": 384,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1795361544579599296
-    },
-    {
-      "path": "/tmp/launch_params_ou3bb16g",
-      "sha256": "7ce5184297e2780c1154e771858144cdc26e2b72daefb3d0d029c40350c83ad0",
-      "bytes": 42,
-      "mode": 384,
-      "uid": 1000,
-      "gid": 1000,
-      "mtime_ns": 1795361544351599296
-    },
-    {
-      "path": "/tmp/launch_params_qwg16hyk",
+      "path": "/tmp/launch_params_4neso5om",
       "sha256": "63b431af3565bf4e5a8af7090a3883869dcd85b145db99f6480f624ac1ae1a6e",
       "bytes": 99,
       "mode": 384,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795361544359599296
+      "mtime_ns": 1795821950501886604
     },
     {
-      "path": "/tmp/launch_params_zpz88tzi",
+      "path": "/tmp/launch_params_5axtaf7a",
+      "sha256": "b21c49e50b2f3fedc302a95a5d85492ae86f46b9813357e954ceaaa3b51d86bd",
+      "bytes": 48,
+      "mode": 384,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795821950489886604
+    },
+    {
+      "path": "/tmp/launch_params_619wfzwn",
+      "sha256": "0f334041f0ea3901f97256a4ccb162443f2290ca8a41d527096ac353896abecc",
+      "bytes": 45600,
+      "mode": 384,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795821950653886603
+    },
+    {
+      "path": "/tmp/launch_params_cgtz28fh",
+      "sha256": "07d7dd0ae00f95db5be07767c4f022c82fdde37713d56f4b3acc60cfc104d493",
+      "bytes": 56,
+      "mode": 384,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795821950497886604
+    },
+    {
+      "path": "/tmp/launch_params_e114jh8c",
+      "sha256": "7ce5184297e2780c1154e771858144cdc26e2b72daefb3d0d029c40350c83ad0",
+      "bytes": 42,
+      "mode": 384,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795821950493886604
+    },
+    {
+      "path": "/tmp/launch_params_hd66cb1_",
+      "sha256": "be13708c0d2ee00f62f82c8b8124a6bc4e738166ad0a3779b91ff7a5ef048029",
+      "bytes": 50,
+      "mode": 384,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795821953641886602
+    },
+    {
+      "path": "/tmp/launch_params_lysp5y6f",
       "sha256": "deb90f4edf8a86a4e94b5170113ca17378da2413566f8557e8d3045b1c02bb0e",
       "bytes": 56,
       "mode": 384,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795361544355599296
+      "mtime_ns": 1795821950497886604
     },
     {
       "path": "/usr/local/lib/python3.10/dist-packages/MangDang-1.0.3.dev7.dist-info/INSTALLER",
@@ -21040,15 +20612,6 @@
       "mtime_ns": 1728730925561325987
     },
     {
-      "path": "/usr/local/lib/python3.10/dist-packages/MangDang/mini_pupper/MiniPupper.Calibration.png",
-      "sha256": "ed3587c6fd6017a06611616f8ecb8fc2683d5de346eecc075fbc1d90d5d56769",
-      "bytes": 59505,
-      "mode": 420,
-      "uid": 0,
-      "gid": 0,
-      "mtime_ns": 1728730925561325987
-    },
-    {
       "path": "/usr/local/lib/python3.10/dist-packages/MangDang/mini_pupper/ServoCalibration.py",
       "sha256": "4b89868655d18c3d4b30b66c6eab04618a03e4b807f4b55a8cea42b54a136b63",
       "bytes": 241,
@@ -21136,16 +20699,7 @@
       "mode": 420,
       "uid": 0,
       "gid": 0,
-      "mtime_ns": 1793408714656829229
-    },
-    {
-      "path": "/var/lib/mini_pupper_bsp/deactivated.png",
-      "sha256": "b5d89eddb312c251012ecdefbf7af812cc2c248dffc3ca00da49f30554169870",
-      "bytes": 5884,
-      "mode": 420,
-      "uid": 0,
-      "gid": 0,
-      "mtime_ns": 1728730778850412979
+      "mtime_ns": 1795559938687041678
     },
     {
       "path": "/var/lib/mini_pupper_bsp/esp32-proxy",
@@ -21157,69 +20711,6 @@
       "mtime_ns": 1728730838557952441
     },
     {
-      "path": "/var/lib/mini_pupper_bsp/finishhop.png",
-      "sha256": "da53464a7a25a71c00185e2fdd6c155c81949527eaee92285a97a15d29c53d12",
-      "bytes": 9521,
-      "mode": 420,
-      "uid": 0,
-      "gid": 0,
-      "mtime_ns": 1728730778850412979
-    },
-    {
-      "path": "/var/lib/mini_pupper_bsp/hop.png",
-      "sha256": "8e40c7913f005d264001d77df5a495d20a9aad0da318b33b22639919a36ba1cb",
-      "bytes": 8658,
-      "mode": 420,
-      "uid": 0,
-      "gid": 0,
-      "mtime_ns": 1728730778850412979
-    },
-    {
-      "path": "/var/lib/mini_pupper_bsp/ip.png",
-      "sha256": "d9b2ee6ba91856571a6d1f022b736f1374289da34a6a75958d41ca4ed5ac04dc",
-      "bytes": 2303,
-      "mode": 420,
-      "uid": 0,
-      "gid": 0,
-      "mtime_ns": 1728730778854412945
-    },
-    {
-      "path": "/var/lib/mini_pupper_bsp/lowbattery.png",
-      "sha256": "b4b7029fa0765af84cf45894faefc548a07acf9d399593522dcbcea12e8622f5",
-      "bytes": 7713,
-      "mode": 420,
-      "uid": 0,
-      "gid": 0,
-      "mtime_ns": 1728730778854412945
-    },
-    {
-      "path": "/var/lib/mini_pupper_bsp/rest.png",
-      "sha256": "73aecfa084ee945bc082e2cd09e8c643eee63bb657988d47c9c91b2835aa1260",
-      "bytes": 10124,
-      "mode": 420,
-      "uid": 0,
-      "gid": 0,
-      "mtime_ns": 1728730778854412945
-    },
-    {
-      "path": "/var/lib/mini_pupper_bsp/shutdown.png",
-      "sha256": "f438b36f5f56877885b428c54cf6631e874e697c1f83a4b3592f3c7676c62f14",
-      "bytes": 3494,
-      "mode": 420,
-      "uid": 0,
-      "gid": 0,
-      "mtime_ns": 1728730778854412945
-    },
-    {
-      "path": "/var/lib/mini_pupper_bsp/test.png",
-      "sha256": "b48f78d5affef61dd2077d765564372a0def2249936f6124d40c3b1256251edc",
-      "bytes": 71440,
-      "mode": 420,
-      "uid": 0,
-      "gid": 0,
-      "mtime_ns": 1728730778854412945
-    },
-    {
       "path": "/var/lib/mini_pupper_bsp/test.py",
       "sha256": "22a789c60e90f4e4fc267566906b6ba7f82759f593a8f13b7fdcd6a7a290c11a",
       "bytes": 364,
@@ -21229,31 +20720,13 @@
       "mtime_ns": 1728730778854412945
     },
     {
-      "path": "/var/lib/mini_pupper_bsp/trot.png",
-      "sha256": "03d8bee56656b202866245f07bca0847071e3efd4022267becf42cd3c9e3e0ea",
-      "bytes": 6863,
-      "mode": 420,
-      "uid": 0,
-      "gid": 0,
-      "mtime_ns": 1728730778854412945
-    },
-    {
-      "path": "/var/lib/mini_pupper_bsp/usi_robotics.png",
-      "sha256": "59dfb6d2c60f9e3a585516e2a18e4fb190f4a9370a697275646ee9165f0d150e",
-      "bytes": 29931,
-      "mode": 420,
-      "uid": 0,
-      "gid": 0,
-      "mtime_ns": 1790958102249480102
-    },
-    {
       "path": "/home/ubuntu/mayday_releases/champ-heartbeat-20261012T021323Z/bringup-wrapper.sh",
-      "bytes": 651,
-      "sha256": "1a48c52f916dd76599d4e8c96f0996d9c4dc632fc1d4f454cc6b4f36e10439f1",
+      "bytes": 1245,
+      "sha256": "93e1ac0da2825591fef2e743a925fea1f1d2bb4a79932755678bc04ccb805961",
       "mode": 436,
       "uid": 1000,
       "gid": 1000,
-      "mtime_ns": 1795147852565888027
+      "mtime_ns": 1795795677533610486
     },
     {
       "path": "/home/ubuntu/mayday_releases/search-080-060-deployment-20261026T233554Z/bridge-wrapper.sh",
@@ -21290,11 +20763,892 @@
       "uid": 1000,
       "gid": 1000,
       "mtime_ns": 1728732277514929504
+    },
+    {
+      "path": "/usr/lib/os-release",
+      "mode": 420,
+      "uid": 0,
+      "gid": 0,
+      "mtime_ns": 1725967085000000000,
+      "sha256": "594d5ddd35aedb47f00d9c34d140017907a5b9f93c975aba125fc924daac5c07",
+      "bytes": 386
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/rollback/libquadruped_controller.so",
+      "mode": 493,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795747382773223429,
+      "sha256": "f03ce73849d98c27d11b7902c170b8cefde9da3aeb437e9b62abcfd76e9f9d6d",
+      "bytes": 2222728
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/rollback/bringup-wrapper.sh",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795096929523067,
+      "sha256": "1bf3ae14d3ab1d843978ceb3fba682b5339c1e51f7099b64e403d3c4ebb45b31",
+      "bytes": 939
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/rollback/quadruped_controller_node",
+      "mode": 493,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795747382725224849,
+      "sha256": "9b029f1e57966e3733704a8a364e053a6ae5e8c48988ef554f7852d88ee9198c",
+      "bytes": 51424
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/activation.json",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795677537610483,
+      "sha256": "fc435a48d52dbc9767800f93b364683faace51064b60fec10ed7b29a376a77ce",
+      "bytes": 149
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/validate-linkage.sh",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795098921517338,
+      "sha256": "1c074e4cced53622af6affd036553ee6d3f8aa9ea61c52a80050959b7bde2d2d",
+      "bytes": 1422
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/bringup-wrapper.candidate.sh",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795098921517338,
+      "sha256": "93e1ac0da2825591fef2e743a925fea1f1d2bb4a79932755678bc04ccb805961",
+      "bytes": 1245
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/LICENSE",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678746490946,
+      "sha256": "6ce8176cbad447a90f9cb09a66d97a3ceac3b0924c87c6919e32def10c36e32f",
+      "bytes": 1525
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/bla/memory_delegate.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678746490946,
+      "sha256": "a179b30c8062b482fc2463bc70eed5ff0e4a3f4fe313309e6bd2c368b7f5c5c1",
+      "bytes": 9529
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/bla/basic_linear_algebra.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678746490946,
+      "sha256": "62d3237961b5549216e72512032b5a3873b7057be3dc44e9d648593dbc8dd3b4",
+      "bytes": 23283
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/macros/macros.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678750490892,
+      "sha256": "22eee9f6d6204d3c5f066aa5839eeb527070ad8b6d03c79124466c359fb2abf5",
+      "bytes": 2130
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/leg_controller/phase_generator.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795098917517350,
+      "sha256": "81979240d3b56b7d3eb87443f2995df01a09c45bffbecbf5e9ab20ab99291911",
+      "bytes": 6185
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/leg_controller/leg_controller.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795098921517338,
+      "sha256": "f41c23659e9659e07c60c683da02e440eddbe795d2a5c4bf50fa5d2e2799dd6f",
+      "bytes": 8291
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/leg_controller/trajectory_planner.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795098917517350,
+      "sha256": "706b64733423edf311a51d73e1a90682a34f84c89cff4967d33032973f28b667",
+      "bytes": 8232
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/kinematics/kinematics.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678746490946,
+      "sha256": "95c86e31972b986d6c598022e5029423cea53ad5020b1f40934c7c4d331122bf",
+      "bytes": 7509
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/body_controller/body_controller.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678746490946,
+      "sha256": "ef702a4663a8cc6fd53d0621a2eab3c9abcbc4497a6c8ee1367716f60d05930e",
+      "bytes": 3932
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/geometry/geometry.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678746490946,
+      "sha256": "b49f321cf206eaf014ccc985ce5a0f059583d89966e19f1c188442122e0d0a03",
+      "bytes": 10699
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/odometry/odometry.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678750490892,
+      "sha256": "6e4c50f85001aa971a5b558ef28dda8fad0fd836ab937e2af22114938bc173ee",
+      "bytes": 6026
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/utils/xmlrpc_helpers.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678750490892,
+      "sha256": "1399d3fc91fbae742e6f6aea5f987f89f5202c45b23c56c298587620d7cc26d8",
+      "bytes": 3626
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/utils/urdf_loader.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678750490892,
+      "sha256": "6a1dbdcfa1286cb7075b8f0bc493007a9d070496a6f1e2c6daf4b153c2453528",
+      "bytes": 8004
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/README.md",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678746490946,
+      "sha256": "5fa8db0e13bbce7146d098716e6061b5bad51526893a3a2f9a9b7d1362dcebcb",
+      "bytes": 868
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/quadruped_base/quadruped_leg.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678750490892,
+      "sha256": "9ed3d68faae72940b6929b81f09f9bbeeb7466d6279d8f1785e92e116d309685",
+      "bytes": 6417
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/quadruped_base/quadruped_components.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678750490892,
+      "sha256": "96ff5d255a15ce8f60baed50d22a0efad9e3df0b402be172bbe64e8c0d889933",
+      "bytes": 5568
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/quadruped_base/quadruped_joint.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678750490892,
+      "sha256": "cdf81e594bc693ec49f8bae22c63a2bb418bcfe4dad5a9699a02ca5944a85537",
+      "bytes": 4739
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/quadruped_base/quadruped_base.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732678750490892,
+      "sha256": "835a996977172dbb7116386878614f31161450dad7783590b50f00b24b68e2a0",
+      "bytes": 4949
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/hook/cmake_prefix_path.dsv",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360663880980,
+      "sha256": "7ab2eb0a25c282f9a5bf62596b4c098865cd3a8aa5740601a9efa8620acd69d3",
+      "bytes": 41
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/hook/cmake_prefix_path.ps1",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360663880980,
+      "sha256": "0c7394c1d89765deec81cb10e59a36d0d98867690b4b8781d5bc9186fc67885a",
+      "bytes": 152
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/hook/cmake_prefix_path.sh",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360667880998,
+      "sha256": "ee9849def404b669097010f38735aa521e0731366a319b6e1abe996c793494b2",
+      "bytes": 142
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/package.bash",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360679881051,
+      "sha256": "9c3f37c3d3860dd935638b905ea9192364fab5dc3583b297ddc101025523cd08",
+      "bytes": 1360
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/cmake/champConfig-version.cmake",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359111873963,
+      "sha256": "5df7fb3481e154840dd6ac6d1b6eb53c81ed9cadd5e7a00398962383332be7ea",
+      "bytes": 432
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/cmake/champConfig.cmake",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359107873944,
+      "sha256": "67802aac2bced47c0e24187f33e54a6f4e8f27b02c92004057b7a456db69ee7d",
+      "bytes": 1241
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/cmake/ament_cmake_export_include_directories-extras.cmake",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359103873926,
+      "sha256": "3493ea539906111bb0988ae25afe03cb4909a1fe77b402d908cacf6cc8871deb",
+      "bytes": 749
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/local_setup.zsh",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359095873890,
+      "sha256": "56942873096201f4e7fe5e7b9bd87e56cc42ced33fadb53fbc25766fd9149c81",
+      "bytes": 1957
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/local_setup.bash",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359091873872,
+      "sha256": "41b30b6c107da94a2478e43953b8cbd0d920f5e8fc1ea847c61a213623d623b0",
+      "bytes": 1594
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/package.ps1",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360671881016,
+      "sha256": "c72ac7a397b92b47425df55960d30249b2d6d3e894202f580abb5d894ccc67df",
+      "bytes": 3239
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/package.dsv",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360675881034,
+      "sha256": "1a705680ae696689bd62a17e3daa34d61abb00831057f9445495ff1d34aff4f6",
+      "bytes": 312
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/local_setup.sh",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359095873890,
+      "sha256": "c24a1d12efb10637b7639df35d3d628224d2cf287a6434dd4c3730d06c5e4771",
+      "bytes": 4994
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/package.zsh",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360683881069,
+      "sha256": "a778ae2f7b14590d3514e5ee2f3cc7f4123cc58620299db9f90ade17ba36ecec",
+      "bytes": 1644
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/package.sh",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360679881051,
+      "sha256": "fc1b443358662139ba1d50e8bf5e892b71e7a9577c84dc8a0b85e5cf96d40fc5",
+      "bytes": 2840
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/package.xml",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728732677050513800,
+      "sha256": "8fed912065fbef53bc3f25c69fa7601d90f92d8781397d81f3d1e9ad6212e254",
+      "bytes": 354
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/environment/ament_prefix_path.sh",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1722000586000000000,
+      "sha256": "6658f14efe913e291c0bf2c74059a9e14fb8abdb5a31628bef61d3b41e206679",
+      "bytes": 160
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/environment/ament_prefix_path.dsv",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359087873854,
+      "sha256": "c4797d0a0670c70b4d3bcb5b7d47563635c7950595603f3af66f70af546ad57e",
+      "bytes": 41
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/environment/path.dsv",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359087873854,
+      "sha256": "3f2cdf6234ea2525c1670c140b6a03700d98a2408e7a232107791fa96c08b58b",
+      "bytes": 41
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/environment/path.sh",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1722000586000000000,
+      "sha256": "abe10a0452bc4b93f665fc343a7e6d32fe3f3a2b6beb90d338044a71d2583f18",
+      "bytes": 185
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/local_setup.dsv",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359099873908,
+      "sha256": "a04e749a03d1ead56fa69b9235501eed32104103dc5d8a313c72a5dfef9e5ab0",
+      "bytes": 91
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/ament_index/resource_index/packages/champ",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359139874090,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/ament_index/resource_index/package_run_dependencies/champ",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359139874090,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/ament_index/resource_index/parent_prefix_path/champ",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359139874090,
+      "sha256": "ed58bed9c9ed6979b95b9187736a0c6d3c51cab32e5037f15d5f6b411dc6f3a7",
+      "bytes": 15
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/colcon-core/packages/champ",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360683881069,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/manifest.json",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795102933504653,
+      "sha256": "534e942ae392a04be2d89712720a9060cd74a5ddb69e82ec57fa1a346439d01f",
+      "bytes": 1265
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/ament_index/resource_index/packages/champ_base",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757005000000000,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/ament_index/resource_index/package_run_dependencies/champ_base",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757005000000000,
+      "sha256": "78d7bfcd7e5da4fbeea06670f8bdfc38af82da03308f1531584b21ed69e2fbc7",
+      "bytes": 128
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/ament_index/resource_index/parent_prefix_path/champ_base",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757005000000000,
+      "sha256": "4176572345ab2bada9e966f1eb158ae495c56572cabfdfd28ef773ee9be38427",
+      "bytes": 250
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/hook/pythonscriptspath.dsv",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024850916385,
+      "sha256": "0407354ecdf2f7f6bdec81d33932821893892a387663ddacc53876e48fd74db8",
+      "bytes": 31
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/hook/pythonscriptspath.ps1",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024850785970,
+      "sha256": "2ecc7471768db47decf28e7c54a0755b2a10d0be44daaae34b039e4c3d5a573c",
+      "bytes": 143
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/hook/path.ps1",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024849841117,
+      "sha256": "2ecc7471768db47decf28e7c54a0755b2a10d0be44daaae34b039e4c3d5a573c",
+      "bytes": 143
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/hook/path.dsv",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024849981069,
+      "sha256": "0407354ecdf2f7f6bdec81d33932821893892a387663ddacc53876e48fd74db8",
+      "bytes": 31
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/hook/ld_library_path_lib.sh",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024849409818,
+      "sha256": "535fe00314bc8acdb36d1057e32d60c215005141a8c30a99bf665a29fed4e222",
+      "bytes": 144
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/hook/cmake_prefix_path.dsv",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024848171949,
+      "sha256": "7ab2eb0a25c282f9a5bf62596b4c098865cd3a8aa5740601a9efa8620acd69d3",
+      "bytes": 41
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/hook/cmake_prefix_path.ps1",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024848010301,
+      "sha256": "0c7394c1d89765deec81cb10e59a36d0d98867690b4b8781d5bc9186fc67885a",
+      "bytes": 152
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/hook/cmake_prefix_path.sh",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024848348140,
+      "sha256": "ee9849def404b669097010f38735aa521e0731366a319b6e1abe996c793494b2",
+      "bytes": 142
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/hook/ld_library_path_lib.dsv",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024849162101,
+      "sha256": "038195297fbe5e22d78680bf0f2b1b182fea46aaececf77d84daadad1fdfa665",
+      "bytes": 42
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/hook/path.sh",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024850136280,
+      "sha256": "0cb5a19378c1ece833ff5aebabb17fb09bddd1d889c008832ca7c28af53df5a2",
+      "bytes": 133
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/hook/ld_library_path_lib.ps1",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024848947286,
+      "sha256": "c6e5dc5fc7ca92a59dec3b4107c761602c03e4ca0b4211ec2634efc3b43ef84e",
+      "bytes": 154
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/hook/pythonscriptspath.sh",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024851169347,
+      "sha256": "0cb5a19378c1ece833ff5aebabb17fb09bddd1d889c008832ca7c28af53df5a2",
+      "bytes": 133
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/config/velocity_smoother/velocity_smoother.yaml",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791749434000000000,
+      "sha256": "6158ef8cbb408bce0873ee6baee4af71b55aff062a44d1e747614e030b764aae",
+      "bytes": 426
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/config/ekf/base_to_footprint.yaml",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791749434000000000,
+      "sha256": "08f32113f1e2c462dc6ab9bc62e11f092796149fec0e37818c77288e53b8b154",
+      "bytes": 825
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/config/ekf/footprint_to_odom.yaml",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791749434000000000,
+      "sha256": "ee4d95ba50cc983dbea13c87f6eddbfc99043a3d41d46163e673d35b45f47e27",
+      "bytes": 831
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/package.bash",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024852845907,
+      "sha256": "75d5719df182342b12d16a31a9f9d39d12150270ae1b46a1ba35aa5a30d95262",
+      "bytes": 1370
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/cmake/ament_cmake_export_dependencies-extras.cmake",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757005000000000,
+      "sha256": "c2a8d52014466e889009f81de37373ad231d0612269ef99f7a4662cc04b16c2b",
+      "bytes": 4036
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/cmake/champ_baseConfig-version.cmake",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757005000000000,
+      "sha256": "5df7fb3481e154840dd6ac6d1b6eb53c81ed9cadd5e7a00398962383332be7ea",
+      "bytes": 432
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/cmake/ament_cmake_export_include_directories-extras.cmake",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757005000000000,
+      "sha256": "12f68c0ab6bc83f72df2dcda86bf5b6de3ac49d794b79e70e2bdda0ffa92973e",
+      "bytes": 769
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/cmake/champ_baseConfig.cmake",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757005000000000,
+      "sha256": "10958ac168168a0e5c4478b4b0c8acf1501926950c928fcdfc8b5ad3b2d45edd",
+      "bytes": 1351
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/local_setup.zsh",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757005000000000,
+      "sha256": "56942873096201f4e7fe5e7b9bd87e56cc42ced33fadb53fbc25766fd9149c81",
+      "bytes": 1957
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/local_setup.bash",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757005000000000,
+      "sha256": "41b30b6c107da94a2478e43953b8cbd0d920f5e8fc1ea847c61a213623d623b0",
+      "bytes": 1594
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/package.ps1",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024851872682,
+      "sha256": "e68c96b014224d5e5ed446bcbede5f68e31e47958f2804aa6fc78b62f274884e",
+      "bytes": 3577
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/package.dsv",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024852198839,
+      "sha256": "dea51b1c13daa0e30ab31cf0475413ee3739dd565aba678b760cbf5c7bc3e8ea",
+      "bytes": 775
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/local_setup.sh",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757005000000000,
+      "sha256": "b380669d82af853954c4d2c98140b87a0c73574bc9f219facdee982fff94eeaf",
+      "bytes": 5054
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/package.zsh",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024853157758,
+      "sha256": "d1eb6eed1417786d1435d5c897871127d11630f7c44b16276ba8d88e2fbf4e34",
+      "bytes": 1654
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/package.sh",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024852461576,
+      "sha256": "9586368d3a5e161d3681228651657f7ad3c70a5fa32816ab0cdc6d78baf27fe7",
+      "bytes": 3192
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/package.xml",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791749434000000000,
+      "sha256": "2b978f63b37548a448c7f7d32bbf10589a1cac58e1a8e89c09312d420a92ba18",
+      "bytes": 738
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/environment/ament_prefix_path.sh",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1722000586000000000,
+      "sha256": "6658f14efe913e291c0bf2c74059a9e14fb8abdb5a31628bef61d3b41e206679",
+      "bytes": 160
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/environment/ament_prefix_path.dsv",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757005000000000,
+      "sha256": "c4797d0a0670c70b4d3bcb5b7d47563635c7950595603f3af66f70af546ad57e",
+      "bytes": 41
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/environment/path.dsv",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757005000000000,
+      "sha256": "3f2cdf6234ea2525c1670c140b6a03700d98a2408e7a232107791fa96c08b58b",
+      "bytes": 41
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/environment/path.sh",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1722000586000000000,
+      "sha256": "abe10a0452bc4b93f665fc343a7e6d32fe3f3a2b6beb90d338044a71d2583f18",
+      "bytes": 185
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/local_setup.dsv",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757005000000000,
+      "sha256": "fbdf5ff77f1683a3eb10a3207edd33aa028c47ed7b0862eaf15046202123cc97",
+      "bytes": 101
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/colcon-core/packages/champ_base",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024853276014,
+      "sha256": "b70f755bd9bf0d2b43c0f7c78f93216898d7527c540ecbdb9c92a249ad4b9343",
+      "bytes": 128
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/bin/state_estimation_node",
+      "mode": 493,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024000000000,
+      "sha256": "6ef9294756cf17b0586463c9ccad25e741c74378b0ea7ebeb50e6cf2e00def3a",
+      "bytes": 165880
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/bin/message_relay_node",
+      "mode": 493,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757021000000000,
+      "sha256": "f3477abf47b9d28409bc9839d62b53fb8177f6d36fde1d5f8f23292a87119e07",
+      "bytes": 165592
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/bin/quadruped_controller_node",
+      "mode": 493,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795098201519452,
+      "sha256": "9b029f1e57966e3733704a8a364e053a6ae5e8c48988ef554f7852d88ee9198c",
+      "bytes": 51424
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/libstate_estimation.so",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757019000000000,
+      "sha256": "3e92cd413e73169c8ce82791c8b30d8ac83e0c5ef4d1453169a0d2122dd5d452",
+      "bytes": 15169768
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/libmessage_relay.so",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757018000000000,
+      "sha256": "b3ce5af0d4baaad90e6416336103f812cb2dd83192946ef6783607f3b2cea0cd",
+      "bytes": 13506272
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/champ_base/state_estimation_node",
+      "mode": 493,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757024000000000,
+      "sha256": "6ef9294756cf17b0586463c9ccad25e741c74378b0ea7ebeb50e6cf2e00def3a",
+      "bytes": 165880
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/champ_base/message_relay_node",
+      "mode": 493,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791757021000000000,
+      "sha256": "f3477abf47b9d28409bc9839d62b53fb8177f6d36fde1d5f8f23292a87119e07",
+      "bytes": 165592
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/source/champ/include/champ/leg_controller/phase_generator.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795102929504666,
+      "sha256": "81979240d3b56b7d3eb87443f2995df01a09c45bffbecbf5e9ab20ab99291911",
+      "bytes": 6185
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/source/champ/include/champ/leg_controller/leg_controller.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795102929504666,
+      "sha256": "f41c23659e9659e07c60c683da02e440eddbe795d2a5c4bf50fa5d2e2799dd6f",
+      "bytes": 8291
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/source/champ/include/champ/leg_controller/trajectory_planner.h",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795102929504666,
+      "sha256": "706b64733423edf311a51d73e1a90682a34f84c89cff4967d33032973f28b667",
+      "bytes": 8232
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/linkage.txt",
+      "mode": 436,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795102925504679,
+      "sha256": "d973465a9aca819a5587c2de347ab37815141b2778007f38730a8fde4c5adbf7",
+      "bytes": 7402
     }
   ],
   "packages": "adduser\t3.118ubuntu5\nadwaita-icon-theme\t41.0-1ubuntu1\nalsa-topology-conf\t1.2.5.1-2\nalsa-ucm-conf\t1.2.6.3-1ubuntu1.11\nalsa-utils\t1.2.6-1ubuntu1\napparmor\t3.0.4-2ubuntu2.4\napport\t2.20.11-0ubuntu82.6\napport-symptoms\t0.24\napt\t2.4.13\napt-utils\t2.4.13\nat-spi2-core\t2.44.0-3\nautoconf\t2.71-2\nautomake\t1:1.16.5-1.3\nautotools-dev\t20220109.1\navahi-daemon\t0.8-5ubuntu5.2\nbase-files\t12ubuntu4.7\nbase-passwd\t3.5.52build1\nbash\t5.1-6ubuntu1.1\nbash-completion\t1:2.11-5ubuntu1\nbc\t1.07.1-3build1\nbcache-tools\t1.0.8-4ubuntu3\nbind9-dnsutils\t1:9.18.28-0ubuntu0.22.04.1\nbind9-host\t1:9.18.28-0ubuntu0.22.04.1\nbind9-libs:arm64\t1:9.18.28-0ubuntu0.22.04.1\nbinutils\t2.38-4ubuntu2.6\nbinutils-aarch64-linux-gnu\t2.38-4ubuntu2.6\nbinutils-common:arm64\t2.38-4ubuntu2.6\nblt\t2.5.3+dfsg-4.1build2\nbluez\t5.64-0ubuntu1.3\nbolt\t0.9.2-1\nbsdextrautils\t2.37.2-4ubuntu3.4\nbsdutils\t1:2.37.2-4ubuntu3.4\nbtrfs-progs\t5.16.2-1\nbuild-essential\t12.9ubuntu3\nbusybox-initramfs\t1:1.30.1-7ubuntu3.1\nbusybox-static\t1:1.30.1-7ubuntu3.1\nbyobu\t5.133-1\nbzip2\t1.0.8-5ubuntu0.1\nbzip2-doc\t1.0.8-5ubuntu0.1\nca-certificates\t20240203~22.04.1\nca-certificates-java\t20190909ubuntu1.2\ncatch2\t2.13.8-1\ncloud-guest-utils\t0.32-22-g45fe84a5-0ubuntu1\ncloud-init\t24.3.1-0ubuntu0~22.04.1\ncloud-initramfs-copymods\t0.47ubuntu1\ncloud-initramfs-dyn-netconf\t0.47ubuntu1\ncmake\t3.22.1-1ubuntu1.22.04.2\ncmake-data\t3.22.1-1ubuntu1.22.04.2\ncomerr-dev:arm64\t2.1-1.46.5-2ubuntu1.2\ncommand-not-found\t22.04.0\nconsole-setup\t1.205ubuntu3\nconsole-setup-linux\t1.205ubuntu3\ncoreutils\t8.32-4.1ubuntu1.2\ncpio\t2.13+dfsg-7ubuntu0.1\ncpp\t4:11.2.0-1ubuntu1\ncpp-11\t11.4.0-1ubuntu1~22.04\ncpp-12\t12.3.0-1ubuntu1~22.04\ncppcheck\t2.7-1\ncron\t3.0pl1-137ubuntu3\ncryptsetup\t2:2.4.3-1ubuntu1.2\ncryptsetup-bin\t2:2.4.3-1ubuntu1.2\ncryptsetup-initramfs\t2:2.4.3-1ubuntu1.2\ncurl\t7.81.0-1ubuntu1.18\ndash\t0.5.11+git20210903+057cd650a4ed-3build1\ndbus\t1.12.20-2ubuntu4.1\ndbus-user-session\t1.12.20-2ubuntu4.1\ndconf-gsettings-backend:arm64\t0.40.0-3\ndconf-service\t0.40.0-3\ndctrl-tools\t2.24-3build2\ndebconf\t1.5.79ubuntu1\ndebconf-i18n\t1.5.79ubuntu1\ndebianutils\t5.5-1ubuntu2\ndefault-jdk\t2:1.11-72build2\ndefault-jdk-headless\t2:1.11-72build2\ndefault-jre\t2:1.11-72build2\ndefault-jre-headless\t2:1.11-72build2\ndefault-libmysqlclient-dev:arm64\t1.0.8\ndevice-tree-compiler\t1.6.1-1\ndevio\t1.2-1.2build3\ndh-elpa-helper\t2.0.9ubuntu1\ndiffutils\t1:3.8-0ubuntu2\ndirmngr\t2.2.27-3ubuntu2.1\ndistro-info\t1.1ubuntu0.2\ndistro-info-data\t0.52ubuntu0.7\ndkms\t2.8.7-2ubuntu2.2\ndmeventd\t2:1.02.175-2.1ubuntu4\ndmidecode\t3.3-3ubuntu0.1\ndmsetup\t2:1.02.175-2.1ubuntu4\ndocutils-common\t0.17.1+dfsg-2\ndosfstools\t4.2-1build3\ndpkg\t1.21.1ubuntu2.3\ndpkg-dev\t1.21.1ubuntu2.3\ne2fsprogs\t1.46.5-2ubuntu1.2\neatmydata\t130-2build1\ned\t1.18-1\neject\t2.37.2-4ubuntu3.4\nemacsen-common\t3.0.4\nethtool\t1:5.16-1ubuntu0.1\nfakeroot\t1.28-1ubuntu1\nfdisk\t2.37.2-4ubuntu3.4\nfile\t1:5.41-3ubuntu0.1\nfinalrd\t9build1\nfindutils\t4.8.0-1ubuntu3\nfirmware-sof-signed\t2.0-1ubuntu4.7\nflash-kernel\t3.104ubuntu21\nfontconfig\t2.13.1-4.2ubuntu5\nfontconfig-config\t2.13.1-4.2ubuntu5\nfonts-dejavu-core\t2.37-2build1\nfonts-dejavu-extra\t2.37-2build1\nfonts-droid-fallback\t1:6.0.1r16-1.1build1\nfonts-liberation\t1:1.07.4-11\nfonts-noto-mono\t20201225-1build1\nfonts-ubuntu-console\t0.83-6ubuntu1\nfonts-urw-base35\t20200910-1\nfreeglut3:arm64\t2.8.1-6\nfriendly-recovery\t0.2.42\nftp\t20210827-4build1\nfuse3\t3.10.5-1build1\nfwupd-signed\t1.51.1~22.04.1+1.4-0ubuntu0.1\ng++\t4:11.2.0-1ubuntu1\ng++-11\t11.4.0-1ubuntu1~22.04\ngawk\t1:5.1.0-1ubuntu0.1\ngcc\t4:11.2.0-1ubuntu1\ngcc-11\t11.4.0-1ubuntu1~22.04\ngcc-11-base:arm64\t11.4.0-1ubuntu1~22.04\ngcc-12\t12.3.0-1ubuntu1~22.04\ngcc-12-base:arm64\t12.3.0-1ubuntu1~22.04\ngdal-data\t3.4.1+dfsg-1build4\ngdisk\t1.0.8-4build1\ngeoclue-2.0\t2.5.7-3ubuntu3\ngettext-base\t0.21-4ubuntu4\ngfortran\t4:11.2.0-1ubuntu1\ngfortran-11\t11.4.0-1ubuntu1~22.04\nghostscript\t9.55.0~dfsg1-0ubuntu5.14\ngir1.2-glib-2.0:arm64\t1.72.0-1\ngir1.2-ibus-1.0:arm64\t1.5.26-4\ngir1.2-packagekitglib-1.0\t1.2.5-2ubuntu2\ngit\t1:2.34.1-1ubuntu1.11\ngit-man\t1:2.34.1-1ubuntu1.11\nglib-networking:arm64\t2.72.0-1\nglib-networking-common\t2.72.0-1\nglib-networking-services\t2.72.0-1\ngnupg\t2.2.27-3ubuntu2.1\ngnupg-l10n\t2.2.27-3ubuntu2.1\ngnupg-utils\t2.2.27-3ubuntu2.1\ngnupg2\t2.2.27-3ubuntu2.1\ngoogle-mock:arm64\t1.11.0-3\ngoogletest\t1.11.0-3\ngpg\t2.2.27-3ubuntu2.1\ngpg-agent\t2.2.27-3ubuntu2.1\ngpg-wks-client\t2.2.27-3ubuntu2.1\ngpg-wks-server\t2.2.27-3ubuntu2.1\ngpgconf\t2.2.27-3ubuntu2.1\ngpgsm\t2.2.27-3ubuntu2.1\ngpgv\t2.2.27-3ubuntu2.1\ngraphicsmagick-libmagick-dev-compat\t1.4+really1.3.38-1ubuntu0.1\ngraphviz\t2.42.2-6ubuntu0.1\ngrep\t3.7-1build1\ngroff-base\t1.22.4-8build1\ngsettings-desktop-schemas\t42.0-1ubuntu1\ngsfonts\t1:8.11+urwcyr1.0.7~pre44-4.5\ngstreamer1.0-plugins-base:arm64\t1.20.1-1ubuntu0.2\ngtk-update-icon-cache\t3.24.33-1ubuntu2.2\ngzip\t1.10-4ubuntu4.1\nhdf5-helpers\t1.10.7+repack-4ubuntu2\nhdparm\t9.60+ds-1build3\nhicolor-icon-theme\t0.17-2\nhostname\t3.23ubuntu2\nhtop\t3.0.5-7build2\nhumanity-icon-theme\t0.6.16\ni2c-tools\t4.3-2build1\nibverbs-providers:arm64\t39.0-1\nicu-devtools\t70.1-2\niio-sensor-proxy\t3.3-0ubuntu6\ninfo\t6.8-4build1\ninit\t1.62\ninit-system-helpers\t1.62\ninitramfs-tools\t0.140ubuntu13.4\ninitramfs-tools-bin\t0.140ubuntu13.4\ninitramfs-tools-core\t0.140ubuntu13.4\ninstall-info\t6.8-4build1\niproute2\t5.15.0-1ubuntu2\niptables\t1.8.7-1ubuntu5.2\niputils-ping\t3:20211215-1\niputils-tracepath\t3:20211215-1\nirqbalance\t1.8.0-1ubuntu0.2\nisc-dhcp-client\t4.4.1-2.3ubuntu2.4\nisc-dhcp-common\t4.4.1-2.3ubuntu2.4\niso-codes\t4.9.0-1\njava-common\t0.72build2\njavascript-common\t11+nmu1\nkbd\t2.3.0-3ubuntu4.22.04\nkeyboard-configuration\t1.205ubuntu3\nklibc-utils\t2.0.10-4ubuntu0.1\nkmod\t29-1ubuntu1\nkpartx\t0.8.8-1ubuntu1.22.04.4\nkrb5-multidev:arm64\t1.19.2-2ubuntu0.10\nlandscape-common\t23.02-0ubuntu1~22.04.3\nless\t590-1ubuntu0.22.04.3\nlibaacs0:arm64\t0.11.1-1\nlibabsl-dev:arm64\t0~20210324.2-2\nlibabsl20210324:arm64\t0~20210324.2-2\nlibacl1:arm64\t2.3.1-1\nlibaec-dev:arm64\t1.0.6-1\nlibaec0:arm64\t1.0.6-1\nlibaio1:arm64\t0.3.112-13build1\nlibalgorithm-diff-perl\t1.201-1\nlibalgorithm-diff-xs-perl\t0.04-6build3\nlibalgorithm-merge-perl\t0.08-3\nlibamd2:arm64\t1:5.10.1+dfsg-4build1\nlibann0\t1.1.2+doc-7build1\nlibao-common\t1.2.2+20180113-1.1ubuntu3\nlibao4:arm64\t1.2.2+20180113-1.1ubuntu3\nlibaom-dev:arm64\t3.3.0-1\nlibaom3:arm64\t3.3.0-1\nlibapparmor1:arm64\t3.0.4-2ubuntu2.4\nlibappstream4:arm64\t0.15.2-2\nlibapt-pkg6.0:arm64\t2.4.13\nlibarchive13:arm64\t3.6.0-1ubuntu1.1\nlibargon2-1:arm64\t0~20171227-0.3\nlibarmadillo-dev\t1:10.8.2+dfsg-1\nlibarmadillo10\t1:10.8.2+dfsg-1\nlibarpack2:arm64\t3.8.0-1\nlibarpack2-dev:arm64\t3.8.0-1\nlibasan6:arm64\t11.4.0-1ubuntu1~22.04\nlibasan8:arm64\t12.3.0-1ubuntu1~22.04\nlibasound2:arm64\t1.2.6.1-1ubuntu1\nlibasound2-data\t1.2.6.1-1ubuntu1\nlibasound2-dev:arm64\t1.2.6.1-1ubuntu1\nlibassimp-dev:arm64\t5.2.2~ds0-1\nlibassimp5:arm64\t5.2.2~ds0-1\nlibassuan0:arm64\t2.5.5-1build1\nlibasyncns0:arm64\t0.8-6build2\nlibatasmart4:arm64\t0.19-5build2\nlibatk-bridge2.0-0:arm64\t2.38.0-3\nlibatk-wrapper-java\t0.38.0-5build1\nlibatk-wrapper-java-jni:arm64\t0.38.0-5build1\nlibatk1.0-0:arm64\t2.36.0-3build1\nlibatk1.0-data\t2.36.0-3build1\nlibatm1:arm64\t1:2.5.1-4build2\nlibatomic1:arm64\t12.3.0-1ubuntu1~22.04\nlibatopology2:arm64\t1.2.6.1-1ubuntu1\nlibatspi2.0-0:arm64\t2.44.0-3\nlibattr1:arm64\t1:2.5.1-1build1\nlibaudio-scrobbler-perl\t0.01-2.4\nlibaudit-common\t1:3.0.7-1build1\nlibaudit1:arm64\t1:3.0.7-1build1\nlibauthen-sasl-perl\t2.1600-1.1\nlibavahi-client3:arm64\t0.8-5ubuntu5.2\nlibavahi-common-data:arm64\t0.8-5ubuntu5.2\nlibavahi-common3:arm64\t0.8-5ubuntu5.2\nlibavahi-core7:arm64\t0.8-5ubuntu5.2\nlibavahi-glib1:arm64\t0.8-5ubuntu5.2\nlibavcodec-dev:arm64\t7:4.4.2-0ubuntu0.22.04.1\nlibavcodec58:arm64\t7:4.4.2-0ubuntu0.22.04.1\nlibavformat-dev:arm64\t7:4.4.2-0ubuntu0.22.04.1\nlibavformat58:arm64\t7:4.4.2-0ubuntu0.22.04.1\nlibavutil-dev:arm64\t7:4.4.2-0ubuntu0.22.04.1\nlibavutil56:arm64\t7:4.4.2-0ubuntu0.22.04.1\nlibbdplus0:arm64\t0.2.0-1\nlibbenchmark-dev:arm64\t1.6.1-1\nlibbenchmark1:arm64\t1.6.1-1\nlibbinutils:arm64\t2.38-4ubuntu2.6\nlibblas-dev:arm64\t3.10.0-2ubuntu1\nlibblas3:arm64\t3.10.0-2ubuntu1\nlibblkid-dev:arm64\t2.37.2-4ubuntu3.4\nlibblkid1:arm64\t2.37.2-4ubuntu3.4\nlibblockdev-crypto2:arm64\t2.26-1\nlibblockdev-fs2:arm64\t2.26-1\nlibblockdev-loop2:arm64\t2.26-1\nlibblockdev-part-err2:arm64\t2.26-1\nlibblockdev-part2:arm64\t2.26-1\nlibblockdev-swap2:arm64\t2.26-1\nlibblockdev-utils2:arm64\t2.26-1\nlibblockdev2:arm64\t2.26-1\nlibblosc-dev\t1.21.1+ds2-2\nlibblosc1:arm64\t1.21.1+ds2-2\nlibbluray2:arm64\t1:1.3.1-1\nlibboost-all-dev\t1.74.0.3ubuntu7\nlibboost-atomic-dev:arm64\t1.74.0.3ubuntu7\nlibboost-atomic1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-atomic1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-chrono-dev:arm64\t1.74.0.3ubuntu7\nlibboost-chrono1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-chrono1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-container-dev:arm64\t1.74.0.3ubuntu7\nlibboost-container1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-container1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-context-dev:arm64\t1.74.0.3ubuntu7\nlibboost-context1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-context1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-coroutine-dev:arm64\t1.74.0.3ubuntu7\nlibboost-coroutine1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-coroutine1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-date-time-dev:arm64\t1.74.0.3ubuntu7\nlibboost-date-time1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-date-time1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-dev:arm64\t1.74.0.3ubuntu7\nlibboost-exception-dev:arm64\t1.74.0.3ubuntu7\nlibboost-exception1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-fiber-dev:arm64\t1.74.0.3ubuntu7\nlibboost-fiber1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-fiber1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-filesystem-dev:arm64\t1.74.0.3ubuntu7\nlibboost-filesystem1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-filesystem1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-graph-dev:arm64\t1.74.0.3ubuntu7\nlibboost-graph-parallel-dev\t1.74.0.3ubuntu7\nlibboost-graph-parallel1.74-dev\t1.74.0-14ubuntu3\nlibboost-graph-parallel1.74.0\t1.74.0-14ubuntu3\nlibboost-graph1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-graph1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-iostreams-dev:arm64\t1.74.0.3ubuntu7\nlibboost-iostreams1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-iostreams1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-locale-dev:arm64\t1.74.0.3ubuntu7\nlibboost-locale1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-locale1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-log-dev\t1.74.0.3ubuntu7\nlibboost-log1.74-dev\t1.74.0-14ubuntu3\nlibboost-log1.74.0\t1.74.0-14ubuntu3\nlibboost-math-dev:arm64\t1.74.0.3ubuntu7\nlibboost-math1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-math1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-mpi-dev\t1.74.0.3ubuntu7\nlibboost-mpi-python-dev\t1.74.0.3ubuntu7\nlibboost-mpi-python1.74-dev\t1.74.0-14ubuntu3\nlibboost-mpi-python1.74.0\t1.74.0-14ubuntu3\nlibboost-mpi1.74-dev\t1.74.0-14ubuntu3\nlibboost-mpi1.74.0\t1.74.0-14ubuntu3\nlibboost-nowide-dev\t1.74.0.3ubuntu7\nlibboost-nowide1.74-dev\t1.74.0-14ubuntu3\nlibboost-nowide1.74.0\t1.74.0-14ubuntu3\nlibboost-numpy-dev\t1.74.0.3ubuntu7\nlibboost-numpy1.74-dev\t1.74.0-14ubuntu3\nlibboost-numpy1.74.0\t1.74.0-14ubuntu3\nlibboost-program-options-dev:arm64\t1.74.0.3ubuntu7\nlibboost-program-options1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-program-options1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-python-dev\t1.74.0.3ubuntu7\nlibboost-python1.74-dev\t1.74.0-14ubuntu3\nlibboost-python1.74.0\t1.74.0-14ubuntu3\nlibboost-random-dev:arm64\t1.74.0.3ubuntu7\nlibboost-random1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-random1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-regex-dev:arm64\t1.74.0.3ubuntu7\nlibboost-regex1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-regex1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-serialization-dev:arm64\t1.74.0.3ubuntu7\nlibboost-serialization1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-serialization1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-stacktrace-dev:arm64\t1.74.0.3ubuntu7\nlibboost-stacktrace1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-stacktrace1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-system-dev:arm64\t1.74.0.3ubuntu7\nlibboost-system1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-system1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-test-dev:arm64\t1.74.0.3ubuntu7\nlibboost-test1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-test1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-thread-dev:arm64\t1.74.0.3ubuntu7\nlibboost-thread1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-thread1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-timer-dev:arm64\t1.74.0.3ubuntu7\nlibboost-timer1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-timer1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-tools-dev\t1.74.0.3ubuntu7\nlibboost-type-erasure-dev:arm64\t1.74.0.3ubuntu7\nlibboost-type-erasure1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-type-erasure1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost-wave-dev:arm64\t1.74.0.3ubuntu7\nlibboost-wave1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost-wave1.74.0:arm64\t1.74.0-14ubuntu3\nlibboost1.74-dev:arm64\t1.74.0-14ubuntu3\nlibboost1.74-tools-dev\t1.74.0-14ubuntu3\nlibbpf0:arm64\t1:0.5.0-1ubuntu22.04.1\nlibbrotli-dev:arm64\t1.0.9-2build6\nlibbrotli1:arm64\t1.0.9-2build6\nlibbsd-dev:arm64\t0.11.5-1\nlibbsd0:arm64\t0.11.5-1\nlibbtf1:arm64\t1:5.10.1+dfsg-4build1\nlibbullet-dev:arm64\t3.06+dfsg-4build2\nlibbullet3.06:arm64\t3.06+dfsg-4build2\nlibbz2-1.0:arm64\t1.0.8-5ubuntu0.1\nlibbz2-dev:arm64\t1.0.8-5ubuntu0.1\nlibc-bin\t2.35-0ubuntu3.8\nlibc-dev-bin\t2.35-0ubuntu3.8\nlibc-devtools\t2.35-0ubuntu3.8\nlibc6:arm64\t2.35-0ubuntu3.8\nlibc6-dev:arm64\t2.35-0ubuntu3.8\nlibcaf-openmpi-3:arm64\t2.9.2-3\nlibcairo-gobject2:arm64\t1.16.0-5ubuntu2\nlibcairo-script-interpreter2:arm64\t1.16.0-5ubuntu2\nlibcairo2:arm64\t1.16.0-5ubuntu2\nlibcairo2-dev:arm64\t1.16.0-5ubuntu2\nlibcamd2:arm64\t1:5.10.1+dfsg-4build1\nlibcap-ng0:arm64\t0.7.9-2.2build3\nlibcap2:arm64\t1:2.44-1ubuntu0.22.04.1\nlibcap2-bin\t1:2.44-1ubuntu0.22.04.1\nlibcbor0.8:arm64\t0.8.0-2ubuntu1\nlibcc1-0:arm64\t12.3.0-1ubuntu1~22.04\nlibccolamd2:arm64\t1:5.10.1+dfsg-4build1\nlibcdparanoia0:arm64\t3.10.2+debian-14build2\nlibcdt5:arm64\t2.42.2-6ubuntu0.1\nlibceres-dev\t2.0.0+dfsg1-5\nlibceres2\t2.0.0+dfsg1-5\nlibcfitsio-dev:arm64\t4.0.0-1\nlibcfitsio-doc\t4.0.0-1\nlibcfitsio9:arm64\t4.0.0-1\nlibcgraph6:arm64\t2.42.2-6ubuntu0.1\nlibcharls-dev:arm64\t2.3.4-1\nlibcharls2:arm64\t2.3.4-1\nlibcholmod3:arm64\t1:5.10.1+dfsg-4build1\nlibchromaprint1:arm64\t1.5.1-2\nlibclang1-14\t1:14.0.0-1ubuntu1.1\nlibclone-perl\t0.45-1build3\nlibcoarrays-dev:arm64\t2.9.2-3\nlibcoarrays-openmpi-dev:arm64\t2.9.2-3\nlibcodec2-1.0:arm64\t1.0.1-3\nlibcolamd2:arm64\t1:5.10.1+dfsg-4build1\nlibcolord2:arm64\t1.4.6-1\nlibcom-err2:arm64\t1.46.5-2ubuntu1.2\nlibconfig-inifiles-perl\t3.000003-1\nlibconsole-bridge-dev:arm64\t1.0.1+dfsg2-3\nlibconsole-bridge1.0:arm64\t1.0.1+dfsg2-3\nlibcrypt-dev:arm64\t1:4.4.27-1\nlibcrypt1:arm64\t1:4.4.27-1\nlibcryptsetup12:arm64\t2:2.4.3-1ubuntu1.2\nlibctf-nobfd0:arm64\t2.38-4ubuntu2.6\nlibctf0:arm64\t2.38-4ubuntu2.6\nlibcups2:arm64\t2.4.1op1-1ubuntu4.11\nlibcurl3-gnutls:arm64\t7.81.0-1ubuntu1.18\nlibcurl4:arm64\t7.81.0-1ubuntu1.18\nlibcurl4-openssl-dev:arm64\t7.81.0-1ubuntu1.18\nlibcxsparse3:arm64\t1:5.10.1+dfsg-4build1\nlibdaemon0:arm64\t0.14-7.1ubuntu3\nlibdata-dump-perl\t1.25-1\nlibdatrie1:arm64\t0.2.13-2\nlibdav1d-dev:arm64\t0.9.2-1\nlibdav1d5:arm64\t0.9.2-1\nlibdb5.3:arm64\t5.3.28+dfsg1-0.8ubuntu3\nlibdbus-1-3:arm64\t1.12.20-2ubuntu4.1\nlibdbus-1-dev:arm64\t1.12.20-2ubuntu4.1\nlibdc1394-25:arm64\t2.2.6-4\nlibdc1394-dev:arm64\t2.2.6-4\nlibdconf1:arm64\t0.40.0-3\nlibde265-0:arm64\t1.0.8-1ubuntu0.3\nlibde265-dev:arm64\t1.0.8-1ubuntu0.3\nlibdebconfclient0:arm64\t0.261ubuntu1\nlibdecor-0-0:arm64\t0.1.0-3build1\nlibdecor-0-dev:arm64\t0.1.0-3build1\nlibdecor-0-plugin-1-cairo:arm64\t0.1.0-3build1\nlibdeflate-dev:arm64\t1.10-2\nlibdeflate0:arm64\t1.10-2\nlibdevmapper-event1.02.1:arm64\t2:1.02.175-2.1ubuntu4\nlibdevmapper1.02.1:arm64\t2:1.02.175-2.1ubuntu4\nlibdns-export1110\t1:9.11.19+dfsg-2.1ubuntu3\nlibdouble-conversion-dev:arm64\t3.1.7-4\nlibdouble-conversion3:arm64\t3.1.7-4\nlibdpkg-perl\t1.21.1ubuntu2.3\nlibdraco-dev:arm64\t1.5.2+dfsg-2\nlibdraco4:arm64\t1.5.2+dfsg-2\nlibdrm-amdgpu1:arm64\t2.4.113-2~ubuntu0.22.04.1\nlibdrm-common\t2.4.113-2~ubuntu0.22.04.1\nlibdrm-dev:arm64\t2.4.113-2~ubuntu0.22.04.1\nlibdrm-etnaviv1:arm64\t2.4.113-2~ubuntu0.22.04.1\nlibdrm-freedreno1:arm64\t2.4.113-2~ubuntu0.22.04.1\nlibdrm-nouveau2:arm64\t2.4.113-2~ubuntu0.22.04.1\nlibdrm-radeon1:arm64\t2.4.113-2~ubuntu0.22.04.1\nlibdrm-tegra0:arm64\t2.4.113-2~ubuntu0.22.04.1\nlibdrm2:arm64\t2.4.113-2~ubuntu0.22.04.1\nlibdw1:arm64\t0.186-1build1\nlibeatmydata1:arm64\t130-2build1\nlibedit2:arm64\t3.1-20210910-1build1\nlibefiboot1:arm64\t37-6ubuntu2\nlibefivar1:arm64\t37-6ubuntu2\nlibegl-dev:arm64\t1.4.0-1\nlibegl-mesa0:arm64\t23.2.1-1ubuntu3.1~22.04.2\nlibegl1:arm64\t1.4.0-1\nlibegl1-mesa-dev:arm64\t23.2.1-1ubuntu3.1~22.04.2\nlibeigen3-dev\t3.4.0-2ubuntu2\nlibelf1:arm64\t0.186-1build1\nlibencode-locale-perl\t1.05-1.1\nlibepoxy0:arm64\t1.5.10-1\nliberror-perl\t0.17029-1\nlibestr0:arm64\t0.1.10-2.1build3\nlibevdev2:arm64\t1.12.1+dfsg-1\nlibevent-2.1-7:arm64\t2.1.12-stable-1build3\nlibevent-core-2.1-7:arm64\t2.1.12-stable-1build3\nlibevent-dev\t2.1.12-stable-1build3\nlibevent-extra-2.1-7:arm64\t2.1.12-stable-1build3\nlibevent-openssl-2.1-7:arm64\t2.1.12-stable-1build3\nlibevent-pthreads-2.1-7:arm64\t2.1.12-stable-1build3\nlibexif-dev:arm64\t0.6.24-1build1\nlibexif-doc\t0.6.24-1build1\nlibexif12:arm64\t0.6.24-1build1\nlibexpat1:arm64\t2.4.7-1ubuntu0.4\nlibexpat1-dev:arm64\t2.4.7-1ubuntu0.4\nlibext2fs2:arm64\t1.46.5-2ubuntu1.2\nlibfabric1:arm64\t1.11.0-3\nlibfakeroot:arm64\t1.28-1ubuntu1\nlibfastjson4:arm64\t0.99.9-1build2\nlibfdisk1:arm64\t2.37.2-4ubuntu3.4\nlibfdt1:arm64\t1.6.1-1\nlibffi-dev:arm64\t3.4.2-4\nlibffi8:arm64\t3.4.2-4\nlibfftw3-single3:arm64\t3.3.8-2ubuntu8\nlibfido2-1:arm64\t1.10.0-1\nlibfile-fcntllock-perl\t0.22-3build7\nlibfile-listing-perl\t6.14-1\nlibflac8:arm64\t1.3.3-2ubuntu0.2\nlibflann-dev:arm64\t1.9.1+dfsg-11\nlibflann1.9:arm64\t1.9.1+dfsg-11\nlibflashrom1:arm64\t1.2-5build1\nlibfmt-dev:arm64\t8.1.1+ds1-2\nlibfmt8:arm64\t8.1.1+ds1-2\nlibfont-afm-perl\t1.20-3\nlibfontconfig-dev:arm64\t2.13.1-4.2ubuntu5\nlibfontconfig1:arm64\t2.13.1-4.2ubuntu5\nlibfontconfig1-dev:arm64\t2.13.1-4.2ubuntu5\nlibfontenc1:arm64\t1:1.1.4-1build3\nlibfreetype-dev:arm64\t2.11.1+dfsg-1ubuntu0.2\nlibfreetype6:arm64\t2.11.1+dfsg-1ubuntu0.2\nlibfreetype6-dev:arm64\t2.11.1+dfsg-1ubuntu0.2\nlibfreexl-dev:arm64\t1.0.6-1\nlibfreexl1:arm64\t1.0.6-1\nlibfribidi0:arm64\t1.0.8-2ubuntu3.1\nlibftdi1-2:arm64\t1.5-5build3\nlibfuse3-3:arm64\t3.10.5-1build1\nlibfwupd2:arm64\t1.7.9-1~22.04.3\nlibfwupdplugin5:arm64\t1.7.9-1~22.04.3\nlibfyba-dev:arm64\t4.1.1-7\nlibfyba0:arm64\t4.1.1-7\nlibgbm-dev:arm64\t23.2.1-1ubuntu3.1~22.04.2\nlibgbm1:arm64\t23.2.1-1ubuntu3.1~22.04.2\nlibgcab-1.0-0:arm64\t1.4-3build2\nlibgcc-11-dev:arm64\t11.4.0-1ubuntu1~22.04\nlibgcc-12-dev:arm64\t12.3.0-1ubuntu1~22.04\nlibgcc-s1:arm64\t12.3.0-1ubuntu1~22.04\nlibgcrypt20:arm64\t1.9.4-3ubuntu3\nlibgd3:arm64\t2.3.0-2ubuntu2\nlibgdal-dev\t3.4.1+dfsg-1build4\nlibgdal30\t3.4.1+dfsg-1build4\nlibgdbm-compat4:arm64\t1.23-1\nlibgdbm6:arm64\t1.23-1\nlibgdcm-dev\t3.0.10-1build2\nlibgdcm3.0:arm64\t3.0.10-1build2\nlibgdk-pixbuf-2.0-0:arm64\t2.42.8+dfsg-1ubuntu0.3\nlibgdk-pixbuf2.0-bin\t2.42.8+dfsg-1ubuntu0.3\nlibgdk-pixbuf2.0-common\t2.42.8+dfsg-1ubuntu0.3\nlibgeographic-dev\t1.52-1\nlibgeographic19:arm64\t1.52-1\nlibgeos-c1v5:arm64\t3.10.2-1\nlibgeos-dev\t3.10.2-1\nlibgeos3.10.2:arm64\t3.10.2-1\nlibgeotiff-dev:arm64\t1.7.0-2build1\nlibgeotiff5:arm64\t1.7.0-2build1\nlibgflags-dev\t2.2.2-2\nlibgflags2.2\t2.2.2-2\nlibgfortran-11-dev:arm64\t11.4.0-1ubuntu1~22.04\nlibgfortran5:arm64\t12.3.0-1ubuntu1~22.04\nlibgif-dev\t5.1.9-2ubuntu0.1\nlibgif7:arm64\t5.1.9-2ubuntu0.1\nlibgirepository-1.0-1:arm64\t1.72.0-1\nlibgl-dev:arm64\t1.4.0-1\nlibgl1:arm64\t1.4.0-1\nlibgl1-amber-dri:arm64\t21.3.9-0ubuntu1~22.04.1\nlibgl1-mesa-dev:arm64\t23.2.1-1ubuntu3.1~22.04.4\nlibgl1-mesa-dri:arm64\t23.2.1-1ubuntu3.1~22.04.2\nlibgl2ps-dev\t1.4.2+dfsg1-2\nlibgl2ps1.4\t1.4.2+dfsg1-2\nlibglapi-mesa:arm64\t23.2.1-1ubuntu3.1~22.04.2\nlibgles-dev:arm64\t1.4.0-1\nlibgles1:arm64\t1.4.0-1\nlibgles2:arm64\t1.4.0-1\nlibglew-dev:arm64\t2.2.0-4\nlibglew2.2:arm64\t2.2.0-4\nlibglib2.0-0:arm64\t2.72.4-0ubuntu2.3\nlibglib2.0-bin\t2.72.4-0ubuntu2.3\nlibglib2.0-data\t2.72.4-0ubuntu2.3\nlibglib2.0-dev:arm64\t2.72.4-0ubuntu2.3\nlibglib2.0-dev-bin\t2.72.4-0ubuntu2.3\nlibglu1-mesa:arm64\t9.0.2-1\nlibglu1-mesa-dev:arm64\t9.0.2-1\nlibglvnd-core-dev:arm64\t1.4.0-1\nlibglvnd-dev:arm64\t1.4.0-1\nlibglvnd0:arm64\t1.4.0-1\nlibglx-dev:arm64\t1.4.0-1\nlibglx-mesa0:arm64\t23.2.1-1ubuntu3.1~22.04.2\nlibglx0:arm64\t1.4.0-1\nlibgme0:arm64\t0.6.3-2\nlibgmp10:arm64\t2:6.2.1+dfsg-3ubuntu1\nlibgnutls30:arm64\t3.7.3-4ubuntu1.5\nlibgomp1:arm64\t12.3.0-1ubuntu1~22.04\nlibgoogle-glog-dev\t0.5.0+really0.4.0-2\nlibgoogle-glog0v5\t0.5.0+really0.4.0-2\nlibgpg-error0:arm64\t1.43-3\nlibgpgme11:arm64\t1.16.0-1.2ubuntu4.2\nlibgphoto2-6:arm64\t2.5.27-1build2\nlibgphoto2-dev:arm64\t2.5.27-1build2\nlibgphoto2-l10n\t2.5.27-1build2\nlibgphoto2-port12:arm64\t2.5.27-1build2\nlibgpm2:arm64\t1.20.7-10build1\nlibgraphblas-dev:arm64\t6.1.4+dfsg-2\nlibgraphblas6:arm64\t6.1.4+dfsg-2\nlibgraphics-magick-perl\t1.4+really1.3.38-1ubuntu0.1\nlibgraphicsmagick++-q16-12\t1.4+really1.3.38-1ubuntu0.1\nlibgraphicsmagick++1-dev\t1.4+really1.3.38-1ubuntu0.1\nlibgraphicsmagick-q16-3\t1.4+really1.3.38-1ubuntu0.1\nlibgraphicsmagick1-dev\t1.4+really1.3.38-1ubuntu0.1\nlibgraphite2-3:arm64\t1.3.14-1build2\nlibgs9:arm64\t9.55.0~dfsg1-0ubuntu5.14\nlibgs9-common\t9.55.0~dfsg1-0ubuntu5.14\nlibgsm1:arm64\t1.0.19-1\nlibgssapi-krb5-2:arm64\t1.19.2-2ubuntu0.10\nlibgssrpc4:arm64\t1.19.2-2ubuntu0.10\nlibgstreamer-plugins-base1.0-0:arm64\t1.20.1-1ubuntu0.2\nlibgstreamer1.0-0:arm64\t1.20.3-0ubuntu1\nlibgtest-dev:arm64\t1.11.0-3\nlibgtk-3-0:arm64\t3.24.33-1ubuntu2.2\nlibgtk-3-bin\t3.24.33-1ubuntu2.2\nlibgtk-3-common\t3.24.33-1ubuntu2.2\nlibgts-0.7-5:arm64\t0.7.6+darcs121130-5\nlibgts-bin\t0.7.6+darcs121130-5\nlibgudev-1.0-0:arm64\t1:237-2build1\nlibgusb2:arm64\t0.3.10-1\nlibgvc6\t2.42.2-6ubuntu0.1\nlibgvpr2:arm64\t2.42.2-6ubuntu0.1\nlibharfbuzz0b:arm64\t2.7.4-1ubuntu3.1\nlibhdf4-0-alt\t4.2.15-4\nlibhdf4-alt-dev\t4.2.15-4\nlibhdf5-103-1:arm64\t1.10.7+repack-4ubuntu2\nlibhdf5-cpp-103-1:arm64\t1.10.7+repack-4ubuntu2\nlibhdf5-dev\t1.10.7+repack-4ubuntu2\nlibhdf5-fortran-102:arm64\t1.10.7+repack-4ubuntu2\nlibhdf5-hl-100:arm64\t1.10.7+repack-4ubuntu2\nlibhdf5-hl-cpp-100:arm64\t1.10.7+repack-4ubuntu2\nlibhdf5-hl-fortran-100:arm64\t1.10.7+repack-4ubuntu2\nlibhdf5-mpi-dev\t1.10.7+repack-4ubuntu2\nlibhdf5-openmpi-103-1:arm64\t1.10.7+repack-4ubuntu2\nlibhdf5-openmpi-cpp-103-1:arm64\t1.10.7+repack-4ubuntu2\nlibhdf5-openmpi-dev\t1.10.7+repack-4ubuntu2\nlibhdf5-openmpi-fortran-102:arm64\t1.10.7+repack-4ubuntu2\nlibhdf5-openmpi-hl-100:arm64\t1.10.7+repack-4ubuntu2\nlibhdf5-openmpi-hl-cpp-100:arm64\t1.10.7+repack-4ubuntu2\nlibhdf5-openmpi-hl-fortran-100:arm64\t1.10.7+repack-4ubuntu2\nlibheif-dev:arm64\t1.12.0-2build1\nlibheif1:arm64\t1.12.0-2build1\nlibhogweed6:arm64\t3.7.3-1build2\nlibhtml-form-perl\t6.07-1\nlibhtml-format-perl\t2.12-1.1\nlibhtml-parser-perl:arm64\t3.76-1build2\nlibhtml-tagset-perl\t3.20-4\nlibhtml-tree-perl\t5.07-2\nlibhttp-cookies-perl\t6.10-1\nlibhttp-daemon-perl\t6.13-1ubuntu0.1\nlibhttp-date-perl\t6.05-1\nlibhttp-message-perl\t6.36-1\nlibhttp-negotiate-perl\t6.01-1\nlibhwasan0:arm64\t12.3.0-1ubuntu1~22.04\nlibhwloc-dev:arm64\t2.7.0-2ubuntu1\nlibhwloc-plugins:arm64\t2.7.0-2ubuntu1\nlibhwloc15:arm64\t2.7.0-2ubuntu1\nlibhyphen0:arm64\t2.8.8-7build2\nlibi2c0:arm64\t4.3-2build1\nlibibus-1.0-5:arm64\t1.5.26-4\nlibibus-1.0-dev:arm64\t1.5.26-4\nlibibverbs-dev:arm64\t39.0-1\nlibibverbs1:arm64\t39.0-1\nlibice-dev:arm64\t2:1.0.10-1build2\nlibice6:arm64\t2:1.0.10-1build2\nlibicu-dev:arm64\t70.1-2\nlibicu70:arm64\t70.1-2\nlibid3tag0:arm64\t0.15.1b-14\nlibidn12:arm64\t1.38-4ubuntu1.1\nlibidn2-0:arm64\t2.3.2-2build1\nlibignition-cmake2-dev:arm64\t2.19.0-1~jammy\nlibignition-math6:arm64\t6.16.0-1~jammy\nlibignition-math6-dev:arm64\t6.16.0-1~jammy\nlibijs-0.35:arm64\t0.35-15build2\nlibilmbase-dev:arm64\t2.5.7-2\nlibilmbase25:arm64\t2.5.7-2\nlibimagequant0:arm64\t2.17.0-1\nlibinih1:arm64\t53-1ubuntu3\nlibiniparser1:arm64\t4.1-4ubuntu4.1\nlibinput-bin\t1.20.0-1ubuntu0.3\nlibinput10:arm64\t1.20.0-1ubuntu0.3\nlibintl-perl\t1.26-3build2\nlibintl-xs-perl\t1.26-3build2\nlibio-html-perl\t1.004-2\nlibio-socket-ssl-perl\t2.074-2\nlibip4tc2:arm64\t1.8.7-1ubuntu5.2\nlibip6tc2:arm64\t1.8.7-1ubuntu5.2\nlibisc-export1105:arm64\t1:9.11.19+dfsg-2.1ubuntu3\nlibisl23:arm64\t0.24-2build1\nlibisns0:arm64\t0.101-0ubuntu2\nlibitm1:arm64\t12.3.0-1ubuntu1~22.04\nlibjack-jackd2-0:arm64\t1.9.20~dfsg-1\nlibjansson4:arm64\t2.13.1-1.1build3\nlibjbig-dev:arm64\t2.1-3.1ubuntu0.22.04.1\nlibjbig0:arm64\t2.1-3.1ubuntu0.22.04.1\nlibjbig2dec0:arm64\t0.19-3ubuntu0.1\nlibjcat1:arm64\t0.1.9-1\nlibjpeg-dev:arm64\t8c-2ubuntu10\nlibjpeg-turbo8:arm64\t2.1.2-0ubuntu1\nlibjpeg-turbo8-dev:arm64\t2.1.2-0ubuntu1\nlibjpeg8:arm64\t8c-2ubuntu10\nlibjpeg8-dev:arm64\t8c-2ubuntu10\nlibjs-jquery\t3.6.0+dfsg+~3.5.13-1\nlibjs-jquery-hotkeys\t0~20130707+git2d51e3a9+dfsg-2ubuntu1\nlibjs-jquery-isonscreen\t1.2.0-1.1\nlibjs-jquery-metadata\t12-3\nlibjs-jquery-tablesorter\t1:2.31.3+dfsg1-3\nlibjs-jquery-throttle-debounce\t1.1+dfsg.1-2\nlibjs-jquery-ui\t1.13.1+dfsg-1\nlibjs-sphinxdoc\t4.3.2-1\nlibjs-underscore\t1.13.2~dfsg-2\nlibjson-c-dev:arm64\t0.15-3~ubuntu1.22.04.2\nlibjson-c5:arm64\t0.15-3~ubuntu1.22.04.2\nlibjson-glib-1.0-0:arm64\t1.6.6-1build1\nlibjson-glib-1.0-common\t1.6.6-1build1\nlibjsoncpp-dev:arm64\t1.9.5-3\nlibjsoncpp25:arm64\t1.9.5-3\nlibk5crypto3:arm64\t1.19.2-2ubuntu0.10\nlibkadm5clnt-mit12:arm64\t1.19.2-2ubuntu0.10\nlibkadm5srv-mit12:arm64\t1.19.2-2ubuntu0.10\nlibkdb5-10:arm64\t1.19.2-2ubuntu0.10\nlibkeyutils1:arm64\t1.6.1-2ubuntu3\nlibklibc:arm64\t2.0.10-4ubuntu0.1\nlibklu1:arm64\t1:5.10.1+dfsg-4build1\nlibkml-dev:arm64\t1.3.0-9\nlibkmlbase1:arm64\t1.3.0-9\nlibkmlconvenience1:arm64\t1.3.0-9\nlibkmldom1:arm64\t1.3.0-9\nlibkmlengine1:arm64\t1.3.0-9\nlibkmlregionator1:arm64\t1.3.0-9\nlibkmlxsd1:arm64\t1.3.0-9\nlibkmod2:arm64\t29-1ubuntu1\nlibkrb5-3:arm64\t1.19.2-2ubuntu0.10\nlibkrb5-dev:arm64\t1.19.2-2ubuntu0.10\nlibkrb5support0:arm64\t1.19.2-2ubuntu0.10\nlibksba8:arm64\t1.6.0-2ubuntu0.2\nliblab-gamut1:arm64\t2.42.2-6ubuntu0.1\nliblapack-dev:arm64\t3.10.0-2ubuntu1\nliblapack3:arm64\t3.10.0-2ubuntu1\nliblcms2-2:arm64\t2.12~rc1-2ubuntu0.1\nliblcms2-dev:arm64\t2.12~rc1-2ubuntu0.1\nlibldap-2.5-0:arm64\t2.5.18+dfsg-0ubuntu0.22.04.2\nlibldap-common\t2.5.18+dfsg-0ubuntu0.22.04.2\nlibldl2:arm64\t1:5.10.1+dfsg-4build1\nliblept5:arm64\t1.82.0-3build1\nlibllvm14:arm64\t1:14.0.0-1ubuntu1.1\nlibllvm15:arm64\t1:15.0.7-0ubuntu0.22.04.3\nliblmdb0:arm64\t0.9.24-1build2\nliblocale-gettext-perl\t1.07-4build3\nliblsan0:arm64\t12.3.0-1ubuntu1~22.04\nlibltdl-dev:arm64\t2.4.6-15build2\nlibltdl7:arm64\t2.4.6-15build2\nliblua5.2-0:arm64\t5.2.4-2\nliblua5.2-dev:arm64\t5.2.4-2\nliblvm2cmd2.03:arm64\t2.03.11-2.1ubuntu4\nliblwp-mediatypes-perl\t6.04-1\nliblwp-protocol-https-perl\t6.10-1\nliblz4-1:arm64\t1.9.3-2build2\nliblz4-dev:arm64\t1.9.3-2build2\nliblzma-dev:arm64\t5.2.5-2ubuntu1\nliblzma5:arm64\t5.2.5-2ubuntu1\nliblzo2-2:arm64\t2.10-2build3\nlibmad0:arm64\t0.15.1b-10ubuntu1\nlibmagic-mgc\t1:5.41-3ubuntu0.1\nlibmagic1:arm64\t1:5.41-3ubuntu0.1\nlibmailtools-perl\t2.21-1\nlibmaxminddb0:arm64\t1.5.2-1build2\nlibmbim-glib4:arm64\t1.28.0-1~ubuntu20.04.1\nlibmbim-proxy\t1.28.0-1~ubuntu20.04.1\nlibmd-dev:arm64\t1.0.4-1build1\nlibmd0:arm64\t1.0.4-1build1\nlibmd4c0:arm64\t0.4.8-1\nlibmetis5:arm64\t5.1.0.dfsg-7build2\nlibminizip-dev:arm64\t1.1-8build1\nlibminizip1:arm64\t1.1-8build1\nlibmm-glib0:arm64\t1.20.0-1~ubuntu22.04.4\nlibmnl0:arm64\t1.0.4-3build2\nlibmodule-find-perl\t0.15-1\nlibmodule-scandeps-perl\t1.31-1\nlibmongoose2:arm64\t1:5.10.1+dfsg-4build1\nlibmount-dev:arm64\t2.37.2-4ubuntu3.4\nlibmount1:arm64\t2.37.2-4ubuntu3.4\nlibmp3lame0:arm64\t3.100-3build2\nlibmpc3:arm64\t1.2.1-2build1\nlibmpdec3:arm64\t2.5.1-2build2\nlibmpfr6:arm64\t4.1.0-3build3\nlibmpg123-0:arm64\t1.29.3-1build1\nlibmspack0:arm64\t0.10.1-2build2\nlibmtdev1:arm64\t1.1.6-1build4\nlibmysqlclient-dev\t8.0.39-0ubuntu0.22.04.1\nlibmysqlclient21:arm64\t8.0.39-0ubuntu0.22.04.1\nlibnanoflann-dev\t1.4.2+ds-1\nlibncurses-dev:arm64\t6.3-2ubuntu0.1\nlibncurses6:arm64\t6.3-2ubuntu0.1\nlibncursesw6:arm64\t6.3-2ubuntu0.1\nlibnet-http-perl\t6.22-1\nlibnet-smtp-ssl-perl\t1.04-1\nlibnet-ssleay-perl:arm64\t1.92-1build2\nlibnetcdf-c++4\t4.2-12build1\nlibnetcdf-cxx-legacy-dev\t4.2-12build1\nlibnetcdf-dev\t1:4.8.1-1\nlibnetcdf19:arm64\t1:4.8.1-1\nlibnetfilter-conntrack3:arm64\t1.0.9-1\nlibnetplan0:arm64\t0.107.1-3ubuntu0.22.04.1\nlibnettle8:arm64\t3.7.3-1build2\nlibnewt0.52:arm64\t0.52.21-5ubuntu2\nlibnfnetlink0:arm64\t1.0.1-3build3\nlibnftables1:arm64\t1.0.2-1ubuntu3\nlibnftnl11:arm64\t1.2.1-1build1\nlibnghttp2-14:arm64\t1.43.0-1ubuntu0.2\nlibnl-3-200:arm64\t3.5.0-0.1\nlibnl-3-dev:arm64\t3.5.0-0.1\nlibnl-genl-3-200:arm64\t3.5.0-0.1\nlibnl-route-3-200:arm64\t3.5.0-0.1\nlibnl-route-3-dev:arm64\t3.5.0-0.1\nlibnorm-dev:arm64\t1.5.9+dfsg-2\nlibnorm1:arm64\t1.5.9+dfsg-2\nlibnotify4:arm64\t0.7.9-3ubuntu5.22.04.1\nlibnpth0:arm64\t1.6-3build2\nlibnsl-dev:arm64\t1.3.0-2build2\nlibnsl2:arm64\t1.3.0-2build2\nlibnspr4:arm64\t2:4.35-0ubuntu0.22.04.1\nlibnss-mdns:arm64\t0.15.1-1ubuntu1\nlibnss-systemd:arm64\t249.11-0ubuntu3.12\nlibnss3:arm64\t2:3.98-0ubuntu0.22.04.2\nlibntfs-3g89\t1:2021.8.22-3ubuntu1.2\nlibnuma-dev:arm64\t2.0.14-3ubuntu2\nlibnuma1:arm64\t2.0.14-3ubuntu2\nlibodbc2:arm64\t2.3.9-5ubuntu0.1\nlibodbccr2:arm64\t2.3.9-5ubuntu0.1\nlibodbcinst2:arm64\t2.3.9-5ubuntu0.1\nlibogdi-dev\t4.1.0+ds-5\nlibogdi4.1\t4.1.0+ds-5\nlibogg-dev:arm64\t1.3.5-0ubuntu3\nlibogg0:arm64\t1.3.5-0ubuntu3\nlibomp-14-dev\t1:14.0.0-1ubuntu1.1\nlibomp-dev:arm64\t1:14.0-55~exp2\nlibomp5-14:arm64\t1:14.0.0-1ubuntu1.1\nlibopencv-calib3d-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-calib3d4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-contrib-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-contrib4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-core-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-core4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-dev\t4.5.4+dfsg-9ubuntu4\nlibopencv-dnn-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-dnn4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-features2d-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-features2d4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-flann-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-flann4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-highgui-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-highgui4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-imgcodecs-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-imgcodecs4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-imgproc-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-imgproc4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-ml-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-ml4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-objdetect-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-objdetect4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-photo-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-photo4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-shape-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-shape4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-stitching-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-stitching4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-superres-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-superres4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-video-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-video4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-videoio-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-videoio4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-videostab-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-videostab4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-viz-dev:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv-viz4.5d:arm64\t4.5.4+dfsg-9ubuntu4\nlibopencv4.5-java\t4.5.4+dfsg-9ubuntu4\nlibopencv4.5d-jni\t4.5.4+dfsg-9ubuntu4\nlibopenexr-dev\t2.5.7-1\nlibopenexr25:arm64\t2.5.7-1\nlibopengl-dev:arm64\t1.4.0-1\nlibopengl0:arm64\t1.4.0-1\nlibopeniscsiusr\t2.1.5-1ubuntu1\nlibopenjp2-7:arm64\t2.4.0-6ubuntu0.1\nlibopenjp2-7-dev:arm64\t2.4.0-6ubuntu0.1\nlibopenmpi-dev:arm64\t4.1.2-2ubuntu1\nlibopenmpi3:arm64\t4.1.2-2ubuntu1\nlibopenmpt0:arm64\t0.6.1-1\nlibopenni-dev:arm64\t1.5.4.0+dfsg-5\nlibopenni-sensor-pointclouds0\t5.1.0.41.9-4\nlibopenni0\t1.5.4.0+dfsg-5\nlibopenni2-0:arm64\t2.2.0.33+dfsg-15\nlibopenni2-dev:arm64\t2.2.0.33+dfsg-15\nlibopus0:arm64\t1.3.1-0.1build2\nliborc-0.4-0:arm64\t1:0.4.32-2ubuntu0.1\nliborocos-kdl-dev:arm64\t1.5.1-2build1\nliborocos-kdl1.5:arm64\t1.5.1-2build1\nlibp11-kit0:arm64\t0.24.0-6build1\nlibpackagekit-glib2-18:arm64\t1.2.5-2ubuntu2\nlibpam-cap:arm64\t1:2.44-1ubuntu0.22.04.1\nlibpam-modules:arm64\t1.4.0-11ubuntu2.4\nlibpam-modules-bin\t1.4.0-11ubuntu2.4\nlibpam-runtime\t1.4.0-11ubuntu2.4\nlibpam-systemd:arm64\t249.11-0ubuntu3.12\nlibpam0g:arm64\t1.4.0-11ubuntu2.4\nlibpango-1.0-0:arm64\t1.50.6+ds-2ubuntu1\nlibpangocairo-1.0-0:arm64\t1.50.6+ds-2ubuntu1\nlibpangoft2-1.0-0:arm64\t1.50.6+ds-2ubuntu1\nlibpaper-utils\t1.1.28build2\nlibpaper1:arm64\t1.1.28build2\nlibparted-fs-resize0:arm64\t3.4-2build1\nlibparted2:arm64\t3.4-2build1\nlibpathplan4:arm64\t2.42.2-6ubuntu0.1\nlibpcap0.8:arm64\t1.10.1-4ubuntu1.22.04.1\nlibpci3:arm64\t1:3.7.0-6\nlibpciaccess-dev:arm64\t0.16-3\nlibpciaccess0:arm64\t0.16-3\nlibpcl-apps1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-common1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-dev\t1.12.1+dfsg-3build1\nlibpcl-features1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-filters1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-io1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-kdtree1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-keypoints1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-ml1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-octree1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-outofcore1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-people1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-recognition1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-registration1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-sample-consensus1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-search1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-segmentation1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-stereo1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-surface1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-tracking1.12:arm64\t1.12.1+dfsg-3build1\nlibpcl-visualization1.12:arm64\t1.12.1+dfsg-3build1\nlibpcre16-3:arm64\t2:8.39-13ubuntu0.22.04.1\nlibpcre2-16-0:arm64\t10.39-3ubuntu0.1\nlibpcre2-32-0:arm64\t10.39-3ubuntu0.1\nlibpcre2-8-0:arm64\t10.39-3ubuntu0.1\nlibpcre2-dev:arm64\t10.39-3ubuntu0.1\nlibpcre2-posix3:arm64\t10.39-3ubuntu0.1\nlibpcre3:arm64\t2:8.39-13ubuntu0.22.04.1\nlibpcre3-dev:arm64\t2:8.39-13ubuntu0.22.04.1\nlibpcre32-3:arm64\t2:8.39-13ubuntu0.22.04.1\nlibpcrecpp0v5:arm64\t2:8.39-13ubuntu0.22.04.1\nlibpcsclite1:arm64\t1.9.5-3ubuntu1\nlibperl5.34:arm64\t5.34.0-3ubuntu1.3\nlibpgm-5.3-0:arm64\t5.3.128~dfsg-2\nlibpgm-dev:arm64\t5.3.128~dfsg-2\nlibpipeline1:arm64\t1.5.5-1\nlibpixman-1-0:arm64\t0.40.0-1ubuntu0.22.04.1\nlibpixman-1-dev:arm64\t0.40.0-1ubuntu0.22.04.1\nlibplymouth5:arm64\t0.9.5+git20211018-1ubuntu3\nlibpmix-dev:arm64\t4.1.2-2ubuntu1\nlibpmix2:arm64\t4.1.2-2ubuntu1\nlibpng-dev:arm64\t1.6.37-3build5\nlibpng-tools\t1.6.37-3build5\nlibpng16-16:arm64\t1.6.37-3build5\nlibpolkit-agent-1-0:arm64\t0.105-33\nlibpolkit-gobject-1-0:arm64\t0.105-33\nlibpoppler-dev:arm64\t22.02.0-2ubuntu0.5\nlibpoppler-private-dev:arm64\t22.02.0-2ubuntu0.5\nlibpoppler118:arm64\t22.02.0-2ubuntu0.5\nlibpopt0:arm64\t1.18-3build1\nlibportaudio2:arm64\t19.6.0-1.1\nlibpq-dev\t14.13-0ubuntu0.22.04.1\nlibpq5:arm64\t14.13-0ubuntu0.22.04.1\nlibproc-processtable-perl:arm64\t0.634-1build1\nlibprocps8:arm64\t2:3.3.17-6ubuntu2.1\nlibproj-dev:arm64\t8.2.1-1\nlibproj22:arm64\t8.2.1-1\nlibprotobuf-dev:arm64\t3.12.4-1ubuntu7.22.04.1\nlibprotobuf-lite23:arm64\t3.12.4-1ubuntu7.22.04.1\nlibprotobuf23:arm64\t3.12.4-1ubuntu7.22.04.1\nlibprotoc-dev:arm64\t3.12.4-1ubuntu7.22.04.1\nlibprotoc23:arm64\t3.12.4-1ubuntu7.22.04.1\nlibproxy1v5:arm64\t0.4.17-2\nlibpsl5:arm64\t0.21.0-1.2build2\nlibpthread-stubs0-dev:arm64\t0.4-1build2\nlibpulse-dev:arm64\t1:15.99.1+dfsg1-1ubuntu2.2\nlibpulse-mainloop-glib0:arm64\t1:15.99.1+dfsg1-1ubuntu2.2\nlibpulse0:arm64\t1:15.99.1+dfsg1-1ubuntu2.2\nlibpython3-dev:arm64\t3.10.6-1~22.04.1\nlibpython3-stdlib:arm64\t3.10.6-1~22.04.1\nlibpython3.10:arm64\t3.10.12-1~22.04.6\nlibpython3.10-dev:arm64\t3.10.12-1~22.04.6\nlibpython3.10-minimal:arm64\t3.10.12-1~22.04.6\nlibpython3.10-stdlib:arm64\t3.10.12-1~22.04.6\nlibqhull-dev:arm64\t2020.2-4\nlibqhull-r8.0:arm64\t2020.2-4\nlibqhull8.0:arm64\t2020.2-4\nlibqhullcpp8.0:arm64\t2020.2-4\nlibqmi-glib5:arm64\t1.32.0-1ubuntu0.22.04.1\nlibqmi-proxy\t1.32.0-1ubuntu0.22.04.1\nlibqt5concurrent5:arm64\t5.15.3+dfsg-2ubuntu0.2\nlibqt5core5a:arm64\t5.15.3+dfsg-2ubuntu0.2\nlibqt5dbus5:arm64\t5.15.3+dfsg-2ubuntu0.2\nlibqt5designer5:arm64\t5.15.3-1\nlibqt5designercomponents5:arm64\t5.15.3-1\nlibqt5gui5:arm64\t5.15.3+dfsg-2ubuntu0.2\nlibqt5help5:arm64\t5.15.3-1\nlibqt5network5:arm64\t5.15.3+dfsg-2ubuntu0.2\nlibqt5opengl5:arm64\t5.15.3+dfsg-2ubuntu0.2\nlibqt5opengl5-dev:arm64\t5.15.3+dfsg-2ubuntu0.2\nlibqt5positioning5:arm64\t5.15.3+dfsg-3\nlibqt5printsupport5:arm64\t5.15.3+dfsg-2ubuntu0.2\nlibqt5qml5:arm64\t5.15.3+dfsg-1\nlibqt5qmlmodels5:arm64\t5.15.3+dfsg-1\nlibqt5qmlworkerscript5:arm64\t5.15.3+dfsg-1\nlibqt5quick5:arm64\t5.15.3+dfsg-1\nlibqt5quickparticles5:arm64\t5.15.3+dfsg-1\nlibqt5quickshapes5:arm64\t5.15.3+dfsg-1\nlibqt5quicktest5:arm64\t5.15.3+dfsg-1\nlibqt5quickwidgets5:arm64\t5.15.3+dfsg-1\nlibqt5sensors5:arm64\t5.15.3-1\nlibqt5sql5:arm64\t5.15.3+dfsg-2ubuntu0.2\nlibqt5sql5-sqlite:arm64\t5.15.3+dfsg-2ubuntu0.2\nlibqt5svg5:arm64\t5.15.3-1\nlibqt5test5:arm64\t5.15.3+dfsg-2ubuntu0.2\nlibqt5webchannel5:arm64\t5.15.3-1\nlibqt5webkit5:arm64\t5.212.0~alpha4-15ubuntu1\nlibqt5webkit5-dev:arm64\t5.212.0~alpha4-15ubuntu1\nlibqt5widgets5:arm64\t5.15.3+dfsg-2ubuntu0.2\nlibqt5xml5:arm64\t5.15.3+dfsg-2ubuntu0.2\nlibrabbitmq4:arm64\t0.10.0-1ubuntu2\nlibraqm0:arm64\t0.7.0-4ubuntu1\nlibraspberrypi-bin\t0~20220324+gitc4fd1b8-0ubuntu1~22.04.1\nlibraspberrypi0:arm64\t0~20220324+gitc4fd1b8-0ubuntu1~22.04.1\nlibraw1394-11:arm64\t2.1.2-2build2\nlibraw1394-dev:arm64\t2.1.2-2build2\nlibraw1394-tools\t2.1.2-2build2\nlibrbio2:arm64\t1:5.10.1+dfsg-4build1\nlibrdmacm1:arm64\t39.0-1\nlibreadline-dev:arm64\t8.1.2-1\nlibreadline8:arm64\t8.1.2-1\nlibrhash0:arm64\t1.4.2-1ubuntu1\nlibrsvg2-2:arm64\t2.52.5+dfsg-3ubuntu0.2\nlibrsvg2-common:arm64\t2.52.5+dfsg-3ubuntu0.2\nlibrtmp1:arm64\t2.4+20151223.gitfa8646d.1-2build4\nlibrttopo-dev:arm64\t1.1.0-2\nlibrttopo1:arm64\t1.1.0-2\nlibsamplerate0:arm64\t0.2.2-1build1\nlibsasl2-2:arm64\t2.1.27+dfsg2-3ubuntu1.2\nlibsasl2-modules:arm64\t2.1.27+dfsg2-3ubuntu1.2\nlibsasl2-modules-db:arm64\t2.1.27+dfsg2-3ubuntu1.2\nlibsdl2-2.0-0:arm64\t2.0.20+dfsg-2ubuntu1.22.04.1\nlibsdl2-dev:arm64\t2.0.20+dfsg-2ubuntu1.22.04.1\nlibseccomp2:arm64\t2.5.3-2ubuntu2\nlibselinux1:arm64\t3.3-1build2\nlibselinux1-dev:arm64\t3.3-1build2\nlibsemanage-common\t3.3-1build2\nlibsemanage2:arm64\t3.3-1build2\nlibsensors-config\t1:3.6.0-7ubuntu1\nlibsensors5:arm64\t1:3.6.0-7ubuntu1\nlibsepol-dev:arm64\t3.3-1build1\nlibsepol2:arm64\t3.3-1build1\nlibsgutils2-2:arm64\t1.46-1ubuntu0.22.04.1\nlibshine3:arm64\t3.1.1-2\nlibsigsegv2:arm64\t2.13-1ubuntu3\nlibslang2:arm64\t2.3.2-5build4\nlibsliplu1:arm64\t1:5.10.1+dfsg-4build1\nlibsm-dev:arm64\t2:1.2.3-1build2\nlibsm6:arm64\t2:1.2.3-1build2\nlibsmartcols1:arm64\t2.37.2-4ubuntu3.4\nlibsnappy1v5:arm64\t1.1.8-1build3\nlibsndfile1:arm64\t1.0.31-2ubuntu0.1\nlibsndio-dev:arm64\t1.8.1-1.1\nlibsndio7.0:arm64\t1.8.1-1.1\nlibsocket++1:arm64\t1.12.13+git20131030.5d039ba-1\nlibsodium-dev:arm64\t1.0.18-1ubuntu0.22.04.1\nlibsodium23:arm64\t1.0.18-1ubuntu0.22.04.1\nlibsort-naturally-perl\t1.03-2\nlibsoup2.4-1:arm64\t2.74.2-3\nlibsoup2.4-common\t2.74.2-3\nlibsoxr0:arm64\t0.1.3-4build2\nlibspatialite-dev:arm64\t5.0.1-2build2\nlibspatialite7:arm64\t5.0.1-2build2\nlibspdlog-dev:arm64\t1:1.9.2+ds-0.2\nlibspdlog1:arm64\t1:1.9.2+ds-0.2\nlibspeex1:arm64\t1.2~rc1.2-1.1ubuntu3\nlibspqr2:arm64\t1:5.10.1+dfsg-4build1\nlibsqlite3-0:arm64\t3.37.2-2ubuntu0.3\nlibsqlite3-dev:arm64\t3.37.2-2ubuntu0.3\nlibsrt1.4-gnutls:arm64\t1.4.4-4\nlibss2:arm64\t1.46.5-2ubuntu1.2\nlibssh-4:arm64\t0.9.6-2ubuntu0.22.04.3\nlibssh-gcrypt-4:arm64\t0.9.6-2ubuntu0.22.04.3\nlibssl-dev:arm64\t3.0.2-0ubuntu1.18\nlibssl3:arm64\t3.0.2-0ubuntu1.18\nlibstdc++-11-dev:arm64\t11.4.0-1ubuntu1~22.04\nlibstdc++6:arm64\t12.3.0-1ubuntu1~22.04\nlibstemmer0d:arm64\t2.2.0-1build1\nlibsuitesparse-dev:arm64\t1:5.10.1+dfsg-4build1\nlibsuitesparseconfig5:arm64\t1:5.10.1+dfsg-4build1\nlibsuperlu-dev:arm64\t5.3.0+dfsg1-2\nlibsuperlu5:arm64\t5.3.0+dfsg1-2\nlibswresample-dev:arm64\t7:4.4.2-0ubuntu0.22.04.1\nlibswresample3:arm64\t7:4.4.2-0ubuntu0.22.04.1\nlibswscale-dev:arm64\t7:4.4.2-0ubuntu0.22.04.1\nlibswscale5:arm64\t7:4.4.2-0ubuntu0.22.04.1\nlibsystemd0:arm64\t249.11-0ubuntu3.12\nlibsz2:arm64\t1.0.6-1\nlibtasn1-6:arm64\t4.18.0-4build1\nlibtbb-dev:arm64\t2021.5.0-7ubuntu2\nlibtbb12:arm64\t2021.5.0-7ubuntu2\nlibtbb2:arm64\t2020.3-1ubuntu3\nlibtbbmalloc2:arm64\t2021.5.0-7ubuntu2\nlibtcl8.6:arm64\t8.6.12+dfsg-1build1\nlibterm-readkey-perl\t2.38-1build4\nlibtesseract4:arm64\t4.1.1-2.1build1\nlibtext-charwidth-perl\t0.04-10build3\nlibtext-iconv-perl\t1.7-7build3\nlibtext-wrapi18n-perl\t0.06-9\nlibthai-data\t0.1.29-1build1\nlibthai0:arm64\t0.1.29-1build1\nlibtheora-dev:arm64\t1.1.1+dfsg.1-15ubuntu4\nlibtheora0:arm64\t1.1.1+dfsg.1-15ubuntu4\nlibtiff-dev:arm64\t4.3.0-6ubuntu0.10\nlibtiff5:arm64\t4.3.0-6ubuntu0.10\nlibtiffxx5:arm64\t4.3.0-6ubuntu0.10\nlibtimedate-perl\t2.3300-2\nlibtinfo6:arm64\t6.3-2ubuntu0.1\nlibtinyxml-dev:arm64\t2.6.2-6ubuntu0.22.04.1\nlibtinyxml2-9:arm64\t9.0.0+dfsg-3\nlibtinyxml2-dev:arm64\t9.0.0+dfsg-3\nlibtinyxml2.6.2v5:arm64\t2.6.2-6ubuntu0.22.04.1\nlibtirpc-common\t1.3.2-2ubuntu0.1\nlibtirpc-dev:arm64\t1.3.2-2ubuntu0.1\nlibtirpc3:arm64\t1.3.2-2ubuntu0.1\nlibtk8.6:arm64\t8.6.12-1build1\nlibtool\t2.4.6-15build2\nlibtool-bin\t2.4.6-15build2\nlibtry-tiny-perl\t0.31-1\nlibtsan0:arm64\t11.4.0-1ubuntu1~22.04\nlibtsan2:arm64\t12.3.0-1ubuntu1~22.04\nlibtss2-esys-3.0.2-0:arm64\t3.2.0-1ubuntu1.1\nlibtss2-mu0:arm64\t3.2.0-1ubuntu1.1\nlibtss2-sys1:arm64\t3.2.0-1ubuntu1.1\nlibtss2-tcti-cmd0:arm64\t3.2.0-1ubuntu1.1\nlibtss2-tcti-device0:arm64\t3.2.0-1ubuntu1.1\nlibtss2-tcti-mssim0:arm64\t3.2.0-1ubuntu1.1\nlibtss2-tcti-swtpm0:arm64\t3.2.0-1ubuntu1.1\nlibtwolame0:arm64\t0.4.0-2build2\nlibubootenv-tool\t0.3.2-1build1\nlibubootenv0.1:arm64\t0.3.2-1build1\nlibubsan1:arm64\t12.3.0-1ubuntu1~22.04\nlibuchardet0:arm64\t0.0.7-1build2\nlibucx0:arm64\t1.12.1~rc2-1\nlibudev-dev:arm64\t249.11-0ubuntu3.12\nlibudev1:arm64\t249.11-0ubuntu3.12\nlibudfread0:arm64\t1.1.2-1\nlibudisks2-0:arm64\t2.9.4-1ubuntu2\nlibumfpack5:arm64\t1:5.10.1+dfsg-4build1\nlibunistring2:arm64\t1.0-1\nlibunwind8:arm64\t1.3.2-2build2.1\nliburcu8:arm64\t0.13.1-1\nliburi-perl\t5.10-1\nliburiparser-dev\t0.9.6+dfsg-1\nliburiparser1:arm64\t0.9.6+dfsg-1\nlibusb-1.0-0:arm64\t2:1.0.25-1ubuntu2\nlibusb-1.0-0-dev:arm64\t2:1.0.25-1ubuntu2\nlibusb-1.0-doc\t2:1.0.25-1ubuntu2\nlibutempter0:arm64\t1.2.1-2build2\nlibutfcpp-dev:arm64\t3.2.1-2\nlibuuid1:arm64\t2.37.2-4ubuntu3.4\nlibuv1:arm64\t1.43.0-1ubuntu0.1\nlibv4l-0:arm64\t1.22.1-2build1\nlibv4l2rds0:arm64\t1.22.1-2build1\nlibv4lconvert0:arm64\t1.22.1-2build1\nlibva-drm2:arm64\t2.14.0-1\nlibva-x11-2:arm64\t2.14.0-1\nlibva2:arm64\t2.14.0-1\nlibvdpau1:arm64\t1.4-3build2\nlibvisual-0.4-0:arm64\t0.4.0-17build2\nlibvolume-key1\t0.3.12-3.1build3\nlibvorbis0a:arm64\t1.3.7-1build2\nlibvorbisenc2:arm64\t1.3.7-1build2\nlibvorbisfile3:arm64\t1.3.7-1build2\nlibvpx7:arm64\t1.11.0-2ubuntu2.3\nlibvtk9-dev\t9.1.0+really9.1.0+dfsg2-3build1\nlibvtk9-java\t9.1.0+really9.1.0+dfsg2-3build1\nlibvtk9-qt-dev:arm64\t9.1.0+really9.1.0+dfsg2-3build1\nlibvtk9.1:arm64\t9.1.0+really9.1.0+dfsg2-3build1\nlibvtk9.1-qt:arm64\t9.1.0+really9.1.0+dfsg2-3build1\nlibvulkan-dev:arm64\t1.3.204.1-2\nlibvulkan1:arm64\t1.3.204.1-2\nlibwacom-bin\t2.2.0-1\nlibwacom-common\t2.2.0-1\nlibwacom9:arm64\t2.2.0-1\nlibwayland-bin\t1.20.0-1ubuntu0.1\nlibwayland-client0:arm64\t1.20.0-1ubuntu0.1\nlibwayland-cursor0:arm64\t1.20.0-1ubuntu0.1\nlibwayland-dev:arm64\t1.20.0-1ubuntu0.1\nlibwayland-egl1:arm64\t1.20.0-1ubuntu0.1\nlibwayland-server0:arm64\t1.20.0-1ubuntu0.1\nlibwebp-dev:arm64\t1.2.2-2ubuntu0.22.04.2\nlibwebp7:arm64\t1.2.2-2ubuntu0.22.04.2\nlibwebpdemux2:arm64\t1.2.2-2ubuntu0.22.04.2\nlibwebpmux3:arm64\t1.2.2-2ubuntu0.22.04.2\nlibwmf-0.2-7:arm64\t0.2.12-5ubuntu1\nlibwmf-dev\t0.2.12-5ubuntu1\nlibwmflite-0.2-7:arm64\t0.2.12-5ubuntu1\nlibwoff1:arm64\t1.0.2-1build4\nlibwrap0:arm64\t7.6.q-31build2\nlibwww-perl\t6.61-1\nlibwww-robotrules-perl\t6.02-1\nlibx11-6:arm64\t2:1.7.5-1ubuntu0.3\nlibx11-data\t2:1.7.5-1ubuntu0.3\nlibx11-dev:arm64\t2:1.7.5-1ubuntu0.3\nlibx11-xcb1:arm64\t2:1.7.5-1ubuntu0.3\nlibx264-163:arm64\t2:0.163.3060+git5db6aa6-2build1\nlibx265-199:arm64\t3.5-2\nlibx265-dev:arm64\t3.5-2\nlibxau-dev:arm64\t1:1.0.9-1build5\nlibxau6:arm64\t1:1.0.9-1build5\nlibxaw7:arm64\t2:1.0.14-1\nlibxaw7-dev:arm64\t2:1.0.14-1\nlibxcb-dri2-0:arm64\t1.14-3ubuntu3\nlibxcb-dri3-0:arm64\t1.14-3ubuntu3\nlibxcb-glx0:arm64\t1.14-3ubuntu3\nlibxcb-icccm4:arm64\t0.4.1-1.1build2\nlibxcb-image0:arm64\t0.4.0-2\nlibxcb-keysyms1:arm64\t0.4.0-1build3\nlibxcb-present0:arm64\t1.14-3ubuntu3\nlibxcb-randr0:arm64\t1.14-3ubuntu3\nlibxcb-render-util0:arm64\t0.3.9-1build3\nlibxcb-render0:arm64\t1.14-3ubuntu3\nlibxcb-render0-dev:arm64\t1.14-3ubuntu3\nlibxcb-shape0:arm64\t1.14-3ubuntu3\nlibxcb-shm0:arm64\t1.14-3ubuntu3\nlibxcb-shm0-dev:arm64\t1.14-3ubuntu3\nlibxcb-sync1:arm64\t1.14-3ubuntu3\nlibxcb-util1:arm64\t0.4.0-1build2\nlibxcb-xfixes0:arm64\t1.14-3ubuntu3\nlibxcb-xinerama0:arm64\t1.14-3ubuntu3\nlibxcb-xinput0:arm64\t1.14-3ubuntu3\nlibxcb-xkb1:arm64\t1.14-3ubuntu3\nlibxcb1:arm64\t1.14-3ubuntu3\nlibxcb1-dev:arm64\t1.14-3ubuntu3\nlibxcomposite1:arm64\t1:0.4.5-1build2\nlibxcursor-dev:arm64\t1:1.2.0-2build4\nlibxcursor1:arm64\t1:1.2.0-2build4\nlibxdamage1:arm64\t1:1.1.5-2build2\nlibxdmcp-dev:arm64\t1:1.1.3-0ubuntu5\nlibxdmcp6:arm64\t1:1.1.3-0ubuntu5\nlibxerces-c-dev:arm64\t3.2.3+debian-3ubuntu0.1\nlibxerces-c3.2:arm64\t3.2.3+debian-3ubuntu0.1\nlibxext-dev:arm64\t2:1.3.4-1build1\nlibxext6:arm64\t2:1.3.4-1build1\nlibxfixes-dev:arm64\t1:6.0.0-1\nlibxfixes3:arm64\t1:6.0.0-1\nlibxft-dev:arm64\t2.3.4-1\nlibxft2:arm64\t2.3.4-1\nlibxi-dev:arm64\t2:1.8-1build1\nlibxi6:arm64\t2:1.8-1build1\nlibxinerama-dev:arm64\t2:1.1.4-3\nlibxinerama1:arm64\t2:1.1.4-3\nlibxkbcommon-dev:arm64\t1.4.0-1\nlibxkbcommon-x11-0:arm64\t1.4.0-1\nlibxkbcommon0:arm64\t1.4.0-1\nlibxkbfile1:arm64\t1:1.1.0-1build3\nlibxml2:arm64\t2.9.13+dfsg-1ubuntu0.4\nlibxml2-dev:arm64\t2.9.13+dfsg-1ubuntu0.4\nlibxml2-utils\t2.9.13+dfsg-1ubuntu0.4\nlibxmlb2:arm64\t0.3.6-2build1\nlibxmlsec1:arm64\t1.2.33-1build2\nlibxmlsec1-openssl:arm64\t1.2.33-1build2\nlibxmu-dev:arm64\t2:1.1.3-3\nlibxmu-headers\t2:1.1.3-3\nlibxmu6:arm64\t2:1.1.3-3\nlibxmuu1:arm64\t2:1.1.3-3\nlibxnvctrl0:arm64\t510.47.03-0ubuntu1\nlibxpm-dev:arm64\t1:3.5.12-1ubuntu0.22.04.3\nlibxpm4:arm64\t1:3.5.12-1ubuntu0.22.04.3\nlibxrandr-dev:arm64\t2:1.5.2-1build1\nlibxrandr2:arm64\t2:1.5.2-1build1\nlibxrender-dev:arm64\t1:0.9.10-1build4\nlibxrender1:arm64\t1:0.9.10-1build4\nlibxshmfence1:arm64\t1.3-1build4\nlibxsimd-dev:arm64\t7.6.0-2\nlibxslt1.1:arm64\t1.1.34-4ubuntu0.22.04.1\nlibxss-dev:arm64\t1:1.2.3-1build2\nlibxss1:arm64\t1:1.2.3-1build2\nlibxt-dev:arm64\t1:1.2.1-1\nlibxt6:arm64\t1:1.2.1-1\nlibxtables12:arm64\t1.8.7-1ubuntu5.2\nlibxtensor-dev:arm64\t0.23.10-15\nlibxtst6:arm64\t2:1.2.3-1build4\nlibxv-dev:arm64\t2:1.0.11-1build2\nlibxv1:arm64\t2:1.0.11-1build2\nlibxvidcore4:arm64\t2:1.3.7-1\nlibxxf86dga1:arm64\t2:1.1.5-0ubuntu3\nlibxxf86vm-dev:arm64\t1:1.1.4-1build3\nlibxxf86vm1:arm64\t1:1.1.4-1build3\nlibxxhash0:arm64\t0.8.1-1\nlibyaml-0-2:arm64\t0.2.2-1build2\nlibyaml-cpp-dev\t0.7.0+dfsg-8build1\nlibyaml-cpp0.7:arm64\t0.7.0+dfsg-8build1\nlibyaml-dev:arm64\t0.2.2-1build2\nlibz3-4:arm64\t4.8.12-1\nlibzmq3-dev:arm64\t4.3.4-2\nlibzmq5:arm64\t4.3.4-2\nlibzstd-dev:arm64\t1.4.8+dfsg-3build1\nlibzstd1:arm64\t1.4.8+dfsg-3build1\nlibzvbi-common\t0.2.35-19\nlibzvbi0:arm64\t0.2.35-19\nlinux-base\t4.5ubuntu9\nlinux-firmware\t20220329.git681281e4-0ubuntu3.34\nlinux-firmware-raspi\t8-0ubuntu1~22.04\nlinux-firmware-raspi2\t8-0ubuntu1~22.04\nlinux-headers-5.15.0-1046-raspi\t5.15.0-1046.49\nlinux-headers-5.15.0-1063-raspi\t5.15.0-1063.66\nlinux-headers-raspi\t5.15.0.1063.61\nlinux-image-5.15.0-1046-raspi\t5.15.0-1046.49\nlinux-image-5.15.0-1063-raspi\t5.15.0-1063.66\nlinux-image-raspi\t5.15.0.1063.61\nlinux-libc-dev:arm64\t5.15.0-122.132\nlinux-modules-5.15.0-1046-raspi\t5.15.0-1046.49\nlinux-modules-5.15.0-1063-raspi\t5.15.0-1063.66\nlinux-raspi\t5.15.0.1063.61\nlinux-raspi-headers-5.15.0-1046\t5.15.0-1046.49\nlinux-raspi-headers-5.15.0-1063\t5.15.0-1063.66\nlocales\t2.35-0ubuntu3.8\nlogin\t1:4.8.1-2ubuntu2.2\nlogrotate\t3.19.0-1ubuntu1.1\nlogsave\t1.46.5-2ubuntu1.2\nlsb-base\t11.1.0ubuntu4\nlsb-release\t11.1.0ubuntu4\nlshw\t02.19.git.2021.06.19.996aaad9c7-2build1\nlsof\t4.93.2+dfsg-1.1build2\nlto-disabled-list\t24\nlvm2\t2.03.11-2.1ubuntu4\nlxd-agent-loader\t0.5\nlz4\t1.9.3-2build2\nm4\t1.4.18-5ubuntu2\nmailcap\t3.70+nmu1ubuntu1\nmake\t4.3-4.1build1\nman-db\t2.10.2-1\nmanpages\t5.10-1ubuntu1\nmanpages-dev\t5.10-1ubuntu1\nmawk\t1.3.4.20200120-3\nmdadm\t4.2-0ubuntu2\nmedia-types\t7.0.0\nmesa-va-drivers:arm64\t23.2.1-1ubuntu3.1~22.04.2\nmesa-vdpau-drivers:arm64\t23.2.1-1ubuntu3.1~22.04.2\nmesa-vulkan-drivers:arm64\t23.2.1-1ubuntu3.1~22.04.2\nmime-support\t3.66\nmodemmanager\t1.20.0-1~ubuntu22.04.4\nmotd-news-config\t12ubuntu4.7\nmount\t2.37.2-4ubuntu3.4\nmpg321\t0.3.2-3.1ubuntu1\nmpi-default-bin\t1.14\nmpi-default-dev\t1.14\nmtd-utils\t1:2.1.4-1\nmtr-tiny\t0.95-1\nmultipath-tools\t0.8.8-1ubuntu1.22.04.4\nmysql-common\t5.8+1.0.8\nnano\t6.2-1\nncurses-base\t6.3-2ubuntu0.1\nncurses-bin\t6.3-2ubuntu0.1\nncurses-term\t6.3-2ubuntu0.1\nneedrestart\t3.5-5ubuntu2.1\nnet-tools\t1.60+git20181103.0eebece-1ubuntu5\nnetbase\t6.3\nnetcat-openbsd\t1.218-4ubuntu1\nnetplan-generator\t0.107.1-3ubuntu0.22.04.1\nnetplan.io\t0.107.1-3ubuntu0.22.04.1\nnetworkd-dispatcher\t2.1-2ubuntu0.22.04.2\nnftables\t1.0.2-1ubuntu3\nnlohmann-json3-dev\t3.10.5-2\nnotification-daemon\t3.20.0-4build1\nntfs-3g\t1:2021.8.22-3ubuntu1.2\nocl-icd-libopencl1:arm64\t2.2.14-3\nopen-iscsi\t2.1.5-1ubuntu1\nopen-vm-tools\t2:12.3.5-3~ubuntu0.22.04.1\nopencv-data\t4.5.4+dfsg-9ubuntu4\nopenjdk-11-jdk:arm64\t11.0.24+8-1ubuntu3~22.04\nopenjdk-11-jdk-headless:arm64\t11.0.24+8-1ubuntu3~22.04\nopenjdk-11-jre:arm64\t11.0.24+8-1ubuntu3~22.04\nopenjdk-11-jre-headless:arm64\t11.0.24+8-1ubuntu3~22.04\nopenmpi-bin\t4.1.2-2ubuntu1\nopenmpi-common\t4.1.2-2ubuntu1\nopenni-utils\t1.5.4.0+dfsg-5\nopenssh-client\t1:8.9p1-3ubuntu0.10\nopenssh-server\t1:8.9p1-3ubuntu0.10\nopenssh-sftp-server\t1:8.9p1-3ubuntu0.10\nopenssl\t3.0.2-0ubuntu1.18\noverlayroot\t0.47ubuntu1\npackagekit\t1.2.5-2ubuntu2\npackagekit-tools\t1.2.5-2ubuntu2\nparted\t3.4-2build1\npasswd\t1:4.8.1-2ubuntu2.2\npastebinit\t1.5.1-1ubuntu1\npatch\t2.7.6-7build2\npci.ids\t0.0~2022.01.22-1\npciutils\t1:3.7.0-6\nperl\t5.34.0-3ubuntu1.3\nperl-base\t5.34.0-3ubuntu1.3\nperl-modules-5.34\t5.34.0-3ubuntu1.3\nperl-openssl-defaults:arm64\t5build2\npi-bluetooth\t0.1.18ubuntu4\npinentry-curses\t1.1.1-1build2\npkexec\t0.105-33\npkg-config\t0.29.2-1ubuntu3\nplymouth\t0.9.5+git20211018-1ubuntu3\nplymouth-theme-ubuntu-text\t0.9.5+git20211018-1ubuntu3\npolicykit-1\t0.105-33\npolkitd\t0.105-33\npollinate\t4.33-3ubuntu2\npoppler-data\t0.4.11-1\npowermgmt-base\t1.36\nprocps\t2:3.3.17-6ubuntu2.1\nproj-bin\t8.2.1-1\nproj-data\t8.2.1-1\nprotobuf-compiler\t3.12.4-1ubuntu7.22.04.1\npsmisc\t23.4-2build3\npublicsuffix\t20211207.1025-1\npybind11-dev\t2.9.1-2\npydocstyle\t6.1.1-1\npyflakes3\t2.4.0-2\npython-apt-common\t2.4.0ubuntu4\npython-babel-localedata\t2.8.0+dfsg.1-7\npython-is-python3\t3.9.2-2\npython3\t3.10.6-1~22.04.1\npython3-apport\t2.20.11-0ubuntu82.6\npython3-apt\t2.4.0ubuntu4\npython3-argcomplete\t1.8.1-1.5\npython3-attr\t21.2.0-1\npython3-automat\t20.2.0-1\npython3-babel\t2.8.0+dfsg.1-7\npython3-bcrypt\t3.2.0-1build1\npython3-blinker\t1.4+dfsg1-0.4\npython3-bs4\t4.10.0-2\npython3-catkin-pkg-modules\t1.0.0-1\npython3-certifi\t2020.6.20-1\npython3-cffi-backend:arm64\t1.15.0-1build2\npython3-chardet\t4.0.0-1\npython3-click\t8.0.3-1\npython3-colcon-argcomplete\t0.3.3-1\npython3-colcon-bash\t0.5.0-1\npython3-colcon-cd\t0.2.1-1\npython3-colcon-clean\t0.2.1-1\npython3-colcon-cmake\t0.2.28-1\npython3-colcon-common-extensions\t0.3.0-1\npython3-colcon-core\t0.18.1-1\npython3-colcon-defaults\t0.2.8-1\npython3-colcon-devtools\t0.3.0-1\npython3-colcon-installed-package-information\t0.2.1-1\npython3-colcon-library-path\t0.2.1-1\npython3-colcon-metadata\t0.2.5-1\npython3-colcon-notification\t0.3.0-1\npython3-colcon-output\t0.2.13-1\npython3-colcon-override-check\t0.0.1-1\npython3-colcon-package-information\t0.4.0-1\npython3-colcon-package-selection\t0.2.10-2\npython3-colcon-parallel-executor\t0.3.0-1\npython3-colcon-pkg-config\t0.1.0-1\npython3-colcon-powershell\t0.4.0-1\npython3-colcon-python-setup-py\t0.2.9-1\npython3-colcon-recursive-crawl\t0.2.3-1\npython3-colcon-ros\t0.5.0-1\npython3-colcon-test-result\t0.3.8-1\npython3-colcon-zsh\t0.5.0-1\npython3-colorama\t0.4.4-1\npython3-commandnotfound\t22.04.0\npython3-configobj\t5.0.6-5ubuntu0.1\npython3-constantly\t15.1.0-2\npython3-cov-core\t1.15.0-3build1\npython3-coverage\t6.2+dfsg1-2build1\npython3-cryptography\t3.4.8-1ubuntu2.2\npython3-dateutil\t2.8.1-6\npython3-dbus\t1.2.18-3build1\npython3-debconf\t1.5.79ubuntu1\npython3-debian\t0.1.43ubuntu1.1\npython3-dev\t3.10.6-1~22.04.1\npython3-distlib\t0.3.4-1\npython3-distro\t1.7.0-1\npython3-distro-info\t1.1ubuntu0.2\npython3-distupgrade\t1:22.04.20\npython3-distutils\t3.10.8-1~22.04\npython3-docutils\t0.17.1+dfsg-2\npython3-empy\t3.3.4-2\npython3-filelock\t3.6.0-1\npython3-flake8\t4.0.1-2\npython3-gdbm:arm64\t3.10.8-1~22.04\npython3-gi\t3.42.1-0ubuntu1\npython3-hamcrest\t2.0.2-2\npython3-html5lib\t1.1-3\npython3-httplib2\t0.20.2-2\npython3-hyperlink\t21.0.0-3\npython3-idna\t3.3-1ubuntu0.1\npython3-importlib-metadata\t4.6.4-1\npython3-incremental\t21.3.0-1\npython3-iniconfig\t1.1.1-2\npython3-jeepney\t0.7.1-3\npython3-jinja2\t3.0.3-1ubuntu0.2\npython3-json-pointer\t2.0-0ubuntu1\npython3-jsonpatch\t1.32-2\npython3-jsonschema\t3.2.0-0ubuntu2\npython3-jwt\t2.3.0-1ubuntu0.2\npython3-keyring\t23.5.0-1\npython3-lark\t1.1.1-1\npython3-launchpadlib\t1.10.16-1\npython3-lazr.restfulclient\t0.14.4-1\npython3-lazr.uri\t1.0.6-2\npython3-lib2to3\t3.10.8-1~22.04\npython3-lxml:arm64\t4.8.0-1build1\npython3-magic\t2:0.4.24-2\npython3-markupsafe\t2.0.1-2build1\npython3-mccabe\t0.6.1-3\npython3-minimal\t3.10.6-1~22.04.1\npython3-more-itertools\t8.10.0-2\npython3-mpi4py\t3.1.3-1build2\npython3-netifaces:arm64\t0.11.0-1build2\npython3-netplan\t0.107.1-3ubuntu0.22.04.1\npython3-newt:arm64\t0.52.21-5ubuntu2\npython3-nose2\t0.9.2-1\npython3-notify2\t0.3-4\npython3-numpy\t1:1.21.5-1ubuntu22.04.1\npython3-oauthlib\t3.2.0-1ubuntu0.1\npython3-olefile\t0.46-3\npython3-opencv:arm64\t4.5.4+dfsg-9ubuntu4\npython3-openssl\t21.0.0-1\npython3-packaging\t21.3-1\npython3-pathspec\t0.9.0-1\npython3-pexpect\t4.8.0-2ubuntu1\npython3-pil:arm64\t9.0.1-1ubuntu0.3\npython3-pip\t22.0.2+dfsg-1ubuntu0.4\npython3-pip-whl\t22.0.2+dfsg-1ubuntu0.4\npython3-pkg-resources\t59.6.0-1.2ubuntu0.22.04.2\npython3-platformdirs\t2.5.1-1\npython3-pluggy\t0.13.0-7.1\npython3-problem-report\t2.20.11-0ubuntu82.6\npython3-psutil\t5.9.0-1build1\npython3-ptyprocess\t0.7.0-3\npython3-py\t1.10.0-1\npython3-pyasn1\t0.4.8-1\npython3-pyasn1-modules\t0.2.1-1\npython3-pycodestyle\t2.8.0-2\npython3-pydocstyle\t6.1.1-1\npython3-pyflakes\t2.4.0-2\npython3-pygments\t2.11.2+dfsg-2\npython3-pyparsing\t2.4.7-1\npython3-pyrsistent:arm64\t0.18.1-1build1\npython3-pytest\t6.2.5-1ubuntu2\npython3-pytest-cov\t3.0.0-1\npython3-requests\t2.25.1+dfsg-2ubuntu0.1\npython3-roman\t3.3-1\npython3-rosdep\t0.25.1-1\npython3-rosdep-modules\t0.25.1-1\npython3-rosdistro-modules\t1.0.0-1\npython3-rospkg-modules\t1.5.1-1\npython3-scantree\t0.0.1-2\npython3-secretstorage\t3.3.1-1\npython3-serial\t3.5-1\npython3-service-identity\t18.1.0-6\npython3-setuptools\t59.6.0-1.2ubuntu0.22.04.2\npython3-setuptools-whl\t59.6.0-1.2ubuntu0.22.04.2\npython3-six\t1.16.0-3ubuntu1\npython3-snowballstemmer\t2.2.0-1build1\npython3-software-properties\t0.99.22.9\npython3-soupsieve\t2.3.1-1\npython3-systemd\t234-3ubuntu2\npython3-tk:arm64\t3.10.8-1~22.04\npython3-toml\t0.10.2-1\npython3-transforms3d\t0.3.1+ds-2\npython3-twisted\t22.1.0-2ubuntu2.5\npython3-tz\t2022.1-1ubuntu0.22.04.1\npython3-update-manager\t1:22.04.21\npython3-urllib3\t1.26.5-1~exp1ubuntu0.1\npython3-vcstool\t0.3.0-1\npython3-venv\t3.10.6-1~22.04.1\npython3-virtualenv\t20.13.0+ds-2\npython3-vtk9\t9.1.0+really9.1.0+dfsg2-3build1\npython3-wadllib\t1.3.6-1\npython3-webencodings\t0.5.1-4\npython3-wheel\t0.37.1-2ubuntu0.22.04.1\npython3-wheel-whl\t0.37.1-2ubuntu0.22.04.1\npython3-yaml\t5.4.1-1ubuntu1\npython3-zipp\t1.0.0-3ubuntu0.1\npython3-zope.interface\t5.4.0-1build1\npython3.10\t3.10.12-1~22.04.6\npython3.10-dev\t3.10.12-1~22.04.6\npython3.10-minimal\t3.10.12-1~22.04.6\npython3.10-venv\t3.10.12-1~22.04.6\nqdoc-qt5\t5.15.3-1\nqhelpgenerator-qt5\t5.15.3-1\nqt5-assistant\t5.15.3-1\nqt5-gtk-platformtheme:arm64\t5.15.3+dfsg-2ubuntu0.2\nqt5-qmake:arm64\t5.15.3+dfsg-2ubuntu0.2\nqt5-qmake-bin\t5.15.3+dfsg-2ubuntu0.2\nqt5-qmltooling-plugins:arm64\t5.15.3+dfsg-1\nqtattributionsscanner-qt5\t5.15.3-1\nqtbase5-dev:arm64\t5.15.3+dfsg-2ubuntu0.2\nqtbase5-dev-tools\t5.15.3+dfsg-2ubuntu0.2\nqtchooser\t66-2build1\nqtdeclarative5-dev:arm64\t5.15.3+dfsg-1\nqtdeclarative5-dev-tools\t5.15.3+dfsg-1\nqttools5-dev:arm64\t5.15.3-1\nqttools5-dev-tools\t5.15.3-1\nqttools5-private-dev:arm64\t5.15.3-1\nqttranslations5-l10n\t5.15.3-1\nread-edid\t3.0.2-1.1\nreadline-common\t8.1.2-1\nros-humble-action-msgs\t1.2.1-1jammy.20240729.092958\nros-humble-actionlib-msgs\t4.2.4-1jammy.20240730.192734\nros-humble-ament-cmake\t1.3.10-1jammy.20240728.194224\nros-humble-ament-cmake-auto\t1.3.10-1jammy.20240728.194642\nros-humble-ament-cmake-copyright\t0.12.11-1jammy.20240728.232229\nros-humble-ament-cmake-core\t1.3.10-1jammy.20240728.190555\nros-humble-ament-cmake-cppcheck\t0.12.11-1jammy.20240728.233425\nros-humble-ament-cmake-cpplint\t0.12.11-1jammy.20240729.003927\nros-humble-ament-cmake-export-definitions\t1.3.10-1jammy.20240728.192627\nros-humble-ament-cmake-export-dependencies\t1.3.10-1jammy.20240728.192624\nros-humble-ament-cmake-export-include-directories\t1.3.10-1jammy.20240728.192647\nros-humble-ament-cmake-export-interfaces\t1.3.10-1jammy.20240728.192338\nros-humble-ament-cmake-export-libraries\t1.3.10-1jammy.20240728.192309\nros-humble-ament-cmake-export-link-flags\t1.3.10-1jammy.20240728.192650\nros-humble-ament-cmake-export-targets\t1.3.10-1jammy.20240728.192340\nros-humble-ament-cmake-flake8\t0.12.11-1jammy.20240729.003755\nros-humble-ament-cmake-gen-version-h\t1.3.10-1jammy.20240728.193721\nros-humble-ament-cmake-gmock\t1.3.10-1jammy.20240728.193729\nros-humble-ament-cmake-gtest\t1.3.10-1jammy.20240728.193657\nros-humble-ament-cmake-include-directories\t1.3.10-1jammy.20240728.192654\nros-humble-ament-cmake-libraries\t1.3.10-1jammy.20240728.192601\nros-humble-ament-cmake-lint-cmake\t0.12.11-1jammy.20240728.231738\nros-humble-ament-cmake-pep257\t0.12.11-1jammy.20240728.232907\nros-humble-ament-cmake-pytest\t1.3.10-1jammy.20240728.192902\nros-humble-ament-cmake-python\t1.3.10-1jammy.20240728.192349\nros-humble-ament-cmake-ros\t0.10.0-3jammy.20240729.010148\nros-humble-ament-cmake-target-dependencies\t1.3.10-1jammy.20240728.192721\nros-humble-ament-cmake-test\t1.3.10-1jammy.20240728.192415\nros-humble-ament-cmake-uncrustify\t0.12.11-1jammy.20240728.233109\nros-humble-ament-cmake-version\t1.3.10-1jammy.20240728.192710\nros-humble-ament-cmake-xmllint\t0.12.11-1jammy.20240728.233631\nros-humble-ament-copyright\t0.12.11-1jammy.20240728.222217\nros-humble-ament-cppcheck\t0.12.11-1jammy.20240728.192312\nros-humble-ament-cpplint\t0.12.11-1jammy.20240729.003525\nros-humble-ament-flake8\t0.12.11-1jammy.20240728.221245\nros-humble-ament-index-cpp\t1.4.0-2jammy.20240729.010222\nros-humble-ament-index-python\t1.4.0-2jammy.20240728.225404\nros-humble-ament-lint\t0.12.11-1jammy.20240728.192724\nros-humble-ament-lint-auto\t0.12.11-1jammy.20240728.193110\nros-humble-ament-lint-cmake\t0.12.11-1jammy.20240728.231139\nros-humble-ament-lint-common\t0.12.11-1jammy.20240729.004448\nros-humble-ament-package\t0.14.0-4jammy.20220421.001218\nros-humble-ament-pep257\t0.12.11-1jammy.20240728.221804\nros-humble-ament-uncrustify\t0.12.11-1jammy.20240728.222918\nros-humble-ament-xmllint\t0.12.11-1jammy.20240728.230604\nros-humble-angles\t1.15.0-1jammy.20240728.200021\nros-humble-behaviortree-cpp-v3\t3.8.7-1jammy.20260908.022959\nros-humble-bond\t4.1.4-1jammy.20260907.213324\nros-humble-bondcpp\t4.1.4-1jammy.20260909.212554\nros-humble-builtin-interfaces\t1.2.1-1jammy.20240729.085502\nros-humble-camera-calibration-parsers\t3.1.9-1jammy.20240730.224213\nros-humble-camera-info-manager\t3.1.9-1jammy.20240730.224847\nros-humble-cartographer\t2.0.9003-1jammy.20240728.192738\nros-humble-cartographer-ros\t2.0.9002-1jammy.20240830.220540\nros-humble-cartographer-ros-msgs\t2.0.9002-1jammy.20240730.201055\nros-humble-class-loader\t2.2.0-3jammy.20240729.025935\nros-humble-common-interfaces\t4.2.4-1jammy.20240730.213533\nros-humble-composition-interfaces\t1.2.1-1jammy.20240729.091411\nros-humble-compressed-depth-image-transport\t2.5.2-1jammy.20240820.163103\nros-humble-compressed-image-transport\t2.5.2-1jammy.20240820.163118\nros-humble-console-bridge-vendor\t1.4.1-1jammy.20240729.014738\nros-humble-costmap-queue\t1.1.20-1jammy.20260910.012613\nros-humble-cv-bridge\t3.2.1-1jammy.20240730.230105\nros-humble-diagnostic-msgs\t4.2.4-1jammy.20240730.201148\nros-humble-diagnostic-updater\t4.0.7-1jammy.20260908.025324\nros-humble-domain-coordinator\t0.10.0-3jammy.20240729.003341\nros-humble-dwb-core\t1.1.20-1jammy.20260910.010604\nros-humble-dwb-critics\t1.1.20-1jammy.20260910.012957\nros-humble-dwb-msgs\t1.1.20-1jammy.20260907.230913\nros-humble-dwb-plugins\t1.1.20-1jammy.20260910.011023\nros-humble-ecl-build\t1.0.3-2jammy.20240728.201716\nros-humble-ecl-concepts\t1.2.1-1jammy.20240729.012205\nros-humble-ecl-config\t1.2.0-1jammy.20240729.011326\nros-humble-ecl-errors\t1.2.0-1jammy.20240729.024857\nros-humble-ecl-exceptions\t1.2.1-1jammy.20240729.024927\nros-humble-ecl-license\t1.0.3-2jammy.20240728.201246\nros-humble-ecl-mpl\t1.2.1-1jammy.20240729.010733\nros-humble-ecl-threads\t1.2.1-1jammy.20240729.031539\nros-humble-ecl-time\t1.2.1-1jammy.20240729.030939\nros-humble-ecl-time-lite\t1.2.0-1jammy.20240729.030859\nros-humble-ecl-type-traits\t1.2.1-1jammy.20240729.011533\nros-humble-ecl-utilities\t1.2.1-1jammy.20240729.012553\nros-humble-eigen3-cmake-module\t0.1.1-4jammy.20240728.233828\nros-humble-fastcdr\t1.0.24-2jammy.20240728.193317\nros-humble-fastrtps\t2.6.8-1jammy.20240729.024740\nros-humble-fastrtps-cmake-module\t2.2.2-2jammy.20240729.014755\nros-humble-foonathan-memory-vendor\t1.2.0-3jammy.20240729.001903\nros-humble-geographic-msgs\t1.0.6-1jammy.20240730.200339\nros-humble-geometry-msgs\t4.2.4-1jammy.20240730.195354\nros-humble-geometry2\t0.25.8-1jammy.20240830.203819\nros-humble-gmock-vendor\t1.10.9006-1jammy.20240728.193706\nros-humble-gtest-vendor\t1.10.9006-1jammy.20240728.193421\nros-humble-ignition-cmake2-vendor\t0.0.2-2jammy.20260307.141206\nros-humble-ignition-math6-vendor\t0.0.2-2jammy.20260307.141707\nros-humble-image-transport\t3.1.9-1jammy.20240820.161232\nros-humble-image-transport-plugins\t2.5.2-1jammy.20240820.173314\nros-humble-interactive-markers\t2.3.2-2jammy.20260908.055245\nros-humble-joint-state-publisher\t2.4.0-1jammy.20240731.131202\nros-humble-joy\t3.3.0-1jammy.20240730.224257\nros-humble-kdl-parser\t2.6.4-1jammy.20240822.151627\nros-humble-keyboard-handler\t0.0.5-1jammy.20240729.015450\nros-humble-laser-geometry\t2.4.1-1jammy.20260908.020956\nros-humble-launch\t1.0.6-1jammy.20240728.225840\nros-humble-launch-ros\t0.19.7-2jammy.20240729.124243\nros-humble-launch-testing\t1.0.6-1jammy.20240729.023704\nros-humble-launch-testing-ament-cmake\t1.0.6-1jammy.20240729.024050\nros-humble-launch-testing-ros\t0.19.7-2jammy.20240730.104909\nros-humble-launch-xml\t1.0.6-1jammy.20240728.230300\nros-humble-launch-yaml\t1.0.6-1jammy.20240729.003009\nros-humble-libcurl-vendor\t3.1.3-1jammy.20260307.145823\nros-humble-libstatistics-collector\t1.3.2-1jammy.20240730.103801\nros-humble-libyaml-vendor\t1.2.2-2jammy.20240729.031159\nros-humble-lifecycle-msgs\t1.2.1-1jammy.20240729.092031\nros-humble-map-msgs\t2.1.0-3jammy.20260907.223734\nros-humble-message-filters\t4.3.5-1jammy.20240820.160623\nros-humble-nav-2d-msgs\t1.1.20-1jammy.20260907.224739\nros-humble-nav-2d-utils\t1.1.20-1jammy.20260909.213844\nros-humble-nav-msgs\t4.2.4-1jammy.20240730.201441\nros-humble-nav2-amcl\t1.1.20-1jammy.20260909.214117\nros-humble-nav2-behavior-tree\t1.1.20-1jammy.20260910.004033\nros-humble-nav2-behaviors\t1.1.20-1jammy.20260910.011938\nros-humble-nav2-bringup\t1.1.20-1jammy.20260910.014042\nros-humble-nav2-bt-navigator\t1.1.20-1jammy.20260910.012237\nros-humble-nav2-collision-monitor\t1.1.20-1jammy.20260910.012304\nros-humble-nav2-common\t1.1.20-1jammy.20260907.233655\nros-humble-nav2-constrained-smoother\t1.1.20-1jammy.20260910.010630\nros-humble-nav2-controller\t1.1.20-1jammy.20260910.010656\nros-humble-nav2-core\t1.1.20-1jammy.20260910.010209\nros-humble-nav2-costmap-2d\t1.1.20-1jammy.20260910.004026\nros-humble-nav2-dwb-controller\t1.1.20-1jammy.20260910.013613\nros-humble-nav2-lifecycle-manager\t1.1.20-1jammy.20260909.214117\nros-humble-nav2-map-server\t1.1.20-1jammy.20260909.213738\nros-humble-nav2-mppi-controller\t1.1.20-1jammy.20260910.010538\nros-humble-nav2-msgs\t1.1.20-1jammy.20260908.013256\nros-humble-nav2-navfn-planner\t1.1.20-1jammy.20260910.010700\nros-humble-nav2-planner\t1.1.20-1jammy.20260910.010747\nros-humble-nav2-regulated-pure-pursuit-controller\t1.1.20-1jammy.20260910.011139\nros-humble-nav2-rotation-shim-controller\t1.1.20-1jammy.20260910.011818\nros-humble-nav2-route\t1.1.20-1jammy.20260910.010510\nros-humble-nav2-rviz-plugins\t1.1.20-1jammy.20260909.233721\nros-humble-nav2-simple-commander\t1.1.20-1jammy.20260908.014111\nros-humble-nav2-smac-planner\t1.1.20-1jammy.20260910.011155\nros-humble-nav2-smoother\t1.1.20-1jammy.20260910.011259\nros-humble-nav2-theta-star-planner\t1.1.20-1jammy.20260910.011842\nros-humble-nav2-util\t1.1.20-1jammy.20260909.212900\nros-humble-nav2-velocity-smoother\t1.1.20-1jammy.20260909.213857\nros-humble-nav2-voxel-grid\t1.1.20-1jammy.20260908.021935\nros-humble-nav2-waypoint-follower\t1.1.20-1jammy.20260910.011845\nros-humble-navigation2\t1.1.20-1jammy.20260910.013941\nros-humble-ompl\t1.7.0-4jammy.20260306.230109\nros-humble-orocos-kdl-vendor\t0.2.5-1jammy.20240729.020351\nros-humble-osrf-pycommon\t2.0.2-2jammy.20240728.192535\nros-humble-pcl-conversions\t2.4.5-2jammy.20240820.162522\nros-humble-pcl-msgs\t1.0.0-7jammy.20240730.203348\nros-humble-pluginlib\t5.1.0-3jammy.20240729.031139\nros-humble-pybind11-vendor\t2.4.2-1jammy.20240728.203326\nros-humble-python-cmake-module\t0.10.0-2jammy.20240729.020932\nros-humble-rcl\t5.3.9-1jammy.20240729.103830\nros-humble-rcl-action\t5.3.9-1jammy.20240729.105250\nros-humble-rcl-interfaces\t1.2.1-1jammy.20240729.090711\nros-humble-rcl-lifecycle\t5.3.9-1jammy.20240729.105251\nros-humble-rcl-logging-interface\t2.3.1-1jammy.20240729.031228\nros-humble-rcl-logging-spdlog\t2.3.1-1jammy.20240729.034329\nros-humble-rcl-yaml-param-parser\t5.3.9-1jammy.20240729.045444\nros-humble-rclcpp\t16.0.10-1jammy.20240730.205618\nros-humble-rclcpp-action\t16.0.10-1jammy.20240731.000616\nros-humble-rclcpp-components\t16.0.10-1jammy.20240730.215754\nros-humble-rclcpp-lifecycle\t16.0.10-1jammy.20240731.000821\nros-humble-rclpy\t3.3.14-1jammy.20240729.110033\nros-humble-rcpputils\t2.4.3-1jammy.20240729.025451\nros-humble-rcutils\t5.1.6-1jammy.20240729.024528\nros-humble-resource-retriever\t3.1.3-1jammy.20260907.191800\nros-humble-rmw\t6.1.2-1jammy.20240729.044701\nros-humble-rmw-dds-common\t1.6.0-2jammy.20240729.083238\nros-humble-rmw-fastrtps-cpp\t6.2.7-1jammy.20240729.100132\nros-humble-rmw-fastrtps-shared-cpp\t6.2.7-1jammy.20240729.083940\nros-humble-rmw-implementation\t2.8.4-1jammy.20240729.103229\nros-humble-rmw-implementation-cmake\t6.1.2-1jammy.20240729.021717\nros-humble-robot-localization\t3.5.3-1jammy.20240830.204857\nros-humble-robot-state-publisher\t3.0.3-2jammy.20240830.215805\nros-humble-ros-base\t0.10.0-1jammy.20240830.221611\nros-humble-ros-core\t0.10.0-1jammy.20240731.131604\nros-humble-ros-environment\t3.2.2-1jammy.20240728.192538\nros-humble-ros-workspace\t1.0.2-2jammy.20240728.191156\nros-humble-ros2action\t0.18.11-1jammy.20240731.124305\nros-humble-ros2bag\t0.15.12-1jammy.20240731.130308\nros-humble-ros2cli\t0.18.11-1jammy.20240729.111656\nros-humble-ros2cli-common-extensions\t0.1.1-4jammy.20240731.131529\nros-humble-ros2component\t0.18.11-1jammy.20240731.131049\nros-humble-ros2doctor\t0.18.11-1jammy.20240730.192013\nros-humble-ros2interface\t0.18.11-1jammy.20240731.124306\nros-humble-ros2launch\t0.19.7-2jammy.20240731.121833\nros-humble-ros2lifecycle\t0.18.11-1jammy.20240731.130345\nros-humble-ros2multicast\t0.18.11-1jammy.20240730.075043\nros-humble-ros2node\t0.18.11-1jammy.20240730.205628\nros-humble-ros2param\t0.18.11-1jammy.20240731.130355\nros-humble-ros2pkg\t0.18.11-1jammy.20240730.205634\nros-humble-ros2run\t0.18.11-1jammy.20240731.053557\nros-humble-ros2service\t0.18.11-1jammy.20240731.124734\nros-humble-ros2topic\t0.18.11-1jammy.20240731.124829\nros-humble-rosbag2\t0.15.12-1jammy.20240731.131632\nros-humble-rosbag2-compression\t0.15.12-1jammy.20240730.224456\nros-humble-rosbag2-compression-zstd\t0.15.12-1jammy.20240730.224955\nros-humble-rosbag2-cpp\t0.15.12-1jammy.20240730.223228\nros-humble-rosbag2-interfaces\t0.15.12-1jammy.20240730.210423\nros-humble-rosbag2-py\t0.15.12-1jammy.20240731.124022\nros-humble-rosbag2-storage\t0.15.12-1jammy.20240730.220420\nros-humble-rosbag2-storage-default-plugins\t0.15.12-1jammy.20240730.222506\nros-humble-rosbag2-transport\t0.15.12-1jammy.20240730.225231\nros-humble-rosgraph-msgs\t1.2.1-1jammy.20240729.091800\nros-humble-rosidl-adapter\t3.1.5-2jammy.20240729.005432\nros-humble-rosidl-cli\t3.1.5-2jammy.20240728.230638\nros-humble-rosidl-cmake\t3.1.5-2jammy.20240729.022240\nros-humble-rosidl-default-generators\t1.2.0-2jammy.20240729.082440\nros-humble-rosidl-default-runtime\t1.2.0-2jammy.20240729.082832\nros-humble-rosidl-generator-c\t3.1.5-2jammy.20240729.030209\nros-humble-rosidl-generator-cpp\t3.1.5-2jammy.20240729.031223\nros-humble-rosidl-generator-py\t0.14.4-1jammy.20240729.061721\nros-humble-rosidl-parser\t3.1.5-2jammy.20240729.021742\nros-humble-rosidl-runtime-c\t3.1.5-2jammy.20240729.025542\nros-humble-rosidl-runtime-cpp\t3.1.5-2jammy.20240729.030653\nros-humble-rosidl-runtime-py\t0.9.3-1jammy.20240731.121200\nros-humble-rosidl-typesupport-c\t2.0.1-1jammy.20240729.031206\nros-humble-rosidl-typesupport-cpp\t2.0.1-1jammy.20240729.032128\nros-humble-rosidl-typesupport-fastrtps-c\t2.2.2-2jammy.20240729.051139\nros-humble-rosidl-typesupport-fastrtps-cpp\t2.2.2-2jammy.20240729.050056\nros-humble-rosidl-typesupport-interface\t3.1.5-2jammy.20240729.021812\nros-humble-rosidl-typesupport-introspection-c\t3.1.5-2jammy.20240729.030741\nros-humble-rosidl-typesupport-introspection-cpp\t3.1.5-2jammy.20240729.031635\nros-humble-rpyutils\t0.2.1-2jammy.20240728.230658\nros-humble-rviz-assimp-vendor\t11.2.29-1jammy.20260907.175607\nros-humble-rviz-common\t11.2.29-1jammy.20260908.051738\nros-humble-rviz-default-plugins\t11.2.29-1jammy.20260908.055843\nros-humble-rviz-ogre-vendor\t11.2.29-1jammy.20260907.175844\nros-humble-rviz-rendering\t11.2.29-1jammy.20260907.192912\nros-humble-sdl2-vendor\t3.3.0-1jammy.20240728.195017\nros-humble-sensor-msgs\t4.2.4-1jammy.20240730.201845\nros-humble-sensor-msgs-py\t4.9.2-1jammy.20260908.000628\nros-humble-shape-msgs\t4.2.4-1jammy.20240730.212751\nros-humble-shared-queues-vendor\t0.15.12-1jammy.20240730.210213\nros-humble-slam-toolbox\t2.6.10-1jammy.20260909.214512\nros-humble-smclib\t4.1.4-1jammy.20260317.155452\nros-humble-spdlog-vendor\t1.3.1-1jammy.20240729.022907\nros-humble-sqlite3-vendor\t0.15.12-1jammy.20240730.210000\nros-humble-sros2\t0.10.5-1jammy.20240730.231911\nros-humble-sros2-cmake\t0.10.5-1jammy.20240731.053237\nros-humble-statistics-msgs\t1.2.1-1jammy.20240729.101739\nros-humble-std-msgs\t4.2.4-1jammy.20240730.102738\nros-humble-std-srvs\t4.2.4-1jammy.20240729.092812\nros-humble-stereo-msgs\t4.2.4-1jammy.20240730.203503\nros-humble-teleop-twist-joy\t2.4.7-1jammy.20240909.182409\nros-humble-teleop-twist-keyboard\t2.4.0-1jammy.20240730.211428\nros-humble-tf2\t0.25.8-1jammy.20240830.180942\nros-humble-tf2-bullet\t0.25.8-1jammy.20240830.203434\nros-humble-tf2-eigen\t0.25.8-1jammy.20240830.203438\nros-humble-tf2-eigen-kdl\t0.25.8-1jammy.20240830.201450\nros-humble-tf2-geometry-msgs\t0.25.8-1jammy.20240830.203526\nros-humble-tf2-kdl\t0.25.8-1jammy.20240830.203438\nros-humble-tf2-msgs\t0.25.8-1jammy.20240830.181025\nros-humble-tf2-py\t0.25.8-1jammy.20240830.201507\nros-humble-tf2-ros\t0.25.8-1jammy.20240830.201510\nros-humble-tf2-ros-py\t0.25.8-1jammy.20240830.201728\nros-humble-tf2-sensor-msgs\t0.25.8-1jammy.20240830.203537\nros-humble-tf2-tools\t0.25.8-1jammy.20240830.201923\nros-humble-theora-image-transport\t2.5.2-1jammy.20240820.163221\nros-humble-tinyxml-vendor\t0.8.3-2jammy.20240729.002927\nros-humble-tinyxml2-vendor\t0.7.6-1jammy.20240728.232449\nros-humble-tracetools\t4.1.1-1jammy.20240729.013230\nros-humble-trajectory-msgs\t4.2.4-1jammy.20240730.203944\nros-humble-uncrustify-vendor\t2.0.2-2jammy.20240728.204701\nros-humble-unique-identifier-msgs\t2.2.1-3jammy.20240729.092920\nros-humble-urdf\t2.6.1-1jammy.20240822.151533\nros-humble-urdf-parser-plugin\t2.6.1-1jammy.20240822.151135\nros-humble-urdfdom\t3.0.2-2jammy.20240729.015325\nros-humble-urdfdom-headers\t1.0.6-2jammy.20240728.220455\nros-humble-v4l2-camera\t0.6.2-1jammy.20240820.162936\nros-humble-visualization-msgs\t4.2.4-1jammy.20240730.203805\nros-humble-xacro\t2.0.8-1jammy.20240728.225826\nros-humble-yaml-cpp-vendor\t8.0.2-1jammy.20240728.205321\nros-humble-zstd-vendor\t0.15.12-1jammy.20240730.210229\nros2-apt-source\t1.3.0~jammy\nrpcsvc-proto\t1.4.2-0ubuntu6\nrpi-eeprom\t13.12-1ubuntu1\nrsync\t3.2.7-0ubuntu0.22.04.2\nrsyslog\t8.2112.0-2ubuntu2.2\nrun-one\t1.17-0ubuntu1\nsbsigntool\t0.9.4-2ubuntu2\nscreen\t4.9.0-1\nsecureboot-db\t1.8\nsed\t4.8-1ubuntu2\nsensible-utils\t0.0.17\nsession-migration\t0.3.6\nsg3-utils\t1.46-1ubuntu0.22.04.1\nsg3-utils-udev\t1.46-1ubuntu0.22.04.1\nsgml-base\t1.30\nshared-mime-info\t2.1-2\nsnapd\t2.63+22.04ubuntu0.1\nsoftware-properties-common\t0.99.22.9\nsosreport\t4.5.6-0ubuntu1~22.04.2\nsquashfs-tools\t1:4.5-3build1\nssh-import-id\t5.11-0ubuntu1\nstrace\t5.16-0ubuntu3\nsudo\t1.9.9-1ubuntu2.4\nsystemd\t249.11-0ubuntu3.12\nsystemd-hwe-hwdb\t249.11.5\nsystemd-sysv\t249.11-0ubuntu3.12\nsystemd-timesyncd\t249.11-0ubuntu3.12\nsysvinit-utils\t3.01-1ubuntu1\ntar\t1.34+dfsg-1ubuntu0.1.22.04.2\ntcl\t8.6.11+1build2\ntcl-dev:arm64\t8.6.11+1build2\ntcl8.6\t8.6.12+dfsg-1build1\ntcl8.6-dev:arm64\t8.6.12+dfsg-1build1\ntcpdump\t4.99.1-3ubuntu0.2\ntelnet\t0.17-44build1\nthin-provisioning-tools\t0.9.0-2ubuntu1\ntime\t1.9-0.1build2\ntk\t8.6.11+1build2\ntk-dev:arm64\t8.6.11+1build2\ntk8.6\t8.6.12-1build1\ntk8.6-blt2.5\t2.5.3+dfsg-4.1build2\ntk8.6-dev:arm64\t8.6.12-1build1\ntmux\t3.2a-4ubuntu0.2\ntnftp\t20210827-4build1\ntpm-udev\t0.6\ntzdata\t2024a-0ubuntu0.22.04.1\nu-boot-rpi:arm64\t2022.01+dfsg-2ubuntu2.5\nu-boot-tools\t2022.01+dfsg-2ubuntu2.5\nubuntu-advantage-tools\t34~22.04\nubuntu-keyring\t2021.03.26\nubuntu-minimal\t1.481.4\nubuntu-mono\t20.10-0ubuntu2\nubuntu-pro-client\t34~22.04\nubuntu-pro-client-l10n\t34~22.04\nubuntu-raspi-settings\t22.04.6\nubuntu-release-upgrader-core\t1:22.04.20\nubuntu-standard\t1.481.4\nucf\t3.0043\nudev\t249.11-0ubuntu3.12\nufw\t0.36.1-4ubuntu0.1\nunattended-upgrades\t2.8ubuntu1\nuncrustify\t0.72.0+dfsg1-2\nunixodbc-common\t2.3.9-5ubuntu0.1\nunixodbc-dev:arm64\t2.3.9-5ubuntu0.1\nupdate-notifier-common\t3.192.54.8\nusb-modeswitch\t2.6.1-3ubuntu2\nusb-modeswitch-data\t20191128-4\nusb.ids\t2022.04.02-1\nusbutils\t1:014-1build1\nusrmerge\t25ubuntu2\nutil-linux\t2.37.2-4ubuntu3.4\nuuid-dev:arm64\t2.37.2-4ubuntu3.4\nuuid-runtime\t2.37.2-4ubuntu3.4\nv4l-utils\t1.22.1-2build1\nva-driver-all:arm64\t2.14.0-1\nvdpau-driver-all:arm64\t1.4-3build2\nvim\t2:8.2.3995-1ubuntu2.19\nvim-common\t2:8.2.3995-1ubuntu2.19\nvim-runtime\t2:8.2.3995-1ubuntu2.19\nvim-tiny\t2:8.2.3995-1ubuntu2.19\nvtk9\t9.1.0+really9.1.0+dfsg2-3build1\nwget\t1.21.2-2ubuntu1.1\nwhiptail\t0.52.21-5ubuntu2\nwireless-regdb\t2022.06.06-0ubuntu1~22.04.1\nwpasupplicant\t2:2.10-6ubuntu2.1\nx11-common\t1:7.7+23ubuntu2\nx11-utils\t7.7+5build2\nx11proto-dev\t2021.5-1\nxauth\t1:1.1-1build2\nxbitmaps\t1.1.1-2.1ubuntu1\nxdg-user-dirs\t0.17-2ubuntu4\nxfsprogs\t5.13.0-1ubuntu2\nxkb-data\t2.33-1\nxml-core\t0.18+nmu1\nxorg-sgml-doctools\t1:1.11-1.1\nxterm\t372-1ubuntu1\nxtl-dev\t0.7.2-2\nxtrans-dev\t1.4.0-1\nxxd\t2:8.2.3995-1ubuntu2.19\nxz-utils\t5.2.5-2ubuntu1\nzerofree\t1.1.1-1build3\nzlib1g:arm64\t1:1.2.11.dfsg-2ubuntu9.2\nzlib1g-dev:arm64\t1:1.2.11.dfsg-2ubuntu9.2\nzstd\t1.4.8+dfsg-3build1\n",
   "pip_freeze": "argcomplete==1.8.1\nattrs==21.2.0\nAutomat==20.2.0\nBabel==2.8.0\nbcrypt==3.2.0\nbeautifulsoup4==4.10.0\nblinker==1.4\ncatkin-pkg-modules==1.0.0\ncertifi==2020.6.20\ncffi==1.17.1\nchardet==4.0.0\nclick==8.0.3\ncloud-init==24.3.1\ncobs==1.2.1\ncolcon-argcomplete==0.3.3\ncolcon-bash==0.5.0\ncolcon-cd==0.2.1\ncolcon-clean==0.2.1\ncolcon-cmake==0.2.28\ncolcon-common-extensions==0.3.0\ncolcon-core==0.18.1\ncolcon-defaults==0.2.8\ncolcon-devtools==0.3.0\ncolcon-installed-package-information==0.2.1\ncolcon-library-path==0.2.1\ncolcon-metadata==0.2.5\ncolcon-notification==0.3.0\ncolcon-output==0.2.13\ncolcon-override-check==0.0.1\ncolcon-package-information==0.4.0\ncolcon-package-selection==0.2.10\ncolcon-parallel-executor==0.3.0\ncolcon-pkg-config==0.1.0\ncolcon-powershell==0.4.0\ncolcon-python-setup-py==0.2.9\ncolcon-recursive-crawl==0.2.3\ncolcon-ros==0.5.0\ncolcon-test-result==0.3.8\ncolcon-zsh==0.5.0\ncolorama==0.4.4\ncommand-not-found==0.3\nconfigobj==5.0.6\nconstantly==15.1.0\ncov-core==1.15.0\ncoverage==6.2\ncryptography==3.4.8\ndbus-python==1.2.18\ndistlib==0.3.4\ndistro==1.7.0\ndistro-info==1.1+ubuntu0.2\ndocutils==0.17.1\nempy==3.3.4\nfilelock==3.6.0\nflake8==4.0.1\nhtml5lib==1.1\nhttplib2==0.20.2\nhyperlink==21.0.0\nidna==3.3\nimportlib-metadata==4.6.4\nincremental==21.3.0\niniconfig==1.1.1\njeepney==0.7.1\nJinja2==3.0.3\njsonpatch==1.32\njsonpointer==2.0\njsonschema==3.2.0\nkeyring==23.5.0\nlark==1.1.1\nlaunchpadlib==1.10.16\nlazr.restfulclient==0.14.4\nlazr.uri==1.0.6\nlxml==4.8.0\nMangDang @ file:///home/ubuntu/mini_pupper_bsp/Python_Module\nMarkupSafe==2.0.1\nmccabe==0.6.1\nmore-itertools==8.10.0\nmpi4py==3.1.3\nnetifaces==0.11.0\nnose2==0.9.2\nnotify2==0.3\nnumpy==2.1.2\noauthlib==3.2.0\nolefile==0.46\npackaging==21.3\npathspec==0.9.0\npexpect==4.8.0\npillow==10.4.0\npip==24.2\nplatformdirs==2.5.1\nplaysound==1.3.0\npluggy==0.13.0\npsutil==5.9.0\nptyprocess==0.7.0\npy==1.10.0\npyasn1==0.4.8\npyasn1-modules==0.2.1\npycodestyle==2.8.0\npycparser==2.22\npydocstyle==6.1.1\npyflakes==2.4.0\nPygments==2.11.2\nPyGObject==3.42.1\nPyHamcrest==2.0.2\nPyJWT==2.3.0\npyOpenSSL==21.0.0\npyparsing==2.4.7\npyrsistent==0.18.1\npyserial==3.5\npytest==6.2.5\npytest-cov==3.0.0\npython-apt==2.4.0+ubuntu4\npython-dateutil==2.8.1\npython-debian==0.1.43+ubuntu1.1\npython-magic==0.4.24\npytz==2022.1\nPyYAML==5.4.1\nrequests==2.25.1\nroman==3.3\nrosdep==0.25.1\nrosdep-modules==0.25.1\nrosdistro-modules==1.0.0\nrospkg-modules==1.5.1\nRPi.GPIO==0.7.1\nscantree==0.0.1\nSecretStorage==3.3.1\nservice-identity==18.1.0\nsetuptools==58.2.0\nsix==1.16.0\nsnowballstemmer==2.2.0\nsos==4.5.6\nsounddevice==0.5.1\nsoundfile==0.12.1\nsoupsieve==2.3.1\nspidev==3.6\nssh-import-id==5.11\nsystemd-python==234\ntoml==0.10.2\ntransforms3d==0.3.1\nTwisted==22.1.0\nubuntu-pro-client==8001\nufw==0.36.1\nunattended-upgrades==0.1\nurllib3==1.26.5\nvcstool==0.3.0\nvirtualenv==20.13.0+ds\nwadllib==1.3.6\nwebencodings==0.5.1\nwheel==0.44.0\nzipp==1.0.0\nzope.interface==5.4.0\n",
-  "unit_states": "proc-sys-fs-binfmt_misc.automount          static          -\n-.mount                                    generated       -\nboot-firmware.mount                        generated       -\ndev-hugepages.mount                        static          -\ndev-mqueue.mount                           static          -\nproc-sys-fs-binfmt_misc.mount              disabled        disabled\nsnap-core20-2383.mount                     enabled         enabled\nsnap-core20-2924.mount                     enabled         enabled\nsnap-core22-2956.mount                     enabled         enabled\nsnap-core22-2988.mount                     enabled         enabled\nsnap-core24-2125.mount                     enabled         enabled\nsnap-lxd-40912.mount                       enabled         enabled\nsnap-lxd-41286.mount                       enabled         enabled\nsnap-snapd-27740.mount                     enabled         enabled\nsnap-snapd-28255.mount                     enabled         enabled\nsys-fs-fuse-connections.mount              static          -\nsys-kernel-config.mount                    static          -\nsys-kernel-debug.mount                     static          -\nsys-kernel-tracing.mount                   static          -\napport-autoreport.path                     enabled         enabled\nsystemd-ask-password-console.path          static          -\nsystemd-ask-password-plymouth.path         static          -\nsystemd-ask-password-wall.path             static          -\nsession-195.scope                          transient       -\nsession-196.scope                          transient       -\nsession-197.scope                          transient       -\nsession-198.scope                          transient       -\nsession-199.scope                          transient       -\nsession-201.scope                          transient       -\nsession-202.scope                          transient       -\nalsa-restore.service                       static          -\nalsa-state.service                         static          -\nalsa-utils.service                         masked          enabled\napparmor.service                           enabled         enabled\napport-autoreport.service                  static          -\napport-forward@.service                    static          -\napport.service                             generated       -\napt-daily-upgrade.service                  static          -\napt-daily.service                          static          -\napt-news.service                           static          -\nautovt@.service                            alias           -\navahi-daemon.service                       enabled         enabled\nbattery_monitor.service                    enabled         enabled\nblk-availability.service                   enabled         enabled\nbluetooth.service                          enabled         enabled\nbolt.service                               static          -\nbthelper@.service                          static          -\ncloud-config.service                       enabled         enabled\ncloud-final.service                        enabled         enabled\ncloud-init-hotplugd.service                static          -\ncloud-init-local.service                   enabled         enabled\ncloud-init.service                         enabled         enabled\nconsole-getty.service                      disabled        disabled\nconsole-setup.service                      enabled         enabled\ncontainer-getty@.service                   static          -\ncron.service                               enabled         enabled\ncryptdisks-early.service                   masked          enabled\ncryptdisks.service                         masked          enabled\ndbus-fi.w1.wpa_supplicant1.service         alias           -\ndbus-org.bluez.service                     alias           -\ndbus-org.freedesktop.Avahi.service         alias           -\ndbus-org.freedesktop.hostname1.service     alias           -\ndbus-org.freedesktop.locale1.service       alias           -\ndbus-org.freedesktop.login1.service        alias           -\ndbus-org.freedesktop.ModemManager1.service alias           -\ndbus-org.freedesktop.resolve1.service      alias           -\ndbus-org.freedesktop.timedate1.service     alias           -\ndbus-org.freedesktop.timesync1.service     alias           -\ndbus.service                               static          -\ndebug-shell.service                        disabled        disabled\ndm-event.service                           static          -\ndmesg.service                              enabled         enabled\ndpkg-db-backup.service                     static          -\ne2scrub@.service                           static          -\ne2scrub_all.service                        static          -\ne2scrub_fail@.service                      static          -\ne2scrub_reap.service                       enabled         enabled\nemergency.service                          static          -\nesm-cache.service                          static          -\nesp32-proxy.service                        enabled         enabled\nfinalrd.service                            enabled         enabled\nfriendly-recovery.service                  static          -\nfstrim.service                             static          -\ngeoclue.service                            static          -\ngetty-static.service                       static          -\ngetty@.service                             enabled         enabled\nhciuart.service                            enabled         enabled\nhwclock.service                            masked          enabled\niio-sensor-proxy.service                   static          -\ninitrd-cleanup.service                     static          -\ninitrd-parse-etc.service                   static          -\ninitrd-switch-root.service                 static          -\ninitrd-udevadm-cleanup-db.service          static          -\nirqbalance.service                         enabled         enabled\niscsi.service                              alias           -\niscsid.service                             disabled        enabled\nkeyboard-setup.service                     enabled         enabled\nkmod-static-nodes.service                  static          -\nkmod.service                               alias           -\nlogrotate.service                          static          -\nlvm2-lvmpolld.service                      static          -\nlvm2-monitor.service                       enabled         enabled\nlvm2-pvscan@.service                       static          -\nlvm2.service                               masked          enabled\nlxd-agent.service                          enabled         enabled\nman-db.service                             static          -\nmayday-bringup.service                     enabled         enabled\nmayday-camera-relay.service                enabled         enabled\nmayday-robot-bridge.service                enabled         enabled\nmayday-stanford-locomotion.service         disabled        enabled\nmdadm-grow-continue@.service               static          -\nmdadm-last-resort@.service                 static          -\nmdcheck_continue.service                   static          -\nmdcheck_start.service                      static          -\nmdmon@.service                             static          -\nmdmonitor-oneshot.service                  static          -\nmdmonitor.service                          static          -\nmini-pupper-wifi-lcd.service               enabled         enabled\nModemManager.service                       enabled         enabled\nmodprobe@.service                          static          -\nmotd-news.service                          static          -\nmultipath-tools-boot.service               masked          enabled\nmultipath-tools.service                    alias           -\nmultipathd.service                         enabled         enabled\nnetplan-ovs-cleanup.service                enabled-runtime enabled\nnetplan-wpa-wlan0.service                  enabled-runtime enabled\nnetworkd-dispatcher.service                enabled         enabled\nnftables.service                           disabled        enabled\nopen-iscsi.service                         enabled         enabled\nopen-vm-tools.service                      enabled         enabled\npackagekit-offline-update.service          static          -\npackagekit.service                         static          -\nplymouth-halt.service                      static          -\nplymouth-kexec.service                     static          -\nplymouth-log.service                       alias           -\nplymouth-poweroff.service                  static          -\nplymouth-quit-wait.service                 static          -\nplymouth-quit.service                      static          -\nplymouth-read-write.service                static          -\nplymouth-reboot.service                    static          -\nplymouth-start.service                     static          -\nplymouth-switch-root-initramfs.service     static          -\nplymouth-switch-root.service               static          -\nplymouth.service                           alias           -\npolkit.service                             static          -\npollinate.service                          enabled         enabled\nprocps.service                             alias           -\nquotaon.service                            static          -\nrc-local.service                           enabled         enabled\nrc.local.service                           alias           -\nrc.service                                 masked          enabled\nrcS.service                                masked          enabled\nrescue.service                             static          -\nrobot.service                              enabled         enabled\nrpi-eeprom-update.service                  enabled         enabled\nrsync.service                              disabled        enabled\nrsyslog.service                            enabled         enabled\nscreen-cleanup.service                     masked          enabled\nsecureboot-db.service                      enabled         enabled\nserial-getty@.service                      disabled        enabled\nsetvtrgb.service                           enabled         enabled\nsnap.lxd.activate.service                  enabled         enabled\nsnap.lxd.daemon.service                    static          -\nsnap.lxd.user-daemon.service               static          -\nsnapd.apparmor.service                     enabled         enabled\nsnapd.autoimport.service                   enabled         enabled\nsnapd.core-fixup.service                   enabled         enabled\nsnapd.failure.service                      static          -\nsnapd.recovery-chooser-trigger.service     enabled         enabled\nsnapd.seeded.service                       enabled         enabled\nsnapd.service                              enabled         enabled\nsnapd.snap-repair.service                  static          -\nsnapd.system-shutdown.service              enabled         enabled\nssh.service                                enabled         enabled\nssh@.service                               static          -\nsshd.service                               alias           -\nsudo.service                               masked          enabled\nsyslog.service                             alias           -\nsystem-update-cleanup.service              static          -\nsystemd-ask-password-console.service       static          -\nsystemd-ask-password-plymouth.service      static          -\nsystemd-ask-password-wall.service          static          -\nsystemd-backlight@.service                 static          -\nsystemd-binfmt.service                     static          -\nsystemd-bless-boot.service                 static          -\nsystemd-boot-check-no-failures.service     disabled        disabled\nsystemd-boot-system-token.service          static          -\nsystemd-exit.service                       static          -\nsystemd-fsck-root.service                  enabled-runtime enabled\nsystemd-fsck@.service                      static          -\nsystemd-fsckd.service                      static          -\nsystemd-halt.service                       static          -\nsystemd-hibernate-resume@.service          static          -\nsystemd-hibernate.service                  static          -\nsystemd-hostnamed.service                  static          -\nsystemd-hybrid-sleep.service               static          -\nsystemd-initctl.service                    static          -\nsystemd-journal-flush.service              static          -\nsystemd-journald.service                   static          -\nsystemd-journald@.service                  static          -\nsystemd-kexec.service                      static          -\nsystemd-localed.service                    static          -\nsystemd-logind.service                     static          -\nsystemd-machine-id-commit.service          static          -\nsystemd-modules-load.service               static          -\nsystemd-network-generator.service          disabled        enabled\nsystemd-networkd-wait-online.service       enabled         disabled\nsystemd-networkd.service                   enabled         enabled\nsystemd-poweroff.service                   static          -\nsystemd-pstore.service                     enabled         enabled\nsystemd-quotacheck.service                 static          -\nsystemd-random-seed.service                static          -\nsystemd-reboot.service                     static          -\nsystemd-remount-fs.service                 enabled-runtime enabled\nsystemd-resolved.service                   enabled         enabled\nsystemd-rfkill.service                     static          -\nsystemd-suspend-then-hibernate.service     static          -\nsystemd-suspend.service                    static          -\nsystemd-sysctl.service                     static          -\nsystemd-sysext.service                     disabled        enabled\nsystemd-sysusers.service                   static          -\nsystemd-time-wait-sync.service             disabled        disabled\nsystemd-timedated.service                  static          -\nsystemd-timesyncd.service                  enabled         enabled\nsystemd-tmpfiles-clean.service             static          -\nsystemd-tmpfiles-setup-dev.service         static          -\nsystemd-tmpfiles-setup.service             static          -\nsystemd-udev-settle.service                static          -\nsystemd-udev-trigger.service               static          -\nsystemd-udevd.service                      static          -\nsystemd-update-utmp-runlevel.service       static          -\nsystemd-update-utmp.service                static          -\nsystemd-user-sessions.service              static          -\nsystemd-volatile-root.service              static          -\nua-reboot-cmds.service                     enabled         enabled\nua-timer.service                           static          -\nubuntu-advantage.service                   enabled         enabled\nudev.service                               alias           -\nufw.service                                enabled         enabled\nunattended-upgrades.service                enabled         enabled\nusb_modeswitch@.service                    static          -\nuser-runtime-dir@.service                  static          -\nuser@.service                              static          -\nuuidd.service                              indirect        enabled\nvgauth.service                             enabled         enabled\nvmtoolsd.service                           alias           -\nwpa_supplicant-nl80211@.service            disabled        enabled\nwpa_supplicant-wired@.service              disabled        enabled\nwpa_supplicant.service                     enabled         enabled\nwpa_supplicant@.service                    disabled        enabled\nx11-common.service                         masked          enabled\nxfs_scrub@.service                         static          -\nxfs_scrub_all.service                      static          -\nxfs_scrub_fail@.service                    static          -\nmachine.slice                              static          -\nsystem-systemd\\x2dcryptsetup.slice         static          -\nuser.slice                                 static          -\napport-forward.socket                      enabled         enabled\navahi-daemon.socket                        enabled         enabled\ncloud-init-hotplugd.socket                 enabled         enabled\ndbus.socket                                static          -\ndm-event.socket                            enabled         enabled\niscsid.socket                              enabled         enabled\nlvm2-lvmpolld.socket                       enabled         enabled\nmultipathd.socket                          enabled         enabled\nsnap.lxd.daemon.unix.socket                enabled         enabled\nsnap.lxd.user-daemon.unix.socket           enabled         enabled\nsnapd.socket                               enabled         enabled\nssh.socket                                 disabled        enabled\nsyslog.socket                              static          -\nsystemd-fsckd.socket                       static          -\nsystemd-initctl.socket                     static          -\nsystemd-journald-audit.socket              static          -\nsystemd-journald-dev-log.socket            static          -\nsystemd-journald-varlink@.socket           static          -\nsystemd-journald.socket                    static          -\nsystemd-journald@.socket                   static          -\nsystemd-networkd.socket                    enabled         enabled\nsystemd-rfkill.socket                      static          -\nsystemd-udevd-control.socket               static          -\nsystemd-udevd-kernel.socket                static          -\nuuidd.socket                               enabled         enabled\nbasic.target                               static          -\nblockdev@.target                           static          -\nbluetooth.target                           static          -\nboot-complete.target                       static          -\ncloud-config.target                        static          -\ncloud-init.target                          enabled-runtime enabled\ncryptsetup-pre.target                      static          -\ncryptsetup.target                          static          -\nctrl-alt-del.target                        alias           -\ndefault.target                             alias           -\nemergency.target                           static          -\nexit.target                                disabled        disabled\nfinal.target                               static          -\nfirst-boot-complete.target                 static          -\nfriendly-recovery.target                   static          -\ngetty-pre.target                           static          -\ngetty.target                               static          -\ngraphical.target                           static          -\nhalt.target                                disabled        disabled\nhibernate.target                           static          -\nhybrid-sleep.target                        static          -\ninitrd-fs.target                           static          -\ninitrd-root-device.target                  static          -\ninitrd-root-fs.target                      static          -\ninitrd-switch-root.target                  static          -\ninitrd-usr-fs.target                       static          -\ninitrd.target                              static          -\nkexec.target                               disabled        disabled\nlocal-fs-pre.target                        static          -\nlocal-fs.target                            static          -\nmulti-user.target                          static          -\nnetwork-online.target                      static          -\nnetwork-pre.target                         static          -\nnetwork.target                             static          -\nnss-lookup.target                          static          -\nnss-user-lookup.target                     static          -\npaths.target                               static          -\npoweroff.target                            disabled        disabled\nprinter.target                             static          -\nreboot.target                              disabled        enabled\nremote-cryptsetup.target                   disabled        enabled\nremote-fs-pre.target                       static          -\nremote-fs.target                           enabled         enabled\nremote-veritysetup.target                  disabled        enabled\nrescue-ssh.target                          static          -\nrescue.target                              static          -\nrpcbind.target                             static          -\nrunlevel0.target                           alias           -\nrunlevel1.target                           alias           -\nrunlevel2.target                           alias           -\nrunlevel3.target                           alias           -\nrunlevel4.target                           alias           -\nrunlevel5.target                           alias           -\nrunlevel6.target                           alias           -\nshutdown.target                            static          -\nsigpwr.target                              static          -\nsleep.target                               static          -\nslices.target                              static          -\nsmartcard.target                           static          -\nsnapd.mounts-pre.target                    static          -\nsnapd.mounts.target                        static          -\nsockets.target                             static          -\nsound.target                               static          -\nsuspend-then-hibernate.target              static          -\nsuspend.target                             static          -\nswap.target                                static          -\nsysinit.target                             static          -\nsystem-update-pre.target                   static          -\nsystem-update.target                       static          -\ntime-set.target                            static          -\ntime-sync.target                           static          -\ntimers.target                              static          -\numount.target                              static          -\nusb-gadget.target                          static          -\nveritysetup-pre.target                     static          -\nveritysetup.target                         static          -\napport-autoreport.timer                    enabled         enabled\napt-daily-upgrade.timer                    enabled         enabled\napt-daily.timer                            enabled         enabled\ndpkg-db-backup.timer                       enabled         enabled\ne2scrub_all.timer                          enabled         enabled\nfstrim.timer                               enabled         enabled\nlogrotate.timer                            enabled         enabled\nman-db.timer                               enabled         enabled\nmdadm-last-resort@.timer                   static          -\nmdcheck_continue.timer                     enabled         enabled\nmdcheck_start.timer                        enabled         enabled\nmdmonitor-oneshot.timer                    enabled         enabled\nmotd-news.timer                            enabled         enabled\nsnapd.snap-repair.timer                    enabled         enabled\nsystemd-tmpfiles-clean.timer               static          -\nua-timer.timer                             enabled         enabled\nupdate-notifier-download.timer             masked          enabled\nupdate-notifier-motd.timer                 masked          enabled\nxfs_scrub_all.timer                        disabled        enabled\n",
   "uname": "Linux minipupperv2 5.15.0-1063-raspi #66-Ubuntu SMP PREEMPT Fri Aug 30 16:09:00 UTC 2024 aarch64 aarch64 aarch64 GNU/Linux\n",
   "additional_passive_dependencies": [
     "/home/ubuntu/mayday_releases/champ-heartbeat-20261012T021323Z/bringup-wrapper.sh",
@@ -21313,5 +21667,365 @@
     "/home/ubuntu/.bashrc",
     "/home/ubuntu/ros2_ws/install/mini_pupper_stanford/lib/mini_pupper_stanford/mayday_stanford_owner"
   ],
+  "directories": [
+    {
+      "path": "/etc/sudoers.d",
+      "mode": 488,
+      "uid": 0,
+      "gid": 0,
+      "mtime_ns": 1708375632831999992
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795677537610483
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/rollback",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795096997522882
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360051878231
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359483875653
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359991877960
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/bla",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359619876270
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/macros",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359823877197
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/leg_controller",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359791877052
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/kinematics",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359707876670
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/body_controller",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359651876416
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/geometry",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359679876543
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/odometry",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359851877324
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/utils",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360047878213
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/include/champ/quadruped_base",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733359987877942
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360571880566
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360567880548
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/hook",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360547880459
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/cmake",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360479880153
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/champ/environment",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360219878985
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/ament_index",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360051878231
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/ament_index/resource_index",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360367879650
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/ament_index/resource_index/packages",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360391879758
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/ament_index/resource_index/package_run_dependencies",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360075878338
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/ament_index/resource_index/parent_prefix_path",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360103878464
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/colcon-core",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360571880566
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ/share/colcon-core/packages",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1728733360571880566
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827634255939
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827630255978
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/ament_index",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827630255978
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/ament_index/resource_index",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827630255978
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/ament_index/resource_index/packages",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827630255978
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/ament_index/resource_index/package_run_dependencies",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827630255978
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/ament_index/resource_index/parent_prefix_path",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827630255978
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827622256055
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/hook",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827614256132
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/config",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827618256094
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/config/velocity_smoother",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827618256094
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/config/ekf",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827618256094
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/cmake",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827626256016
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/champ_base/environment",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827622256055
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/colcon-core",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827626256016
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/share/colcon-core/packages",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1791771827626256016
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/bin",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795147807206708925
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/lib",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795147806930696040
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base/lib/champ_base",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795147807190708174
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/source",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795102929504666
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/source/champ",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795102929504666
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/source/champ/include",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795102929504666
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/source/champ/include/champ",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795102929504666
+    },
+    {
+      "path": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/source/champ/include/champ/leg_controller",
+      "mode": 509,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795795102929504666
+    }
+  ],
+  "active_gait_release_complete": true,
   "private_material": "Exact private configuration retained in AES256 encrypted recovery; keys are never public."
 }

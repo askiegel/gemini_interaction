@@ -140,10 +140,11 @@ def beacon_pcm(rate=48000):
     on = b"".join(struct.pack("<hh", *([round(peak * math.sin(2*math.pi*(700*(i/rate)+2300*(i/rate)**2)))]*2)) for i in range(rate//2))
     return (on + bytes(rate//2*4))*3
 
-def _cache_entry(text, engine_root, *, beacon=False):
+def _cache_entry(text, engine_root, *, beacon=False, chirps_only=False):
     if not isinstance(text,str)or not 0<len(' '.join(text.split()))<=300:raise ValueError('bounded_speech_text_required')
     root=Path(engine_root)
-    parts=[text,str(root),BEACON_FORMAT if beacon else "speech",hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    parts=[text,str(root),BEACON_FORMAT if beacon else "speech",
+        "chirps_only" if chirps_only else "announcement_and_chirps",hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         hashlib.sha256((root/'usr/bin/espeak').read_bytes()).hexdigest(),
         hashlib.sha256(_service_source().read_bytes()).hexdigest()]
     key=hashlib.sha256(json.dumps(parts).encode()).hexdigest()
@@ -151,8 +152,8 @@ def _cache_entry(text, engine_root, *, beacon=False):
     return directory,key
 
 
-def _read_prepared(text,engine_root,*,beacon=False):
-    directory,key=_cache_entry(text,engine_root,beacon=beacon);path=directory/(key+'.wav');meta=directory/(key+'.json')
+def _read_prepared(text,engine_root,*,beacon=False, chirps_only=False):
+    directory,key=_cache_entry(text,engine_root,beacon=beacon,chirps_only=chirps_only);path=directory/(key+'.wav');meta=directory/(key+'.json')
     try:
         info=json.loads(meta.read_text());data=path.read_bytes()
         if len(data)>6*1024*1024 or info['sha256']!=hashlib.sha256(data).hexdigest():return None
@@ -162,12 +163,13 @@ def _read_prepared(text,engine_root,*,beacon=False):
     except(OSError,ValueError,KeyError,wave.Error):return None
 
 
-def prepare_local(text,engine_root,*,service_class=None,beacon=False):
+def prepare_local(text,engine_root,*,service_class=None,beacon=False, chirps_only=False):
     """Generate the EXACT existing speech PCM; ALSA is never invoked here."""
     if beacon and text != BEACON_TEXT: raise ValueError("fixed_beacon_announcement_required")
-    started=time.monotonic_ns();existing=_read_prepared(text,engine_root,beacon=beacon)
+    if chirps_only and not beacon:raise ValueError('chirps_only_requires_fixed_beacon')
+    started=time.monotonic_ns();existing=_read_prepared(text,engine_root,beacon=beacon,chirps_only=chirps_only)
     if existing:return dict(existing[1],ok=True,cache_hit=True,prepared=True,sound_produced=False,preparation_ns=time.monotonic_ns()-started)
-    directory,key=_cache_entry(text,engine_root,beacon=beacon);directory.mkdir(mode=0o700,exist_ok=True)
+    directory,key=_cache_entry(text,engine_root,beacon=beacon,chirps_only=chirps_only);directory.mkdir(mode=0o700,exist_ok=True)
     engine=Path(engine_root)/'usr/bin/espeak';library=Path(engine_root)/'usr/lib/aarch64-linux-gnu'
     env=os.environ.copy();env['LD_LIBRARY_PATH']=str(library)+':'+env.get('LD_LIBRARY_PATH','')
     timings={};stages=[]
@@ -183,8 +185,14 @@ def prepare_local(text,engine_root,*,service_class=None,beacon=False):
             begin=time.monotonic_ns();prepare_playback(command[-1]);shutil.copyfile(command[-1],target)
             timings['pcm_preparation_ns']=time.monotonic_ns()-begin;stages.append('pcm_preparation')
             return subprocess.CompletedProcess(command,0,b'',b'') # No playback in preparation mode.
-        service=(service_class or _service_class())(run_command=runner);service.ESPEAK_COMMAND=str(engine);service.ALSA_DEVICE=DEVICE;service.AMPLITUDE=100
-        service.speak(text,str(time.time_ns()))
+        if chirps_only:
+            # Same fixed tone bytes; retry never replays or synthesizes speech.
+            with wave.open(str(target),'wb')as out:
+                out.setnchannels(2);out.setsampwidth(2);out.setframerate(48000);out.writeframes(b'')
+            stages.append('fixed_chirp_preparation')
+        else:
+            service=(service_class or _service_class())(run_command=runner);service.ESPEAK_COMMAND=str(engine);service.ALSA_DEVICE=DEVICE;service.AMPLITUDE=100
+            service.speak(text,str(time.time_ns()))
         if not target.is_file():raise ValueError('prepared_PCM_missing')
         beacon_info={}
         if beacon:
@@ -196,7 +204,7 @@ def prepare_local(text,engine_root,*,service_class=None,beacon=False):
             speech_frames=len(speech)//4;tone=beacon_pcm()
             with wave.open(str(target),'wb')as output:
                 output.setnchannels(2);output.setsampwidth(2);output.setframerate(48000);output.writeframes(speech+tone)
-            beacon_info=dict(beacon_format=BEACON_FORMAT,announcement=BEACON_TEXT,
+            beacon_info=dict(beacon_format=BEACON_FORMAT,announcement='' if chirps_only else BEACON_TEXT,
                 tone_offset_frames=speech_frames,tone_frames=len(tone)//4,sample_rate_hz=48000,
                 tone_PCM_sha256=hashlib.sha256(tone).hexdigest(),tone_duration_seconds=3.0)
         with wave.open(str(target),'rb')as audio:duration=audio.getnframes()/audio.getframerate()
@@ -226,16 +234,16 @@ def _play_prepared(entry,*,cancel,mixer_value):
     return result
 
 
-def speak_local(text, engine_root, *, cancel, mixer_value=0, service_class=None, beacon=False):
+def speak_local(text, engine_root, *, cancel, mixer_value=0, service_class=None, beacon=False, chirps_only=False):
     if type(mixer_value) is not int or not -2000 <= mixer_value <= 0:
         raise ValueError("Temporary speaker gain must be between -20 and 0 dB.")
     if beacon:
         if text!=BEACON_TEXT:raise ValueError('fixed_beacon_announcement_required')
         # Never synthesize after permission expires; caller prepares soundlessly.
         if cancel():raise SpeechInterrupted('Beacon cancelled before preparation')
-        prepare_local(text,engine_root,service_class=service_class,beacon=True)
+        prepare_local(text,engine_root,service_class=service_class,beacon=True,chirps_only=chirps_only)
         if cancel():raise SpeechInterrupted('Beacon cancelled before playback')
-    cached=_read_prepared(text,engine_root,beacon=beacon)
+    cached=_read_prepared(text,engine_root,beacon=beacon,chirps_only=chirps_only)
     if cached:return _play_prepared(cached,cancel=cancel,mixer_value=mixer_value)
     if beacon:raise ValueError('verified_beacon_PCM_unavailable')
     root = Path(engine_root)
@@ -309,19 +317,19 @@ class OnboardSpeechChannel:
         with self._state:
             return dict(generation=self._playback_generation, active=self._playback_active)
 
-    def prepare(self,text,*,beacon=False):
+    def prepare(self,text,*,beacon=False,chirps_only=False):
         if not isinstance(text,str)or not 0<len(' '.join(text.split()))<=300:raise ValueError('bounded_speech_text_required')
         from voice_relay.audio_targets import ssh_audio_target
         started=time.monotonic_ns()
         result=subprocess.run(['ssh','-o','BatchMode=yes','-o','ConnectTimeout=5',*ssh_audio_target(self.ssh_host),
             'python3 '+shlex.quote(self.worker_path)+' --prepare-worker'],
-            input=json.dumps(dict(text=text,engine_root=self.engine_root,**({"beacon":BEACON_FORMAT}if beacon else {})))+'\n',capture_output=True,text=True,timeout=15)
+            input=json.dumps(dict(text=text,engine_root=self.engine_root,**({"beacon":BEACON_FORMAT,**({"chirps_only":True}if chirps_only else{})}if beacon else {})))+'\n',capture_output=True,text=True,timeout=15)
         if result.returncode:raise RuntimeError('soundless_speech_preparation_failed')
         value=json.loads(result.stdout)
         if value.get('ok')is not True or value.get('sound_produced')is not False:raise ValueError('soundless_preparation_contract')
         return dict(value,client_preparation_ns=time.monotonic_ns()-started,client_preparation_started_ns=started,client_preparation_completed_ns=time.monotonic_ns(),robot_id=self.ssh_host)
 
-    def say(self, text, event=None, priority=50, *, beacon=False):
+    def say(self, text, event=None, priority=50, *, beacon=False,chirps_only=False):
         if not isinstance(text, str) or not 0 < len(" ".join(text.split())) <= 300:
             raise ValueError("Speech text must contain 1–300 characters.")
         if priority >= 100:
@@ -345,7 +353,7 @@ class OnboardSpeechChannel:
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             with self._state:
                 self._process = process
-                process.stdin.write(json.dumps(dict(text=text, engine_root=self.engine_root,**({"beacon":BEACON_FORMAT}if beacon else {}))) + "\n")
+                process.stdin.write(json.dumps(dict(text=text, engine_root=self.engine_root,**({"beacon":BEACON_FORMAT,**({"chirps_only":True}if chirps_only else{})}if beacon else {}))) + "\n")
                 process.stdin.flush()
             process.wait(timeout=40)
             stdout, stderr = process.stdout.read(), process.stderr.read()
@@ -428,10 +436,12 @@ def main():
     request_received=time.monotonic_ns()
     request = read_request(sys.stdin.fileno())
     beacon=request.get("beacon")==BEACON_FORMAT
-    if set(request) not in ({"text", "engine_root"},{"text","engine_root","beacon"}) or ("beacon"in request and not beacon):
+    chirps_only=request.get("chirps_only",False)
+    if (set(request) not in ({"text", "engine_root"},{"text","engine_root","beacon"},{"text","engine_root","beacon","chirps_only"})
+            or type(chirps_only)is not bool or chirps_only and not beacon or ("beacon"in request and not beacon)):
         raise ValueError("Invalid speech-only request.")
     cancel = cancellation_reader(sys.stdin.fileno())
-    result=prepare_local(request["text"],request["engine_root"],beacon=beacon)if args.prepare_worker else speak_local(request["text"],request["engine_root"],cancel=cancel,beacon=beacon)
+    result=prepare_local(request["text"],request["engine_root"],beacon=beacon,chirps_only=chirps_only)if args.prepare_worker else speak_local(request["text"],request["engine_root"],cancel=cancel,beacon=beacon,chirps_only=chirps_only)
     result["worker_timing"]=dict(request_received_monotonic_ns=request_received,response_ready_monotonic_ns=time.monotonic_ns(),response_ready_utc_ns=time.time_ns(),source_boot_id=Path("/proc/sys/kernel/random/boot_id").read_text().strip())
     print(json.dumps(result))
 

@@ -24,6 +24,31 @@ def is_mayday_self_return(bearing, distance):
     return MAYDAY_SELF_BEARING_MIN_DEG <= degrees < MAYDAY_SELF_BEARING_MAX_DEG and distance <= MAYDAY_SELF_MAX_RANGE_M
 
 
+# Operator-identified chassis reflector: existing 20mm cylinder, fixed mount.
+# Centre uses robot-oriented axes relative to the LiDAR origin (metres).
+CHASSIS_REFLECTOR_CENTER_SENSOR_XY_M = (-0.07383320265153161, 0.03437617124268255)
+CHASSIS_REFLECTOR_RADIUS_M = .010
+# Retained fixed-cylinder residual <=3.94mm, plus one observed 1mm range bin.
+CHASSIS_REFLECTOR_MEASUREMENT_ENVELOPE_M = .005
+
+
+def is_chassis_reflector_return(bearing, distance):
+    """Only the near-facing surface of the known attached cylinder.
+
+    No automatic mount fitting, broad near-range mask or raw scan mutation.
+    Any nearer/farther/off-surface point remains an obstacle candidate.
+    """
+    if (type(bearing) not in (int, float) or type(distance) not in (int, float)
+            or not math.isfinite(bearing) or not math.isfinite(distance) or distance <= 0):
+        return False
+    cx, cy = CHASSIS_REFLECTOR_CENTER_SENSOR_XY_M
+    x, y = distance * math.cos(bearing), distance * math.sin(bearing)
+    along = cx * math.cos(bearing) + cy * math.sin(bearing)
+    radial = math.hypot(x - cx, y - cy)
+    return (0 < distance <= along
+        and abs(radial - CHASSIS_REFLECTOR_RADIUS_M) <= CHASSIS_REFLECTOR_MEASUREMENT_ENVELOPE_M)
+
+
 def forward_clearance(snapshot):
     if not snapshot.get('available'):
         return {'ok': False, 'reason': 'lidar_unavailable', 'age_seconds': snapshot.get('age_seconds'), 'sample_count': 0, 'clearance_m': None}
@@ -67,8 +92,31 @@ PROTECTED_RADIUS_M = 0.30
 MAX_SCAN_SAMPLES = 8192
 
 
+def _forward_arc_point_distance(x, y, speed, yaw, seconds):
+    """Exact point-to-centreline distance for a forward constant-twist arc.
+
+    The swept disk radius is applied by protected_sweep, including endpoints.
+    Scaled circle algebra avoids cancellation as yaw tends to zero.
+    """
+    theta = yaw * seconds
+    if theta == 0.0:
+        ex = speed * seconds
+        t = max(0.0, min(1.0, x / ex)) if ex else 0.0
+        return math.hypot(x - t * ex, y)
+    ex = speed * seconds * math.sin(theta) / theta
+    ey = speed * seconds * 2.0 * math.sin(theta / 2.0) ** 2 / theta
+    distance = min(math.hypot(x, y), math.hypot(x - ex, y - ey))
+    curvature = yaw / speed
+    angle = math.atan2(curvature * x, 1.0 - curvature * y)
+    if min(0.0, theta) <= angle <= max(0.0, theta):
+        radial = abs(curvature * (x*x + y*y) - 2.0*y) / (
+            math.hypot(curvature*x, 1.0-curvature*y) + 1.0)
+        distance = min(distance, radial)
+    return distance
+
+
 def protected_sweep(points, sector_counts, axes, remaining_seconds):
-    """Current-frame full capsule (translation) or circle (pure rotation).
+    """Current-frame capsule, rotation disk or bounded forward-arc swept disk.
 
     Unlike the legacy directional probe, no starting-circle or side return is
     exempt. Rotation retains the circular envelope, not only the inner 0.22 m
@@ -77,8 +125,10 @@ def protected_sweep(points, sector_counts, axes, remaining_seconds):
     """
     result = dict(permitted=False, reason='active_lidar_geometry_invalid',
                   protected_radius_m=PROTECTED_RADIUS_M)
+    arc = (len(axes) == 3 and all(type(v) in (int, float) and math.isfinite(v) for v in axes)
+        and axes[0] == .15 and axes[1] == 0.0 and 0 < abs(axes[2]) <= .20)
     if (len(axes) != 3 or any(type(v) not in (int, float) or not math.isfinite(v) for v in axes)
-            or sum(v != 0 for v in axes) != 1
+            or (sum(v != 0 for v in axes) != 1 and not arc)
             or type(remaining_seconds) not in (int, float)
             or not math.isfinite(remaining_seconds) or not 0 <= remaining_seconds <= 2):
         return result
@@ -92,7 +142,8 @@ def protected_sweep(points, sector_counts, axes, remaining_seconds):
         if any(type(v) not in (int, float) or not math.isfinite(v) for v in (x, y)):
             return result
         t = max(0., min(1., (x * ex + y * ey) / length2)) if length2 else 0.
-        gap = math.hypot(x - t * ex, y - t * ey)
+        gap = (_forward_arc_point_distance(x, y, axes[0], axes[2], remaining_seconds)
+            if arc else math.hypot(x - t * ex, y - t * ey))
         if nearest is None or gap < nearest[0]:
             nearest = gap, x, y
     if nearest is None:
@@ -104,7 +155,7 @@ def protected_sweep(points, sector_counts, axes, remaining_seconds):
                        else 'active_lidar_intrusion')
 
 
-def bounded_command_clearance(snapshot, axes, remaining_seconds):
+def bounded_command_clearance(snapshot, axes, remaining_seconds, *, forward_limit=False):
     """Pure cached scan adapter. No acquisition, raw output, or motion writer."""
     result = dict(permitted=False, reason='active_lidar_unavailable')
     if not isinstance(snapshot, dict) or snapshot.get('available') is not True:
@@ -130,11 +181,26 @@ def bounded_command_clearance(snapshot, axes, remaining_seconds):
         if type(distance) not in (int, float) or not math.isfinite(distance) or not metadata[2] <= distance <= metadata[3]:
             continue
         bearing = normalize_angle(metadata[0] + i * metadata[1] + ROTATION_TO_ROBOT_RADIANS)
-        if is_mayday_self_return(bearing, distance):
+        if (is_mayday_self_return(bearing, distance)
+                or is_chassis_reflector_return(bearing, distance)):
             continue
         x = BASE_X_M + distance * math.cos(bearing)
         y = BASE_Y_M + distance * math.sin(bearing)
         points.append((x, y))
         # Octants in base-frame bearing, including wrapped rear.
         counts[int(((math.atan2(y, x) + math.pi / 8) % (2 * math.pi)) / (math.pi / 4)) % 8] += 1
-    return protected_sweep(points, counts, axes, remaining_seconds)
+    decision=protected_sweep(points, counts, axes, remaining_seconds)
+    if forward_limit and tuple(axes)==(.15,0.,0.):
+        safe_seconds=0.
+        if protected_sweep(points,counts,axes,0.)['permitted']:
+            travel=axes[0]*remaining_seconds
+            for x,y in points:
+                if x>0 and abs(y)<=PROTECTED_RADIUS_M:
+                    travel=min(travel,x-math.sqrt(max(0.,PROTECTED_RADIUS_M**2-y*y)))
+            # Strict >radius admission: one existing native nanosecond inside
+            # the analytical limit, not a new physical/timing margin.
+            ns=max(0,min(int(remaining_seconds*1e9),math.ceil(travel/axes[0]*1e9)-1))
+            if ns>0 and protected_sweep(points,counts,axes,ns/1e9)['permitted']:
+                safe_seconds=ns/1e9
+        decision['maximum_forward_seconds']=safe_seconds
+    return decision

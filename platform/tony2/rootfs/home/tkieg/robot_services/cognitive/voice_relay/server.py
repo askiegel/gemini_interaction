@@ -3326,8 +3326,12 @@ class VoiceRelayHandler(BaseHTTPRequestHandler):
                 if (sensor == "camera-frame" and isinstance(exc, CameraJpegBodyTimeout)
                         and camera_diagnostics.get("operation") == "camera_jpeg_get"):
                     error = "upstream_jpeg_body_timeout"
-                self.send_json(503, {"robot_id": robot, "status": "OFFLINE", "ok": False,
-                                     "error": error})
+                failure = {"robot_id": robot, "status": "OFFLINE", "ok": False, "error": error}
+                if sensor != "camera-frame" and getattr(exc, "sensor_failure_stage", None) == "camera_status_get":
+                    # No new sensor evidence: a shared verification outage cannot
+                    # establish that the Bridge or LiDAR publisher is offline.
+                    failure.update(status="UNVERIFIED", failure_stage="camera_status_get")
+                self.send_json(503, failure)
             return
 
         if path == "/dashboard/camera-frame":

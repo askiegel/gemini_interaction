@@ -339,7 +339,8 @@ def client_trace(context):
     mission=context.get('mission_id')
     if not isinstance(mission,str) or not _MISSION.fullmatch(mission): return None
     return dict(kind='client_status_timing',version=1,mission_id=mission,
-        robot_id='mayday',phase='post_stop',client_request_id=uuid.uuid4().hex,
+        robot_id='mayday',phase=('initial_stop_preparation'
+            if context.get('phase')=='initial_stop_preparation' else 'post_stop'),client_request_id=uuid.uuid4().hex,
         utc_ns=time.time_ns(),monotonic_ns={'verification_entry':time.monotonic_ns()})
 
 

@@ -1,0 +1,22 @@
+longer_distance_improved_gait_CHAMP — November 29 accepted system snapshot
+
+Exact deployed source authority: 8a29702149c371d93e8290805cbe21f997813d97.
+Public source, non-sensitive configuration, dependency inventories and restore
+instructions accompany the backup branch and annotated tag of this name.
+Full binaries, installed calibration assets, private recovery and acceptance
+recordings/evidence are preserved separately on the verified WD F: volume.
+
+Accepted BOTH_ARRIVED missions: 203c1fcb (Mayday leader / Jackie follower,
+qualified range 0.2594999969 m), 6c13fe87 (Jackie leader / Mayday follower,
+0.4320000112 m), with b54c0617 retained as the earlier accepted reference.
+6c13fe87 lacks full historical parent recovery history; nothing was invented.
+
+Public source uses exact deployed bytes except documented credential templates.
+Private credentials/keys, recordings, native operational evidence and calibration
+images are not published. Exact private originals are encrypted on WD. The
+separate recovery passphrase is not included in either backup destination.
+
+No production, protected checkpoint, gait, calibration, service or behavior
+change is performed by this snapshot. No motion, mission, audio playback or
+service restart is part of backup. See RESTORE.md and the independent WD receipt
+for restoration scope, hardware/OS exclusions and destination verification.

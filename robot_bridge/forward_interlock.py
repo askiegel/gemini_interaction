@@ -15,6 +15,8 @@ import math
 import threading
 import time
 
+from .http_response import stopped_heartbeat_failure
+
 MONITOR_INTERVAL_SECONDS = 0.05
 MAXIMUM_EFFECTIVE_AGE_SECONDS = 0.30
 
@@ -122,7 +124,12 @@ class ForwardMotionInterlock:
                 # A delayed HTTP observation cannot revoke a native bounded
                 # command. Keep admission inhibited until fresh evidence returns.
                 # Actual STOP/shutdown still advances the shared owner fence.
-                if was_active or not native_pending:
+                # An idle native-bounded owner has no local sensor-owned
+                # motion to revoke. Passive scan refreshes must not invalidate
+                # its in-flight scoped-STOP recovery fence. Admission remains
+                # inhibited; explicit STOP/shutdown and uncertain dispatches
+                # still advance the generation through their existing paths.
+                if was_active or (not native_pending and not self.bridge_guarded_bounded):
                     self._invalidation_reasons[self._generation] = reason
                     self._generation += 1
                 self._reason = reason
@@ -265,10 +272,17 @@ class ForwardMotionInterlock:
                 and transport_result.get("error") == "motion_dispatch_preempted"
                 and all(transport_result.get(key) is False for key in
                     ("ok", "forwarded", "transport_attempted", "delivery_uncertain")))
+            # An ACK failure remains incomplete, but its validated scoped STOP
+            # can already establish cessation. Do not turn that result into an
+            # emergency /stop (which revokes resident ownership) before the
+            # existing authenticated recovery has inspected the quarantine.
+            scoped_failure_stopped = (native_bounded
+                and stopped_heartbeat_failure(transport_result) is not None)
             transport_uncertain = not not_transmitted and (transport_result is None or (native_bounded and (
                 not isinstance(transport_result, dict)
                 or transport_result.get("evidence_valid") is not True
-                or transport_result.get("delivery_uncertain") is True)))
+                or (transport_result.get("delivery_uncertain") is True
+                    and not scoped_failure_stopped))))
             invalidated = (
                 epoch != self._generation
                 or (self._inhibited and not native_bounded)
@@ -323,19 +337,29 @@ class ForwardMotionInterlock:
             return self._generation
 
     def accept_stationary_recovery(self, response, *, robot, expected_generation,
-                                   request_seconds, received_monotonic, request_timeout=1.):
+                                   request_seconds, received_monotonic, request_timeout=1., diagnostics=None):
         """Release only a historical STOP error, never a sensor/motion veto."""
         from robot_bridge.http_response import stationary_recovery_response
         with self._lock:
-            if (self._generation!=expected_generation or self._active_forward
-                    or self._pending_dispatches or self._stops_inflight or self._stopped):
-                return False
+            for predicate,expected,observed in (
+                    ('interlock.generation',expected_generation,self._generation),
+                    ('interlock.active_forward',False,bool(self._active_forward)),
+                    ('interlock.pending_dispatches',False,bool(self._pending_dispatches)),
+                    ('interlock.stops_inflight',False,bool(self._stops_inflight)),
+                    ('interlock.stopped',False,bool(self._stopped))):
+                if observed!=expected:
+                    if diagnostics is not None:diagnostics.update(failed_predicate=predicate,expected=expected,observed=observed)
+                    return False
             residence=self.monotonic()-received_monotonic
             if (any(type(v)not in(int,float)or not math.isfinite(v) for v in
                     (residence,request_seconds,request_timeout)) or residence<0
-                    or request_timeout<=0 or not 0<=request_seconds<=request_timeout):return False
+                    or request_timeout<=0 or not 0<=request_seconds<=request_timeout):
+                if diagnostics is not None:diagnostics.update(failed_predicate='interlock.recovery_request_clock',
+                    expected=request_timeout,observed=request_seconds,residence_seconds=residence)
+                return False
+            if diagnostics is not None:diagnostics.update(receipt_residence_seconds=residence)
             if not stationary_recovery_response(response,robot=robot,
-                    evidence_seconds=residence):
+                    evidence_seconds=residence,diagnostics=diagnostics):
                 return False
             self._last_stop_error=None
             # Keep _inhibited/_permitted and sensor policy untouched. This is

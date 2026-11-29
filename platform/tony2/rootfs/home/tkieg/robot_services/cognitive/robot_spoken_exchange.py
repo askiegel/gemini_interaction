@@ -170,13 +170,13 @@ class SpokenExchange:
                     capture_started=False, asr_called=False, executable_command=False,
                     mission_submitted=False, playback_generation=current['generation'])
 
-    def _speak(self, robot, text, probes, *, current=lambda: True, speech_budget=45, progress=None, on_result=None, beacon=False):
+    def _speak(self, robot, text, probes, *, current=lambda: True, speech_budget=45, progress=None, on_result=None, beacon=False, chirps_only=False):
         if not current():
             raise ValueError("Acoustic request no longer current")
         box, done = {}, threading.Event()
         def speak():
             try:
-                box['result'] = self.speakers[robot].say(text, event='ADDRESSED_ACOUSTIC_EXCHANGE',**({'beacon':True}if beacon else {}))
+                box['result'] = self.speakers[robot].say(text, event='ADDRESSED_ACOUSTIC_EXCHANGE',**({'beacon':True,**({'chirps_only':True}if chirps_only else{})}if beacon else {}))
                 if on_result is not None:
                     try:on_result(box['result'])
                     except Exception:pass
@@ -191,20 +191,28 @@ class SpokenExchange:
         thread.start()
         deadline = time.monotonic() + speech_budget
         interrupted = False
+        cancellation = None
         probed = False
         while not done.wait(.05):
             if not probed and self.speakers[robot].playback_snapshot()['active']:
                 probes.append(self.capture_guard(robot))
                 probed = True
-            if not current() or time.monotonic() >= deadline:
+            operation_current=current()
+            budget_expired=time.monotonic()>=deadline
+            if not operation_current or budget_expired:
                 interrupted = True
+                if cancellation is None:
+                    cancellation=dict(reason=('acoustic_permit_cancelled' if not operation_current else 'speech_budget_expired'),
+                        observed_monotonic_ns=time.monotonic_ns(),deadline_monotonic_ns=round(deadline*1e9),owner='SpokenExchange._speak')
                 # Repeat until owned say() exits, including cancellation racing
                 # SSH process registration. Never leave a late speaker running.
                 self.speakers[robot].stop()
                 if time.monotonic() >= deadline + 5:
                     raise TimeoutError('Bounded speech cancellation incomplete')
         if interrupted or not current():
-            raise ValueError('Acoustic request cancelled or speech budget expired')
+            failure=ValueError('Acoustic request cancelled or speech budget expired')
+            failure.acoustic_failure=cancellation or dict(reason='acoustic_permit_cancelled',owner='SpokenExchange._speak')
+            raise failure
         if 'error' in box or box.get('result', {}).get('ok') is not True:
             raise RuntimeError('Onboard speech failed: ' + str(box))
         if progress is not None:
@@ -217,7 +225,7 @@ class SpokenExchange:
         return dict(box['result'], transmitter=robot, spoken_text=text)
 
     def _turn(self, receiver, transmitter, spoken_text, directory, expected_intent, probes,
-              *, current=lambda: True, route=None, speech_budget=45, transcribe=True, progress=None, authorized_window=None, origin_monotonic_ns=None, beacon=False, playback_finished=None, completion_current=None, before_playback=None):
+              *, current=lambda: True, route=None, speech_budget=45, transcribe=True, progress=None, authorized_window=None, origin_monotonic_ns=None, beacon=False, playback_finished=None, completion_current=None, before_playback=None, chirps_only=False):
         if not current():
             raise ValueError("Acoustic request no longer current")
         speaker = self.speakers[receiver]
@@ -226,7 +234,13 @@ class SpokenExchange:
             return dict(ok=False, **guard)
         if not speaker.audio_gate.acquire(blocking=False):
             return dict(ok=False, reason='receiver_audio_busy', mission_submitted=False)
+        pending=getattr(self,'_cooperative_capture_done',None)
+        if pending is not None and not pending.is_set():
+            speaker.audio_gate.release()
+            return dict(ok=False,reason='previous_capture_pending')
         capture_done, ready = threading.Event(), threading.Event()
+        self._cooperative_capture_done=capture_done
+        self._cooperative_audio_settled=False
         box, observations, sample_errors = {}, [], []
         evidence_errors=[]
         def retain(name,value):
@@ -265,8 +279,9 @@ class SpokenExchange:
             if beacon:
                 if before_playback is None:raise ValueError('bounded_beacon_transaction_required')
                 asset = before_playback()  # Fresh admission after capture is armed; no sound yet.
+            box['playback_requested']=True
             playback = self._speak(transmitter, spoken_text, probes, current=current,
-                                   speech_budget=speech_budget,progress=progress,on_result=playback_result,beacon=beacon)
+                                   speech_budget=speech_budget,progress=progress,on_result=playback_result,beacon=beacon,chirps_only=chirps_only)
             if beacon and (playback.get('PCM_sha256')!=asset['sha256']
                     or playback.get('waveform_duration_seconds')!=asset['waveform_duration_seconds']):
                 raise ValueError('bounded_beacon_asset_mismatch')
@@ -366,6 +381,9 @@ class SpokenExchange:
                         box['beacon_analysis']=associate_pulse_direction(path,saved,self.displays[receiver].calibration)
                         retain('beacon-analysis',box['beacon_analysis'])
                     except Exception as exc:evidence_errors.append('beacon_analysis_'+type(exc).__name__)
+                player=box.get('playback')or{}
+                exited=(player.get('playback_timing')or{}).get('process_exited_monotonic_ns')
+                self._cooperative_audio_settled=bool(capture_done.is_set()and(not box.get('playback_requested')or(type(exited)is int and exited>0)))
                 retain('evidence',dict(beacon_analysis=box.get('beacon_analysis'),capture=saved,playback=box.get('playback'),playback_authorized_at_completion=box.get('playback_authorized_at_completion',False),invocation_latency=box.get('invocation_latency'),ready_event=box.get('ready_event'),client_started_ns=box.get('capture_client_started_ns'),client_ready_ns=box.get('capture_client_ready_ns'),client_completed_ns=box.get('capture_client_completed_ns'),authorization_window=window,evidence_errors=evidence_errors))
             finally:
                 speaker.audio_gate.release()

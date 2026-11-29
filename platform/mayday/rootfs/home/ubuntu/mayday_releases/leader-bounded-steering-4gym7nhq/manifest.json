@@ -1,0 +1,22 @@
+{
+  "robot": "mayday",
+  "old_binary": "9b029f1e57966e3733704a8a364e053a6ae5e8c48988ef554f7852d88ee9198c",
+  "old_library": "f03ce73849d98c27d11b7902c170b8cefde9da3aeb437e9b62abcfd76e9f9d6d",
+  "wrapper": "/home/ubuntu/mayday_releases/champ-heartbeat-20261012T021323Z/bringup-wrapper.sh",
+  "wrapper_before": "1bf3ae14d3ab1d843978ceb3fba682b5339c1e51f7099b64e403d3c4ebb45b31",
+  "wrapper_after": "93e1ac0da2825591fef2e743a925fea1f1d2bb4a79932755678bc04ccb805961",
+  "new_package": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ_base",
+  "headers_package": "/home/ubuntu/mayday_releases/leader-bounded-steering-4gym7nhq/champ",
+  "unchanged_package_files": 43,
+  "new_artifacts": {
+    "quadruped_controller_node": "9b029f1e57966e3733704a8a364e053a6ae5e8c48988ef554f7852d88ee9198c",
+    "libquadruped_controller.so": "2ac71b7cfda44606d2d3a80f91a112e103e766e6f1474e783f7ae89f5c610c30"
+  },
+  "headers": {
+    "phase_generator.h": "81979240d3b56b7d3eb87443f2995df01a09c45bffbecbf5e9ab20ab99291911",
+    "trajectory_planner.h": "706b64733423edf311a51d73e1a90682a34f84c89cff4967d33032973f28b667",
+    "leg_controller.h": "f41c23659e9659e07c60c683da02e440eddbe795d2a5c4bf50fa5d2e2799dd6f"
+  },
+  "linkage_ok": true,
+  "activation_performed": false
+}

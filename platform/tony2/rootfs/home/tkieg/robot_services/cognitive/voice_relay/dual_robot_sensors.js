@@ -261,6 +261,14 @@
                 if (!this.current(generation, controller)) return;
                 if (!response.ok) {
                     const data = await response.json();
+                    if (kind !== "camera" && data.status === "UNVERIFIED"
+                        && data.failure_stage === "camera_status_get") {
+                        // Keep the last verified observation's original age. This
+                        // failure grants no new freshness or sensor-health credit.
+                        this.state(kind === "status" ? "robot" : kind, "UNVERIFIED",
+                            "Camera source verification unavailable; no new verified observation");
+                        return;
+                    }
                     throw new Error(/stale/i.test(data.error || "") ? "STALE source" : "source unavailable or isolation unverified");
                 }
                 await this[kind](response, generation, controller, start, timing);

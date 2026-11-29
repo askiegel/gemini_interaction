@@ -11,6 +11,9 @@ from robot_bridge.http_response import (
 )
 
 LOCAL_FORWARD_TIMEOUT_SECONDS = 120.0
+# HTTP response budget only: 277b4823 lost a verified STOP behind its 3s wait.
+# Native command, ACK, STOP and ownership deadlines are independent/unchanged.
+SUPERVISED_BOUNDED_RESPONSE_SECONDS = 4.0
 
 
 
@@ -294,6 +297,9 @@ class RobotBridgeClient:
             if path=='/cooperative/initial-stop':
                 from robot_bridge.http_response import initial_child_stop_response
                 return initial_child_stop_response(exc.code,body,payload)
+            if path=='/safety/recover':
+                from robot_bridge.http_response import stationary_recovery_error
+                return stationary_recovery_error(exc.code,body,robot=(payload or {}).get('robot_id'))
             if ownership_key is not None and path=='/ownership/prepare':
                 # Ownership errors are not bounded-motion certificates. Keep
                 # their actual refusal without asserting motion/STOP evidence.
@@ -367,6 +373,13 @@ class RobotBridgeClient:
             self.forward_interlock.stop_active()
         return result
 
+    def leader_clearance(self, yaw, *, maximum=None, lidar_policy=None):
+        if lidar_policy not in (None, 'both_find_marvin_navigation'):
+            return dict(ok=False, error='unsupported_lidar_policy')
+        return self._request('GET', '/motion/leader-clearance?angular_z='+str(yaw)
+            +('&maximum_seconds='+str(maximum)if maximum is not None else'')
+            +('&lidar_policy='+lidar_policy if lidar_policy else ''))
+
     def motion(
         self,
         linear_x=0.0,
@@ -381,7 +394,26 @@ class RobotBridgeClient:
         supervised_apriltag_search=False,
         supervised_apriltag_alignment=False,
         supervised_cooperative_follower=False,
+        supervised_leader_steering=False, steering_evidence=None,
+        supervised_cooperative_positioning=False,
+        lidar_policy=None,
     ):
+        if lidar_policy is not None and (lidar_policy != 'both_find_marvin_navigation'
+                or not native_collision_authority or streaming
+                or not any((supervised_apriltag_demo, supervised_apriltag_search,
+                    supervised_apriltag_alignment, supervised_cooperative_follower,
+                    supervised_leader_steering, supervised_cooperative_positioning))):
+            return dict(ok=False, forwarded=False, transport_attempted=False,
+                delivery_uncertain=False, error='unsupported_lidar_policy_scope')
+        if supervised_cooperative_positioning and (supervised_cooperative_follower or supervised_apriltag_demo
+                or supervised_apriltag_search or supervised_apriltag_alignment or supervised_leader_steering
+                or not native_collision_authority):
+            return {"ok":False,"forwarded":False,"error":"positioning_requires_exclusive_native_context"}
+        if supervised_leader_steering and (supervised_cooperative_follower or supervised_apriltag_demo
+                or supervised_apriltag_search or supervised_apriltag_alignment or not native_collision_authority):
+            return {"ok": False, "forwarded": False, "error": "leader_steering_requires_exclusive_native_context"}
+        if steering_evidence is not None and not supervised_leader_steering:
+            return {"ok": False, "forwarded": False, "error": "unexpected_steering_evidence"}
         if supervised_cooperative_follower and (supervised_apriltag_demo
                 or supervised_apriltag_search or supervised_apriltag_alignment
                 or not native_collision_authority):
@@ -414,12 +446,27 @@ class RobotBridgeClient:
             "angular_z": angular_z,
             "duration": float(duration),
         }
+        if lidar_policy is not None:
+            payload['lidar_policy'] = lidar_policy
+        if supervised_cooperative_positioning:
+            if (not all(math.isfinite(v)for v in(linear_x,linear_y,angular_z,duration))
+                    or not 0<duration<=1. or (linear_x,linear_y,angular_z)not in
+                        ((-.10,0.,0.),(0.,.08,0.),(0.,-.08,0.))):
+                return {"ok":False,"forwarded":False,"error":"unsupported_follower_positioning"}
+            payload['motion_context']='find_marvin_cooperative_follower_positioning'
+        if supervised_leader_steering:
+            if (not all(math.isfinite(v) for v in (linear_x, linear_y, angular_z, duration))
+                    or linear_x != .15 or linear_y != 0 or abs(angular_z) > .20
+                    or duration not in (.5, 1., 1.5) or not isinstance(steering_evidence, dict)):
+                return {"ok": False, "forwarded": False, "error": "unsupported_leader_steering_command"}
+            payload.update(motion_context='find_marvin_leader_steering_supervised',
+                steering_evidence=dict(steering_evidence))
         if supervised_cooperative_follower:
             if (not all(math.isfinite(v) for v in (linear_x, linear_y, angular_z, duration))
-                    or linear_y != 0 or not 0 < duration <= 1.
-                    or not ((linear_x == .15 and angular_z == 0 and duration == 1.)
-                        or (linear_x == 0 and abs(angular_z) == .40)
-                        or (linear_x == 0 and abs(angular_z) == .80 and duration == 1.))):
+                    or linear_y != 0 or not 0 < duration <= 1.5
+                    or not ((linear_x == .15 and angular_z == 0 and 0<duration<=1.5)
+                        or (linear_x == 0 and abs(angular_z) == .40 and duration <= 1.)
+                        or (linear_x == 0 and abs(angular_z) in (.20, .80) and duration == 1.))):
                 return {"ok": False, "forwarded": False, "error": "unsupported_cooperative_follower_command"}
             payload['motion_context'] = 'find_marvin_cooperative_follower_supervised'
         if supervised_apriltag_demo:
@@ -469,7 +516,7 @@ class RobotBridgeClient:
                                and (linear_x != 0 or linear_y != 0 or angular_z != 0))
         if translation_guard or bounded_owner_guard:
             if not streaming:
-                if not math.isfinite(angular_z) or (translation_guard and angular_z != 0.0):
+                if not math.isfinite(angular_z) or (translation_guard and angular_z != 0.0 and not supervised_leader_steering):
                     return {
                         "ok": False,
                         "forwarded": False,
@@ -504,7 +551,10 @@ class RobotBridgeClient:
                         "dispatch_guard_rejection": self._pre_transport_guard_rejection(dispatch_guard)}
                     return result
                 transport_attempted = True
-                result = self._request("POST", "/motion", payload)
+                response_budget = (max(self.timeout, SUPERVISED_BOUNDED_RESPONSE_SECONDS)
+                    if not streaming and payload.get('lidar_policy') == 'both_find_marvin_navigation'
+                    else self.timeout)
+                result = self._request("POST", "/motion", payload, timeout=response_budget)
                 return result
             finally:
                 dispatch_valid = interlock.finalize_positive_dispatch(

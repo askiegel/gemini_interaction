@@ -1,0 +1,73 @@
+{
+  "backup_name": "longer_distance_improved_gait_CHAMP",
+  "deployed_revision": "8a29702149c371d93e8290805cbe21f997813d97",
+  "branch": "backup/longer_distance_improved_gait_CHAMP",
+  "annotated_tag": "longer_distance_improved_gait_CHAMP",
+  "repository": "https://github.com/askiegel/gemini_interaction",
+  "source_mapping": "SOURCE_MAPPING.json",
+  "WD_only_assets": "WD_ONLY_FILES.json",
+  "accepted_missions": [
+    {
+      "mission_id": "mission-203c1fcb",
+      "leader": "mayday",
+      "follower": "jackie",
+      "result": "BOTH_ARRIVED",
+      "range_m": 0.25949999690055847,
+      "arrival_boundary_m": 0.4345,
+      "deployment_revision": "8a29702149c371d93e8290805cbe21f997813d97",
+      "full_parent_recovery_history_available": true,
+      "limitation": null
+    },
+    {
+      "mission_id": "mission-6c13fe87",
+      "leader": "jackie",
+      "follower": "mayday",
+      "result": "BOTH_ARRIVED",
+      "range_m": 0.4320000112056732,
+      "arrival_boundary_m": 0.4345,
+      "deployment_revision": "b2d0f44d5bb998b78664e05e78a645e62989c590",
+      "full_parent_recovery_history_available": false,
+      "limitation": "Part of historical parent recovery history was not retained; no missing evidence invented."
+    },
+    {
+      "mission_id": "mission-b54c0617",
+      "leader": "jackie",
+      "follower": "mayday",
+      "result": "BOTH_ARRIVED",
+      "range_m": 0.3889999985694885,
+      "arrival_boundary_m": 0.4345,
+      "deployment_revision": "5a30ac3251a3fc627f194e6128706a668ccbaa3c",
+      "full_parent_recovery_history_available": true,
+      "limitation": null
+    }
+  ],
+  "private_evidence_and_credentials": "Encrypted recovery on WD; excluded from public repository",
+  "recovery_key": "Stored separately; never included here or on WD",
+  "production_changes": false,
+  "restoration": "RESTORE.md",
+  "source_coverage": {
+    "tony2": {
+      "regular_files": 2241,
+      "symlinks": 598,
+      "original_regular_bytes": 176073645,
+      "verified_source_content": true,
+      "native_release_complete": null
+    },
+    "mayday": {
+      "regular_files": 2476,
+      "symlinks": 832,
+      "original_regular_bytes": 262721021,
+      "verified_source_content": true,
+      "native_release_complete": true
+    },
+    "jackie": {
+      "regular_files": 2690,
+      "symlinks": 836,
+      "original_regular_bytes": 235074745,
+      "verified_source_content": true,
+      "native_release_complete": true
+    }
+  },
+  "public_security_review": "SECURITY_REVIEW.json",
+  "deployed_vs_development": "65 Python files differ; exact deployed Runtime takes precedence; full private comparison preserved on WD"
+}

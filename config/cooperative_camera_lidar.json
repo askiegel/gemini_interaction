@@ -263,9 +263,9 @@
       "image_right_pole": {
         "reference_m": 0.359,
         "empirical_tolerance_m": 0.0359,
-        "upper_boundary_m": 0.3949,
+        "upper_boundary_m": 0.4345,
         "maximum_three_pair_spread_m": 0.0025,
-        "native_boundary_m": 0.39489999413490295,
+        "native_boundary_m": 0.4345,
         "native_spread_m": 0.002499997615814209,
         "reference_validated": true,
         "lower_boundary_m": 0.3231,
@@ -279,7 +279,7 @@
     "merged_rule": "One raw run may contain multiple attributed pole surfaces; all samples must belong to independently geometry-qualified pole parts; unlabeled PCB/bridge remains unavailable",
     "alignment": "Forward unchanged \u00b164px. Terminal-only target-relative condition while scoped STOP and right-reflector proximity are verified.",
     "basis": "Jackie LiDAR to Mayday reflector assembly surfaces; empirical single-pose demo envelopes, not body clearance or absolute accuracy",
-    "tolerance_basis": "Operator explicitly permits +/-10% of the0.359m right-pole reference. Band0.3231\u20130.3949m inclusive; three-median spread remains0.0025m. Left inactive.",
+    "tolerance_basis": "Operator-approved follower upper boundary0.4345m inclusive. The historical0.359m surface reference and0.0359m empirical tolerance remain reference data, not the derivation of this new upper boundary. Existing lower band, three-median spread and sensor geometry are unchanged. Left inactive.",
     "current_pose_result": "Range qualifies via the right pole; existing yellow alignment and historical continuity do not establish final arrival",
     "terminal_alignment": {
       "enabled": true,

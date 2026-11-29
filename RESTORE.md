@@ -1,89 +1,140 @@
-# Restore the demo-accepted TONY2 + Mayday + Jackie system
+# Restore longer_distance_improved_gait_CHAMP
 
-## Verify media first
+This is the exact accepted software/configuration composite at deployment
+8a29702149c371d93e8290805cbe21f997813d97, not a checkout of an old Git HEAD.
+The public backup branch and annotated tag are
+`backup/longer_distance_improved_gait_CHAMP` and
+`longer_distance_improved_gait_CHAMP` in
+https://github.com/askiegel/gemini_interaction.
 
-GitHub: clone `https://github.com/askiegel/gemini_interaction`, fetch tags and check
-out `both-find-marvin-demo-accepted-2026-11-23` into a NEW directory. Verify the
-annotated tag/commit against the backup receipt; run `git fsck --strict` and
-`sha256sum -c GITHUB_FILES_SHA256SUMS` from the checked-out root.
+## Verify before restoring
 
-WD directory: `F:\Mayday_Jackie_Backup_2026-11-23_Demo_Accepted`.
-Run `sha256sum -c SHA256SUMS` there before opening archives. The Git bundle contains
-the public snapshot/history and tag. `working-platform.tar.gz` preserves the
-original host layouts, modes, ownership and symlink metadata. Exact native ARM
-binaries and models omitted from GitHub remain in that archive.
+Use a new isolated directory, not a production checkout. Clone the public
+repository and check out the annotated tag. Compare its peeled commit to the
+independent backup receipt, run `git fsck --strict`, and verify
+`sha256sum -c SHA256SUMS.txt` in that checkout. The public tree contains source,
+non-sensitive configuration and restoration metadata only.
 
-`private-recovery.tar.gz.gpg` contains necessary private configuration and complete
-mission evidence/recordings. Its separate recovery key is not on GitHub or F:.
-The backup receipt names the protected WSL/Windows key files. Preserve another
-secure copy before retiring TONY2. Without the key, private originals cannot be
-decrypted; credentials must be deliberately re-provisioned.
+On the verified WD volume, the directory is
+`F:\longer_distance_improved_gait_CHAMP` (WSL
+`/mnt/f/longer_distance_improved_gait_CHAMP`). Verify `SHA256SUMS.txt` there.
+`working-platform.tar.gz` contains exact non-sensitive installed source, custom
+binaries and models in original host layouts, with ownership/mode/link metadata.
+`accepted-system.git.bundle` contains the public backup branch, tag and history.
+Clone that bundle into a NEW directory and compare branch/tag/commit and source
+checksums independently of an existing repository.
 
-Decrypt only into a new protected local staging directory using GPG's secure
-prompt or a mode-600 passphrase file. Do not put the key on a command line or in
-shell history. Inspect archive paths and manifests before extraction. Never
-extract over `/` or run archived installers/activation scripts automatically.
+`private-recovery.tar.gz.gpg` contains original private configuration, original
+manifests, service environments, private robot-access recovery, dependencies,
+calibration images/maps, original native tar snapshots, development preservation,
+and all three acceptance directories with their original checksums and recordings.
+The archive uses GnuPG AES256 and an independent per-backup recovery passphrase
+with SHA512 iterated derivation and integrity protection. The recovery key is
+stored separately under the established protected WSL/Windows key procedure;
+its locations are in the WD receipt. The key is NEVER on GitHub or F:. Preserve a
+separate secure key copy before retiring TONY2. Do not print it or put its value
+on a command line. Use GPG's secure prompt or `--passphrase-file` on the protected
+key file and decrypt into a new mode-0700 local staging directory. Verify the
+inner FILES_SHA256SUMS before using any contents. No plaintext private archive
+was written to WD. Without the separate key, private originals are unrecoverable;
+credentials would need explicit reprovisioning, not bypassed authentication.
+
+Inspect tar paths and SYMLINKS.json before extraction. Never unpack blindly over
+`/` or run an archived installer. Keep absolute symlinks confined to staged host
+trees until their intended destinations exist. exFAT does not preserve Linux
+metadata on loose files: use archive headers and snapshot manifests, including
+original uid/gid/mode/mtime and recorded symlink targets. Original native capture
+tars inside encrypted recovery provide unmodified link and directory metadata.
 
 ## TONY2 / WSL
 
-Restore the repository root to `/home/tkieg/robot_services/cognitive_deployed`;
-restore the supporting tree separately to `/home/tkieg/robot_services/cognitive`.
-Restore captured vision and host ROS workspace paths only when applicable.
-Use captured package/pip inventories to recreate virtual environments. Restore
-service units/drop-ins, wrappers, domain isolation, NTP/routing and Windows WSL
-startup exports from the TONY2 snapshot. Original runtime README/gitignore are
-preserved in `platform/metadata` because this backup's root documents recovery.
+Restore public repository root source to
+`/home/tkieg/robot_services/cognitive_deployed`; supporting development/dashboard/
+voice source lives separately at `/home/tkieg/robot_services/cognitive` under
+`platform/tony2/rootfs` or the corresponding archive tree. Do not substitute the
+development copy for the deployed Runtime; DEPLOYED_VS_DEVELOPMENT preserves
+the differences. Original Runtime README/gitignore are in platform/metadata.
+Restore captured vision/ROS workspaces, host wrappers, systemd units/drop-ins,
+WSL/network/time configuration and Windows startup-task exports as applicable.
+Windows-specific evidence is private. Current captured process activation and
+loaded paths distinguish the exact deployed modules from stale checkout HEADs.
 
-Restore the original private `.env`, ownership key files and explicitly needed
-robot SSH key/known-host identities from encrypted recovery, with original
-permissions. Alternatively re-provision those credentials without weakening
-checks. Never use `service-environment.example` placeholders as operational
-credentials. Keep API keys, tokens and private SSH material out of public Git.
+Recreate Python environments from each host's captured `venvs`/pip freeze and
+system packages from dpkg inventories. Preserve ROS Humble and architecture,
+ABI and vendor package versions; no claim of future package-download availability
+or binary-identical rebuilding is made. Restore exact custom binaries from WD
+when rebuilding is not appropriate. The source/dependency manifests identify
+original absolute paths, versions and source fingerprints. Live .venv caches,
+rebuildable build/log directories and installed OS package payloads are excluded.
 
-## Mayday
+Restore original .env, ownership key files and needed robot SSH identity privately
+with their original permissions. Encrypted process environments preserve the
+actual file references; template placeholders in public files are not credentials.
+Do not restore mutable WorldModel mission authority, old live leases, expired
+permits, PID/socket files or historical STOP certificates as current authority.
+Keep operational services under their persistent-service policy; an actual future
+restoration requires a separate authorized maintenance window. This backup task
+did not restart any service or perform a restoration.
 
-Use ONLY `mayday/rootfs`, its own calibration, native libraries and package
-versions. The active Bridge Python path is
-`/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh/bridge/app.py`;
-current wrappers/drop-ins also reference other preserved release directories.
-The native controller executable is under the same release's `champ_install`.
-Restore the actual ordered units/wrappers instead of guessing from working
-Directory names. Restore `/home/ubuntu/ros2_ws`, BSP/proxy source and installed
-custom binaries from WD where applicable, including symlink targets. ROS domain42.
-Preserve the current camera mount/framing; recorded arrival geometry is the
-current supervised configuration, not permission to borrow another threshold.
+## Mayday (ROS domain 42)
 
-## Jackie
+Restore ONLY Mayday's captured rootfs and symlink targets, including
+`/home/ubuntu/mayday_releases/continuous-walking-pnt7y3mh`, referenced native/gait
+release directories, `/home/ubuntu/ros2_ws`, camera calibration, LiDAR registration,
+BSP/servo parameters, ALSA/acoustic configuration, robot Bridge, communication
+wrappers, unit/drop-ins and captured loaded parameter files from /tmp where used.
+Actual executable/library maps and systemd ExecStart identify the active release;
+a generic `robot_bridge` working-directory file is not necessarily the loaded app.
+Restore exact native controller libraries/executable and the ROS install overlay
+with its original ordering. Do not swap Mayday calibration for Jackie calibration.
 
-Use ONLY `jackie/rootfs` and its own calibration/configuration. Active Bridge:
-`/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh/bridge/app.py`.
-Restore matching native controller/ROS/BSP paths and wrappers. ROS domain43.
-Preserve resident ownership authentication, lease renewal, initial STOP and
-watchdog configuration; restore owner credentials privately. Do not remove
-admission restrictions merely to make startup succeed.
+## Jackie (ROS domain 43)
 
-## Link/ownership and validation
+Restore ONLY Jackie's rootfs and dependencies, including
+`/home/ubuntu/jackie_releases/continuous-walking-pnt7y3mh`, its referenced native/gait
+release and guarded-control wrappers, ROS/BSP trees, camera/LiDAR calibration,
+resident ownership authentication and the actual ordered service/parameter paths.
+Use Jackie's own native binaries and serial/servo configuration. Shared physical
+design and arrival number do not justify sharing camera registration or reference
+geometry between robots. Private credentials belong only in their original
+restricted paths after decryption.
 
-exFAT does not retain Unix permissions. Archive headers and original manifests
-record modes, uid/gid and link targets. Reconstruct symlinks only inside the
-correct staged host tree; never blindly follow archived absolute symlinks onto
-the backup computer. Use the original role-specific source/parameter order.
+## Preserved behavior and stationary validation
 
-Do not restore mutable WorldModel mission authority, active leases, expired
-permits, socket/PID files or old STOP records as current authority. Historical
-records are diagnostic evidence only. Keep Live Motion OFF. A future restore
-requires an explicit maintenance window, stationary readiness validation and
-operator approval before any physical mission. Native controller sessions and
-Bridge epochs may change after restoration and require the existing zero-only
-startup synchronization; never fabricate continuity from historical receipts.
+The exact source/configuration preserves improved CHAMP gait and stance hold;
+normal +0.15 m/s x 1.5 s bounded walking, existing qualified shortening; current
+search/steering speeds; persistent visual tracking and cylinder-optional distant
+following; both inclusive 0.4345 m follower boundaries; shared 77-action allowance;
+positive reflector association, post-step forward hold, endpoint alignment and
+arrival verification; LiDAR navigation/ranging with the supervised mission's
+obstacle envelope disabled; acoustic beacon recovery; native scoped STOP, 500 ms
+watchdog, ownership/authentication, existing renewal cadence/deadlines and ACK/
+STOP recovery. No arbitrary timing or calibration adjustment belongs to restore.
 
-Preserve camera/LiDAR policies, body recognition, ID0 processing, 64/25 budgets,
-current speeds and inactive smoothing/continuous modes. Do not enable archived
-experimental candidates. Exact deployment/rollback records describe their
-original state and hashes; review their old assumptions before running anything.
+First validate offline hashes, parameter order, sensor identity, calibration
+fingerprints and source imports. Any later native startup synchronization must
+use the existing zero-only admission/STOP mechanisms; do not invent continuity
+of historical sessions or revive old mission authority. Confirm both native
+controllers are stopped and Runtime IDLE before separately authorized supervised
+motion. Do not launch a stored mission, play audio or run motion tests merely
+because this restore document exists.
 
-This backup was verified by copied-file/archive hashes, Git recovery and fresh
-source comparisons. It was not restored onto robots or a replacement OS. MCU
-flash readback, servo EEPROM/trim and physical placement are outside the software
-snapshot; package reinstall availability and binary-identical rebuilding are
-not guaranteed. All inaccessible/excluded items are listed in the receipt.
+## Accepted evidence and limitations
+
+Encrypted recovery preserves accepted-203c1fcb-20261129 (Mayday leader / Jackie
+follower, 0.2594999969 m), accepted-6c13fe87-20261129 (Jackie leader / Mayday
+follower, 0.4320000112 m), and accepted-b54c0617-20261129, including recordings,
+raw arrival images/scans, positive identity, original scoped STOPs, action durations,
+recovery evidence and manifests. The older 6c13fe87 record lacks its full historical
+parent recovery history. That gap remains documented; no missing evidence is
+invented. The two role trials have different documented deployment revisions;
+8a29702 is the current accepted restore authority. A successful run is not a
+promise of universal physical or transport repeatability.
+
+This is a complete captured application/robot software recovery snapshot, NOT a
+Windows/WSL/SD-card disk image. Generic OS/ROS packages require installation from
+captured inventories. MCU flash readback, servo EEPROM/trim dumps and mechanical
+camera mounting/robot placement are unavailable unless separately recorded.
+Physical restoration, movements and package rebuilding were not performed.
+The November 22/23 protected checkpoints, all November 29 original acceptance
+archives and separate dance development remain untouched.

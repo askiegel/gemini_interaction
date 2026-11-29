@@ -78,11 +78,12 @@ class _PermitLifetime:
             valid=(isinstance(asset,dict)and asset.get('ok')is True and asset.get('sound_produced')is False
                 and asset.get('robot_id')==self.request.get('leader')
                 and asset.get('beacon_format')=='chirp-700-3000-three-v1'
-                and asset.get('announcement')=='I have arrived at Marvin.'
+                and asset.get('announcement')==('' if self.request.get('beacon_component')=='chirps_only' else 'I have arrived at Marvin.')
                 and type(asset.get('sha256'))is str and len(asset['sha256'])==64
                 and all(c in '0123456789abcdef'for c in asset['sha256'])
                 and asset.get('sample_rate_hz')==48000 and asset.get('tone_frames')==144000
-                and type(asset.get('tone_offset_frames'))is int and asset['tone_offset_frames']>0
+                and type(asset.get('tone_offset_frames'))is int
+                and (asset['tone_offset_frames']==0 if self.request.get('beacon_component')=='chirps_only' else asset['tone_offset_frames']>0)
                 and type(asset.get('waveform_duration_seconds'))in(int,float)
                 and math.isfinite(asset['waveform_duration_seconds'])
                 and asset['waveform_duration_seconds']==(asset['tone_offset_frames']+144000)/48000
@@ -284,13 +285,13 @@ def prepare_beacon_audio(exchange,*,request_id=None,stationary=False,beacon=Fals
                 preparation_started_monotonic_ns=started,preparation_completed_monotonic_ns=time.monotonic_ns(),robots=results)
 
 
-def _prepare_playback(exchange, leader, follower):
+def _prepare_playback(exchange, leader, follower, *, chirps_only=False):
     from concurrent.futures import ThreadPoolExecutor
     from onboard_speech import BEACON_TEXT
     from voice_relay.audio_targets import warm_audio_transport
     started=time.monotonic_ns()
     with ThreadPoolExecutor(2)as pool:
-        pcm=pool.submit(exchange.speakers[leader].prepare,BEACON_TEXT,beacon=True)
+        pcm=pool.submit(exchange.speakers[leader].prepare,BEACON_TEXT,beacon=True,**({'chirps_only':True}if chirps_only else{}))
         transport=pool.submit(warm_audio_transport,follower)
         asset=pcm.result();receiver=transport.result()
     if asset.get('ok')is not True or asset.get('sound_produced')is not False:
@@ -363,7 +364,8 @@ def run_beacons(exchange, payload, permit, *, clock=time.monotonic, wait=None):
             or signal.get('mission_id') != request.get('leader_mission_id')
             or signal.get('parent_mission_id') != request['parent_mission_id']):
         raise ValueError('verified_marvin_found_identity_mismatch')
-    preparation=_prepare_playback(exchange,request['leader'],request['follower'])
+    chirps_only=request.get('beacon_component')=='chirps_only'
+    preparation=_prepare_playback(exchange,request['leader'],request['follower'],chirps_only=chirps_only)
     prepared_request=dict(request)
     started=clock();state=permit();prepared_duration=clock()-started
     if state.get('request')!=prepared_request or state.get('marvin_found')!=signal or state.get('ok')is not True:
@@ -497,7 +499,7 @@ def run_beacons(exchange, payload, permit, *, clock=time.monotonic, wait=None):
                 target = Path(directory)/str(index);target.mkdir()
                 from onboard_speech import BEACON_TEXT
                 turn = exchange._turn(request['follower'], request['leader'], BEACON_TEXT,
-                    target, 'COOPERATIVE_BEACON', [], current=current, speech_budget=10,transcribe=False,progress=progress,authorized_window=lifetime.evidence_window,origin_monotonic_ns=request.get("verified_arrival_monotonic_ns"),beacon=True,playback_finished=playback_finished,completion_current=completion_current,before_playback=before_playback)
+                    target, 'COOPERATIVE_BEACON', [], current=current, speech_budget=10,transcribe=False,progress=progress,authorized_window=lifetime.evidence_window,origin_monotonic_ns=request.get("verified_arrival_monotonic_ns"),beacon=True,playback_finished=playback_finished,completion_current=completion_current,before_playback=before_playback,chirps_only=chirps_only)
                 from beacon_signal import select_chirp_sector
                 association=turn.get('direction_association')or{}
                 capture=turn.get('capture')or{}
@@ -510,6 +512,8 @@ def run_beacons(exchange, payload, permit, *, clock=time.monotonic, wait=None):
                 result['sector_selection']=selected
                 result['bearing']=candidate
                 reception=turn.get('beacon_reception')or{}
+                if candidate is None and reception.get('status')!='VERIFIED_BEACON':
+                    result['failure_stage']='beacon_verification'
                 if turn.get('ok')is True and reception.get('status')=='VERIFIED_BEACON':
                     result['beacon_reception']=dict(reception,request_id=request['request_id'],
                         parent_mission_id=request['parent_mission_id'],leader=request['leader'],follower=request['follower'],
@@ -528,7 +532,10 @@ def run_beacons(exchange, payload, permit, *, clock=time.monotonic, wait=None):
         if not completion_current():
             result.update(ok=False, bearing=None, reason='beacon_cancelled_or_permit_lost')
     except Exception as exc:
-        result.update(ok=False, bearing=None, reason=str(exc))
+        result.update(ok=False, bearing=None, reason=str(exc),
+            acoustic_failure=getattr(exc,'acoustic_failure',None))
+        if str(exc).startswith('Capture readiness failed:'):result['failure_stage']='capture_readiness'
+        elif str(exc).startswith('Capture failed:'):result['failure_stage']='capture_delivery'
     finally:
         if result.get('reason') or not beacon.get('playback_confirmed'):
             progress('FAILED',reason=result.get('reason') or 'playback_not_confirmed')
@@ -538,6 +545,10 @@ def run_beacons(exchange, payload, permit, *, clock=time.monotonic, wait=None):
         stop.set();renew_stop.set()
         if watcher.ident is not None:
             watcher.join(timeout=1)
+        capture=getattr(exchange,'_cooperative_capture_done',None)
+        result['operation_settled']=bool(getattr(exchange,'_cooperative_audio_settled',False)
+            and (capture is None or capture.is_set())
+            and all(not s.playback_snapshot()['active'] for s in exchange.speakers.values()))
         exchange._operation.release()
     return result
 

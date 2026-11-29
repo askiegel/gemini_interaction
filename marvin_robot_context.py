@@ -12,7 +12,7 @@ from runtime import CognitiveRuntime
 from robot_bridge.client import RobotBridgeClient
 from marvin_apriltag import load_calibration
 from robot_bridge.http_response import (
-    _controller_fields, completed_response,
+    _controller_fields, completed_response, certified_active_lidar_interruption,
     certified_pre_start_collision_refusal, certified_pre_start_stale_refusal,
     certified_pre_start_cache_busy_refusal,
 )
@@ -179,6 +179,16 @@ class _CooperativeCompletion:
         # remains valid while retiring SEARCH, and grants no new motion lease.
         if not isinstance(native, dict):
             return None
+        from robot_bridge.http_response import certified_pre_start_sensing_refusal
+        refusal = certified_pre_start_sensing_refusal(native)
+        if (refusal is not None and self.lease()
+                and refusal['axes'] == tuple(expected.get(k, 0.) for k in
+                    ('linear_x', 'linear_y', 'angular_z'))
+                and refusal['duration'] == expected.get('duration')):
+            # No native START exists to stop. Revalidate this child's preceding
+            # scoped STOP; never revoke ownership via the emergency endpoint.
+            proof = self.stop_proof()
+            return proof if proof.get('ok') is True else None
         if (native.get('ok') is False and native.get('forwarded') is False
                 and native.get('transport_attempted') is False
                 and native.get('delivery_uncertain') is False
@@ -187,19 +197,32 @@ class _CooperativeCompletion:
             # only an actual preceding STOP of this child, with fresh exact zero.
             proof = self.stop_proof()
             return proof if proof.get('ok') is True else None
-        checked = completed_response(native.get('http_status'), native, expected)
+        interruption = certified_active_lidar_interruption(native)
+        if interruption is not None and (not self.lease() or any(
+                native.get(k) != expected.get(k, 0.)
+                for k in ('linear_x', 'linear_y', 'angular_z', 'duration'))):
+            return None
+        checked = (native if interruption is not None else
+            completed_response(native.get('http_status'), native, expected))
         certificate = checked.get('stop_certificate') or {}
         with self.condition:
             response = self.response
             owned = (not self.inflight and isinstance(response, dict)
-                and response.get('stop_certificate') == certificate)
-        if (not owned or checked.get('ok') is not True
+                and response.get('stop_certificate') == certificate
+                and (interruption is None or response == native))
+        if (not owned or interruption is None and checked.get('ok') is not True
                 or certificate.get('last_operation') != 3
-                or certificate.get('last_request_issued_ns', 0) < checked.get('deadline_ns', 1)):
+                or interruption is None and certificate.get('last_request_issued_ns', 0) < checked.get('deadline_ns', 1)):
             return None
         binding = getattr(self.context, '_cooperative_binding', None) or {}
         if not binding or any(certificate.get(k) != v for k,v in binding.items()):
             return None
+        if interruption is not None:
+            # STOP success is separate from movement success. Keep the actual
+            # failed movement response intact; never award completion credit.
+            return dict(ok=True, delivery_uncertain=False, controller_gait_zero=True,
+                stop_certificate=certificate, completed_progress_credit=False,
+                completion_outcome='INTERRUPTED_SAFE_STOP')
         return native
 
     def _initial_current(self):
@@ -227,26 +250,51 @@ class _CooperativeCompletion:
                 and run.current(robot,'join')) # stop-only retirement, NEVER a renewed search lease
         return bool(self.lease()and run.current(robot,stage))
 
-    def _initial_stop_proof(self):
+    def _initial_stop_proof(self, *, recovery_deadline=None):
         from robot_bridge.http_response import initial_child_stop_response
-        def failed(reason, **evidence):return dict(ok=False,robot_id=self.context.robot_id,native_operation=None,reason=reason,
-            preparation_observations=copy.deepcopy(self.initial_preparation),
-            initial_stop_response=copy.deepcopy(self.initial_response),**evidence)
+        def failed(reason, **evidence):
+            result=dict(ok=False,robot_id=self.context.robot_id,native_operation=None,reason=reason,
+                preparation_observations=copy.deepcopy(self.initial_preparation),
+                initial_stop_response=copy.deepcopy(self.initial_response),**evidence)
+            # Existing bounded parent evidence survives a child exception and
+            # cleanup. No raw response headers, credentials or diagnostic I/O.
+            try:
+                from marvin_progress_diagnostics import cooperative_control_event
+                response=self.initial_response if isinstance(self.initial_response,dict) else {}
+                cooperative_control_event(self.context.parent._find_marvin_fleet,
+                    'cooperative_stop_verification',action='initial_STOP',robot_scope=self.context.robot_id,
+                    detail=dict(accepted=False,stage='initial_STOP_preparation',reason=reason,
+                        child_mission_id=self.mission.mission_id,initial_attempted=self.initial_attempted,
+                        preparation_observations=result['preparation_observations'],
+                        failed_predicate=evidence.get('failed_predicate'),
+                        initial_stop_response={k:response.get(k) for k in
+                            ('ok','reason','http_status','transport_attempted','delivery_uncertain','stop_certificate')},
+                        refusal={k:evidence.get(k) for k in ('validation','receipt_validation')}))
+            except Exception:
+                pass  # Retention cannot replace the original refusal.
+            return result
         if not self._initial_current():return failed('cooperative_initial_stop_child_scope_not_current')
         context=self.context;fleet=context.parent._find_marvin_fleet
         if self.initial_response is None:
             if self.initial_attempted:return failed('cooperative_initial_stop_attempt_failed_no_retry')
             if self.initial_preparation_failure is not None:
-                return copy.deepcopy(self.initial_preparation_failure)
+                if (recovery_deadline is None
+                        or not self.initial_preparation_failure.get('retryable_status_read')
+                        or len(self.initial_preparation)>=3):
+                    return copy.deepcopy(self.initial_preparation_failure)
             # A refused GET is not an attempted STOP. Remain fenced/stationary
-            # and reacquire status within one existing client timeout, at most
-            # three reads. Never retry a STOP request or resurrect this mission.
-            preparation_deadline=time.monotonic()+context.robot_client.timeout
+            # for the SAME at-most-three preparation reads. Recovery supplies
+            # its existing absolute budget; each GET keeps its client timeout.
+            # Never retry a STOP request or reset the preparation read count.
+            preparation_deadline=(time.monotonic()+context.robot_client.timeout
+                if recovery_deadline is None else recovery_deadline)
             stationary=identity=False
-            for sample in range(3):
-                remaining=preparation_deadline-time.monotonic()
+            freshness_only=False
+            for sample in range(len(self.initial_preparation),3):
+                remaining=min(context.robot_client.timeout,preparation_deadline-time.monotonic())
                 if remaining<=0 or not self._initial_current():break
-                bridge=context._marvin_bridge_ready_and_stopped(timeout=remaining)
+                bridge=context._marvin_bridge_ready_and_stopped(timeout=remaining,
+                    diagnostic_context=dict(phase='initial_stop_preparation'))
                 native=bridge.get('guarded_controller')or{}
                 received=time.monotonic()
                 stationary_check={};identity_check={}
@@ -259,14 +307,24 @@ class _CooperativeCompletion:
                     failed_predicate=predicate,native_age_seconds=native.get('effective_age_seconds'),
                     request_rtt_seconds=bridge.get('controller_status_round_trip_seconds'),
                     controller_session=native.get('controller_session'),bridge_epoch=native.get('bridge_epoch'),
-                    generation=native.get('generation'),sequence=native.get('sequence')))
+                    generation=native.get('generation'),sequence=native.get('sequence'),
+                    observation={k:(bridge.get('_find_marvin_status_observation')or{}).get(k) for k in
+                        ('request_id','request_started_monotonic','received_monotonic',
+                         'request_duration_seconds','request_timeout_seconds','advanced','failed_predicate')}))
                 if not self._initial_current():return failed('cooperative_initial_stop_child_scope_not_current')
                 if stationary and identity and received<=preparation_deadline:break
+                failed('cooperative_initial_stop_preparation_read_refused',failed_predicate=predicate)
                 interlock=context.forward_interlock.status()
-                freshness_only=(stationary_check.get('failed_predicate')in('status_observation.native_not_advancing','status_observation.source_sample_expired')
-                    and identity_check.get('failed_predicate')in('status_observation.native_not_advancing','status_observation.source_sample_expired')
+                observation_refusals=('status_observation.native_not_advancing',
+                    'status_observation.source_sample_expired','status_observation.request_deadline_exceeded')
+                freshness_only=(stationary_check.get('failed_predicate')in observation_refusals
+                    and identity_check.get('failed_predicate')in observation_refusals
                     and type(native.get('protocol_version'))is int and native['protocol_version']==1
                     and native.get('last_request_accepted')is True
+                    and native.get('available')is True and native.get('gait_zero')is True
+                    and all(native.get(k)is False for k in ('active','command_pending','admission_quarantined'))
+                    and all(native.get(k)==v for k,v in (self.binding or {}).items())
+                    and all(native.get(k)==0 for k in ('linear_x','linear_y','angular_z'))
                     and all(type(native.get(k))is int and native[k]>=0 for k in
                         ('generation','sequence','last_operation','last_request_generation',
                          'last_request_sequence','last_request_issued_ns','deadline_ns','evaluated_ns'))
@@ -280,7 +338,8 @@ class _CooperativeCompletion:
                 stationary=identity=False
             if (remaining<=0 or time.monotonic()>preparation_deadline
                     or not stationary or not identity):
-                self.initial_preparation_failure=failed('cooperative_initial_stop_native_stationary_unverified')
+                self.initial_preparation_failure=failed('cooperative_initial_stop_native_stationary_unverified',
+                    retryable_status_read=bool(freshness_only and len(self.initial_preparation)<3))
                 return copy.deepcopy(self.initial_preparation_failure)
             import uuid
             scope=dict(robot_id=context.robot_id,parent_mission_id=self.mission.parent_mission_id,
@@ -291,11 +350,12 @@ class _CooperativeCompletion:
                  ('last_operation','expected_last_operation'),('last_request_issued_ns','expected_last_request_issued_ns')]})
             self.initial_scope=scope
             self.initial_deadline=time.monotonic()+context.robot_client.timeout
+            if recovery_deadline is not None:self.initial_deadline=min(self.initial_deadline,recovery_deadline)
             def current():
                 from robot_bridge.status_observation import validate
                 observed,_=validate(bridge,now=time.monotonic())
                 interlock=context.forward_interlock.status()
-                return bool(self._initial_current()and observed
+                return bool(self._initial_current()and observed and time.monotonic()<self.initial_deadline
                     and all(interlock.get(k)is False for k in ('active_forward','pending_forward','stop_pending'))
                     and interlock.get('last_stop_error')is None)
             self.initial_attempted=True  # One invocation at the actual STOP dispatch boundary.
@@ -304,6 +364,8 @@ class _CooperativeCompletion:
         if checked.get('ok')is not True:return failed(checked.get('reason','cooperative_initial_stop_receipt_invalid'),
             failed_predicate='initial_stop.receipt_validation',receipt_validation=copy.deepcopy(checked))
         if not self._initial_current():return failed('cooperative_initial_stop_child_expired_after_ack')
+        if recovery_deadline is not None and time.monotonic()>=recovery_deadline:
+            return failed('cooperative_initial_stop_recovery_deadline_exhausted')
         certificate=checked['stop_certificate'];bridge=context._marvin_bridge_ready_and_stopped()
         nonmotion_received=time.monotonic()
         native=bridge.get('guarded_controller')or{}
@@ -338,17 +400,17 @@ class _CooperativeCompletion:
         self._retain_nonmotion_stop(proof, nonmotion_received)
         return proof
 
-    def stop_proof(self, *, retire=False):
+    def stop_proof(self, *, retire=False, recovery_deadline=None):
         local=self.context._cooperative_observation_flags
         previous=getattr(local,'stop_verification',False)
         local.stop_verification=True
         try:
             if getattr(self,'guidance_active',False):return self.guided_stop_proof(retire=retire)
-            return self._stop_proof(retire=retire)
+            return self._stop_proof(retire=retire,recovery_deadline=recovery_deadline)
         finally:
             local.stop_verification=previous
 
-    def _stop_proof(self, *, retire=False):
+    def _stop_proof(self, *, retire=False, recovery_deadline=None):
         with self.condition:
             if retire:self.retired=True
             if not self.condition.wait_for(lambda:not self.inflight and not self.stop_inflight,
@@ -357,7 +419,7 @@ class _CooperativeCompletion:
             if self.transported or self.response is not None:
                 return self._bounded_stop_proof(retire=retire)
             self.stop_inflight=True
-        try:return self._initial_stop_proof()
+        try:return self._initial_stop_proof(recovery_deadline=recovery_deadline)
         finally:
             with self.condition:
                 self.stop_inflight=False;self.condition.notify_all()
@@ -412,6 +474,7 @@ class _CooperativeCompletion:
                 return failed('cooperative_bounded_request_not_drained')
             response = copy.deepcopy(self.response)
             recovery = copy.deepcopy(getattr(self, 'recovery_stop', None))
+        interruption = certified_active_lidar_interruption(response)
         if recovery is not None:
             from robot_bridge.http_response import stationary_recovery_response
             if not stationary_recovery_response(recovery, robot=self.context.robot_id, evidence_seconds=0.):
@@ -419,7 +482,7 @@ class _CooperativeCompletion:
             # The failed movement stays unchanged in self.response. Only the
             # separate real operation-3 recovery receipt can supply STOP here.
             response = recovery
-        elif (not isinstance(response, dict) or response.get('ok') is not True
+        elif interruption is None and (not isinstance(response, dict) or response.get('ok') is not True
                 or response.get('evidence_valid') is not True
                 or response.get('delivery_uncertain') is not False
                 or response.get('controller_gait_zero') is not True
@@ -434,11 +497,12 @@ class _CooperativeCompletion:
                 or certificate['sequence'] != certificate['last_request_sequence']):
             return failed('cooperative_native_stop_identity_mismatch')
         if recovery is None and (type(response.get('deadline_ns')) is not int
-                or certificate['last_request_issued_ns'] < response['deadline_ns']
+                or interruption is None and certificate['last_request_issued_ns'] < response['deadline_ns']
                 or any(certificate[key] != response.get(key)
                     for key in ('controller_session', 'bridge_epoch', 'generation'))):
             return failed('cooperative_native_stop_identity_mismatch')
-        if recovery is not None and any(certificate.get(key) != value for key, value in (self.binding or {}).items()):
+        if (recovery is not None or interruption is not None) and (not self.binding or any(
+                certificate.get(key) != value for key, value in self.binding.items())):
             return failed('cooperative_native_stop_identity_mismatch')
         bridge = self.context._marvin_bridge_ready_and_stopped()
         from cooperative_find_marvin import transient_observation_failure
@@ -473,7 +537,9 @@ class _CooperativeCompletion:
         # Retain the actual acknowledged bounded response. No fabricated native
         # STOP result, new packet or claim of physical stopping is introduced.
         proof = dict(ok=True, robot_id=self.context.robot_id, native_operation='STOP',
-            action='verified_stationary_recovery_stop' if recovery is not None else 'verified_bounded_completion_stop', stop_result=response,
+            action=('verified_stationary_recovery_stop' if recovery is not None else
+                'verified_interrupted_safe_stop' if interruption is not None else 'verified_bounded_completion_stop'),
+            stop_result=response,
             stop_certificate=certificate, bridge_after_stop=bridge,
             child_mission_id=self.mission.mission_id,
             parent_mission_id=self.mission.parent_mission_id)
@@ -542,6 +608,81 @@ class FindMarvinExecutionContext(CognitiveRuntime):
         run=getattr(fleet,'job',None)
         return run if run is not None and run.parent.robot_id=='both' else None
 
+    def _both_marvin_lidar_navigation(self):
+        run = self.cooperative_run()
+        policy = self.robot_config.get('both_find_marvin_lidar')
+        return bool(run is not None and run.parent.target == 'marvin'
+            and run.coordination_mode == 'leader_follower'
+            and policy == dict(navigation_enabled=True, obstacle_enforcement=False))
+
+    def _marvin_leader_clearance(self, yaw, *, maximum=None):
+        policy = ({'lidar_policy': 'both_find_marvin_navigation'}
+            if self._both_marvin_lidar_navigation() else {})
+        return self.robot_client.leader_clearance(yaw, maximum=maximum, **policy)
+
+    def _prefer_visible_marvin_forward(self, observation):
+        result = super()._prefer_visible_marvin_forward(observation)
+        run = self.cooperative_run()
+        completion = getattr(self, '_cooperative_completion', None)
+        if (run is None or run.leader != self.robot_id or run.phase != 'LEADER_APPROACHING'
+                or completion is None or run.children.get((self.robot_id, 'search')) is not completion.mission
+                or not self.lease() or observation.get('target_mode') != 'apriltag'):
+            return result
+        from marvin_apriltag import tag_identity_valid, evaluate_tag_found
+        from guided_walking import bounded_leader_yaw, select_bounded_leader_duration, digest
+        if (not tag_identity_valid(observation) or not self._marvin_motion_stamp_is_fresh(
+                observation.get('source_frame_stamp_ns'), observation.get('received_monotonic_seconds'))):
+            return result
+        tag = observation['apriltag']
+        yaw = bounded_leader_yaw(tag)
+        if yaw is None:
+            return result  # Outside the existing broad forward-view band: align.
+        near = evaluate_tag_found(observation).get('near_target') is True
+        error = tag['center_x'] - tag['image_width']/2
+        if near and abs(error) > self._marvin_visible_center_tolerance(tag['image_width'], 'apriltag'):
+            decision = 'TURN_LEFT' if error < 0 else 'TURN_RIGHT'
+            result = dict(result, leader_final_alignment_required=True,
+                controller=dict(result.get('controller') or {}, state='VISUAL_READY_TO_ALIGN',
+                    decision=decision, reason='marvin_precise_final_alignment'))
+            with self._state_lock:
+                self._marvin_alignment_observation = self._marvin_v2_action_observation(
+                    result, result.get('opencv_tracker') or {}, 'VISUAL_READY_TO_ALIGN', decision)
+            return result
+        if near:
+            yaw = 0.  # Existing precise centering and shorter bounds near arrival.
+        preview = self._marvin_leader_clearance(yaw)
+        seconds = select_bounded_leader_duration(preview, yaw, near_target=near)
+        # A planning read may age the camera pair. Never rejuvenate its receipt.
+        if (not tag_identity_valid(observation) or not self._marvin_motion_stamp_is_fresh(
+                observation.get('source_frame_stamp_ns'), observation.get('received_monotonic_seconds'))):
+            return result
+        if seconds is None:
+            if abs(error) > self._marvin_visible_center_tolerance(tag['image_width'], 'apriltag'):
+                return dict(result, leader_steering_clearance=preview)  # Existing bounded alignment.
+            return dict(result, reason='leader_steering_clearance_refused',
+                controller=dict(result.get('controller') or {}, state='BLOCKED', decision='BLOCKED',
+                    reason='leader_steering_clearance_refused'), leader_steering_clearance=preview)
+        source = tag.get('source_provenance') or {}
+        # Some existing Jackie observations use receipt-bound camera provenance;
+        # correlate those to this exact elected child, never a synthesized clock.
+        producer = digest([self.robot_id, completion.mission.mission_id,
+            source.get('source_session'), source.get('publisher_gid')])
+        plan = dict(angular_z=yaw, duration=seconds, near_target=near,
+            evidence=dict(guidance_scope='leader-bounded-'+completion.mission.mission_id,
+                producer_session=producer, source_stamp_ns=observation['source_frame_stamp_ns']))
+        controller = dict(result.get('controller') or {}, state='VISUAL_READY_TO_APPROACH', decision='FORWARD',
+            reason='marvin_bounded_steering', normalized_horizontal_error=error/tag['image_width'])
+        # Use the same strict AprilTag action lease as existing bounded motion.
+        result = dict(result, controller=controller, leader_steering=plan, leader_steering_clearance=preview)
+        lease = self._marvin_v2_action_observation(result, result.get('opencv_tracker') or {},
+            'VISUAL_READY_TO_APPROACH', 'FORWARD')
+        if lease is None:
+            return super()._prefer_visible_marvin_forward(observation)
+        lease['leader_steering'] = plan
+        with self._state_lock:
+            self._marvin_alignment_observation = lease
+        return result
+
     def _marvin_bridge_ready_and_stopped(self, **kwargs):
         status=super()._marvin_bridge_ready_and_stopped(**kwargs)
         run=self.cooperative_run()
@@ -568,21 +709,30 @@ class FindMarvinExecutionContext(CognitiveRuntime):
             else run.parent._marvin_apriltag_admitted_monotonic_seconds+660.)
         while True:
             run.observation_boundary(self.robot_id,deadline=outer_deadline)
+            acquisition_failure = None
+            floor = kwargs.get('reacquisition_source_floor')
             try:
                 value=super()._observe_find_marvin_v2(*args,**kwargs)
                 # Runtime's response gate catches this observer ValueError and
                 # returns a rejected observation. Preserve its original cause
                 # into the SAME cooperative recovery used for raised timeouts.
-                if (self.robot_id=='mayday'
-                        and getattr(self.behavior_manager,'cooperative_camera_acquisition',False)
-                        and value.get('reason')=='apriltag_detection_unverified'
-                        and value.get('error_type')=='ValueError'
-                        and value.get('error')=='apriltag_new_camera_frame_timeout'
+                expired = (value.get('target_mode')=='apriltag'
+                    and value.get('perception_reason')=='apriltag_detection_unverified'
+                    and value.get('camera_acquisition_failure')=='apriltag_acquisition_window_expired')
+                if (getattr(self.behavior_manager,'cooperative_camera_acquisition',False)
+                        and (expired or value.get('reason')=='apriltag_detection_unverified'
+                            and value.get('error_type')=='ValueError'
+                            and value.get('error')=='apriltag_new_camera_frame_timeout')
                         and value.get('identity_confirmed')is False
                         and value.get('read_only')is True and value.get('executed')is False):
+                    acquisition_failure = (value['camera_acquisition_failure'] if expired
+                        else 'apriltag_new_camera_frame_timeout')
+                    if expired:
+                        stamps = [s for s in (floor, value.get('source_frame_stamp_ns')) if type(s)is int]
+                        floor = max(stamps) if stamps else floor
                     self._retain_marvin_diagnostic('record_evidence','cooperative_camera_pair_timeout',dict(
-                        underlying_reason='apriltag_new_camera_frame_timeout',
-                        source_floor=kwargs.get('reacquisition_source_floor'),
+                        underlying_reason=acquisition_failure,
+                        source_floor=floor,
                         acquisition_deadline=kwargs.get('camera_deadline'),
                         recovery_deadline=outer_deadline,motion_issued_by_acquisition=False))
                     raise ValueError('apriltag_new_camera_frame_timeout')
@@ -590,8 +740,7 @@ class FindMarvinExecutionContext(CognitiveRuntime):
             except Exception as exc:
                 if not transient_observation_failure(exc):
                     raise
-                floor=kwargs.get('reacquisition_source_floor')
-                reason=('camera_observation:apriltag_new_camera_frame_timeout'
+                reason=('camera_observation:'+(acquisition_failure or 'apriltag_new_camera_frame_timeout')
                     if isinstance(exc,ValueError)and str(exc)=='apriltag_new_camera_frame_timeout'
                     else 'camera_observation:'+type(exc).__name__)
                 run.recover(self.robot_id,reason,deadline=outer_deadline,source_floor=floor)
@@ -599,6 +748,8 @@ class FindMarvinExecutionContext(CognitiveRuntime):
                 # through the existing post-STOP barrier, not frame consumption.
                 if type(floor)is int:
                     self.behavior_manager.mark_strict_v2_action_stopped(floor,time.monotonic())
+                    if acquisition_failure=='apriltag_acquisition_window_expired':
+                        kwargs['reacquisition_source_floor']=floor
                 if 'camera_deadline' in kwargs:
                     kwargs['camera_deadline']=min(time.monotonic()+3.,outer_deadline)
 
@@ -670,7 +821,35 @@ class FindMarvinExecutionContext(CognitiveRuntime):
 
     def refresh_election_observation(self, minimum_stamp, deadline):
         # Same observer/guard/provenance rules as the existing search child.
-        return self.behavior_manager._observe_marvin_apriltag(minimum_stamp,deadline=deadline)
+        run = self.cooperative_run()
+        while True:
+            try:
+                return self.behavior_manager._observe_marvin_apriltag(minimum_stamp,deadline=deadline)
+            except Exception as exc:
+                from cooperative_find_marvin import transient_observation_failure
+                if run is None or not transient_observation_failure(exc):
+                    raise
+                if not run.current(self.robot_id) or run.leader is not None:
+                    return {}
+                # Election refresh can exhaust its short comparison window
+                # before a new pair arrives. Use the existing joint STOP and
+                # authorization recovery, never the participant-exception path.
+                mission_deadline = run.parent._marvin_apriltag_admitted_monotonic_seconds + 660.
+                run.recover(self.robot_id, 'leader_comparison_camera_observation',
+                    deadline=mission_deadline, source_floor=minimum_stamp)
+                if not run.current(self.robot_id) or run.leader is not None:
+                    return {}
+                self.behavior_manager.mark_strict_v2_action_stopped(minimum_stamp,time.monotonic())
+                with run.lock:
+                    if run.leader is not None:
+                        return {}
+                    # Pre-pause candidates cannot elect a leader after STOP.
+                    run.election_candidates.clear()
+                    run.comparison_observations.clear()
+                    deadline = run.election_deadline = min(
+                        time.monotonic() + run.election_window, mission_deadline)
+                if time.monotonic() >= deadline:
+                    raise RuntimeError('cooperative_recovery_mission_deadline_exhausted')
 
     def execute_child(self, mission, lease, acquisition_gate=None):
         with self.parent._state_lock:
@@ -730,13 +909,36 @@ class FindMarvinExecutionContext(CognitiveRuntime):
                     turn_speed=homing_turn_speed(self,mission,fleet.job)
                     search_speed=homing_search_turn_speed(self,mission,fleet.job)
                     axes=tuple(kwargs.get(k,0.)for k in ('linear_x','linear_y','angular_z'))
-                    if (args or axes not in ((FIND_MARVIN_FORWARD_SPEED_MPS,0.,0.),(0.,0.,turn_speed),(0.,0.,-turn_speed),(0.,0.,search_speed),(0.,0.,-search_speed))
-                            or kwargs.get('duration')!=(FIND_MARVIN_FORWARD_MAX_SECONDS if axes[0] else 1.) or kwargs.get('streaming')is not False
+                    duration_valid=kwargs.get('duration')==(FIND_MARVIN_FORWARD_MAX_SECONDS if axes[0] else 1.)
+                    endpoint=kwargs.pop('follower_endpoint_alignment',None)
+                    endpoint_valid=bool(follower_demo and isinstance(endpoint,dict)
+                        and endpoint.get('action')in('TURN_LEFT','TURN_RIGHT')
+                        and endpoint.get('reason')=='endpoint_visual_alignment_with_forward_hold'
+                        and axes==(0.,0.,turn_speed if endpoint['action']=='TURN_LEFT'else-turn_speed)
+                        and endpoint.get('duration')==kwargs.get('duration')
+                        and type(kwargs.get('duration'))in(int,float)and 0<kwargs['duration']<=1.
+                        and type(endpoint.get('source_frame_stamp_ns'))is int
+                        and isinstance(endpoint.get('source_image_sha256'),str)and len(endpoint['source_image_sha256'])==64)
+                    if endpoint is not None and not endpoint_valid:
+                        return dict(ok=False,forwarded=False,transport_attempted=False,delivery_uncertain=False,
+                            error='follower_endpoint_alignment_scope_invalid')
+                    if endpoint_valid:duration_valid=True
+                    if (follower_demo and axes==(FIND_MARVIN_FORWARD_SPEED_MPS,0.,0.)
+                            and type(kwargs.get('duration'))in(int,float) and 0<kwargs['duration']<=1.5):duration_valid=True
+                    positioning=kwargs.get('supervised_cooperative_positioning')is True
+                    positioning_valid=(follower_demo and positioning and axes in
+                        ((-.10,0.,0.),(0.,.08,0.),(0.,-.08,0.))
+                        and type(kwargs.get('duration'))in(int,float)and 0<kwargs['duration']<=1.)
+                    if positioning and not positioning_valid:
+                        return dict(ok=False,forwarded=False,transport_attempted=False,delivery_uncertain=False,
+                            error='follower_positioning_scope_invalid')
+                    if (args or not positioning_valid and axes not in ((FIND_MARVIN_FORWARD_SPEED_MPS,0.,0.),(0.,0.,turn_speed),(0.,0.,-turn_speed),(0.,0.,search_speed),(0.,0.,-search_speed))
+                            or not (duration_valid or positioning_valid) or kwargs.get('streaming')is not False
                             or kwargs.get('native_collision_authority')is not True
                             or not callable(kwargs.get('dispatch_guard'))
                             or any(kwargs.get(k)for k in ('supervised_apriltag_demo','supervised_apriltag_search','supervised_apriltag_alignment'))):
                         return dict(ok=False,transport_attempted=False,error='leader_homing_bounded_scope_invalid')
-                    if follower_demo:
+                    if follower_demo and not positioning:
                         # Both robots use the proven supervised follower command contract.
                         kwargs['supervised_cooperative_follower']=True
                 if getattr(mission,'cooperative_target_kind',None)=='yellow_leader':
@@ -781,6 +983,8 @@ class FindMarvinExecutionContext(CognitiveRuntime):
                         # exact reason; forwarding it creates no motion grant.
                         authorized_guard.decision=getattr(supplied,'decision',{})
                 kwargs['dispatch_guard']=authorized_guard
+                if self._both_marvin_lidar_navigation():
+                    kwargs['lidar_policy']='both_find_marvin_navigation'
                 return completion.motion(original_motion,*args,**kwargs)
             self.robot_client.motion=owned_motion
         previous_arrival_calibration=getattr(self.behavior_manager,'marvin_apriltag_calibration',None)
@@ -828,8 +1032,8 @@ class FindMarvinExecutionContext(CognitiveRuntime):
                 from cooperative_leader_vision import run_homing_child
                 result = run_homing_child(self,mission,fleet.job,lease)
                 if follower_demo:
-                    result=dict(result,lidar_mode='display_only',
-                        motion_safety_authority='native_bounded_command_and_verified_STOP')
+                    result=dict(result,lidar_mode='collision_protected',
+                        motion_safety_authority='native_swept_clearance_and_verified_STOP')
             elif cooperative and getattr(mission,'cooperative_target_kind',None)=='yellow_leader':
                 if (mission.cooperative_leader_id != fleet.job.leader
                         or self.robot_id != fleet.job.follower or mission.target != fleet.job.leader):
@@ -837,10 +1041,22 @@ class FindMarvinExecutionContext(CognitiveRuntime):
                 from cooperative_leader_vision import run_leader_child
                 result = run_leader_child(self,mission,fleet.job,lease)
             else:
-                result = self._execute_normal_marvin_find_mission(
-                    mission, control_generation=self._control_generation)
+                # Zero velocity after emergency STOP is not the scoped STOP
+                # required by a first bounded leader-steering command. Use
+                # the existing child-owned preparation before observing.
+                initial = completion.stop_proof() if cooperative else None
+                if initial is not None and initial.get('ok') is not True:
+                    result = dict(ok=False, completed=True, state='BLOCKED',
+                        reason=initial.get('reason'), stop_result=initial, actions_executed=0)
+                else:
+                    result = self._execute_normal_marvin_find_mission(
+                        mission, control_generation=self._control_generation)
             if self._marvin_native_collision_protected:
                 result = dict(result, lidar_mode='collision_protected', motion_safety_authority='robot_bridge')
+            if self._both_marvin_lidar_navigation():
+                result = dict(result, lidar_mode='navigation', lidar_navigation_enabled=True,
+                    lidar_obstacle_enforcement=False,
+                    motion_safety_authority='native_bounded_command_and_verified_STOP')
             if solo:
                 return dict(result, robot_id=self.robot_id)
             return dict(result, robot_id=self.robot_id, child_mission_id=mission.mission_id,

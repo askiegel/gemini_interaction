@@ -1,0 +1,22 @@
+{
+  "robot": "jackie",
+  "old_binary": "2049aca63c1cb78f6c40797208ffbe893f7057544cd7caa78ff18d2def4f0576",
+  "old_library": "01f53ce3d2199a358ab01ce039440f1863016fecefccfd341657c602a1e5b0fa",
+  "wrapper": "/home/ubuntu/jackie_releases/guarded-control-20261030T004410Z/bringup-wrapper.sh",
+  "wrapper_before": "09fa17d6a9cba3278a62883e63d166cd2ac6da4624c2409284b1d4fc3434ce62",
+  "wrapper_after": "946839de174919398c09cc66eac43e7b0781ed5048837e606f2887fb370e5ee9",
+  "new_package": "/home/ubuntu/jackie_releases/leader-bounded-steering-4gym7nhq/champ_base",
+  "headers_package": "/home/ubuntu/jackie_releases/leader-bounded-steering-4gym7nhq/champ",
+  "unchanged_package_files": 36,
+  "new_artifacts": {
+    "quadruped_controller_node": "1167f47e3d7bdd1f26e301ab46dd4d39996fc907c77e06a1c075889829c77865",
+    "libquadruped_controller.so": "2dc0480e0b322c75ca3ed887edb93f9b14aef84ce7747005b83a8a64d1026961"
+  },
+  "headers": {
+    "phase_generator.h": "81979240d3b56b7d3eb87443f2995df01a09c45bffbecbf5e9ab20ab99291911",
+    "trajectory_planner.h": "706b64733423edf311a51d73e1a90682a34f84c89cff4967d33032973f28b667",
+    "leg_controller.h": "f41c23659e9659e07c60c683da02e440eddbe795d2a5c4bf50fa5d2e2799dd6f"
+  },
+  "linkage_ok": true,
+  "activation_performed": false
+}

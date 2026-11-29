@@ -12,13 +12,15 @@ import uuid
 from local_motion_guard import bounded_command_clearance, MAX_SCAN_AGE_SECONDS
 
 HEARTBEAT_NS = 50_000_000   # Offline timing target, not measured stopping latency.
-TIMEOUT_NS = 250_000_000  # Packet/ACK/STOP allowance, not heartbeat coverage.
+TIMEOUT_NS = 250_000_000  # START, final-ACK and scoped STOP allowance.
+INTERMEDIATE_HEARTBEAT_ACK_NS = 300_000_000  # Liveness wait only; native watchdog remains 500ms.
 NATIVE_HEARTBEAT_WATCHDOG_NS = 500_000_000  # Existing native receipt-watchdog contract.
 # Read-only status observations; packet admission, ACK and STOP waits stay 250 ms.
 STATUS_OBSERVATION_NS = 500_000_000
 SAFETY_POLL_NS = 50_000_000  # Existing interlock cadence; not a latency guarantee.
 MAX_DURATION_NS = 2_000_000_000
-SYNC, START, HEARTBEAT, STOP, EMERGENCY = range(5)
+SYNC, START, HEARTBEAT, STOP, EMERGENCY, GUIDED_HANDOFF = range(6)
+LEADER_STEERING_CONTEXT = "find_marvin_leader_steering_supervised"
 
 
 class HeartbeatCommands:
@@ -41,7 +43,44 @@ class HeartbeatCommands:
         self.lidar_reader = lidar_reader
         self.lidar_admission_reader = lidar_admission_reader
 
-    def _lidar_decision(self, axes, remaining, previous=None, *, pre_start=False):
+    def _navigation_observation(self, sample, started, remaining, forward_limit):
+        # Supervised visual motion does not consume a swept obstacle envelope.
+        # Ranging/proximity/arrival still consume the real scan in Runtime.
+        # Keep its actual availability/age here; this is not a range certificate.
+        out = dict(permitted=True, mode='navigation',
+            reason='supervised_both_marvin_navigation', navigation_enabled=True,
+            obstacle_enforcement=False, motion_freshness_required=False,
+            observation_current=False, observation_reason='active_lidar_unavailable')
+        if forward_limit: out['maximum_forward_seconds'] = remaining
+        if not isinstance(sample, dict) or sample.get('available') is not True:
+            if isinstance(sample, dict) and sample.get('status') == 'CACHE_BUSY':
+                out['observation_reason'] = 'active_lidar_cache_busy'
+            return out
+        session, seq, stamp, receipt = (sample.get(k) for k in
+            ('producer_session', 'acquisition_sequence', 'source_stamp_ns', 'received_monotonic_seconds'))
+        now = self.clock()
+        if (type(session) is not str or not 1 <= len(session) <= 64
+                or type(seq) is not int or not 0 < seq < 2**64
+                or type(stamp) is not int or not 0 <= stamp < 2**64
+                or type(receipt) not in (int, float) or not math.isfinite(receipt)
+                or not 0 <= receipt <= now / 1e9):
+            out['observation_reason'] = 'active_lidar_identity_invalid'
+            return out
+        out.update(producer_session=session, acquisition_sequence=seq,
+            source_stamp_ns=stamp, received_monotonic_seconds=receipt)
+        age = sample.get('age_seconds')
+        if type(age) not in (int, float) or not math.isfinite(age):
+            out['observation_reason'] = 'active_lidar_stale'
+            return out
+        age = max(age + (now-started)/1e9, now/1e9-receipt)
+        if age >= 0: out['effective_age_seconds'] = age
+        fault = sample.get('currentness_fault')
+        out['observation_current'] = not fault and 0 <= age <= MAX_SCAN_AGE_SECONDS
+        out['observation_reason'] = (fault if fault else 'active_lidar_current'
+            if out['observation_current'] else 'active_lidar_stale')
+        return out
+
+    def _lidar_decision(self, axes, remaining, previous=None, *, pre_start=False, forward_limit=False, obstacle_enforcement=True):
         """Read only local cached telemetry; return bounded current-frame facts."""
         started = self.clock()
         try:
@@ -50,8 +89,11 @@ class HeartbeatCommands:
             sample = reader() if callable(reader) else None
         except Exception:
             sample = None
+        if not obstacle_enforcement:
+            return self._navigation_observation(sample, started, remaining, forward_limit)
         try:
-            result = bounded_command_clearance(sample, axes, remaining)
+            result = bounded_command_clearance(sample, axes, remaining,
+                **({'forward_limit':True}if forward_limit and obstacle_enforcement else{}))
         except Exception:
             result = dict(permitted=False, reason='active_lidar_geometry_invalid')
         if not isinstance(sample, dict) or sample.get('available') is not True:
@@ -95,16 +137,20 @@ class HeartbeatCommands:
         with self.lock:
             if self.current is not c or c['retired']:
                 return False
-            if c['lidar_display_only']:
-                return True  # Ownership/cancellation still apply; scans are display only.
+            if c['lidar_display_only'] or c.get('navigation_lidar'):
+                # Explicit supervised policy: visual guidance owns motion; scans
+                # remain inputs to Runtime ranging/proximity/arrival, not this
+                # disabled obstacle envelope. Never put sensing in the ACK loop.
+                return True  # Ownership/cancellation still apply.
             if self.clock() < c['next_safety_check']:
                 return True
             gate = self._lidar_decision(c['axes'], max(0., (c['end'] - self.clock()) / 1e9),
-                                        c['lidar_safety'], pre_start=pre_start)
+                                        c['lidar_safety'], pre_start=pre_start,
+                                        **({'obstacle_enforcement':False} if c.get('navigation_lidar') else {}))
             if self.current is not c or c['retired']:
                 return False  # Reader/cancellation cannot restore authority.
             c['lidar_safety'] = gate
-            if gate['permitted'] is True:
+            if gate['permitted'] is True and not c.get('navigation_lidar'):
                 c['last_verified_lidar'] = dict(gate)
             c['next_safety_check'] = self.clock() + SAFETY_POLL_NS
             if gate['permitted'] is not True:
@@ -127,7 +173,7 @@ class HeartbeatCommands:
 
     def _packet(self, operation, c=None):
         now = self.clock()
-        return dict(operation=operation, controller_session=self.session,
+        packet = dict(operation=operation, controller_session=self.session,
                     host_boot_id=self.host, bridge_epoch=self.epoch,
                     generation=c['generation'] if c else 0,
                     sequence=c['sequence'] if c else 0, issued_ns=now,
@@ -136,6 +182,12 @@ class HeartbeatCommands:
                     linear_x=c['axes'][0] if c and operation in (START, HEARTBEAT) else 0.,
                     linear_y=c['axes'][1] if c and operation in (START, HEARTBEAT) else 0.,
                     angular_z=c['axes'][2] if c and operation in (START, HEARTBEAT) else 0.)
+        if c and c.get('leader_steering') and operation in (START, HEARTBEAT):
+            if operation == START:
+                packet['operation'] = GUIDED_HANDOFF
+            packet.update({k:c[k] for k in ('previous_generation', 'source_stamp_ns',
+                'guidance_scope', 'producer_session')})
+        return packet
 
     def _publish(self, p):
         # Called only under the generation fence; no deferred writer queue.
@@ -147,12 +199,273 @@ class HeartbeatCommands:
                 and all(type(s.get(k)) in (int, float) and s[k] == 0
                         for k in ('linear_x', 'linear_y', 'angular_z')))
 
-    def _ack(self, p, *, zero=False, stop_request=None):
-        limit = self.clock() + TIMEOUT_NS
+    def _ack_event(self, p, waiter=None, **fields):
+        record=getattr(self.transport,'record_ack_event',None)
+        if callable(record):
+            try: record(p,waiter=waiter,**fields)
+            except Exception: pass
+
+    def _ack_deadline_clock(self,p,waiter):
+        now=self.clock()
+        self._ack_event(p,waiter,last_deadline_check_ns=now)
+        return now
+
+    def _ack_status(self,p,waiter):
+        started=self.clock()
+        result=self._status()
+        self._ack_event(p,waiter,first_status_read_ns=started,
+            last_status_read_ns=self.clock(),
+            last_status_evaluated_ns=result.get('evaluated_ns') if result else None)
+        return result
+
+    def _ack_lookup(self,p,waiter):
+        started=self.clock()
+        result=self.transport.acknowledgement(p)
+        self._ack_event(p,waiter,first_lookup_ns=started,
+            last_lookup_enter_ns=started,last_lookup_return_ns=self.clock(),
+            last_lookup_found=bool(result))
+        return result
+
+    def _ack(self,p,*,zero=False,stop_request=None):
+        started=self.clock()
+        limit=started+TIMEOUT_NS
         if stop_request is not None:
-            limit = min(limit, stop_request['expires_ns'])
-        for _ in range(50):
+            limit=min(limit,stop_request['expires_ns'])
+        waiter=None
+        trace=getattr(self.transport,'ack_timings',None)
+        if trace is not None:
+            try: waiter=trace.begin(p,started,limit,zero)
+            except Exception: pass
+        result=None
+        try:
+            result=self._ack_wait(p,zero=zero,stop_request=stop_request,limit=limit,waiter=waiter)
+            return result
+        finally:
+            self._ack_event(p,waiter,returned_ns=self.clock(),ok=bool(result and result[0]),
+                outcome=result[1] if result else 'ack_wait_exception')
+
+    def _heartbeat_ack_begin(self, p):
+        # Bound heartbeat evidence independently; progress never resets a deadline.
+        started = self.clock()
+        limit = started + INTERMEDIATE_HEARTBEAT_ACK_NS
+        waiter = None
+        trace = getattr(self.transport, 'ack_timings', None)
+        if trace is not None:
+            try: waiter = trace.begin(p, started, limit, False)
+            except Exception: pass
+        return p, limit, waiter
+
+    def _heartbeat_ack_poll(self, pending, *, wait=False, qualify_before=None):
+        p, limit, waiter = pending
+        if wait:
+            # Final completion keeps the original issuance-relative 250ms gate;
+            # an intermediate extension never becomes extra completion time.
+            limit = min(limit, limit - INTERMEDIATE_HEARTBEAT_ACK_NS + TIMEOUT_NS)
+        if qualify_before is not None: limit = min(limit, qualify_before)
+        result = self._ack_wait(p, limit=limit, waiter=waiter, poll=not wait)
+        self._ack_event(p, waiter, ack_phase='final_completion' if wait else 'intermediate',
+            ack_limit_ns=limit)
+        if result is not None:
+            self._ack_event(p, waiter, returned_ns=self.clock(), ok=result[0], outcome=result[1])
+        return result
+
+    def _heartbeat_ack_progress(self, pending, *, completion=False):
+        # Native ACKs are independent receipts, not cumulative delivery proof.
+        # A newer accepted heartbeat proves the SAME active command survived
+        # native admission (including its watchdog). It can replace an older
+        # liveness wait only BEFORE that wait's unchanged deadline.
+        old, limit, _ = pending[0]
+        identity = ('controller_session', 'host_boot_id', 'bridge_epoch',
+                    'generation', 'start_ns', 'deadline_ns', 'linear_x',
+                    'linear_y', 'angular_z', 'previous_generation',
+                    'source_stamp_ns', 'guidance_scope', 'producer_session')
+        for index, candidate in enumerate(pending):
+            if not index:
+                continue
             if self.clock() >= limit:
+                return None  # No retrospective rescue of expired evidence.
+            p = candidate[0]
+            if (old['operation'] != HEARTBEAT or p['operation'] != HEARTBEAT
+                    or p['sequence'] <= old['sequence'] or p['issued_ns'] <= old['issued_ns']
+                    or any(p.get(k) != old.get(k) for k in identity)):
+                continue
+            # Scope inspection is mandatory; defer its optional trace until
+            # the same bounded poll has fully qualified the newer evidence.
+            proof = self.transport.acknowledgement(p)
+            expired = bool(completion and proof and self.clock() >= p['deadline_ns']
+                and proof.get('active') is False and proof.get('gait_zero') is True
+                and proof.get('reason') == 'command_deadline_expired'
+                and all(proof.get(k) == 0 for k in ('linear_x','linear_y','angular_z')))
+            if (not proof or not (proof.get('active') is True or expired)
+                    or proof.get('last_request_accepted') is not True
+                    or any(proof.get(k) != p[k] for k in (
+                        'controller_session', 'host_boot_id', 'bridge_epoch',
+                        'generation', 'sequence', 'deadline_ns'))
+                    or (not expired and any(proof.get(k) != p[k] for k in ('linear_x','linear_y','angular_z')))
+                    or any(proof.get(k) != p[v] for k, v in (
+                        ('last_operation', 'operation'),
+                        ('last_request_generation', 'generation'),
+                        ('last_request_sequence', 'sequence'),
+                        ('last_request_issued_ns', 'issued_ns')))):
+                continue
+            # Only the last issued heartbeat is final-completion evidence.
+            # Older missing receipts retain their original intermediate bound.
+            ack = self._heartbeat_ack_poll(candidate,
+                wait=completion and index == len(pending)-1, qualify_before=limit)
+            if not (ack == (True, 'controller_accepted') or completion and
+                    ack == (True, 'command_deadline_expired') and self.clock() >= p['deadline_ns']):
+                return None
+            for superseded in list(pending)[:index]:
+                self._ack_event(superseded[0], superseded[2],
+                    returned_ns=self.clock(), ok=None,
+                    outcome='superseded_by_newer_heartbeat', exact_ack_verified=False,
+                    superseding_generation=p['generation'], superseding_sequence=p['sequence'])
+            return index, ack
+        return None
+
+    def _zero_ack(self, p, *, stop_request, limit, waiter):
+        # Qualify this current snapshot before diagnostic work or the generic
+        # START/heartbeat bookkeeping lock. Receipt AND validation must fit the
+        # unchanged STOP window. Later evidence cannot rescue an expired wait.
+        started = self.clock()
+        s = self._status()
+        observed = self.clock()
+        def qualify():
+            if s and s['controller_session'] != p['controller_session']:
+                return False, 'controller_restarted'
+            exact = (s and s.get('host_boot_id') == p['host_boot_id']
+                and s.get('last_operation') == p['operation']
+                and s.get('last_request_generation') == p['generation']
+                and s.get('last_request_sequence') == p['sequence']
+                and s.get('last_request_issued_ns') == p['issued_ns'])
+            if not exact:
+                return None
+            if s.get('last_request_accepted') is not True:
+                return False, s.get('reason', 'controller_refused')
+            owner = stop_request.get('controller_owner') if stop_request else None
+            if owner and (type(owner['bridge_epoch']) is not str
+                    or len(owner['bridge_epoch']) > 64
+                    or any(type(owner[k]) is not int or owner[k] < 0
+                        for k in ('generation', 'sequence', 'deadline_ns'))):
+                return False, 'controller_command_owner_unavailable'
+            expected_epoch = owner['bridge_epoch'] if owner else p['bridge_epoch']
+            if (s.get('bridge_epoch') != expected_epoch
+                    or (owner and any(s.get(k) != owner[k] for k in
+                        ('generation', 'sequence', 'deadline_ns')))
+                    or (p['generation'] and any(s.get(k) != p[k] for k in
+                        ('generation', 'sequence', 'deadline_ns')))):
+                return False, 'controller_command_owner_changed'
+            if self._zero(s) and s['evaluated_ns'] >= p['issued_ns']:
+                return True, s.get('reason')
+            return None
+        result = qualify()
+        qualified = self.clock()
+        if qualified >= limit:
+            result = False, 'controller_ack_timeout'
+        if result and result[0]:
+            # Committing an already qualified receipt cannot grant motion. The
+            # existing request/owner fence and _resolve_stop still arbitrate a
+            # concurrent emergency STOP, cancellation or superseding request.
+            with self.lock:
+                if stop_request is not None and self.stop_request is stop_request and stop_request['result'] is None:
+                    stop_request['evidence'] = dict(s)
+                if p['operation'] == STOP:
+                    c = self.current
+                    if c and c.get('stop_packet') == p:
+                        c['stop_certificate'] = {k: s[k] for k in (
+                            'controller_session', 'bridge_epoch', 'generation', 'sequence',
+                            'evaluated_ns', 'last_operation', 'last_request_generation',
+                            'last_request_sequence', 'last_request_issued_ns',
+                            'last_request_accepted', 'active', 'gait_zero',
+                            'linear_x', 'linear_y', 'angular_z')}
+        committed = self.clock()
+        observed_scope = {('zero_observed_' + key): (s or {}).get(key) for key in (
+            'controller_session', 'bridge_epoch', 'generation', 'sequence',
+            'last_operation', 'last_request_generation', 'last_request_sequence',
+            'last_request_issued_ns', 'last_request_accepted', 'active', 'gait_zero')}
+        self._ack_event(p, waiter, first_status_read_ns=started,
+            last_status_read_ns=observed,
+            last_status_evaluated_ns=s.get('evaluated_ns') if s else None,
+            zero_evidence_qualified_ns=qualified, zero_evidence_committed_ns=committed,
+            zero_deadline_ns=limit,
+            zero_evidence_valid=bool(result and result[0]),
+            zero_reject_reason=result[1] if result and not result[0] else None,
+            **observed_scope)
+        return result
+
+    def _motion_ack(self, p, *, limit, waiter, poll):
+        # Mandatory scope/native/safety qualification precedes optional timing
+        # publication for START, intermediate ACKs and the final ACK alike.
+        fields = {}
+        def status():
+            started = self.clock()
+            s = self._status()
+            fields.setdefault('first_status_read_ns', started)
+            fields.update(last_status_read_ns=self.clock(),
+                last_status_evaluated_ns=s.get('evaluated_ns') if s else None)
+            return s
+        s = status()
+        result = None
+        accepted = None
+        if s:
+            started = self.clock()
+            accepted = self.transport.acknowledgement(p)
+            fields.update(first_lookup_ns=started,last_lookup_enter_ns=started,
+                last_lookup_return_ns=self.clock(),last_lookup_found=bool(accepted))
+        accepted_exact = (accepted and accepted.get('generation') == p['generation']
+            and accepted.get('sequence') == p['sequence']
+            and accepted.get('deadline_ns') == p['deadline_ns'])
+        if accepted_exact:
+            s = status()
+            if s and s['evaluated_ns'] < accepted['evaluated_ns']:
+                s = None
+        with self.lock:
+            c = self.current
+            if (accepted_exact and c and c['generation'] == p['generation']
+                    and p['bridge_epoch'] == self.epoch and p['controller_session'] == self.session):
+                # Historical native acceptance does not itself grant completion.
+                c['acceptance'] = {k:accepted[k] for k in (
+                    'controller_session','bridge_epoch','last_operation',
+                    'last_request_generation','last_request_sequence',
+                    'last_request_issued_ns','last_request_accepted','evaluated_ns')}
+            owned = p['operation'] in (START, HEARTBEAT) or (p['operation'] == GUIDED_HANDOFF
+                and c and c.get('leader_steering'))
+            if s and s['controller_session'] != p['controller_session']:
+                result = False, 'controller_restarted'
+            elif owned and c and c['retired']:
+                result = False, 'command_cancelled'
+            elif (not poll and owned and c and c['generation'] == p['generation']
+                    and p['bridge_epoch'] == self.epoch and p['controller_session'] == self.session
+                    and not self._check_safety(c)):
+                result = False, c.get('safety_failure') or 'command_cancelled'
+            elif s:
+                exact = (s.get('host_boot_id') == p['host_boot_id']
+                    and s.get('last_operation') == p['operation']
+                    and s.get('last_request_generation') == p['generation']
+                    and s.get('last_request_sequence') == p['sequence']
+                    and s.get('last_request_issued_ns') == p['issued_ns'])
+                if accepted_exact:
+                    if s.get('bridge_epoch') != p['bridge_epoch'] or s.get('generation') != p['generation']:
+                        result = False, 'controller_command_owner_changed'
+                    elif s.get('active') is not True:
+                        result = True, s.get('reason', 'controller_interrupted')
+                    else:
+                        result = True, 'controller_accepted'
+                elif exact and s.get('last_request_accepted') is not True:
+                    result = False, s.get('reason', 'controller_refused')
+        qualified = self.clock()
+        if qualified >= limit:
+            result = False, 'controller_ack_timeout'
+        self._ack_event(p, waiter, **fields, last_deadline_check_ns=qualified,
+            motion_evidence_qualified_ns=qualified,motion_deadline_ns=limit,
+            motion_evidence_valid=bool(result and result[0]))
+        return result
+
+    def _ack_wait(self, p, *, zero=False, stop_request=None, limit, waiter, poll=False):
+        for _ in range(1 if poll else 50):
+            now = self.clock()
+            if now >= limit:
+                self._ack_event(p,waiter,last_deadline_check_ns=now)
                 break
             if stop_request is not None:
                 with self.lock:
@@ -166,98 +479,17 @@ class HeartbeatCommands:
                     # packet's ACK cannot resolve a newer pending STOP.
                     self.sleep(.005)
                     continue
-            s = self._status()
-            if s and s['controller_session'] != p['controller_session']:
-                return False, 'controller_restarted'
-            accepted = None if zero or not s else self.transport.acknowledgement(p)
-            accepted_exact = (accepted and accepted.get('generation') == p['generation']
-                              and accepted.get('sequence') == p['sequence']
-                              and accepted.get('deadline_ns') == p['deadline_ns'])
-            if accepted_exact:
-                # A START callback can land between snapshot() and the exact
-                # acceptance lookup. Judge ownership from a current observation
-                # at/after that acceptance, never the earlier pre-START owner.
-                s = self._status()
-                if s and s['controller_session'] != p['controller_session']:
-                    return False, 'controller_restarted'
-                if s and s['evaluated_ns'] < accepted['evaluated_ns']:
-                    s = None  # Wait within this ACK's original bound.
-            # Record acceptance as a historical fact even when cancellation has
-            # won. It cannot restore active authority or completed progress.
-            with self.lock:
-                if (accepted_exact and self.current
-                        and self.current['generation'] == p['generation']
-                        and p['bridge_epoch'] == self.epoch
-                        and p['controller_session'] == self.session):
-                    self.current['acceptance'] = {
-                        k: accepted[k] for k in (
-                            'controller_session', 'bridge_epoch', 'last_operation',
-                            'last_request_generation', 'last_request_sequence',
-                            'last_request_issued_ns', 'last_request_accepted', 'evaluated_ns')}
-                if p['operation'] in (START, HEARTBEAT) and self.current and self.current['retired']:
-                    return False, 'command_cancelled'
-                if (not zero and p['operation'] in (START, HEARTBEAT) and self.current
-                        and self.current['generation'] == p['generation']
-                        and p['bridge_epoch'] == self.epoch
-                        and p['controller_session'] == self.session
-                        and not self._check_safety(self.current)):
-                    return False, self.current.get('safety_failure') or 'command_cancelled'
-            if self.clock() >= limit:
-                break  # Status/acceptance work cannot extend this ACK window.
-            exact = (s and s.get('host_boot_id') == p['host_boot_id']
-                     and s.get('last_operation') == p['operation']
-                     and s.get('last_request_generation') == p['generation']
-                     and s.get('last_request_sequence') == p['sequence']
-                     and s.get('last_request_issued_ns') == p['issued_ns'])
             if zero:
-                if exact:
-                    if s.get('last_request_accepted') is not True:
-                        return False, s.get('reason', 'controller_refused')
-                    # Global emergency zero does not acquire a Bridge epoch.
-                    # Verify its captured controller owner stayed unchanged;
-                    # normal START still requires the existing SYNC protocol.
-                    owner = stop_request.get('controller_owner') if stop_request else None
-                    if owner and (type(owner['bridge_epoch']) is not str
-                                  or len(owner['bridge_epoch']) > 64
-                                  or any(type(owner[k]) is not int or owner[k] < 0
-                                         for k in ('generation', 'sequence', 'deadline_ns'))):
-                        return False, 'controller_command_owner_unavailable'
-                    expected_epoch = owner['bridge_epoch'] if owner else p['bridge_epoch']
-                    if (s.get('bridge_epoch') != expected_epoch
-                            or (owner and any(s.get(k) != owner[k] for k in
-                                             ('generation', 'sequence', 'deadline_ns')))
-                            or (p['generation'] and (
-                                s.get('generation') != p['generation']
-                                or s.get('sequence') != p['sequence']
-                                or s.get('deadline_ns') != p['deadline_ns']))):
-                        return False, 'controller_command_owner_changed'
-                    if self._zero(s) and s['evaluated_ns'] >= p['issued_ns']:
-                        if stop_request is not None:
-                            with self.lock:
-                                if self.stop_request is stop_request and stop_request['result'] is None:
-                                    stop_request['evidence'] = dict(s)
-                        if p['operation'] == STOP:
-                            with self.lock:
-                                c = self.current
-                                if c and c.get('stop_packet') == p:
-                                    c['stop_certificate'] = {k: s[k] for k in (
-                                        'controller_session', 'bridge_epoch', 'generation', 'sequence',
-                                        'evaluated_ns', 'last_operation', 'last_request_generation',
-                                        'last_request_sequence', 'last_request_issued_ns',
-                                        'last_request_accepted', 'active', 'gait_zero',
-                                        'linear_x', 'linear_y', 'angular_z')}
-                        return True, s.get('reason')
-            elif s:
-                if accepted_exact:
-                    # Acceptance and the latest outcome have separate meaning.
-                    if (s.get('bridge_epoch') != p['bridge_epoch']
-                            or s.get('generation') != p['generation']):
-                        return False, 'controller_command_owner_changed'
-                    if s.get('active') is not True:
-                        return True, s.get('reason', 'controller_interrupted')
-                    return True, 'controller_accepted'
-                if exact and s.get('last_request_accepted') is not True:
-                    return False, s.get('reason', 'controller_refused')
+                result = self._zero_ack(p, stop_request=stop_request, limit=limit, waiter=waiter)
+                if result is not None:
+                    return result
+                self.sleep(.005)
+                continue
+            result = self._motion_ack(p, limit=limit, waiter=waiter, poll=poll)
+            if result is not None:
+                return result
+            if poll:
+                return None  # Still pending, within its original ACK deadline.
             self.sleep(.005)
         return False, 'controller_ack_timeout'
 
@@ -397,11 +629,28 @@ class HeartbeatCommands:
                 transport_attempted=True,delivery_uncertain=False,completed_progress_credit=False,
                 motion_executed=False,reason='initial_child_scoped_gait_zero')
 
-    def execute(self, x, y, yaw, duration, *, motion_context=None):
+    def execute(self, x, y, yaw, duration, *, motion_context=None, steering_evidence=None, lidar_policy=None):
+        steering = motion_context == LEADER_STEERING_CONTEXT
+        positioning = motion_context == 'find_marvin_cooperative_follower_positioning'
+        if positioning and ((x,y,yaw)not in((-.10,0.,0.),(0.,.08,0.),(0.,-.08,0.))
+                or type(duration)not in(int,float)or not 0<duration<=1.):
+            return self._result('refused','unsupported_follower_positioning',False,False)
+        if steering:
+            import re
+            e = steering_evidence
+            if (not isinstance(e, dict) or set(e) != {'guidance_scope','producer_session','source_stamp_ns'}
+                    or any(type(e.get(k)) is not str or not re.fullmatch(r'[A-Za-z0-9-]{1,64}', e[k])
+                        for k in ('guidance_scope','producer_session'))
+                    or not e['guidance_scope'].startswith('leader-bounded-')
+                    or type(e.get('source_stamp_ns')) is not int or not 0 < e['source_stamp_ns'] < 2**63):
+                return self._result('refused', 'leader_steering_evidence_invalid', False, False)
+        elif steering_evidence is not None:
+            return self._result('refused', 'unexpected_steering_evidence', False, False)
         vals = (x, y, yaw, duration)
         if (any(type(v) not in (int, float) or not math.isfinite(v) for v in vals)
                 or not 0 < duration <= 2 or abs(x) > .5 or abs(y) > .1 or abs(yaw) > 1
-                or sum(v != 0 for v in (x, y, yaw)) != 1):
+                or (not steering and sum(v != 0 for v in (x, y, yaw)) != 1)
+                or (steering and (x != .15 or y != 0 or abs(yaw) > .20 or duration not in (.5, 1., 1.5)))):
             return self._result('refused', 'unsupported_bounded_command', False, False)
         # Explicit per-command context from supervised Find Marvin. Never a
         # persistent switch: all unmarked commands retain collision protection.
@@ -409,20 +658,25 @@ class HeartbeatCommands:
         alignment = motion_context == 'find_marvin_apriltag_alignment_supervised'
         follower = motion_context == 'find_marvin_cooperative_follower_supervised'
         demo = follower or search or alignment or motion_context == 'find_marvin_apriltag_supervised'
-        if motion_context is not None and (not demo or not 0 < duration <= 1.
-                or y != 0 or not (((x == .15 and yaw == 0 and duration == 1.)
-                    or (x == 0 and abs(yaw) == .40)
-                    or (x == 0 and abs(yaw) == .80 and duration == 1.)) if follower else
+        if motion_context is not None and not (steering or positioning) and (not demo or not 0 < duration <= (1.5 if follower else 1.)
+                or y != 0 or not (((x == .15 and yaw == 0 and 0<duration<=1.5)
+                    or (x == 0 and abs(yaw) == .40 and duration <= 1.)
+                    or (x == 0 and abs(yaw) in (.20, .80) and duration == 1.)) if follower else
                     (x == 0 and abs(yaw) == .40 and duration <= .50) if alignment else
                     (x == 0 and yaw in (.80, .60)) if search else
                     ((x == .15 and yaw == 0) or (x == 0 and abs(yaw) == .25)))):
             return self._result('refused', 'unsupported_demo_command', False, False)
+        navigation_lidar = lidar_policy == 'both_find_marvin_navigation'
+        if lidar_policy is not None and (not navigation_lidar or not (demo or steering or positioning)):
+            return self._result('refused', 'unsupported_lidar_policy_scope', False, False)
+        display_only=demo and not follower and not navigation_lidar
         with self.lock:
             if (self.current or self.latched or
                     (self.stop_request is not None and self.stop_request['result'] is None)):
                 return self._result('refused', 'owner_busy_or_unresolved', False, False)
             gate = (dict(permitted=True, mode='display_only', reason='supervised_apriltag_display_only')
-                if demo else self._lidar_decision((x, y, yaw), duration, pre_start=True))
+                if display_only else self._lidar_decision((x, y, yaw), duration, pre_start=True,
+                    **({'obstacle_enforcement':False} if navigation_lidar else {})))
             if gate['permitted'] is not True:
                 return dict(self._result('refused', gate['reason'], False, False), lidar_safety=gate)
             s = self._status()
@@ -441,13 +695,17 @@ class HeartbeatCommands:
             now = self.clock()
             if now <= s['evaluated_ns']:
                 return self._result('refused', 'start_clock_not_after_zero', False, False)
-            self.generation += 1
+            if steering and (s.get('last_operation') != STOP or s.get('last_request_accepted') is not True):
+                return self._result('refused', 'leader_steering_requires_scoped_stop', False, False)
+            self.generation = max(self.generation, s['generation']) + 1
             c = dict(generation=self.generation, sequence=1, start=now,
                      controller_session=self.session, bridge_epoch=self.epoch,
                      end=now+int(duration*1e9), axes=(x,y,yaw), retired=False, cancelled=False, last_send=now,
                      stop_packet=None, stop_result=None, lidar_safety=gate,
-                     next_safety_check=0, safety_failure=None, last_verified_lidar=dict(gate),
-                     stop_certificate=None, lidar_display_only=demo)
+                     next_safety_check=0, safety_failure=None, last_verified_lidar=None if navigation_lidar else dict(gate),
+                     stop_certificate=None, lidar_display_only=display_only, navigation_lidar=navigation_lidar)
+            if steering:
+                c.update(steering_evidence, leader_steering=True, previous_generation=s['generation'])
             self.current = c
             if not self._check_safety(c, pre_start=True):
                 self.current = None  # START was never published; no scoped STOP.
@@ -466,49 +724,105 @@ class HeartbeatCommands:
         if why != 'controller_accepted':
             return self._finish(c, 'interrupted', why, attempted)
         next_send = p['issued_ns'] + HEARTBEAT_NS
+        heartbeat_acks = deque()
         while self.clock() < c['end']:
+            # ACK delivery and LiDAR/status work share this writer. Waiting for
+            # each heartbeat ACK before issuing the next added their residence
+            # times to the 50 ms cadence. Poll exact ACKs without blocking the
+            # next due heartbeat; START and STOP keep their blocking ACK gates.
+            while heartbeat_acks:
+                ack = self._heartbeat_ack_poll(heartbeat_acks[0])
+                if ack is None:
+                    progress = self._heartbeat_ack_progress(heartbeat_acks)
+                    if progress is None:
+                        break
+                    index, ack = progress
+                    for _ in range(index):
+                        heartbeat_acks.popleft()
+                heartbeat_acks.popleft()
+                ok, why = ack
+                if not ok:
+                    return self._finish(c, 'interrupted' if c['retired'] or
+                        (why == c['safety_failure'] and c.get('acceptance')) else 'uncertain', why, attempted)
+                if (why != 'controller_accepted' and not (
+                        why == 'command_deadline_expired' and self.clock() >= c['end'])):
+                    return self._finish(c, 'interrupted', why, attempted)
             with self.lock:
                 if c['retired']:
                     return self._finish(c, 'interrupted', 'command_cancelled', attempted)
+                if self.clock() >= c['end']:
+                    break  # Drain pending ACKs and verify STOP; no post-deadline sensing veto.
                 if not self._check_safety(c):
                     return self._finish(c, 'interrupted', c['safety_failure'] or 'command_cancelled', attempted)
                 s = self._status()
                 if not s or s['controller_session'] != self.session:
                     return self._finish(c, 'uncertain', 'controller_status_lost_or_restarted', attempted)
-                if (s.get('active') is not True or s.get('generation') != c['generation']
-                        or s.get('bridge_epoch') != self.epoch):
+                if (s.get('generation') != c['generation'] or s.get('bridge_epoch') != self.epoch):
                     return self._finish(c, 'interrupted', s.get('reason', 'controller_interrupted'), attempted)
                 now = self.clock()
+                # Expected native expiry must reach the exact pending-ACK drain
+                # before completion compares the last issued heartbeat sequence.
+                if (now >= c['end'] and s.get('active') is False
+                        and s.get('reason') == 'command_deadline_expired'):
+                    break
+                if s.get('active') is not True:
+                    return self._finish(c, 'interrupted', s.get('reason', 'controller_interrupted'), attempted)
                 if now >= c['end']:
                     break
-                # Avoid a needless last-tail heartbeat: the already accepted
-                # receipt covers this tail under the unchanged expiry bound.
+                if heartbeat_acks and now >= heartbeat_acks[0][1]:
+                    continue  # Resolve expiry before any further publication.
+                # Avoid a needless last-tail heartbeat. Its exact pending ACK
+                # must still qualify before completion under the same bound.
                 # This neither extends nor truncates the immutable command end.
-                covered_tail = (c['end'] - now < HEARTBEAT_NS
-                                and c['end'] - c['last_send'] < TIMEOUT_NS)
+                covered_tail = c['end'] - c['last_send'] < TIMEOUT_NS
                 if now >= next_send and not covered_tail:
                     # Status/ack work may have crossed the next sensing check.
                     # Never renew authority using a now-overdue safety result.
                     if not self._check_safety(c):
                         return self._finish(c, 'interrupted', c['safety_failure'] or 'command_cancelled', attempted)
-                    c['sequence'] += 1
-                    p = self._packet(HEARTBEAT, c)
+                    p = self._packet(HEARTBEAT, dict(c, sequence=c['sequence'] + 1))
+                    if p['issued_ns'] >= c['end'] or self.clock() >= c['end']:
+                        break
+                    if heartbeat_acks and self.clock() >= heartbeat_acks[0][1]:
+                        continue
+                    c['sequence'] = p['sequence']
                     try:
                         self._publish(p)
                     except Exception:
                         return self._finish(c, 'uncertain', 'heartbeat_publication_uncertain', attempted)
+                    heartbeat_acks.append(self._heartbeat_ack_begin(p))
                     c['last_send'] = p['issued_ns']
                     next_send = p['issued_ns'] + HEARTBEAT_NS
                 else:
                     p = None
-            if p:
-                ok, why = self._ack(p)
-                if not ok:
-                    return self._finish(c, 'interrupted' if c['retired'] or
-                        (why == c['safety_failure'] and c.get('acceptance')) else 'uncertain', why, attempted)
-            if p and why != 'controller_accepted':
-                return self._finish(c, 'interrupted', why, attempted)
             self.sleep(min(.005, max(0, (c['end']-self.clock())/1e9)))
+        # A late-tail publication must still obtain its exact ACK, within the
+        # original bound, before completion can earn progress. No new motion or
+        # extension of the immutable movement deadline occurs in this drain.
+        while heartbeat_acks:
+            if len(heartbeat_acks) > 1:
+                # Drain the same newer-ACK liveness mechanism at motion end.
+                # Do not shorten an intermediate wait or skip a newer final ACK.
+                progress = self._heartbeat_ack_progress(heartbeat_acks, completion=True)
+                if progress is not None:
+                    index, ack = progress
+                    for _ in range(index+1):heartbeat_acks.popleft()
+                    ok, why = ack
+                else:
+                    ack = self._heartbeat_ack_poll(heartbeat_acks[0])
+                    if ack is None:
+                        self.sleep(.005)
+                        continue
+                    heartbeat_acks.popleft()
+                    ok, why = ack
+            else:
+                ok, why = self._heartbeat_ack_poll(heartbeat_acks.popleft(), wait=True)
+            if not ok:
+                return self._finish(c, 'interrupted' if c['retired'] or
+                    (why == c['safety_failure'] and c.get('acceptance')) else 'uncertain', why, attempted)
+            if (why != 'controller_accepted' and not (
+                    why == 'command_deadline_expired' and self.clock() >= c['end'])):
+                return self._finish(c, 'interrupted', why, attempted)
         return self._finish(c, 'completed', 'bounded_deadline_completed', attempted)
 
     def _completion_outcome(self, c):
@@ -534,7 +848,7 @@ class HeartbeatCommands:
                 or a.get('last_request_accepted') is not True
                 or a.get('last_request_generation') != c['generation']
                 or a.get('last_request_sequence') != c['sequence']
-                or a.get('last_operation') != (START if c['sequence'] == 1 else HEARTBEAT)
+                or a.get('last_operation') != ((GUIDED_HANDOFF if c.get('leader_steering') else START) if c['sequence'] == 1 else HEARTBEAT)
                 or type(issued) is not int or not c['start'] <= issued < c['end']
                 or type(evaluated) is not int or not issued <= evaluated <= s['evaluated_ns']
                 or c['end'] - issued >= NATIVE_HEARTBEAT_WATCHDOG_NS
@@ -661,7 +975,7 @@ class HeartbeatCommands:
                  stop_reason=stop_reason,
                  controller_acceptance=c.get('acceptance'), lidar_safety=c['lidar_safety'],
                  stop_certificate=c.get('stop_certificate') if ok else None,
-                 last_verified_lidar=(None if c['lidar_display_only'] else
+                 last_verified_lidar=(None if c['lidar_display_only'] or c.get('navigation_lidar') else
                      {k: c['last_verified_lidar'][k] for k in (
                          'producer_session', 'acquisition_sequence', 'source_stamp_ns')}))
         return r
@@ -705,12 +1019,33 @@ class HeartbeatCommands:
         guards. All publications use the existing fence. ACK waits release it,
         so emergency STOP can supersede this attempt without waiting on HTTP.
         """
-        def refused(reason):
+        def refused(reason, predicate=None, expected=None, observed=None, native=None, request=None):
+            # Freeze the original rejecting values before cleanup. Diagnostic
+            # proof never certifies success or restores canceled authority.
+            fields = ('controller_session','host_boot_id','bridge_epoch','generation','sequence',
+                'deadline_ns','evaluated_ns','last_operation','last_request_generation',
+                'last_request_sequence','last_request_issued_ns','last_request_accepted',
+                'active','gait_zero','linear_x','linear_y','angular_z')
+            evidence = dict(stage='stationary_recovery',failed_predicate=predicate or reason,
+                expected=expected,observed=observed,recorded_ns=self.clock())
+            if isinstance(native,dict):evidence['native']={k:native[k] for k in fields if k in native}
+            if request is not None:
+                packet=request['packet'];stop=request.get('evidence')or{}
+                evidence['packet']={k:packet[k] for k in ('controller_session','host_boot_id',
+                    'bridge_epoch','generation','sequence','issued_ns','deadline_ns') if k in packet}
+                evidence['packet']['expires_ns']=request['expires_ns']
+                evidence['stop']={k:stop[k] for k in fields if k in stop}
+                outcome=request.get('result')
+                evidence.update(result_ok=outcome[0] if outcome else None,
+                    result_reason=outcome[1] if outcome else None,
+                    stop_request_current=self.stop_request is request,
+                    token_current=getattr(self,'_recovery_token',None) is token)
             with self.lock:
                 self.recovery_state = 'MOTION_INHIBITED' if self.latched else 'READY'
                 if getattr(self, '_recovery_token', None) is token:
                     self._recovery_token = None
-            return dict(ok=False, reason=reason, motion_authority_created=False)
+            return dict(ok=False, reason=reason, motion_authority_created=False,
+                recovery_evidence=evidence)
         token = object()
         with self.lock:
             if self.current is not None or self._recovery_token is not None or not current():
@@ -765,10 +1100,19 @@ class HeartbeatCommands:
         with self.lock:
             self.recovery_state = 'VERIFYING'
             after = self._status()
-            if (not valid() or self.stop_request is not request or not self._zero(after)
-                    or after.get('controller_session') != session or after.get('bridge_epoch') != self.epoch
-                    or not self._stop_continuity(request, after)):
-                return refused('recovery_stop_identity_or_zero_unverified')
+            # Same ordered mandatory checks; retain the FIRST failure instead
+            # of collapsing authority, status and scoped STOP into one label.
+            for predicate, test, expected in (
+                    ('recovery.current_guard',valid,True),
+                    ('recovery.stop_request_current',lambda:self.stop_request is request,True),
+                    ('recovery.native_zero',lambda:self._zero(after),True),
+                    ('recovery.controller_session',lambda:after.get('controller_session'),session),
+                    ('recovery.bridge_epoch',lambda:after.get('bridge_epoch'),self.epoch),
+                    ('recovery.STOP_continuity',lambda:self._stop_continuity(request,after),True)):
+                observed=test()
+                if observed!=expected:
+                    return refused('recovery_stop_identity_or_zero_unverified',
+                        predicate,expected,observed,native=after,request=request)
             # STOP's generation floor fences every previous publication. No
             # current executor or resident mission may survive the idle guard.
             self.latched = False

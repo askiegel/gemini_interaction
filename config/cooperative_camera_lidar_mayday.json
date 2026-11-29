@@ -168,19 +168,13 @@
     "reflector_geometry": {
       "diameter_m": 0.02,
       "vertical_levels_m": [
-        -0.0375,
-        -0.03,
-        -0.0225,
-        -0.015,
-        -0.0075,
-        0.0,
-        0.0075,
-        0.015,
         0.0225,
         0.03,
         0.0375
       ],
-      "image_side": "RIGHT"
+      "image_side": "RIGHT",
+      "cylinder_bounded_run_segmentation": true,
+      "minimum_upright_edge_levels": 3
     }
   },
   "lidar_producer_session": "3b88c0af-ac1b-43cd-8582-812b6c9cbf58",

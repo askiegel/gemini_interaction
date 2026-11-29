@@ -112,6 +112,8 @@ from speech_service import (
 
 app = Flask(__name__)
 _STATUS_TIMING = status_timing.install(app)
+from ack_timing import retention_collector, timing_executor_class
+_ACK_TIMING = retention_collector(_STATUS_TIMING)
 
 HOST = "0.0.0.0"
 PORT = 8090
@@ -415,6 +417,7 @@ class RobotBridgePublisher(Node):
             self.champ_transport, Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
             lidar_reader=lidar_telemetry.snapshot,
             lidar_admission_reader=lidar_telemetry.admission_snapshot, startup_inhibited=True)
+        self.champ_transport.ack_timings.sink = _ACK_TIMING.submit
         self.navigation_preflight_lock = threading.Lock()
         self.latest_scan_stamp = None
         self.latest_scan_frame = None
@@ -855,8 +858,8 @@ def ros_spin():
         rclpy.init(args=None)
 
         node = RobotBridgePublisher()
-        executor = MultiThreadedExecutor(
-            num_threads=2,
+        executor = timing_executor_class()(
+            ack_transport=node.champ_transport, num_threads=2,
         )
         executor.add_node(node)
 
@@ -1577,6 +1580,8 @@ def motion_audit_status():
         {
             "ok": True,
             "motion_audit": motion_audit_snapshot(),
+            "ack_timing": publisher_node.champ_transport.ack_timings.snapshot()
+                if publisher_node is not None and hasattr(publisher_node,'champ_transport') else None,
         }
     )
 
@@ -1671,6 +1676,35 @@ def guided_stop():
     result=publisher_node.champ_commands.guided_stop(scope['episode_id'])
     return jsonify(result),200 if result.get('ok')else 503
 
+@app.route("/motion/leader-clearance", methods=["GET"])
+def leader_clearance():
+    """Read existing cached geometry; this endpoint grants no motion authority."""
+    try:
+        yaw = float(request.args['angular_z']);maximum=float(request.args.get('maximum_seconds',1.5))
+        lidar_policy = request.args.get('lidar_policy')
+        if lidar_policy not in (None, 'both_find_marvin_navigation'):
+            raise ValueError('unsupported_lidar_policy')
+        policy = {'obstacle_enforcement':False} if lidar_policy else {}
+        if not math.isfinite(yaw) or abs(yaw) > .20 or not math.isfinite(maximum)or not 0<maximum<=1.5:
+            raise ValueError('unsupported bounded leader proposal')
+    except (KeyError, TypeError, ValueError):
+        return jsonify(ok=False, error='invalid_leader_clearance_proposal'), 400
+    if not ros_ready or publisher_node is None or not hasattr(publisher_node, 'champ_commands'):
+        return jsonify(ok=False, error='guarded_controller_not_ready'), 503
+    proposals = [dict(linear_x=.15, linear_y=0., angular_z=yaw, duration=duration,
+        lidar_safety=publisher_node.champ_commands._lidar_decision((.15, 0., yaw), duration, pre_start=True, **policy))
+        for duration in (1.5, 1., .5)if duration<=maximum]
+    if yaw==0.:
+        gate=publisher_node.champ_commands._lidar_decision((.15,0.,0.),maximum,
+            pre_start=True,forward_limit=True, **policy)
+        short=gate.get('maximum_forward_seconds',0.)
+        for duration in (maximum,short):
+            if 0<duration<=maximum and not any(row['duration']==duration for row in proposals):
+                proposals.append(dict(linear_x=.15,linear_y=0.,angular_z=0.,duration=duration,
+                    lidar_safety=publisher_node.champ_commands._lidar_decision((.15,0.,0.),duration,pre_start=True, **policy)))
+    return jsonify(ok=True, authority_created=False, proposals=proposals)
+
+
 @app.route("/motion", methods=["POST"])
 def motion():
     payload = request.get_json(
@@ -1689,7 +1723,8 @@ def motion():
     if not ros_ready or publisher_node is None or not hasattr(publisher_node, 'champ_commands'):
         return jsonify(ok=False, error="guarded_controller_not_ready"), 503
     axes = (parsed['linear_x'], parsed['linear_y'], parsed['angular_z'])
-    if sum(v != 0 for v in axes) != 1:
+    steering = payload.get('motion_context') == 'find_marvin_leader_steering_supervised'
+    if not steering and sum(v != 0 for v in axes) != 1:
         if all(v == 0 for v in axes):
             result = stop_robot()
             return jsonify(result), (200 if result.get('ok') else 503)
@@ -1697,14 +1732,24 @@ def motion():
     # The manager owns admission/transport; update telemetry only for its current
     # command rather than clobbering a concurrent owner's state.
     result = publisher_node.champ_commands.execute(*axes, parsed['duration'],
-        **({'motion_context': payload['motion_context']} if 'motion_context' in payload else {}))
+        **({'motion_context': payload['motion_context']} if 'motion_context' in payload else {}),
+        **({'steering_evidence': payload.get('steering_evidence')} if steering else {}),
+        **({'lidar_policy': payload['lidar_policy']} if 'lidar_policy' in payload else {}))
     # Only controller callbacks update motion telemetry; an old response must
     # not clear a replacement command admitted after this call completes.
     response = dict(result, action='motion', mode='bounded', timestamp=now_iso(),
                     linear_x=axes[0], linear_y=axes[1], angular_z=axes[2],
                     duration=parsed['duration'], automatic_stop=result.get('controller_gait_zero', False),
                     returned_immediately=False)
-    return jsonify(response), (200 if result['ok'] else 409 if result['state']=='refused' else 503)
+    wire = jsonify(response)
+    def retain_after_response():
+        try:
+            for diagnostic in publisher_node.champ_transport.ack_timings.command_reports(result):
+                _ACK_TIMING.submit(diagnostic)
+        except Exception:
+            pass  # Optional diagnostics never delay or alter the motion reply.
+    wire.call_on_close(retain_after_response)
+    return wire, (200 if result['ok'] else 409 if result['state']=='refused' else 503)
 
 @app.route("/speak", methods=["POST"])
 def speak():

@@ -614,5 +614,7 @@ class AprilTagObserver:
             source_timestamp=tag['source_timestamp'], bbox=tracker['bbox'], image_width=tag['image_width'], image_height=tag['image_height'],
             apriltag=tag, apriltag_support=observations, opencv_tracker=tracker, target_absence_confirmed=absent,
             apriltag_pair_reacquired=waiting_for_valid_pair,
+            camera_acquisition_failure=('apriltag_acquisition_window_expired'
+                if expired and not absent else None),
             motion_authorized_marvin_candidate=found,
             reason='marvin_identity_not_confirmed' if absent else 'apriltag_id0_decoded' if found else 'apriltag_detection_unverified')

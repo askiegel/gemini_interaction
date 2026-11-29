@@ -1,5 +1,0 @@
-Healthy Runtime IDLE, Live Motion OFF and both robots stationary are required.
-
-python3 /home/tkieg/mayday_acceptance_runs/bounded-failure-recovery-20261124T001154Z/deployment/activate.py --rollback
-
-Restores the nine exact prior files. No mission/nonzero command; restarts Bridges and Runtime only.

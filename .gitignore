@@ -1,4 +1,4 @@
-# Backup-only protections; exact original retained in platform/metadata.
+# Backup-only protections; original in platform/metadata.
 .env
 .secrets/
 *.key

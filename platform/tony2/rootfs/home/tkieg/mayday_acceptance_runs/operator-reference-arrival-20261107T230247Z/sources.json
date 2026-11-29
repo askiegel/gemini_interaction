@@ -1,8 +1,0 @@
-{
-  "runtime/marvin_apriltag.py": "/home/tkieg/robot_services/cognitive_deployed/marvin_apriltag.py",
-  "runtime/runtime.py": "/home/tkieg/robot_services/cognitive_deployed/runtime.py",
-  "runtime/marvin_robot_context.py": "/home/tkieg/robot_services/cognitive_deployed/marvin_robot_context.py",
-  "runtime/cooperative_find_marvin.py": "/home/tkieg/robot_services/cognitive_deployed/cooperative_find_marvin.py",
-  "relay/voice_relay/dual_robot_controls.js": "/home/tkieg/robot_services/cognitive/voice_relay/dual_robot_controls.js",
-  "relay/voice_relay/index.html": "/home/tkieg/robot_services/cognitive/voice_relay/index.html"
-}

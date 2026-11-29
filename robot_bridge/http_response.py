@@ -84,7 +84,7 @@ def certified_active_lidar_interruption(body):
                 return None
             if cert["last_request_generation"] != body.get("generation"):
                 return None
-        if (stop["last_operation"] != 3 or accepted["last_operation"] not in (1, 2)
+        if (stop["last_operation"] != 3 or accepted["last_operation"] not in (1, 2, 5)
                 or stop["generation"] != body.get("generation")
                 or stop["sequence"] != stop["last_request_sequence"]
                 or stop["sequence"] <= accepted["last_request_sequence"]
@@ -119,6 +119,19 @@ def certified_active_lidar_interruption(body):
         return None
 
 
+def navigation_lidar_context(body):
+    """Motion context only. Never proximity, range or arrival qualification."""
+    if not isinstance(body, dict): return False
+    gate = body.get('lidar_safety') or {}
+    return bool(gate.get('permitted') is True and gate.get('mode') == 'navigation'
+        and gate.get('reason') == 'supervised_both_marvin_navigation'
+        and gate.get('navigation_enabled') is True and gate.get('obstacle_enforcement') is False
+        and ((gate.get('motion_freshness_required') is False
+                and type(gate.get('observation_current')) is bool
+                and body.get('last_verified_lidar') is None)
+            or isinstance(body.get('last_verified_lidar'), dict)))
+
+
 def certified_pre_start_stale_refusal(body):
     """Known Bridge sensing refusal before native START, not an HTTP retry grant."""
     return _certified_pre_start_lidar_refusal(body, "active_lidar_stale")
@@ -132,6 +145,12 @@ def certified_pre_start_collision_refusal(body):
 def certified_pre_start_cache_busy_refusal(body):
     """Known zero-START cache refusal, never authority to replay its demand."""
     return _certified_pre_start_lidar_refusal(body, "active_lidar_cache_busy")
+
+
+def certified_pre_start_sensing_refusal(body):
+    """Resolved no-START sensing outcome; requires a separate current child STOP."""
+    return (certified_pre_start_stale_refusal(body)
+            or certified_pre_start_cache_busy_refusal(body))
 
 
 def _certified_pre_start_lidar_refusal(body, reason):
@@ -163,11 +182,14 @@ def _certified_pre_start_lidar_refusal(body, reason):
         else:
             if (type(age) not in (int, float) or not math.isfinite(age)
                     or (age <= .30 if reason == "active_lidar_stale" else not 0 <= age <= .30)
-                    or gate.get("protected_radius_m") != MAYDAY_COLLISION_RADIUS_M):
+                    or (reason == "active_lidar_intrusion"
+                        and gate.get("protected_radius_m") != MAYDAY_COLLISION_RADIUS_M)):
                 return None
             _scan_identity(gate)
         axes = tuple(fields[k] for k in ("linear_x", "linear_y", "angular_z"))
-        if sum(v != 0 for v in axes) != 1:
+        if (sum(v != 0 for v in axes) != 1
+                and not (axes[0] == .15 and axes[1] == 0 and abs(axes[2]) <= .20
+                    and fields['duration'] in (.5, 1., 1.5))):
             return None
         return dict(http_status=409, reason=body["reason"], state="refused",
             transport_attempted=False, delivery_uncertain=False, completed_progress_credit=False,
@@ -245,11 +267,39 @@ def _bounded_fields(body):
             raise ValueError("invalid LiDAR certificate")
         bounded = {"permitted": gate["permitted"], "reason": gate["reason"]}
         if "mode" in gate:
-            if (gate["mode"] != "display_only" or gate["permitted"] is not True
+            if gate['mode'] == 'navigation':
+                visual_motion = gate.get('motion_freshness_required') is False
+                if visual_motion:
+                    if (not navigation_lidar_context(body)
+                            or not isinstance(gate.get('observation_reason'), str)
+                            or not _TOKEN.fullmatch(gate['observation_reason'])):
+                        raise ValueError('invalid navigation observation context')
+                    bounded.update(mode='navigation', navigation_enabled=True,
+                        obstacle_enforcement=False,motion_freshness_required=False,
+                        observation_current=gate['observation_current'],
+                        observation_reason=gate['observation_reason'])
+                else:
+                    if ((gate['permitted'] and gate['reason'] != 'supervised_both_marvin_navigation')
+                            or (not gate['permitted'] and gate['reason'] not in {
+                                'active_lidar_stale', 'active_lidar_session_changed',
+                                'active_lidar_source_regressed', 'active_lidar_frozen_rejuvenation'})
+                            or gate.get('navigation_enabled') is not True
+                            or gate.get('obstacle_enforcement') is not False
+                            or (not isinstance(body.get('last_verified_lidar'), dict)
+                                and not (body.get('state') == 'refused'
+                                    and body.get('transport_attempted') is False
+                                    and all(body.get(k) is None for k in
+                                        ('generation', 'start_ns', 'deadline_ns',
+                                         'controller_acceptance', 'stop_certificate'))))):
+                        raise ValueError('invalid navigation LiDAR context')
+                    _scan_identity(gate)
+                    bounded.update(mode='navigation', navigation_enabled=True, obstacle_enforcement=False)
+            elif (gate["mode"] != "display_only" or gate["permitted"] is not True
                     or gate["reason"] != "supervised_apriltag_display_only"
                     or "producer_session" in gate or body.get("last_verified_lidar") is not None):
                 raise ValueError("invalid display-only context")
-            bounded["mode"] = "display_only"
+            else:
+                bounded["mode"] = "display_only"
         if "producer_session" in gate:
             bounded.update(_scan_identity(gate))
         for k in ("effective_age_seconds", "received_monotonic_seconds", "protected_radius_m"):
@@ -259,6 +309,17 @@ def _bounded_fields(body):
                 if k == "protected_radius_m" and gate[k] != MAYDAY_COLLISION_RADIUS_M:
                     raise ValueError("incompatible protected radius")
                 bounded[k] = gate[k]
+        # Bounded diagnostics from the actual triggering native gate. These
+        # optional measurements grant no motion or STOP authority; never replace
+        # a missing scan with a later observation.
+        for k in ('minimum_swept_clearance_m', 'nearest_x_m', 'nearest_y_m', 'remaining_seconds'):
+            v = gate.get(k)
+            if type(v) in (int, float) and math.isfinite(v) and abs(v) <= 1000:
+                bounded[k] = v
+        if all(k in bounded for k in ('nearest_x_m', 'nearest_y_m')):
+            bounded['nearest_base_range_m'] = math.hypot(bounded['nearest_x_m'], bounded['nearest_y_m'])
+            bounded['nearest_base_bearing_degrees'] = math.degrees(math.atan2(
+                bounded['nearest_y_m'], bounded['nearest_x_m']))
         if "source_fault" in gate:
             if type(gate["source_fault"]) is not str or not _TOKEN.fullmatch(gate["source_fault"]):
                 raise ValueError("invalid source fault")
@@ -278,6 +339,44 @@ def _bounded_fields(body):
             raise ValueError("contradictory scoped STOP")
         out["stop_certificate"] = stop
     return out
+
+
+def recovery_diagnostics(body):
+    """Bounded diagnostic data only; never a STOP or authority certificate."""
+    allowed = {'stage','failed_predicate','expected','observed','recorded_ns',
+        'controller_session','bridge_epoch','generation','sequence','deadline_ns',
+        'issued_ns','expires_ns','evaluated_ns','last_operation','last_request_generation',
+        'last_request_sequence','last_request_issued_ns','last_request_accepted',
+        'host_boot_id','active','gait_zero','available','command_pending',
+        'admission_quarantined','linear_x','linear_y','angular_z','effective_age_seconds',
+        'result_ok','result_reason','stop_request_current','token_current'}
+    def safe(value):
+        if value is None or type(value) is bool:return value
+        if type(value) is int and abs(value)<2**64:return value
+        if type(value) is float and math.isfinite(value):return value
+        if type(value) is str and _TOKEN.fullmatch(value):return value
+        return None
+    if not isinstance(body,dict):return None
+    out={k:safe(v) for k,v in body.items() if k in allowed}
+    for key in ('native','stop','packet'):
+        value=body.get(key)
+        if isinstance(value,dict):out[key]={k:safe(v) for k,v in value.items() if k in allowed}
+    return out
+
+
+def stationary_recovery_error(status, body, *, robot):
+    """Recovery refusal is not a failed bounded movement response."""
+    out=dict(ok=False, http_status=status, http_response_received=True,
+        response_origin='recovery_refusal', completed_progress_credit=False,
+        motion_authority_created=False, retry_permitted=False, evidence_valid=False)
+    if (not 400<=status<600 or not isinstance(body,dict) or body.get('ok') is not False
+            or not isinstance(body.get('reason'),str) or not _TOKEN.fullmatch(body['reason'])
+            or body.get('robot_id',robot)!=robot or body.get('motion_authority_created') not in (None,False)):
+        return dict(out,reason='recovery_refusal_payload_invalid')
+    out.update(reason=body['reason'],robot_id=robot)
+    if body.get('recovery_evidence') is not None:
+        out['recovery_evidence']=recovery_diagnostics(body['recovery_evidence'])
+    return out  # Neither native acceptance nor zero alone makes this success.
 
 
 def server_error(status, body=None, endpoint=None):
@@ -331,8 +430,10 @@ def server_error(status, body=None, endpoint=None):
             raise ValueError("uncertain outcome cannot claim certain delivery")
         result.update(fields, state=state, evidence_valid=True,
                       delivery_uncertain=(state == "uncertain" or fields.get("delivery_uncertain", False)))
-    except (ValueError, TypeError, RecursionError):
-        result.update(reason="bridge_error_evidence_invalid", state="uncertain")
+    except (ValueError, TypeError, RecursionError) as exc:
+        result.update(reason="bridge_error_evidence_invalid", state="uncertain",
+                      evidence_rejection=str(exc)[:160] if isinstance(exc, ValueError)
+                          else type(exc).__name__)
     return result
 
 
@@ -467,36 +568,56 @@ def stopped_heartbeat_failure(body):
         return None
 
 
-def stationary_recovery_response(body, *, robot, evidence_seconds):
-    """Current operation-3 proof; evidence_seconds is post-receipt residence.
-
-    HTTP duration is checked against its actual request timeout by the caller,
-    never added to native source age. All STOP fields remain mandatory.
-    """
+def stationary_recovery_response(body, *, robot, evidence_seconds, diagnostics=None):
+    """Validate the existing zero-only receipt; diagnostics grant no authority."""
+    def require(condition, predicate, expected=None, observed=None):
+        if not condition:
+            if diagnostics is not None:
+                diagnostics.update(failed_predicate=predicate, expected=expected, observed=observed)
+            raise ValueError(predicate)
     try:
-        if (not isinstance(body,dict) or body.get('ok')is not True or body.get('robot_id')!=robot
-                or body.get('recovered')is not True or body.get('native_operation')!=3
-                or body.get('motion_authority_created')is not False
-                or type(evidence_seconds)not in (int,float) or not math.isfinite(evidence_seconds)
-                or evidence_seconds<0):return False
+        require(isinstance(body,dict),'recovery.response_object',True,isinstance(body,dict))
+        for key,expected in (('ok',True),('robot_id',robot),('recovered',True),
+                ('native_operation',3),('motion_authority_created',False)):
+            actual=body.get(key)
+            require(actual is expected if type(expected)is bool else actual==expected,
+                'recovery.'+key,expected,actual)
+        require(type(evidence_seconds)in(int,float) and math.isfinite(evidence_seconds)
+            and evidence_seconds>=0,'recovery.receipt_residence', 'finite_nonnegative',evidence_seconds)
         g=body['guarded_controller'];c=body['stop_certificate']
-        for v in (g,c):
-            _controller_fields(v,stopped=True)
-            if v.get('last_operation')!=3 or v.get('last_request_accepted')is not True:return False
+        for name,v in (('guarded_controller',g),('stop_certificate',c)):
+            try:_controller_fields(v,stopped=True)
+            except (KeyError,TypeError,ValueError):
+                require(False,'recovery.'+name+'.native_STOP_fields','valid_scoped_zero',None)
+            for key,expected in (('last_operation',3),('last_request_accepted',True)):
+                require(v.get(key)==expected,'recovery.'+name+'.'+key,expected,v.get(key))
         age=g['effective_age_seconds']
-        if (type(age)not in (int,float) or not math.isfinite(age) or age<0
-                or age+evidence_seconds>=SOURCE_SAMPLE_SECONDS or g.get('available')is not True
-                or g.get('command_pending')is not False or g.get('admission_quarantined')is not False):return False
+        require(type(age)in(int,float)and math.isfinite(age)and age>=0
+            and age+evidence_seconds<SOURCE_SAMPLE_SECONDS,
+            'recovery.source_sample_current',SOURCE_SAMPLE_SECONDS,
+            age+evidence_seconds if type(age)in(int,float)else None)
+        for key,expected in (('available',True),('command_pending',False),('admission_quarantined',False)):
+            require(g.get(key)is expected,'recovery.native.'+key,expected,g.get(key))
         fields=('controller_session','host_boot_id','bridge_epoch','generation','sequence','deadline_ns',
                 'last_operation','last_request_generation','last_request_sequence','last_request_issued_ns')
-        if any(g.get(k)!=c.get(k) for k in fields):return False
-        if (type(g.get('host_boot_id'))is not str or not _ID.fullmatch(g['host_boot_id'])
-                or type(g.get('deadline_ns'))is not int or not 0<=g['deadline_ns']<2**63
-                or g['generation']<=0 or g['sequence']<=0 or g['evaluated_ns']<c['evaluated_ns']
-                or c['generation']!=c['last_request_generation'] or c['sequence']!=c['last_request_sequence']
-                or c['last_request_issued_ns']>c['evaluated_ns']):return False
+        for key in fields:
+            require(g.get(key)==c.get(key),'recovery.STOP_continuity.'+key,c.get(key),g.get(key))
+        require(type(g.get('host_boot_id'))is str and bool(_ID.fullmatch(g['host_boot_id'])),
+            'recovery.host_boot_id','valid_identity',g.get('host_boot_id'))
+        require(type(g.get('deadline_ns'))is int and 0<=g['deadline_ns']<2**63,
+            'recovery.native_deadline','uint63',g.get('deadline_ns'))
+        for key in ('generation','sequence'):
+            require(g[key]>0,'recovery.native.'+key,'positive',g[key])
+        require(g['evaluated_ns']>=c['evaluated_ns'],'recovery.source_not_before_STOP',
+            c['evaluated_ns'],g['evaluated_ns'])
+        for key in ('generation','sequence'):
+            require(c[key]==c['last_request_'+key],'recovery.request.'+key,c[key],c['last_request_'+key])
+        require(c['last_request_issued_ns']<=c['evaluated_ns'],'recovery.STOP_evaluation',
+            c['last_request_issued_ns'],c['evaluated_ns'])
         return True
     except (KeyError,TypeError,ValueError,OverflowError):
+        if diagnostics is not None and 'failed_predicate'not in diagnostics:
+            diagnostics.update(failed_predicate='recovery.required_field_missing_or_invalid')
         return False
 
 

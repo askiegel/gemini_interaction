@@ -360,3 +360,56 @@ def follower_walk(context,mission,run,*,initial,row,reader,track,profile,range_a
         episode.navigation_evidence=copy.deepcopy(r)
         return (speed,yaw),None
     return episode.walk(initial,observe=reader.read,plan=plan)
+
+
+def bounded_leader_yaw(tag):
+    """Same image/yaw convention as alignment, capped for forward arcs."""
+    width, center = tag.get('image_width'), tag.get('center_x')
+    if (any(type(v) not in (int, float) or not math.isfinite(v) for v in (width, center))
+            or width <= 0 or not 0 <= center < width or abs(center-width/2) > .30*width):
+        return None
+    return max(-.20, min(.20, -.40*(center-width/2)/(.30*width)))
+
+
+def _planning_motion_gate(gate):
+    # Navigation/ranging stays active. Only the explicitly disabled supervised
+    # obstacle envelope stops being a fresh-scan prerequisite for visual motion.
+    from robot_bridge.http_response import navigation_lidar_context
+    if navigation_lidar_context(dict(lidar_safety=gate,last_verified_lidar=None)):
+        return True
+    age = gate.get('effective_age_seconds')
+    return (gate.get('permitted') is True and gate.get('mode') != 'display_only'
+        and gate.get('protected_radius_m') == .30 and type(age) in (int,float)
+        and math.isfinite(age) and 0 <= age <= .30)
+
+
+def select_bounded_leader_duration(preview, yaw, *, near_target=False):
+    """Planning only. Preserve the caller's near-target duration and native limits."""
+    if not isinstance(preview, dict) or preview.get('ok') is not True or preview.get('authority_created') is not False:
+        return None
+    rows = preview.get('proposals')
+    if not isinstance(rows, list):
+        return None
+    for seconds in ((.5,) if near_target else (1.5, 1., .5)):
+        for row in rows:
+            if not isinstance(row, dict) or not isinstance(row.get('lidar_safety'), dict):
+                continue
+            gate = row['lidar_safety']
+            if (tuple(row.get(k) for k in ('linear_x','linear_y','angular_z','duration')) == (.15,0.,yaw,seconds)
+                    and _planning_motion_gate(gate)):
+                return seconds
+    return None
+
+
+def select_bounded_forward_duration(preview, maximum):
+    if (not isinstance(preview,dict)or preview.get('ok')is not True
+            or preview.get('authority_created')is not False or type(maximum)not in(int,float)
+            or not math.isfinite(maximum)or not 0<maximum<=1.5):return None
+    selected=[]
+    for row in preview.get('proposals')or[]:
+        if not isinstance(row,dict):continue
+        gate=row.get('lidar_safety')or{};d=row.get('duration')
+        if (tuple(row.get(k)for k in('linear_x','linear_y','angular_z'))==(.15,0.,0.)
+                and type(d)in(int,float)and math.isfinite(d)and 0<d<=maximum
+                and _planning_motion_gate(gate)):selected.append(d)
+    return max(selected)if selected else None

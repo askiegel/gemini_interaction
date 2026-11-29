@@ -12,6 +12,7 @@ import time
 import threading
 import urllib.request
 import urllib.error
+import uuid
 from urllib.parse import urlparse
 from pathlib import Path
 
@@ -19,6 +20,10 @@ SOURCES = json.loads(Path(__file__).with_name("sensor_sources.json").read_text()
 COMPATIBILITY_HOSTS = frozenset(("192.168.68.142", "192.168.68.101", "192.168.137.20", "192.168.137.95"))
 MAX_IMAGE = 2 * 1024 * 1024
 MAX_JSON = 1024 * 1024
+PROVENANCE_TIMING_FIELDS = (
+    'provenance_request_id', 'provenance_shared_inflight', 'provenance_cached',
+    'provenance_wait_seconds', 'provenance_request_seconds', 'provenance_age_seconds',
+    'provenance_http_status', 'provenance_headers_elapsed_seconds', 'provenance_body_elapsed_seconds')
 
 
 class SensorUnavailable(ValueError):
@@ -126,6 +131,7 @@ def finite(value):
 class RobotSensors:
     def __init__(self, sources=None, json_get=None, image_get=None):
         self._provenance = {}
+        self._provenance_inflight = {}
         self._jpeg_inflight = {}
         self._jpeg_lock = threading.Lock()
         self._provenance_locks = {robot: threading.Lock() for robot in ("mayday", "jackie")}
@@ -138,36 +144,99 @@ class RobotSensors:
             raise SensorUnavailable("unknown_robot")
         return self.sources[robot]
 
+    @staticmethod
+    def _provenance_key(source):
+        return source['camera_url'], source['hostname'], source['domain_id']
+
+    @staticmethod
+    def _validated_provenance(robot, source, status, topic=None):
+        identity = status.get('identity', {})
+        graph = status.get('graph', {})
+        if (identity.get('robot_id') != robot or identity.get('hostname') != source['hostname']
+                or identity.get('domain_id') != source['domain_id'] or not identity.get('session')
+                or status.get('ros_ready') is not True or graph.get('fresh') is not True
+                or graph.get('domain_id') != source['domain_id']
+                or (topic is not None and len(graph.get(topic + '_publishers', [])) != 1)):
+            raise SensorUnavailable('source_isolation_unverified')
+        return identity, graph
+
     def provenance(self, robot, topic=None, *, diagnostics=None):
         source = self.source(robot)
-        # Coalesce simultaneous camera/LiDAR/status provenance reads. Never cache
-        # a failure or extend this receipt time when another consumer reads it.
+        key = self._provenance_key(source)
+        owner = shared = False
+        # The lock protects bookkeeping only. As with JPEG coalescing, current
+        # waiters share one operation, including failure; no failed-read cache.
         with self._provenance_locks[robot]:
-            saved = self._provenance.get(robot)
-            fetched = saved is None or not 0 <= time.monotonic() - saved[0] < .25
-            if fetched:
-                if diagnostics is not None:
-                    diagnostics.update(operation="camera_status_get", upstream_url=source["camera_url"] + "/status",
-                                       upstream_http_status=None)
-                status = (self.json_get(source["camera_url"] + "/status", diagnostics=diagnostics)
-                          if diagnostics is not None and self.json_get is read_json
-                          else self.json_get(source["camera_url"] + "/status"))
-            else:
-                status = saved[1]
-            if diagnostics is not None:
-                diagnostics.update(operation="camera_provenance_validation", provenance_cached=not fetched)
-            identity = status.get("identity", {})
-            graph = status.get("graph", {})
-            if (identity.get("robot_id") != robot or identity.get("hostname") != source["hostname"]
-                    or identity.get("domain_id") != source["domain_id"] or not identity.get("session")
-                    or status.get("ros_ready") is not True or graph.get("fresh") is not True
-                    or graph.get("domain_id") != source["domain_id"]
-                    or (topic is not None and len(graph.get(topic + "_publishers", [])) != 1)):
-                self._provenance.pop(robot, None)
-                raise SensorUnavailable("source_isolation_unverified")
-            if fetched:
-                self._provenance[robot] = (time.monotonic(), status)
-            return identity, graph
+            ticket = self._provenance.get(robot)
+            cached = (ticket is not None and ticket['key'] == key
+                      and 0 <= time.monotonic() - ticket['received'] < .25)
+            if not cached:
+                ticket = self._provenance_inflight.get(robot)
+                shared = ticket is not None and ticket['key'] == key
+                if not shared:
+                    if ticket is not None:
+                        ticket['superseded'] = True
+                    ticket = dict(key=key, started=time.monotonic(), done=threading.Event(),
+                                  request_id=uuid.uuid4().hex, diagnostics={})
+                    self._provenance_inflight[robot] = ticket
+                    owner = True
+        wait_seconds = 0.
+        if owner:
+            upstream = ticket['diagnostics']
+            upstream.update(operation='camera_status_get', upstream_url=source['camera_url'] + '/status',
+                            upstream_http_status=None)
+            try:
+                status = (self.json_get(upstream['upstream_url'], diagnostics=upstream)
+                          if self.json_get is read_json else self.json_get(upstream['upstream_url']))
+                ticket['received'] = time.monotonic()
+                upstream['operation'] = 'camera_provenance_validation'
+                self._validated_provenance(robot, source, status)
+                ticket['status'] = status
+            except BaseException as error:
+                # Wake all waiters even if the owning handler is interrupted.
+                ticket['error'] = error
+            finally:
+                ticket['completed'] = time.monotonic()
+                with self._provenance_locks[robot]:
+                    if self._provenance_inflight.get(robot) is ticket:
+                        self._provenance_inflight.pop(robot, None)
+                        if 'error' not in ticket and not ticket.get('superseded'):
+                            self._provenance[robot] = ticket
+                    ticket['done'].set()
+        elif shared:
+            waiting = time.monotonic()
+            # No new timer/thread or upstream cancellation. Each HTTP consumer
+            # retains its existing deadline/abort and ignores its late response.
+            ticket['done'].wait()
+            wait_seconds = time.monotonic() - waiting
+        age = time.monotonic() - ticket.get('received', ticket['completed'])
+        if diagnostics is not None:
+            diagnostics.update(ticket['diagnostics'])
+            diagnostics.update(provenance_request_id=ticket['request_id'], provenance_cached=cached,
+                provenance_shared_inflight=shared, provenance_wait_seconds=wait_seconds,
+                provenance_request_seconds=ticket['completed'] - ticket['started'], provenance_age_seconds=age,
+                provenance_http_status=ticket['diagnostics'].get('upstream_http_status'))
+            for stage in ('headers_elapsed_seconds', 'body_elapsed_seconds'):
+                if stage in ticket['diagnostics']:
+                    diagnostics['provenance_' + stage] = ticket['diagnostics'][stage]
+        if 'error' in ticket:
+            error = ticket['error']
+            if ticket['diagnostics'].get('operation') == 'camera_status_get':
+                error.sensor_failure_stage = 'camera_status_get'
+            raise error
+        if (ticket.get('superseded') or self._provenance_key(self.source(robot)) != key
+                or not 0 <= age < .25):
+            raise SensorUnavailable('source_isolation_expired')
+        if diagnostics is not None:
+            diagnostics['operation'] = 'camera_provenance_validation'
+        try:
+            # A camera consumer cannot attest the LiDAR publisher for a peer.
+            return self._validated_provenance(robot, source, ticket['status'], topic)
+        except SensorUnavailable:
+            with self._provenance_locks[robot]:
+                if self._provenance.get(robot) is ticket:
+                    self._provenance.pop(robot, None)
+            raise
 
     def _camera_jpeg(self, robot, source, identity, graph, *, diagnostics, share_inflight):
         # Only display callers may join. Every Runtime/raw request selects its
@@ -213,6 +282,8 @@ class RobotSensors:
     def camera(self, robot, *, diagnostics=None, share_inflight=False):
         started = time.monotonic()
         source = self.source(robot)
+        if diagnostics is None:
+            diagnostics = {}
         if diagnostics is not None:
             diagnostics.update(operation="camera_provenance_validation", upstream_url=source["camera_url"] + "/status",
                                upstream_http_status=None)
@@ -249,12 +320,17 @@ class RobotSensors:
         result['x-frame-proxy-shared-inflight'] = '1' if shared else '0'
         result['x-camera-lidar-publishers-count'] = str(len(graph.get('lidar_publishers',[])))
         if len(graph.get('lidar_publishers',[]))==1:result['x-camera-lidar-publisher-gid']=graph['lidar_publishers'][0]
+        result['x-provenance-request-id'] = diagnostics['provenance_request_id']
+        result['x-provenance-shared-inflight'] = '1' if diagnostics['provenance_shared_inflight'] else '0'
+        result['x-provenance-wait-seconds'] = str(diagnostics['provenance_wait_seconds'])
+        result['x-provenance-request-seconds'] = str(diagnostics['provenance_request_seconds'])
         return body, result
 
     def lidar(self, robot):
         started = time.monotonic()
         source = self.source(robot)
-        identity, graph = self.provenance(robot, "lidar")
+        diagnostics = {}
+        identity, graph = self.provenance(robot, "lidar", diagnostics=diagnostics)
         preselect_seconds = time.monotonic() - started
         data = self.json_get(source["bridge_url"] + "/telemetry/lidar")
         telemetry = data.get("telemetry", {})
@@ -268,13 +344,15 @@ class RobotSensors:
                 "publisher_gid": graph["lidar_publishers"][0], "status": "LIVE" if fresh else "STALE",
                 "telemetry": telemetry, "visualization_only": True,
                 "proxy_preselect_seconds": preselect_seconds,
+                "provenance_timing": {k: diagnostics[k] for k in PROVENANCE_TIMING_FIELDS if k in diagnostics},
                 "display_rotation_radians": source["lidar_display_rotation_radians"],
                 "orientation_verified": source["lidar_orientation_verified"]}
 
     def status(self, robot):
         started = time.monotonic()
         source = self.source(robot)
-        identity, graph = self.provenance(robot)
+        diagnostics = {}
+        identity, graph = self.provenance(robot, diagnostics=diagnostics)
         preselect_seconds = time.monotonic() - started
         bridge = self.json_get(source["bridge_url"] + "/status")
         controller = bridge.get("guarded_controller") or {}
@@ -286,6 +364,7 @@ class RobotSensors:
                 "controller_available": controller_available,
                 "controller_age_seconds": source_age if finite(source_age) else None,
                 "proxy_preselect_seconds": preselect_seconds,
+                "provenance_timing": {k: diagnostics[k] for k in PROVENANCE_TIMING_FIELDS if k in diagnostics},
                 "bridge_state": bridge.get("status"), "motion": bridge.get("motion"),
                 "mission_state": "UNKNOWN", "mission_available": False,
                 "role": "UNASSIGNED", "graph": graph, "observed_at": time.time()}
@@ -354,4 +433,5 @@ def camera_failure_record(exc, robot, diagnostics, request_id):
                 exception_type=type(exc).__name__, exception_message=_diagnostic_text(exc),
                 upstream_error_body=body, provenance_cached=diagnostics.get("provenance_cached"),
                 transfer={k:diagnostics[k] for k in ('upstream_elapsed_seconds','headers_elapsed_seconds',
-                    'body_elapsed_seconds','connection_elapsed_seconds','source_frame_stamp_ns','reported_source_age_seconds') if k in diagnostics})
+                    'body_elapsed_seconds','connection_elapsed_seconds','source_frame_stamp_ns','reported_source_age_seconds',
+                    *PROVENANCE_TIMING_FIELDS) if k in diagnostics})

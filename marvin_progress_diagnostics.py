@@ -15,11 +15,33 @@ import copy
 import json
 import math
 import os
+import re
 from pathlib import Path
 import subprocess
 import threading
 import time
 from collections import deque
+
+
+def cooperative_exception_detail(exc):
+    """Retain the actual traceback frames without source/locals or I/O."""
+    frames=deque(maxlen=16)
+    count=0
+    tb=exc.__traceback__
+    while tb is not None:
+        frame=tb.tb_frame
+        count+=1
+        frames.append(dict(file=os.path.basename(frame.f_code.co_filename),
+            module=frame.f_globals.get('__name__'),function=frame.f_code.co_name,line=tb.tb_lineno))
+        tb=tb.tb_next
+    try:text=str(exc)
+    except Exception:text=''
+    # Only existing cooperative reason-code forms; transport exception text
+    # can contain credentials. The stack itself never reads frame locals.
+    safe=bool(len(text)<=256 and re.fullmatch(r'cooperative_(?:recovery|ownership_verification)_[A-Za-z_]+(?::(?:mayday|jackie))?',text))
+    return dict(exception_type=type(exc).__name__,exception_module=type(exc).__module__,
+        exception_message=text if safe else None,exception_message_redacted=not safe,
+        traceback=list(frames),traceback_frame_count=count,traceback_complete=count<=16)
 
 
 def camera_metadata(observation):
@@ -167,7 +189,8 @@ class MarvinProgressDiagnostics:
                 and (metadata.get('detail') or {}).get('accepted') is False else
                 'first_camera_timeout' if kind == 'camera_timeout' else
                 'first_cooperative_stop_failure' if kind == 'cooperative_stop_verification'
-                and metadata.get('accepted') is False else None)
+                and (metadata.get('accepted') is False or
+                    (metadata.get('detail') or {}).get('accepted') is False) else None)
             if pin and self.report[pin] is None:
                 self.report[pin] = event
 

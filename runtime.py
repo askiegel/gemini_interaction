@@ -2,7 +2,7 @@
 
 from marvin_apriltag import TAG_SOURCE, tag_identity_valid, tag_frame_current, visual_reference_valid, evaluate_tag_found, required_arrival_observations
 
-from marvin_motion_config import FIND_MARVIN_FORWARD_MAX_SECONDS
+from marvin_motion_config import FIND_MARVIN_FORWARD_MAX_SECONDS, MAYDAY_COLLISION_RADIUS_M
 
 import argparse
 import copy
@@ -204,6 +204,29 @@ def _marvin_proof_selection_history(selection):
 def _marvin_proof_checkpoint_digest(checkpoint):
     return hashlib.sha256(json.dumps(asdict(checkpoint), sort_keys=True,
         allow_nan=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def _forward_arc_point_distance(x, y, speed, yaw, seconds):
+    """Exact point-to-centreline distance for a forward constant-twist arc.
+
+    Matches the existing native guard geometry, including both endpoints.
+    Used only to wake stationary recovery; it grants no command authority.
+    """
+    theta = yaw * seconds
+    if theta == 0.0:
+        ex = speed * seconds
+        t = max(0.0, min(1.0, x / ex)) if ex else 0.0
+        return math.hypot(x - t * ex, y)
+    ex = speed * seconds * math.sin(theta) / theta
+    ey = speed * seconds * 2.0 * math.sin(theta / 2.0) ** 2 / theta
+    distance = min(math.hypot(x, y), math.hypot(x - ex, y - ey))
+    curvature = yaw / speed
+    angle = math.atan2(curvature * x, 1.0 - curvature * y)
+    if min(0.0, theta) <= angle <= max(0.0, theta):
+        radial = abs(curvature * (x*x + y*y) - 2.0*y) / (
+            math.hypot(curvature*x, 1.0-curvature*y) + 1.0)
+        distance = min(distance, radial)
+    return distance
 
 
 class CognitiveRuntime:
@@ -820,6 +843,7 @@ class CognitiveRuntime:
             target_mode=preview.get("target_mode", "gemini"),
             apriltag=preview.get("apriltag"), apriltag_support=preview.get("apriltag_support"),
             apriltag_pair_reacquired=preview.get("apriltag_pair_reacquired") is True,
+            camera_acquisition_failure=preview.get("camera_acquisition_failure"),
             source_frame_stamp_ns=(tracker.get("source_frame_stamp_ns")
                                    if isinstance(tracker, dict) and tracker.get("active") is True
                                    else preview.get("source_frame_stamp_ns")),
@@ -2686,13 +2710,21 @@ class CognitiveRuntime:
             return False
         x, y, yaw = interruption["axes"]
         duration = interruption["duration"]
-        if (sum(v != 0 for v in (x, y, yaw)) != 1 or not 0 < duration <= 2):
+        if any(type(v) not in (int, float) or not math.isfinite(v) for v in (x, y, yaw, duration)):
+            return False
+        arc = (x == .15 and y == 0. and 0 < abs(yaw) <= .20
+            and duration in (.5, 1., 1.5))
+        if ((sum(v != 0 for v in (x, y, yaw)) != 1 and not arc) or not 0 < duration <= 2):
             return False
         for point in points:
             if not isinstance(point, dict) or any(type(point.get(k)) not in (int, float)
                     or not math.isfinite(point[k]) for k in ("x_m", "y_m")):
                 return False
-            if _distance_to_segment(point["x_m"], point["y_m"], x*duration, y*duration) <= LOCAL_LIDAR_PROTECTED_RADIUS_M:
+            # Existing native steering arc and 30cm radius. This only wakes
+            # stationary reassessment; the next command needs new native gates.
+            gap = (_forward_arc_point_distance(point["x_m"], point["y_m"], x, yaw, duration)
+                if arc else _distance_to_segment(point["x_m"], point["y_m"], x*duration, y*duration))
+            if gap <= (MAYDAY_COLLISION_RADIUS_M if arc else LOCAL_LIDAR_PROTECTED_RADIUS_M):
                 return False
         return True
 
@@ -2918,7 +2950,8 @@ class CognitiveRuntime:
                     and required_arrival_observations(previous) == 2
                     and (observation.get("apriltag") or {}).get("source_freshness_required") is True
                     and any(not tag_frame_current(t) for t in observation.get("apriltag_support", []))):
-                return result
+                # Observation validity is not successful arrival confirmation.
+                return dict(result, ok=False)
             result = dict(previous, observation=copy.deepcopy(observation), motion_authorized=False)
         try:
             stop = ((stopper() if callable(stopper) else self.robot_client.stop())
@@ -3081,7 +3114,10 @@ class CognitiveRuntime:
         if not execution_guard():
             return done(failure or "find_marvin_mission_preempted")
         try:
-            stop = self.robot_client.stop()
+            # A correlated interruption already stopped this child. Revalidate
+            # its current exact scoped receipt instead of revoking ownership.
+            scoped_stop = getattr(self, '_marvin_cooperative_final_stop', None)
+            stop = scoped_stop() if interruption is not None and callable(scoped_stop) else self.robot_client.stop()
         except Exception:
             return done("find_marvin_blocked_wait_stop_failed")
         bridge = self._marvin_bridge_ready_and_stopped()
@@ -3669,7 +3705,9 @@ class CognitiveRuntime:
             if camera_only and safe:
                 stopped = stop.get("stop_result") or {}
                 safe = (stop.get("delivery_uncertain") in (None, False)
-                    and stopped.get("ok") in (None, True)
+                    and (stopped.get("ok") in (None, True)
+                        or stop.get('action') == 'verified_interrupted_safe_stop'
+                        and certified_active_lidar_interruption(stopped) is not None)
                     and stopped.get("controller_gait_zero") in (None, True)
                     and stopped.get("delivery_uncertain") in (None, False))
             if not safe:
@@ -4324,9 +4362,18 @@ class CognitiveRuntime:
                     lost_search_reference = None
             if proof_max_physical_actions is None and proof_continuation is None:
                 visual = self._marvin_visual_arrival_evidence(observation)
-                if visual.get("candidate"):
+                if visual.get("candidate") and not observation.get("leader_final_alignment_required"):
                     confirmed = self._confirm_marvin_visual_arrival(observation, current,
                         confirmation_deadline=camera_deadline)
+                    if (confirmed.get("ok") is False and confirmed.get("candidate") is False
+                            and observation.get("target_mode") == "apriltag"
+                            and confirmed.get("reason") == "apriltag_arrival_goal_not_reached"):
+                        # Stopped camera recovery may return a valid, smaller tag.
+                        # Reobserve for normal pursuit; this grants no arrival or motion.
+                        floor = (confirmed.get("observation") or {}).get("source_frame_stamp_ns")
+                        if type(floor) is int and floor >= stamp:
+                            dispatch_reobserve_floor = floor
+                            continue
                     if confirmed.get("ok"):
                         return finish("SAFE_APPROACH_COMPLETE", confirmed["reason"], safe_approach=confirmed)
                     return finish("STOPPED" if not current() else "BLOCKED", confirmed["reason"])
@@ -4334,7 +4381,8 @@ class CognitiveRuntime:
                 session, sequence, lidar = None, None, None
                 decision = (observation.get("controller") or {}).get("decision")
                 observed_route = {}
-                standoff = {"forward_duration": FIND_MARVIN_FORWARD_MAX_SECONDS}
+                standoff = {"forward_duration": (observation.get("leader_steering") or {}).get(
+                    "duration", FIND_MARVIN_FORWARD_MAX_SECONDS)}
             else:
                 # BLOCKED_WAIT already verified an advancing stopped scan. Start
                 # fresh camera acquisition without an arbitrary extra generation;
@@ -5105,11 +5153,49 @@ class CognitiveRuntime:
                     "lidar_sequence": blocked_wait["blocked_wait_latest_lidar_sequence"],
                     "entry_route": waited["entry_route"]}
                 continue  # New observation and authorization, never replay the refused command.
-            if camera_only and (result.get("ok") is not True or result.get("motion_executed") is not True):
-                # Failed search/pursuit/relocation requires STOP and terminates;
-                # never replay it through legacy LiDAR recovery.
-                return finish("BLOCKED", result.get("reason") or "find_marvin_guarded_action_failed")
             interruption = self._marvin_bridge_lidar_interruption(result)
+            from robot_bridge.http_response import certified_pre_start_sensing_refusal
+            sensing_refusal = certified_pre_start_sensing_refusal(transport)
+            if (camera_only and state in {'SEARCHING', 'ALIGNING', 'ADVANCING'} and proof_max_physical_actions is None
+                    and callable(getattr(self, '_both_marvin_lidar_navigation', None))
+                    and self._both_marvin_lidar_navigation()
+                    and (sensing_refusal is not None or interruption is not None
+                        and result.get('completion_outcome') == 'INTERRUPTED_SAFE_STOP')
+                    and result.get('bridge_stop_confirmed') is True):
+                # A refusal retains the preceding child STOP; an interruption
+                # owns its new STOP. Neither earns completion credit. Reuse the
+                # cooperative sensing pause and require a new camera decision.
+                proof = self._marvin_cooperative_final_stop()
+                if (proof.get('ok') is not True or proof.get('native_operation') != 'STOP'
+                        or proof.get('child_mission_id') != mission.mission_id
+                        or proof.get('parent_mission_id') != mission.parent_mission_id
+                        or (interruption is not None
+                            and proof.get('stop_certificate') != transport.get('stop_certificate'))
+                        or stamp not in self._marvin_alignment_consumed_source_frame_stamps):
+                    return finish('BLOCKED', 'find_marvin_interruption_stop_or_stamp_unverified')
+                consecutive_lidar_currentness_failures += 1
+                if (consecutive_lidar_currentness_failures >= self.MAX_CONSECUTIVE_MARVIN_LIDAR_INTERRUPTION_FAILURES
+                        or len(lidar_recovery_history) + len(stationary_lidar_recovery_history)
+                            >= self.MAX_MARVIN_REACQUISITION_EPISODES):
+                    return finish('BLOCKED', 'find_marvin_lidar_recovery_exhausted')
+                recovery = dict(interruption or sensing_refusal, source_frame_stamp_ns=stamp,
+                    source_stamp_consumed=True, transported_interruption=interruption is not None,
+                    completed_progress_credit=False)
+                lidar_recovery_history.append(recovery)
+                self.cooperative_run().recover(self.robot_id, (interruption or sensing_refusal)['reason'],
+                    deadline=camera_deadline, source_floor=stamp)
+                previous_stamp = camera_floor_stamp = stamp
+                action_finished_monotonic_seconds = time.monotonic()
+                behavior.mark_strict_v2_action_stopped(stamp, action_finished_monotonic_seconds)
+                self._reset_marvin_alignment_consensus()
+                continue
+            if camera_only and (result.get("ok") is not True or result.get("motion_executed") is not True):
+                # Only a verified protected forward interruption may use the
+                # existing stationary recovery, never a search/relocation retry.
+                if not (state == "ADVANCING" and result.get('action_type') == 'FORWARD'
+                        and result.get('bridge_stop_confirmed') is True and interruption is not None
+                        and (result.get('stop_result') or {}).get('completion_outcome') == 'INTERRUPTED_SAFE_STOP'):
+                    return finish("BLOCKED", result.get("reason") or "find_marvin_guarded_action_failed")
             if proof_max_physical_actions is None and interruption is not None:
                 if ((result.get("stop_result") or {}).get("ok") is not True
                         or stamp not in self._marvin_alignment_consumed_source_frame_stamps):
@@ -5117,6 +5203,10 @@ class CognitiveRuntime:
                 bridge = self._marvin_bridge_ready_and_stopped()
                 if not self._marvin_interruption_stationary(bridge, interruption):
                     return finish("BLOCKED", "find_marvin_interruption_stationary_unverified")
+                if camera_only:
+                    # Camera-led planning does not carry a worker scan. Acquire
+                    # the existing robot-bound LiDAR state for stationary wait.
+                    session, lidar = self._active_localization_lidar_is_current(include_noncurrent=True)
                 # Collision STOP resolves before camera completion; exhausted
                 # motion recovery never discards an independently valid goal.
                 stopped_observation = self._observe_find_marvin_v2(
@@ -6721,7 +6811,7 @@ class CognitiveRuntime:
             scoped = checked.get("stop_certificate") or {}
             native_stop_ok = (checked.get("ok") is True and bool(scoped)
                 and scoped["last_request_issued_ns"] >= checked["deadline_ns"]
-                and (checked.get("lidar_safety") or {}).get("mode") == "display_only")
+                and (checked.get("lidar_safety") or {}).get("mode") in ("display_only", "navigation"))
         else:
             native_stop = stop.get("stop_result") or {}
             native_stop_ok = (isinstance(native_stop, dict) and native_stop.get("ok") is True
@@ -6880,9 +6970,14 @@ class CognitiveRuntime:
             actions_executed=0, source_stamp_consumed=False, full_step_completed=False,
             source_frame_stamp_ns=source_frame_stamp_ns, motion_safety_authority="robot_bridge",
             lidar_mode="display_only")
-        protected = getattr(self, "_marvin_native_collision_protected", False) is True
+        steering = (self._marvin_alignment_observation or {}).get('leader_steering') if kind == 'FORWARD' else None
+        protected = getattr(self, "_marvin_native_collision_protected", False) is True or steering is not None
+        navigation_lidar = bool(callable(getattr(self, '_both_marvin_lidar_navigation', None))
+            and self._both_marvin_lidar_navigation())
         if protected:
             base["lidar_mode"] = "collision_protected"
+        if navigation_lidar:
+            base["lidar_mode"] = "navigation"
         client = self.robot_client
         fence = getattr(client, "forward_interlock", None)
         if (not isinstance(client, RobotBridgeClient) or fence is None
@@ -6905,8 +7000,8 @@ class CognitiveRuntime:
             duration = 1. if duration is None else duration
         elif kind != "FORWARD":
             duration = .50
-        if (not _bounded_alignment_number(duration, maximum=FIND_MARVIN_FORWARD_MAX_SECONDS)
-                or duration <= 0):
+        if (not _bounded_alignment_number(duration, maximum=1.5 if steering else FIND_MARVIN_FORWARD_MAX_SECONDS)
+                or duration <= 0 or steering is not None and duration != steering.get('duration')):
             return dict(base, reason="apriltag_action_duration_invalid")
         observation = search_observation if negative_camera_action else self._marvin_alignment_observation
         def camera_current():
@@ -6932,6 +7027,17 @@ class CognitiveRuntime:
                 error = tag["center_x"] - tag["image_width"] / 2
                 band = self._marvin_visible_center_tolerance(tag["image_width"], observation.get("target_mode"))
                 expected = "TURN_LEFT" if error < -band else "TURN_RIGHT" if error > band else "FORWARD"
+                if steering is not None:
+                    from guided_walking import bounded_leader_yaw
+                    run = self.cooperative_run() if callable(getattr(self, 'cooperative_run', None)) else None
+                    yaw = 0. if steering.get('near_target') else bounded_leader_yaw(tag)
+                    return (kind == 'FORWARD' and run is not None and run.leader == self.robot_id
+                        and run.phase == 'LEADER_APPROACHING' and yaw is not None
+                        and self._marvin_motion_stamp_is_fresh(source_frame_stamp_ns,
+                            observation.get('received_monotonic_seconds'))
+                        and yaw == steering.get('angular_z')
+                        and steering['evidence'].get('source_stamp_ns') == source_frame_stamp_ns
+                        and (not steering.get('near_target') or expected == 'FORWARD'))
                 return kind == expected
             support = observation.get("apriltag_support") or []
             return (observation.get("target_absence_confirmed") is True
@@ -6955,6 +7061,10 @@ class CognitiveRuntime:
             source_expired = (tag.get('source_freshness_required') is True
                 and (not tag_frame_current(tag, now=now)
                     or any(not tag_frame_current(t, now=now) for t in support)))
+            # Every required member must remain current, including Jackie's
+            # receipt-bound older image and qualified-absence search pairs.
+            pair_expired = (len(support) == 2
+                and any(not tag_frame_current(t, now=now) for t in support))
             was_current = (tag_identity_valid(observation, now=receipt) if not negative_camera_action
                 else len(support) == 2 and observation.get('target_absence_confirmed') is True
                     and type(support[0].get('source_frame_stamp_ns')) is int
@@ -6963,12 +7073,12 @@ class CognitiveRuntime:
                         and t.get('valid') is False and 0 not in t.get('detected_ids', [])
                         and tag_frame_current(t, now=receipt) for t in support)) if isinstance(observation, dict) and type(receipt) in (int, float) else False
             expired=(getattr(self.behavior_manager,'cooperative_camera_acquisition',False)is True
-                and (not negative_camera_action or source_expired) and isinstance(observation,dict)
+                and (not negative_camera_action or source_expired or pair_expired) and isinstance(observation,dict)
                 and observation.get('source_frame_stamp_ns')==source_frame_stamp_ns
                 and (negative_camera_action or observation.get('controller_decision')==kind)
                 and (never_transmitted or source_frame_stamp_ns not in self._marvin_alignment_consumed_source_frame_stamps)
                 and type(receipt)in(int,float)and math.isfinite(receipt)
-                and (now-receipt>self.MARVIN_MOTION_OBSERVATION_MAX_AGE_SECONDS or source_expired)
+                and (now-receipt>self.MARVIN_MOTION_OBSERVATION_MAX_AGE_SECONDS or source_expired or pair_expired)
                 and was_current
                 and decision.get('reason')in(None,'SOURCE_OBSERVATION_STALE')
                 and all(decision.get(k)is True for k in('control_generation_current','motion_owner_current',
@@ -7012,6 +7122,8 @@ class CognitiveRuntime:
                 (self.behavior_manager.MARVIN_APRILTAG_SEARCH_TURN_SPEED
                     if search_speed is None else search_speed) if search else
                 self.behavior_manager.MARVIN_APRILTAG_ALIGNMENT_TURN_SPEED))
+        if steering is not None:
+            axes = (FIND_MARVIN_FORWARD_SPEED_MPS, steering['angular_z'])
         if relocation:
             axes = (0., 0.)
         raw = None
@@ -7021,7 +7133,9 @@ class CognitiveRuntime:
                 dispatch_guard=camera_current, native_collision_authority=True,
                 supervised_apriltag_demo=not (relocation or protected),
                 supervised_apriltag_search=search and not protected,
-                supervised_apriltag_alignment=kind in {"TURN_LEFT", "TURN_RIGHT"} and not protected)
+                supervised_apriltag_alignment=kind in {"TURN_LEFT", "TURN_RIGHT"} and not protected,
+                **(dict(supervised_leader_steering=True, steering_evidence=steering['evidence'])
+                    if steering is not None else {}))
         except Exception as exc:
             raw = dict(ok=False, delivery_uncertain=True, reason="find_marvin_action_delivery_uncertain", error=str(exc))
         finally:
@@ -7063,8 +7177,10 @@ class CognitiveRuntime:
                 and self._marvin_post_stop_refresh_eligible(after, raw, stationary)):
             after, zero, status_refresh = self._refresh_marvin_post_stop_status(after, raw, stationary)
         lidar_safety = raw.get("lidar_safety") or {}
+        from robot_bridge.http_response import navigation_lidar_context
         context_verified = (lidar_safety.get("permitted") is True and
-            (lidar_safety.get("mode") == "display_only" if not (relocation or protected) else
+            (navigation_lidar_context(raw)
+                if navigation_lidar else lidar_safety.get("mode") == "display_only" if not (relocation or protected) else
                 lidar_safety.get("mode") != "display_only" and isinstance(raw.get("last_verified_lidar"), dict)))
         complete = (raw.get("evidence_valid") is True and raw.get("ok") is True
             and raw.get("state") == "completed" and raw.get("completed_progress_credit") is True
@@ -7087,12 +7203,16 @@ class CognitiveRuntime:
                     camera_expired_before_transport=True, stop_result=stop,
                     bridge_after_stop=after, bridge_stop_confirmed=True)
         context_refusal = "native_collision_evidence_unverified" if protected else "apriltag_demo_context_unverified"
-        if protected and raw.get("state") in ("refused", "interrupted"):
+        if (protected or navigation_lidar) and raw.get("state") in ("refused", "interrupted"):
             context_refusal = raw.get("reason") or raw.get("error") or context_refusal
-        # Never recover/replay an interrupted search or relocation command.
+        # Interrupted motion earns no completion credit; any continuation must
+        # independently verify STOP and obtain a new observation and decision.
         interrupted = raw.get("state") == "interrupted"
         return dict(base, ok=complete, execution_authorized=True, motion_executed=complete,
             full_step_completed=complete, actions_executed=int(complete), source_stamp_consumed=True,
+            completion_outcome=('NORMAL_COMPLETION' if complete else 'INTERRUPTED_SAFE_STOP'
+                if zero and stop.get('completion_outcome') == 'INTERRUPTED_SAFE_STOP'
+                and certified_active_lidar_interruption(raw) is not None else 'UNSAFE_OR_UNVERIFIED'),
             interrupted=interrupted, interruption_reason=raw.get("reason") if interrupted else None,
             delivery_uncertain=raw.get("delivery_uncertain") is True, stop_result=stop, bridge_after_stop=after,
             bridge_stop_confirmed=zero,
